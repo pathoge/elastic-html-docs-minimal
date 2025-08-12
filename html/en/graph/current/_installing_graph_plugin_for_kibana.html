@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    
+<meta charset="UTF-8">
+<title>Installing Graph plugin for Kibana | Elasticsearch Graph [2.4] | Elastic</title>
+<meta class="elastic" name="content" content="Installing Graph plugin for Kibana | Elasticsearch Graph [2.4]">
+
+<link rel="home" href="index.html" title="Elasticsearch Graph [2.4]"/>
+<link rel="up" href="installing-graph.html" title="Installing Graph"/>
+<link rel="prev" href="installing-graph.html" title="Installing Graph"/>
+<link rel="next" href="graph-configuration.html" title="Configuring Graph"/>
+<meta class="elastic" name="product_version" content="2.4"/>
+<meta class="elastic" name="product_name" content="Graph"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/Graph/Reference/2.4"/>
+<meta name="DC.subject" content="Graph"/>
+<meta name="DC.identifier" content="2.4"/>
+<meta name="robots" content="noindex,nofollow"/>
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://cdn.optimizely.com/js/18132920325.js"></script>
+    <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="/android-chrome-192x192.png" sizes="192x192">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="apple-mobile-web-app-title" content="Elastic">
+    <meta name="application-name" content="Elastic">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/mstile-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="naver-site-verification" content="936882c1853b701b3cef3721758d80535413dbfd" />
+    <meta name="yandex-verification" content="d8a47e95d0972434" />
+    <meta name="localized" content="true" />
+    <meta name="st:robots" content="follow,index" />
+    <meta property="og:image" content="https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/blt280217a63b82a734/6202d3378b1f312528798412/elastic-logo.svg" />
+    <meta property="og:image:width" content="500" />
+    <meta property="og:image:height" content="172" />
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon-precomposed" sizes="64x64" href="/favicon_64x64_16bit.png">
+    <link rel="apple-touch-icon-precomposed" sizes="32x32" href="/favicon_32x32.png">
+    <link rel="apple-touch-icon-precomposed" sizes="16x16" href="/favicon_16x16.png">
+    <!-- Give IE8 a fighting chance -->
+    <!--[if lt IE 9]>
+    <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+    <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+    <link rel="stylesheet" type="text/css" href="/guide/static/styles-v1.css" />
+  </head>
+
+  <!--© 2015-2025 Elasticsearch B.V. -->
+  <!-- All Elastic documentation is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License. -->
+  <!-- http://creativecommons.org/licenses/by-nc-nd/4.0/ -->
+
+  <body>
+    <!-- Google Tag Manager -->
+    <script>dataLayer = [];</script><noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-58RLH5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src= '//www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f); })(window,document,'script','dataLayer','GTM-58RLH5');</script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-12395217-16"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'UA-12395217-16');
+    </script>
+
+    <!-- Google Tag Manager for GA4 -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KNJMG2M');</script>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KNJMG2M" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager for GA4-->
+
+    <div id='elastic-nav' style="display:none;"></div>
+    <script src='https://www.elastic.co/elastic-nav.js'></script>
+
+    <div class="main-container">
+      <section id="content" >
+        <div class="content-wrapper">
+
+          <section id="guide" lang="en">
+            <div class="container-fluid">
+              <div class="row pb-3">
+                <div class="col-12 order-2 col-md-4 order-md-1 col-lg-3 h-almost-full-md sticky-top-md" id="left_col">
+                  <!-- The TOC is appended here -->
+                </div>
+
+                <div class="col-12 order-1 col-md-8 order-md-2 col-lg-7 order-lg-2 guide-section" id="middle_col">
+                  <!-- start body -->
+                  
+<div class="page_header">
+From version 5.0 onward, Graph is part of X-Pack. For more information, see 
+<a href=https://www.elastic.co/guide/en/kibana/current/xpack-graph.html>
+    Graphing connections in your data</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="installing-graph.html">« Installing Graph</a>
+</span>
+<span class="next">
+<a href="graph-configuration.html">Configuring Graph »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch Graph [2.4]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="installing-graph.html">Installing Graph</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Installing Graph plugin for Kibana</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/graph/installing-graph.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="_installing_graph_plugin_for_kibana"></a>Installing Graph plugin for Kibana</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/graph/installing-graph.asciidoc">edit</a></div>
+</div></div></div>
+<p>To install the Graph plugin for Kibana, you need to run
+<code class="literal">bin/kibana plugin --install</code> from the <code class="literal">/opt/kibana</code> directory with superuser permissions:</p>
+<div class="pre_wrapper lang-shell">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-shell">cd /opt/kibana
+sudo bin/kibana plugin --install elasticsearch/graph/latest</pre>
+</div>
+<div class="position-relative"><h3><a id="offline-installation"></a>Installing Graph on Offline Machines</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/graph/installing-graph.asciidoc">edit</a></div>
+<p>The Elasticsearch <code class="literal">bin/plugin</code> script and <code class="literal">bin/kibana plugin</code> require Internet access to
+download and install the License and Graph plugins. If your server doesn’t have Internet access,
+you can manually download and install the plugins.</p>
+<p>To install Graph on a machine that doesn&#8217;t have Internet access:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+<p>Manually download the License and Graph binaries:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a href="https://download.elastic.co/elasticsearch/release/org/elasticsearch/plugin/license/2.4.6/license-2.4.6.zip" class="ulink" target="_top">
+https://download.elastic.co/elasticsearch/release/org/elasticsearch/plugin/license/2.4.6/license-2.4.6.zip</a>
+(<a href="https://download.elastic.co/elasticsearch/release/org/elasticsearch/plugin/license/2.4.6/license-2.4.6.zip.sha1" class="ulink" target="_top">sha1</a>)
+</li>
+<li class="listitem">
+<a href="https://download.elastic.co/elasticsearch/release/org/elasticsearch/plugin/graph/2.4.6/graph-2.4.6.zip" class="ulink" target="_top">https://download.elastic.co/elasticsearch/release/org/elasticsearch/plugin/graph/2.4.6/graph-2.4.6.zip</a> (<a href="https://download.elastic.co/elasticsearch/release/org/elasticsearch/plugin/graph/2.4.6/graph-2.4.6.zip.sha1" class="ulink" target="_top">sha1</a>)
+</li>
+<li class="listitem">
+<a href="https://download.elasticsearch.org/elasticsearch/graph/graph-2.4.6.tar.gz" class="ulink" target="_top">
+https://download.elasticsearch.org/elasticsearch/graph/graph-2.4.6.tar.gz</a> (<a href="https://download.elasticsearch.org/elasticsearch/graph/graph-2.4.6.tar.gz.sha1.txt" class="ulink" target="_top">sha1</a>)
+</li>
+</ul>
+</div>
+</li>
+<li class="listitem">
+Transfer the archive files to a temporary directory on the offline machine.
+(Do NOT put the archive files in the Elasticsearch plugins directory.)
+</li>
+<li class="listitem">
+<p>Specify the archive files when you run <code class="literal">bin/plugin</code> and <code class="literal">bin/kibana</code>. For example:</p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">[elasticsearch base directory]/bin/plugin install file:///path/to/file/license-2.4.6.zip
+[elasticsearch base directory]/bin/plugin install file:///path/to/file/graph-2.4.6.zip
+
+[kibana base directory]/bin/kibana plugin --install graph --url file:///path/to/file/graph-2.4.6.tar.gz</pre>
+</div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>You must specify an absolute path to the zip file after the <code class="literal">file://</code> protocol.</p>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<div class="position-relative"><h3><a id="using-graph-with-shield"></a>Using Graph with Shield</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/graph/installing-graph.asciidoc">edit</a></div>
+<p>If you are using Shield to secure your Elasticsearch cluster, you need to follow the instructions
+in <a href="/guide/en/shield/current/kibana.html#using-kibana4-with-shield" class="ulink" target="_top">Using
+Kibana 4 with Shield</a> to set up user authentication and secure communications.</p>
+<div class="position-relative"><h3><a id="upgrading"></a>Upgrading Graph</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/graph/installing-graph.asciidoc">edit</a></div>
+<p>When upgrading Graph, you must upgrade the Graph plugin on every node. You
+do not need to fully shut down your production cluster to perform the upgrade, you
+can perform a rolling upgrade.</p>
+<div class="important admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>You must run the version of Graph that matches the version of Elasticsearch you are running. For
+example, Graph 2.4.6 requires Elasticsearch 2.4.6.</p>
+</div>
+</div>
+<p>To upgrade Graph:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+<p>Disable shard reallocation on the nodes you are monitoring. While this is optional,
+it enables a faster startup after cluster shutdown.  If you don&#8217;t disable shard reallocation,
+the nodes immediately start trying to replicate shards to each other on startup and spend a
+lot of time on wasted I/O. With shard reallocation disabled, the nodes join the cluster
+with their indices intact and do not attempt to rebalance. After startup is complete,
+you can turn reallocation back on.</p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">curl -XPUT localhost:9200/_cluster/settings -d '{
+  "transient" : {
+    "cluster.routing.allocation.enable" : "none"
+  }
+}'</pre>
+</div>
+</li>
+<li class="listitem">
+<p>Upgrade each node, one at a time:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Stop Elasticsearch.
+</li>
+<li class="listitem">
+<p>Remove the old version of the Graph plugin from Elasticsearch:</p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">bin/plugin remove graph</pre>
+</div>
+</li>
+<li class="listitem">
+<p>Install the latest version of the Graph plugin:</p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">bin/plugin install graph</pre>
+</div>
+</li>
+<li class="listitem">
+Start Elasticsearch and confirm that the node rejoins the cluster and that there are no errors
+in the logs.
+</li>
+</ol>
+</div>
+</li>
+<li class="listitem">
+<p>When you&#8217;ve upgraded all of the nodes in the cluster, reenable shard allocation:</p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">curl -XPUT localhost:9200/_cluster/settings -d '{
+  "transient" : {
+      "cluster.routing.allocation.enable" : "all"
+  }
+}'</pre>
+</div>
+</li>
+<li class="listitem">
+<p>Upgrade the Graph Kibana app:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Stop Kibana.
+</li>
+<li class="listitem">
+<p>Remove the old version of the Graph app:</p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">bin/kibana plugin --remove graph</pre>
+</div>
+</li>
+<li class="listitem">
+<p>Install the new version of the Graph app:</p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">bin/kibana plugin --install elasticsearch/graph/latest</pre>
+</div>
+</li>
+<li class="listitem">
+Restart Kibana by running <code class="literal">bin/kibana</code>.
+</li>
+</ol>
+</div>
+</li>
+</ol>
+</div>
+<div class="position-relative"><h3><a id="uninstalling-graph"></a>Uninstalling Graph</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/graph/installing-graph.asciidoc">edit</a></div>
+<p>To uninstall Graph:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Shut down Elasticsearch and Kibana.
+</li>
+<li class="listitem">
+<p>Remove the Graph plugin from Elasticsearch:</p>
+<div class="pre_wrapper lang-shell">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-shell">bin/plugin remove graph</pre>
+</div>
+</li>
+<li class="listitem">
+<p>Remove the Graph Kibana app:</p>
+<div class="pre_wrapper lang-shell">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-shell">bin/kibana plugin --remove graph</pre>
+</div>
+</li>
+<li class="listitem">
+Restart Elasticsearch and Kibana.
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="installing-graph.html">« Installing Graph</a>
+</span>
+<span class="next">
+<a href="graph-configuration.html">Configuring Graph »</a>
+</span>
+</div>
+
+                  <!-- end body -->
+                </div>
+
+                <div class="col-12 order-3 col-lg-2 order-lg-3 h-almost-full-lg sticky-top-lg" id="right_col">
+                  <div id="sticky_content">
+                    <!-- The OTP is appended here -->
+                    <div class="row">
+                      <div class="col-0 col-md-4 col-lg-0" id="bottom_left_col"></div>
+                      <div class="col-12 col-md-8 col-lg-12">
+                        <div id="rtpcontainer">
+                          <div class="mktg-promo" id="most-popular">
+                            <p class="aside-heading">Most Popular</p>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/getting-started-elasticsearch?page=docs&placement=top-video">
+                                <p class="mb-0">Get Started with Elasticsearch</p>
+                              </a>
+                            </div>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/getting-started-kibana?page=docs&placement=top-video">
+                                <p class="mb-0">Intro to Kibana</p>
+                              </a>
+                            </div>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/introduction-elk-stack?page=docs&placement=top-video">
+                                <p class="mb-0">ELK for Logs & Metrics</p>
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Feedback widget -->
+                        <div id="feedbackWidgetContainer"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+
+        <div id='elastic-footer'></div>
+        <script src='https://www.elastic.co/elastic-footer.js'></script>
+        <!-- Footer Section end-->
+
+      </section>
+    </div>
+
+    <!-- Feedback modal -->
+    <div id="feedbackModalContainer"></div>
+
+    <script src="/guide/static/jquery.js"></script>
+    <script type="text/javascript" src="/guide/static/docs-v1.js"></script>
+    <script type="text/javascript">
+  window.initial_state = {}</script>
+  </body>
+</html>

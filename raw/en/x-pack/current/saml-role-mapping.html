@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Configuring Role Mappings | X-Pack for the Elastic Stack [6.2] | Elastic</title>
+<meta class="elastic" name="content" content="Configuring Role Mappings | X-Pack for the Elastic Stack [6.2]">
+
+<link rel="home" href="index.html" title="X-Pack for the Elastic Stack [6.2]"/>
+<link rel="up" href="saml-guide.html" title="Configuring SAML Single-Sign-On on the Elastic Stack"/>
+<link rel="prev" href="_generating_sp_metadata.html" title="Generating SP metadata"/>
+<link rel="next" href="saml-user-metadata.html" title="User Metadata"/>
+<meta class="elastic" name="product_version" content="6.2"/>
+<meta class="elastic" name="product_name" content="X-Pack"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/XPack/Reference/6.2"/>
+<meta name="DC.subject" content="X-Pack"/>
+<meta name="DC.identifier" content="6.2"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 6.2 of the Elastic Stack has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+<a href="https://www.elastic.co/guide/index.html">current release documentation</a>.
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="_generating_sp_metadata.html">« Generating SP metadata</a>
+</span>
+<span class="next">
+<a href="saml-user-metadata.html">User Metadata »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">X-Pack for the Elastic Stack [6.2]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="elasticsearch-security.html">Securing the Elastic Stack</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="saml-guide.html">Configuring SAML Single-Sign-On on the Elastic Stack</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Configuring Role Mappings</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/security/authentication/saml-guide.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="saml-role-mapping"></a>Configuring Role Mappings</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/security/authentication/saml-guide.asciidoc">edit</a></div>
+</div></div></div>
+<p>When a user authenticates using SAML, they are identified to the Elastic Stack,
+but this does not automatically grant them access to perform any actions or
+access any data.</p>
+<p>Your SAML users cannot do anything until they are mapped to X-Pack Security
+roles. This mapping is performed through the
+<a href="/guide/en/elasticsearch/reference/6.2/security-api-role-mapping.html" class="ulink" target="_top">role-mapping API</a></p>
+<p>This is an example of a simple role mapping that grants the <code class="literal">kibana_user</code> role
+to any user who authenticates against the <code class="literal">saml1</code> realm:</p>
+<div class="pre_wrapper lang-console">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-console">PUT /_xpack/security/role_mapping/saml-kibana
+{
+  "roles": [ "kibana_user" ],
+  "enabled": true,
+  "rules": {
+    "field": { "realm.name": "saml1" }
+  }
+}</pre>
+</div>
+<div class="console_widget" data-snippet="snippets/7.console"></div>
+<p>The attributes that are mapped via the realm configuration are used to process
+role mapping rules, and these rules determine which roles a user is granted.</p>
+<p>The user fields that are provided to the role
+mapping are derived from the SAML attributes as follows:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<code class="literal">username</code>: The <code class="literal">principal</code> attribute
+</li>
+<li class="listitem">
+<code class="literal">dn</code>: The <code class="literal">dn</code> attribute
+</li>
+<li class="listitem">
+<code class="literal">groups</code>: The <code class="literal">groups</code> attribute
+</li>
+<li class="listitem">
+<code class="literal">metadata</code>: See <a class="xref" href="saml-user-metadata.html" title="User Metadata">User Metadata</a>
+</li>
+</ul>
+</div>
+<p>For more information, see <a class="xref" href="mapping-roles.html" title="Mapping Users and Groups to Roles">Mapping Users and Groups to Roles</a> and
+<a href="/guide/en/elasticsearch/reference/6.2/security-api-role-mapping.html" class="ulink" target="_top">Role Mapping APIs</a>.</p>
+<p>If your IdP has the ability to provide groups or roles to Service Providers,
+then you should map this SAML attribute to the <code class="literal">attributes.groups</code> setting in
+the Elasticsearch realm, and then make use of it in a role mapping as per the example
+below.</p>
+<p>This mapping grants the Elasticsearch <code class="literal">finance_data</code> role, to any users who authenticate
+via the <code class="literal">saml1</code> realm with the <code class="literal">finance-team</code> group.</p>
+<div class="pre_wrapper lang-console">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-console">PUT /_xpack/security/role_mapping/saml-finance
+{
+  "roles": [ "finance_data" ],
+  "enabled": true,
+  "rules": { "all": [
+        { "field": { "realm.name": "saml1" } },
+        { "field": { "groups": "finance-team" } }
+  ] }
+}</pre>
+</div>
+<div class="console_widget" data-snippet="snippets/8.console"></div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="_generating_sp_metadata.html">« Generating SP metadata</a>
+</span>
+<span class="next">
+<a href="saml-user-metadata.html">User Metadata »</a>
+</span>
+</div>
+</body>
+</html>

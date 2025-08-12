@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Metrics fields reference | Metrics Monitoring Guide [7.9] | Elastic</title>
+<meta class="elastic" name="content" content="Metrics fields reference | Metrics Monitoring Guide [7.9]">
+
+<link rel="home" href="index.html" title="Metrics Monitoring Guide [7.9]"/>
+<link rel="up" href="index.html" title="Metrics Monitoring Guide [7.9]"/>
+<link rel="prev" href="create-metric-alert.html" title="Create an alert"/>
+<link rel="next" href="base-fields.html" title="Base fields"/>
+<meta class="elastic" name="product_version" content="7.9"/>
+<meta class="elastic" name="product_name" content="Metrics"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Metrics/Guide/7.9"/>
+<meta name="DC.subject" content="Metrics"/>
+<meta name="DC.identifier" content="7.9"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+A newer version is available. For the latest information, see the
+<a href="https://www.elastic.co/guide/en/observability/current/analyze-metrics.html">current release documentation</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="create-metric-alert.html">« Create an alert</a>
+</span>
+<span class="next">
+<a href="base-fields.html">Base fields »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Metrics Monitoring Guide [7.9]</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Metrics fields reference</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/observability-docs/edit/7.9/docs/en/metrics/metrics-fields-reference.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="part xpack">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="metrics-fields-reference"></a>Metrics fields reference<a class="xpack_tag" href="/subscriptions"></a></h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/observability-docs/edit/7.9/docs/en/metrics/metrics-fields-reference.asciidoc">edit</a></div>
+</div></div></div>
+<div class="openblock partintro">
+<div class="content">
+<p>The following sections list the required fields the Metrics app uses to display data.
+Some of the fields listed are <a href="/guide/en/ecs/current/ecs-reference.html#_what_is_ecs" class="ulink" target="_top">ECS fields</a>.</p>
+<p>The fields are grouped in the following categories:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a class="xref" href="host-fields.html" title="Hosts fields">Base</a>
+</li>
+<li class="listitem">
+<a class="xref" href="host-fields.html" title="Hosts fields">Hosts</a>
+</li>
+<li class="listitem">
+<a class="xref" href="docker-fields.html" title="Docker container fields">Docker containers</a>
+</li>
+<li class="listitem">
+<a class="xref" href="kubernetes-fields.html" title="Kubernetes pod fields">Kubernetes pods</a>
+</li>
+<li class="listitem">
+<a class="xref" href="aws-ec2-fields.html" title="AWS EC2 instance fields">AWS EC2 instances</a>
+</li>
+<li class="listitem">
+<a class="xref" href="aws-s3-fields.html" title="AWS S3 bucket fields">AWS S3 buckets</a>
+</li>
+<li class="listitem">
+<a class="xref" href="aws-rds-fields.html" title="AWS RDS database fields">AWS RDS databases</a>
+</li>
+<li class="listitem">
+<a class="xref" href="aws-sqs-fields.html" title="AWS SQS queue fields">AWS SQS queues</a>
+</li>
+<li class="listitem">
+<a class="xref" href="group-inventory-fields.html" title="Additional grouping fields">Additional grouping fields</a>
+</li>
+</ul>
+</div>
+<div class="position-relative"><h2><a id="_additional_field_details"></a>Additional field details</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/observability-docs/edit/7.9/docs/en/metrics/metrics-fields-reference.asciidoc">edit</a></div>
+<p>To display data properly in some views, the <code class="literal">event.dataset</code> field is required. This field is a combination of <code class="literal">metricset.module</code>, which is the Metricbeat module name, and <code class="literal">metricset.name</code>, which is the metricset name.</p>
+<p>To determine the optimal time interval for each metric, all of the charts use the <code class="literal">metricset.period</code>. If <code class="literal">metricset.period</code> is not available then it falls back to 1 minute intervals.</p>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="create-metric-alert.html">« Create an alert</a>
+</span>
+<span class="next">
+<a href="base-fields.html">Base fields »</a>
+</span>
+</div>
+</body>
+</html>

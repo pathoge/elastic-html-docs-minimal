@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Breaking changes from 2.x | Elasticsearch-PHP [5.x] | Elastic</title>
+<meta class="elastic" name="content" content="Breaking changes from 2.x | Elasticsearch-PHP [5.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch-PHP [5.x]"/>
+<link rel="up" href="index.html" title="Elasticsearch-PHP [5.x]"/>
+<link rel="prev" href="_php_version_requirement.html" title="PHP Version Requirement"/>
+<link rel="next" href="_deprecations.html" title="Deprecations"/>
+<meta class="elastic" name="product_version" content="5.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/PHP/5.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="5.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<strong>IMPORTANT</strong>: No additional bug fixes or documentation updates
+will be released for this version. For the latest information, see the
+<a href="../current/index.html">current release documentation</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="_php_version_requirement.html">« PHP Version Requirement</a>
+</span>
+<span class="next">
+<a href="_deprecations.html">Deprecations »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch-PHP [5.x]</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Breaking changes from 2.x</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-php/edit/5.x/docs/breaking-changes.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="_breaking_changes_from_2_x"></a>Breaking changes from 2.x</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-php/edit/5.x/docs/breaking-changes.asciidoc">edit</a></div>
+</div></div></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Indices/Analyze Endpoint: <code class="literal">filters</code> and <code class="literal">char_filters</code> URI parameters have been renamed to <code class="literal">filter</code> and <code class="literal">char_filter</code> respectively
+</li>
+<li class="listitem">
+SearchExists endpoint has been removed (use <code class="literal">size=0</code> and <code class="literal">terminate_after=1</code> instead)
+</li>
+<li class="listitem">
+Warmers have been removed because they are no longer useful
+</li>
+<li class="listitem">
+Indices/Optimize Endpoint has been removed (use <code class="literal">_forcemerge</code> instead)
+</li>
+<li class="listitem">
+MoreLikeThis (MLT) endpoint has been removed
+</li>
+<li class="listitem">
+DeleteByQuery endpoint has been removed.
+</li>
+<li class="listitem">
+Tasks/List and Tasks/Get are now separate endpoints (see: <a href="http://github.com/elasticsearch/elasticsearch-php/commit/752d5a2" class="ulink" target="_top">e0cc5f9</a>)
+</li>
+<li class="listitem">
+Client requires PHP 5.6.6 or higher
+</li>
+</ul>
+</div>
+
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="_php_version_requirement.html">« PHP Version Requirement</a>
+</span>
+<span class="next">
+<a href="_deprecations.html">Deprecations »</a>
+</span>
+</div>
+</body>
+</html>

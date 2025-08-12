@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Elastic Uptime overview | Uptime monitoring guide [7.9] | Elastic</title>
+<meta class="elastic" name="content" content="Elastic Uptime overview | Uptime monitoring guide [7.9]">
+
+<link rel="home" href="index.html" title="Uptime monitoring guide [7.9]"/>
+<link rel="up" href="index.html" title="Uptime monitoring guide [7.9]"/>
+<link rel="prev" href="index.html" title="Uptime monitoring guide [7.9]"/>
+<link rel="next" href="install-uptime.html" title="Install Uptime"/>
+<meta class="elastic" name="product_version" content="7.9"/>
+<meta class="elastic" name="product_name" content="Uptime"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Uptime/Guide/7.9"/>
+<meta name="DC.subject" content="Uptime"/>
+<meta name="DC.identifier" content="7.9"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+A newer version is available. For the latest information, see the
+<a href="https://www.elastic.co/guide/en/observability/current/monitor-uptime.html">current release documentation</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+</span>
+<span class="next">
+<a href="install-uptime.html">Install Uptime »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Uptime monitoring guide [7.9]</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Elastic Uptime overview</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/observability-docs/edit/7.9/docs/en/uptime/overview.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter xpack">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="uptime-overview"></a>Elastic Uptime overview<a class="xpack_tag" href="/subscriptions"></a></h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/observability-docs/edit/7.9/docs/en/uptime/overview.asciidoc">edit</a></div>
+</div></div></div>
+
+<p>Elastic Uptime enables you to monitor the availability and response times of applications and services in real time and to detect problems before they affect users.</p>
+<p>Elastic Uptime helps you to understand uptime and response time characteristics for your services and applications.
+It can be deployed both inside and outside your organization&#8217;s network, so that you can analyze problems from multiple vantage points.</p>
+<p>Elastic Uptime uses these components: <span class="strong strong"><strong>Heartbeat</strong></span>, <span class="strong strong"><strong>Elasticsearch</strong></span> and <span class="strong strong"><strong>Kibana</strong></span>.</p>
+<div class="position-relative"><h3><a id="_heartbeat"></a>Heartbeat</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/observability-docs/edit/7.9/docs/en/uptime/overview.asciidoc">edit</a></div>
+<p><a href="/guide/en/beats/heartbeat/7.9/index.html" class="ulink" target="_top">Heartbeat</a> is an open source data shipper that performs uptime monitoring.
+Elastic Uptime uses Heartbeat to collect monitoring data from your target applications and services, and ship it to Elasticsearch.</p>
+<div class="position-relative"><h3><a id="_elasticsearch"></a>Elasticsearch</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/observability-docs/edit/7.9/docs/en/uptime/overview.asciidoc">edit</a></div>
+<p><a href="/guide/en/elasticsearch/reference/7.9/index.html" class="ulink" target="_top">Elasticsearch</a> is a highly scalable, open source, search and analytics engine.
+Elasticsearch can store, search, and analyze large volumes of data in near real-time.
+Elastic Uptime uses Elasticsearch to store monitoring data from Heartbeat in Elasticsearch documents.</p>
+<div class="position-relative"><h3><a id="_kibana"></a>Kibana</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/observability-docs/edit/7.9/docs/en/uptime/overview.asciidoc">edit</a></div>
+<p><a href="/guide/en/kibana/7.9/index.html" class="ulink" target="_top">Kibana</a> is an open source analytics and visualization platform designed to work with Elasticsearch.
+You can use Kibana to search, view, and interact with data stored in Elasticsearch.
+You can easily perform advanced data analysis and visualize your data in a variety of charts, tables, and maps.</p>
+<p>The <a href="/guide/en/kibana/7.9/xpack-uptime.html" class="ulink" target="_top">Elasticsearch Uptime app</a> in Kibana provides a dedicated user interface for viewing uptime data and identifying problem areas.</p>
+<div class="position-relative"><h3><a id="_example_deployments"></a>Example deployments</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/observability-docs/edit/7.9/docs/en/uptime/overview.asciidoc">edit</a></div>
+<p>In this simple deployment, a single instance of Heartbeat is deployed at a single monitoring location to monitor a single service.
+The Heartbeat instance sends the monitoring data to Elasticsearch.
+Then you can use the Uptime app in Kibana to view the data from Heartbeat and determine the status of the service.</p>
+<div class="imageblock">
+<div class="content">
+<img src="images/uptime-simple-deployment.png" alt="Uptime simple deployment">
+</div>
+</div>
+<p>In this deployment, two instances of Heartbeat are deployed at two different monitoring locations.
+Both instances monitor the same service.
+The Heartbeat instances send the monitoring data to Elasticsearch.
+As before, you can use the Uptime app in Kibana to view the Heartbeat data and determine the status of the service.
+When a failure occurs, the multiple monitoring locations enable you to pinpoint the area in which the failure has occurred.</p>
+<div class="imageblock">
+<div class="content">
+<img src="images/uptime-multi-deployment.png" alt="Uptime multiple server deployment">
+</div>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+</span>
+<span class="next">
+<a href="install-uptime.html">Install Uptime »</a>
+</span>
+</div>
+</body>
+</html>

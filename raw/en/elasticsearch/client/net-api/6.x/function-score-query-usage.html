@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Function Score Query Usage | Elasticsearch.Net and NEST: the .NET clients [6.x] | Elastic</title>
+<meta class="elastic" name="content" content="Function Score Query Usage | Elasticsearch.Net and NEST: the .NET clients [6.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [6.x]"/>
+<link rel="up" href="compound-queries.html" title="Compound queries"/>
+<link rel="prev" href="dismax-query-usage.html" title="Dismax Query Usage"/>
+<link rel="next" href="joining-queries.html" title="Joining queries"/>
+<meta class="elastic" name="product_version" content="6.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/.Net/6.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="6.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>NOTE</strong>: You are looking at documentation for an older release. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="dismax-query-usage.html">« Dismax Query Usage</a>
+</span>
+<span class="next">
+<a href="joining-queries.html">Joining queries »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch.Net and NEST:  the .NET clients [6.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="query-dsl.html">Query DSL</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="compound-queries.html">Compound queries</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Function Score Query Usage</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/6.x/docs/query-dsl/compound/function-score/function-score-query-usage.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="function-score-query-usage"></a>Function Score Query Usage</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/6.x/docs/query-dsl/compound/function-score/function-score-query-usage.asciidoc">edit</a></div>
+</div></div></div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_fluent_dsl_example_58"></a>Fluent DSL example</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/6.x/docs/query-dsl/compound/function-score/function-score-query-usage.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">q
+.FunctionScore(c =&gt; c
+    .Name("named_query")
+    .Boost(1.1)
+    .Query(qq =&gt; qq.MatchAll())
+    .BoostMode(FunctionBoostMode.Multiply)
+    .ScoreMode(FunctionScoreMode.Sum)
+    .MaxBoost(20.0)
+    .MinScore(1.0)
+    .Functions(f =&gt; f
+        .Exponential(b =&gt; b.Field(p =&gt; p.NumberOfCommits).Decay(0.5).Origin(1.0).Scale(0.1).Weight(2.1))
+        .GaussDate(b =&gt; b.Field(p =&gt; p.LastActivity).Origin(DateMath.Now).Decay(0.5).Scale("1d"))
+        .LinearGeoLocation(b =&gt;
+            b.Field(p =&gt; p.LocationPoint).Origin(new GeoLocation(70, -70)).Scale(Distance.Miles(1)).MultiValueMode(MultiValueMode.Average))
+        .FieldValueFactor(b =&gt; b.Field(p =&gt; p.NumberOfContributors).Factor(1.1).Missing(0.1).Modifier(FieldValueFactorModifier.Square))
+        .RandomScore(r =&gt; r.Seed(1337).Field("_seq_no"))
+        .RandomScore(r =&gt; r.Seed("randomstring").Field("_seq_no"))
+        .Weight(1.0)
+        .ScriptScore(s =&gt; s.Script(ss =&gt; ss.Source("Math.log(2 + doc['numberOfCommits'].value)")))
+    )
+)</pre>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_object_initializer_syntax_example_58"></a>Object Initializer syntax example</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/6.x/docs/query-dsl/compound/function-score/function-score-query-usage.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">new FunctionScoreQuery()
+{
+    Name = "named_query",
+    Boost = 1.1,
+    Query = new MatchAllQuery { },
+    BoostMode = FunctionBoostMode.Multiply,
+    ScoreMode = FunctionScoreMode.Sum,
+    MaxBoost = 20.0,
+    MinScore = 1.0,
+    Functions = new List&lt;IScoreFunction&gt;
+    {
+        new ExponentialDecayFunction { Origin = 1.0, Decay = 0.5, Field = Field&lt;Project&gt;(p =&gt; p.NumberOfCommits), Scale = 0.1, Weight = 2.1 },
+        new GaussDateDecayFunction
+            { Origin = DateMath.Now, Field = Field&lt;Project&gt;(p =&gt; p.LastActivity), Decay = 0.5, Scale = TimeSpan.FromDays(1) },
+        new LinearGeoDecayFunction
+        {
+            Origin = new GeoLocation(70, -70), Field = Field&lt;Project&gt;(p =&gt; p.LocationPoint), Scale = Distance.Miles(1),
+            MultiValueMode = MultiValueMode.Average
+        },
+        new FieldValueFactorFunction
+        {
+            Field = Field&lt;Project&gt;(p =&gt; p.NumberOfContributors), Factor = 1.1, Missing = 0.1, Modifier = FieldValueFactorModifier.Square
+        },
+        new RandomScoreFunction { Seed = 1337, Field = "_seq_no" },
+        new RandomScoreFunction { Seed = "randomstring", Field = "_seq_no" },
+        new WeightFunction { Weight = 1.0 },
+        new ScriptScoreFunction { Script = new ScriptQuery{ Source = "Math.log(2 + doc['numberOfCommits'].value)" } }
+    }
+}</pre>
+</div>
+<p><strong>Example json output.</strong></p>
+<div class="pre_wrapper lang-javascript">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-javascript">{
+  "function_score": {
+    "_name": "named_query",
+    "boost": 1.1,
+    "boost_mode": "multiply",
+    "functions": [
+      {
+        "exp": {
+          "numberOfCommits": {
+            "origin": 1.0,
+            "scale": 0.1,
+            "decay": 0.5
+          }
+        },
+        "weight": 2.1
+      },
+      {
+        "gauss": {
+          "lastActivity": {
+            "origin": "now",
+            "scale": "1d",
+            "decay": 0.5
+          }
+        }
+      },
+      {
+        "linear": {
+          "locationPoint": {
+            "origin": {
+              "lat": 70.0,
+              "lon": -70.0
+            },
+            "scale": "1.0mi"
+          },
+          "multi_value_mode": "avg"
+        }
+      },
+      {
+        "field_value_factor": {
+          "field": "numberOfContributors",
+          "factor": 1.1,
+          "missing": 0.1,
+          "modifier": "square"
+        }
+      },
+      {
+        "random_score": {
+          "seed": 1337,
+          "field": "_seq_no"
+        }
+      },
+      {
+        "random_score": {
+          "seed": "randomstring",
+          "field": "_seq_no"
+        }
+      },
+      {
+        "weight": 1.0
+      },
+      {
+        "script_score": {
+          "script": {
+            "source": "Math.log(2 + doc['numberOfCommits'].value)"
+          }
+        }
+      }
+    ],
+    "max_boost": 20.0,
+    "min_score": 1.0,
+    "query": {
+      "match_all": {}
+    },
+    "score_mode": "sum"
+  }
+}</pre>
+</div>
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="dismax-query-usage.html">« Dismax Query Usage</a>
+</span>
+<span class="next">
+<a href="joining-queries.html">Joining queries »</a>
+</span>
+</div>
+</body>
+</html>

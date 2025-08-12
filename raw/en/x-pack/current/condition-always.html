@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Always Condition | X-Pack for the Elastic Stack [6.2] | Elastic</title>
+<meta class="elastic" name="content" content="Always Condition | X-Pack for the Elastic Stack [6.2]">
+
+<link rel="home" href="index.html" title="X-Pack for the Elastic Stack [6.2]"/>
+<link rel="up" href="condition.html" title="Conditions"/>
+<link rel="prev" href="condition.html" title="Conditions"/>
+<link rel="next" href="condition-never.html" title="Never Condition"/>
+<meta class="elastic" name="product_version" content="6.2"/>
+<meta class="elastic" name="product_name" content="X-Pack"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/XPack/Reference/6.2"/>
+<meta name="DC.subject" content="X-Pack"/>
+<meta name="DC.identifier" content="6.2"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 6.2 of the Elastic Stack has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+<a href="https://www.elastic.co/guide/index.html">current release documentation</a>.
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="condition.html">« Conditions</a>
+</span>
+<span class="next">
+<a href="condition-never.html">Never Condition »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">X-Pack for the Elastic Stack [6.2]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="xpack-alerting.html">Alerting on Cluster and Index Events</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="condition.html">Conditions</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Always Condition</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/watcher/condition/always.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="condition-always"></a>Always Condition</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/watcher/condition/always.asciidoc">edit</a></div>
+</div></div></div>
+<p>Use the <code class="literal">always</code> condition to set the condition to <code class="literal">true</code>. This forces the watch
+actions to be executed unless they are <a class="xref" href="actions.html#actions-ack-throttle" title="Acknowledgement and Throttling">throttled</a>.</p>
+<p>The <code class="literal">always</code> condition enables you to perform watch actions on a fixed schedule,
+such as, <em>"Every Friday at noon, send a status report email to
+<a href="mailto:sys.admin@example.com" class="ulink" target="_top">sys.admin@example.com</a>."</em></p>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_using_the_always_condition"></a>Using the Always Condition</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/watcher/condition/always.asciidoc">edit</a></div>
+</div></div></div>
+<p>This is the default if you omit the condition definition from a watch.</p>
+<p>There are no attributes to specify for the <code class="literal">always</code> condition. To explicitly
+use this condition, specify the condition type and associate it with an empty
+object:</p>
+<div class="pre_wrapper lang-js">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-js">"condition" : {
+  "always" : {}
+}</pre>
+</div>
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="condition.html">« Conditions</a>
+</span>
+<span class="next">
+<a href="condition-never.html">Never Condition »</a>
+</span>
+</div>
+</body>
+</html>

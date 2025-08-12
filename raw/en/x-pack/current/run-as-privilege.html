@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Submitting Requests on Behalf of Other Users | X-Pack for the Elastic Stack [6.2] | Elastic</title>
+<meta class="elastic" name="content" content="Submitting Requests on Behalf of Other Users | X-Pack for the Elastic Stack [6.2]">
+
+<link rel="home" href="index.html" title="X-Pack for the Elastic Stack [6.2]"/>
+<link rel="up" href="authorization.html" title="Configuring Role-based Access Control"/>
+<link rel="prev" href="field-and-document-access-control.html" title="Setting Up Field and Document Level Security"/>
+<link rel="next" href="custom-roles-provider.html" title="Custom Roles Provider Extension"/>
+<meta class="elastic" name="product_version" content="6.2"/>
+<meta class="elastic" name="product_name" content="X-Pack"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/XPack/Reference/6.2"/>
+<meta name="DC.subject" content="X-Pack"/>
+<meta name="DC.identifier" content="6.2"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 6.2 of the Elastic Stack has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+<a href="https://www.elastic.co/guide/index.html">current release documentation</a>.
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="field-and-document-access-control.html">« Setting Up Field and Document Level Security</a>
+</span>
+<span class="next">
+<a href="custom-roles-provider.html">Custom Roles Provider Extension »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">X-Pack for the Elastic Stack [6.2]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="elasticsearch-security.html">Securing the Elastic Stack</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="authorization.html">Configuring Role-based Access Control</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Submitting Requests on Behalf of Other Users</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/security/authorization/run-as-privilege.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="run-as-privilege"></a>Submitting Requests on Behalf of Other Users</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/security/authorization/run-as-privilege.asciidoc">edit</a></div>
+</div></div></div>
+<p>X-Pack security supports a permission that enables an authenticated user to submit
+requests on behalf of other users. If your application already authenticates
+users, you can use the <em>run as</em> mechanism to restrict data access according to
+X-Pack security permissions without having to re-authenticate each user through.</p>
+<p>To "run as" (impersonate) another user, you must be able to retrieve the user from
+the realm you use to authenticate. Both the internal <code class="literal">native</code> and <code class="literal">file</code> realms
+support this out of the box. The LDAP realm must be configured to run in
+<a class="xref" href="ldap-realm.html#ldap-user-search" title="User Search Mode"><em>user search</em> mode</a>. The Active Directory realm must be
+<a class="xref" href="active-directory-realm.html#ad-settings" title="Active Directory Realm Settings">configured with a <code class="literal">bind_dn</code> and <code class="literal">bind_password</code></a> to support <em>run as</em>.
+The PKI realm does not support <em>run as</em>.</p>
+<p>To submit requests on behalf of other users, you need to have the <code class="literal">run_as</code>
+permission. For example, the following role grants permission to submit request
+on behalf of <code class="literal">jacknich</code> or <code class="literal">redeniro</code>:</p>
+<div class="pre_wrapper lang-js">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-js">{
+  "run_as" : [ "jacknich", "rdeniro" ]
+}</pre>
+</div>
+<p>To submit a request as another user, you specify the user in the
+<code class="literal">es-security-runas-user</code> request header. For example:</p>
+<div class="pre_wrapper lang-shell">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-shell">curl -H "es-security-runas-user: jacknich"  -u es_admin -XGET 'http://localhost:9200/'</pre>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="field-and-document-access-control.html">« Setting Up Field and Document Level Security</a>
+</span>
+<span class="next">
+<a href="custom-roles-provider.html">Custom Roles Provider Extension »</a>
+</span>
+</div>
+</body>
+</html>

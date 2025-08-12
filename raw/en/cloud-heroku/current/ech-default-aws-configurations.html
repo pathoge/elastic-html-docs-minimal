@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Elasticsearch Add-On for Heroku AWS default provider instance configurations | Elasticsearch Add-On for Heroku Documentation | Elastic</title>
+<meta class="elastic" name="content" content="Elasticsearch Add-On for Heroku AWS default provider instance configurations | Elasticsearch Add-On for Heroku Documentation">
+
+<link rel="home" href="index.html" title="Elasticsearch Add-On for Heroku Documentation"/>
+<link rel="up" href="ech-reference-hardware.html" title="Elasticsearch Add-On for Heroku hardware"/>
+<link rel="prev" href="ech-aws-instance-configuration.html" title="Elasticsearch Add-On for Heroku AWS instance configurations"/>
+<link rel="next" href="ech-azure-instance-configuration.html" title="Elasticsearch Add-On for Heroku Azure instance configurations"/>
+<meta class="elastic" name="product_version" content="latest"/>
+<meta class="elastic" name="product_name" content="Elasticsearch Add-On for Heroku"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Cloud-Heroku/Reference"/>
+<meta name="DC.subject" content="Elasticsearch Add-On for Heroku"/>
+<meta name="DC.identifier" content="latest"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ech-aws-instance-configuration.html">« Elasticsearch Add-On for Heroku AWS instance configurations</a>
+</span>
+<span class="next">
+<a href="ech-azure-instance-configuration.html">Elasticsearch Add-On for Heroku Azure instance configurations »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch Add-On for Heroku Documentation</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ech-about.html">About</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ech-reference-hardware.html">Elasticsearch Add-On for Heroku hardware</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Elasticsearch Add-On for Heroku AWS default provider instance configurations</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/saas/ec-reference-hardware.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/deploy/elastic-cloud/heroku-reference-hardware">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ech-default-aws-configurations"></a>Elasticsearch Add-On for Heroku AWS default provider instance configurations</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/saas/ec-reference-hardware.asciidoc">edit</a></div>
+</div></div></div>
+<p>Following are the preferred instance types / machine configurations, storage types, disk to memory ratios, and virtual CPU to RAM ratios for all instance configurations available on Elasticsearch Service and provided by AWS.</p>
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+<col class="col_3"/>
+<col class="col_4"/>
+<col class="col_5"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">Instance configuration</th>
+<th align="left" valign="top">Preferred Instance Type or Machine Configuration<sup>1</sup></th>
+<th align="left" valign="top">Storage Type<sup>1</sup></th>
+<th align="left" valign="top">Disk:Memory Ratio<sup>2</sup></th>
+<th align="left" valign="top">vCPU/RAM Ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p>aws.es.datahot.i3</p></td>
+<td align="left" valign="top"><p>i3</p></td>
+<td align="left" valign="top"><p>NVMe</p></td>
+<td align="left" valign="top"><p>30:1</p></td>
+<td align="left" valign="top"><p>0.138</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>aws.es.datahot.i3en</p></td>
+<td align="left" valign="top"><p>i3en</p></td>
+<td align="left" valign="top"><p>NVMe</p></td>
+<td align="left" valign="top"><p>80:1</p></td>
+<td align="left" valign="top"><p>0.133</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>aws.es.datahot.m5d</p></td>
+<td align="left" valign="top"><p>m5d</p></td>
+<td align="left" valign="top"><p>NVMe</p></td>
+<td align="left" valign="top"><p>10:1</p></td>
+<td align="left" valign="top"><p>0.267</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>aws.es.datahot.m6gd</p></td>
+<td align="left" valign="top"><p>m6gd</p></td>
+<td align="left" valign="top"><p>NVMe</p></td>
+<td align="left" valign="top"><p>15:1</p></td>
+<td align="left" valign="top"><p>0.267</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>aws.es.datahot.c5d</p></td>
+<td align="left" valign="top"><p>c5d</p></td>
+<td align="left" valign="top"><p>NVMe</p></td>
+<td align="left" valign="top"><p>12:1</p></td>
+<td align="left" valign="top"><p>0.529</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>aws.es.datahot.c6gd</p></td>
+<td align="left" valign="top"><p>c6gd</p></td>
+<td align="left" valign="top"><p>NVMe</p></td>
+<td align="left" valign="top"><p>30:1</p></td>
+<td align="left" valign="top"><p>0.533</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>aws.es.datahot.r6gd</p></td>
+<td align="left" valign="top"><p>r6gd</p></td>
+<td align="left" valign="top"><p>NVMe</p></td>
+<td align="left" valign="top"><p>6:1</p></td>
+<td align="left" valign="top"><p>0.133</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>aws.es.datawarm.d2</p></td>
+<td align="left" valign="top"><p>d2</p></td>
+<td align="left" valign="top"><p>HDD</p></td>
+<td align="left" valign="top"><p>160:1</p></td>
+<td align="left" valign="top"><p>0.138</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>aws.es.datawarm.d3</p></td>
+<td align="left" valign="top"><p>d3</p></td>
+<td align="left" valign="top"><p>HDD</p></td>
+<td align="left" valign="top"><p>190:1</p></td>
+<td align="left" valign="top"><p>0.133</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>aws.es.datawarm.i3en</p></td>
+<td align="left" valign="top"><p>i3en</p></td>
+<td align="left" valign="top"><p>NVMe</p></td>
+<td align="left" valign="top"><p>80:1</p></td>
+<td align="left" valign="top"><p>0.133</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>aws.es.datacold.d2</p></td>
+<td align="left" valign="top"><p>d2</p></td>
+<td align="left" valign="top"><p>HDD</p></td>
+<td align="left" valign="top"><p>160:1</p></td>
+<td align="left" valign="top"><p>0.138</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>aws.es.datacold.d3</p></td>
+<td align="left" valign="top"><p>d3</p></td>
+<td align="left" valign="top"><p>HDD</p></td>
+<td align="left" valign="top"><p>190:1</p></td>
+<td align="left" valign="top"><p>0.133</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>aws.es.datacold.i3en</p></td>
+<td align="left" valign="top"><p>i3en</p></td>
+<td align="left" valign="top"><p>NVMe</p></td>
+<td align="left" valign="top"><p>80:1</p></td>
+<td align="left" valign="top"><p>0.133</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>aws.es.datafrozen.i3en</p></td>
+<td align="left" valign="top"><p>i3en</p></td>
+<td align="left" valign="top"><p>NVMe</p></td>
+<td align="left" valign="top"><p>75:1</p></td>
+<td align="left" valign="top"><p>0.133</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="position-relative"><h3><a id="ech-aws-additional-instances"></a>Additional instances</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/saas/ec-reference-hardware.asciidoc">edit</a></div>
+<p>Following are the preferred instance type / configuration and virtual CPU to RAM ratios for additional instance configurations available on Elasticsearch Service and provided by AWS.</p>
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+<col class="col_3"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">Instance configuration</th>
+<th align="left" valign="top">Preferred Instance Type or Machine Configuration<sup>1</sup></th>
+<th align="left" valign="top">vCPU/RAM Ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p>aws.es.master.c5d</p></td>
+<td align="left" valign="top"><p>c5d</p></td>
+<td align="left" valign="top"><p>0.529</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>aws.es.master.c6gd</p></td>
+<td align="left" valign="top"><p>c6gd</p></td>
+<td align="left" valign="top"><p>0.533</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>aws.es.ml.c5d</p></td>
+<td align="left" valign="top"><p>c5d</p></td>
+<td align="left" valign="top"><p>0.529</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>aws.es.ml.m5d</p></td>
+<td align="left" valign="top"><p>m5d</p></td>
+<td align="left" valign="top"><p>0.267</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>aws.es.ml.m6gd</p></td>
+<td align="left" valign="top"><p>m6gd</p></td>
+<td align="left" valign="top"><p>0.267</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>aws.es.coordinating.m5d</p></td>
+<td align="left" valign="top"><p>m5d</p></td>
+<td align="left" valign="top"><p>0.267</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>aws.es.coordinating.m6gd</p></td>
+<td align="left" valign="top"><p>m6gd</p></td>
+<td align="left" valign="top"><p>0.267</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>aws.kibana.c5d</p></td>
+<td align="left" valign="top"><p>c5d</p></td>
+<td align="left" valign="top"><p>0.529</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>aws.kibana.c6gd</p></td>
+<td align="left" valign="top"><p>c6gd</p></td>
+<td align="left" valign="top"><p>0.533</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>aws.apm.c5d</p></td>
+<td align="left" valign="top"><p>c5d</p></td>
+<td align="left" valign="top"><p>0.529</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>aws.integrationsserver.c5d</p></td>
+<td align="left" valign="top"><p>c5d</p></td>
+<td align="left" valign="top"><p>0.529</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>aws.enterprisesearch.c5d</p></td>
+<td align="left" valign="top"><p>c5d</p></td>
+<td align="left" valign="top"><p>0.529</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><sup>1</sup> Preferred instance and storage types are subject to provider availability. To learn more about our provider instances, check the <a href="https://aws.amazon.com/ec2/instance-types" class="ulink" target="_top">AWS</a> reference page.</p>
+<p><sup>2</sup> Ratios are estimations.</p>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="aws-list-region"></a>Regional availability of instances per AWS region</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/saas/ec-reference-hardware.asciidoc">edit</a></div>
+</div></div></div>
+<p>The following table contains the complete list of instances available in Elastic Cloud deployments per AWS region:</p>
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+<col class="col_3"/>
+<col class="col_4"/>
+<col class="col_5"/>
+<col class="col_6"/>
+<col class="col_7"/>
+<col class="col_8"/>
+<col class="col_9"/>
+<col class="col_10"/>
+<col class="col_11"/>
+<col class="col_12"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">Regions</th>
+<th align="left" colspan="3" valign="top">Instances</th>
+<th align="left" valign="top"></th>
+<th align="left" valign="top"></th>
+<th align="left" valign="top"></th>
+<th align="left" valign="top"></th>
+<th align="left" valign="top"></th>
+<th align="left" valign="top"></th>
+<th align="left" valign="top"></th>
+<th align="left" valign="top"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>C5d</p></td>
+<td align="left" valign="top"><p>C6gd</p></td>
+<td align="left" valign="top"><p>C5n</p></td>
+<td align="left" valign="top"><p>M5dn</p></td>
+<td align="left" valign="top"><p>D2</p></td>
+<td align="left" valign="top"><p>D3</p></td>
+<td align="left" valign="top"><p>I3</p></td>
+<td align="left" valign="top"><p>I3en</p></td>
+<td align="left" valign="top"><p>M5d</p></td>
+<td align="left" valign="top"><p>M6gd</p></td>
+<td align="left" valign="top"><p>R6gd</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Africa (Cape Town)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Asia Pacific (Hong Kong)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Asia Pacific (Mumbai)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Asia Pacific (Singapore)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Asia Pacific (Seoul)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Asia Pacific (Sydney)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Asia Pacific (Tokyo)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Canada (Central)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Europe (Frankfurt)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Europe (Zurich)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Europe (Ireland)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Europe (London)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Europe (Milan)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Europe (Paris)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Europe (Stockholm)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Middle East (Bahrain)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>South America (São Paulo)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>US East (N. Virginia)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>US East (Ohio)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>US West (N. California)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>US West (Oregon)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>US East GovCloud (N. Virginia)</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ech-aws-instance-configuration.html">« Elasticsearch Add-On for Heroku AWS instance configurations</a>
+</span>
+<span class="next">
+<a href="ech-azure-instance-configuration.html">Elasticsearch Add-On for Heroku Azure instance configurations »</a>
+</span>
+</div>
+</body>
+</html>

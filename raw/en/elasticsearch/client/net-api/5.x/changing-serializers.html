@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Changing serializers | Elasticsearch.Net and NEST: the .NET clients [5.x] | Elastic</title>
+<meta class="elastic" name="content" content="Changing serializers | Elasticsearch.Net and NEST: the .NET clients [5.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [5.x]"/>
+<link rel="up" href="serialization.html" title="Serialization"/>
+<link rel="prev" href="serialization.html" title="Serialization"/>
+<link rel="next" href="modifying-default-serializer.html" title="Modifying the default serializer"/>
+<meta class="elastic" name="product_version" content="5.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/.Net/5.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="5.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 5.x has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="serialization.html">« Serialization</a>
+</span>
+<span class="next">
+<a href="modifying-default-serializer.html">Modifying the default serializer »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch.Net and NEST:  the .NET clients [5.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="nest.html">NEST - High level client</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="serialization.html">Serialization</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Changing serializers</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/client-concepts/high-level/serialization/changing-serializers.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="changing-serializers"></a>Changing serializers</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/client-concepts/high-level/serialization/changing-serializers.asciidoc">edit</a></div>
+</div></div></div>
+<p>NEST uses <a href="http://www.newtonsoft.com/json" class="ulink" target="_top">JSON.Net</a> to serialize requests to and deserialize responses from JSON.</p>
+<p>Whilst JSON.Net does a good job of serialization, you may wish to use your own JSON serializer for a particular
+reason. Elasticsearch.Net and NEST make it easy to replace the default serializer with your own.</p>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>If you are looking to change how the default serializer works, check out
+<a class="xref" href="modifying-default-serializer.html" title="Modifying the default serializer">Modifying the default serializer</a>.</p>
+</div>
+</div>
+<p>The main component needed is to provide an implementation of <code class="literal">IElasticsearchSerializer</code></p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">public class CustomSerializer : IElasticsearchSerializer
+{
+    public T Deserialize&lt;T&gt;(Stream stream)
+    {
+        // provide deserialization implementation
+        throw new NotImplementedException();
+    }
+
+    public Task&lt;T&gt; DeserializeAsync&lt;T&gt;(Stream responseStream, CancellationToken cancellationToken = default(CancellationToken))
+    {
+        // provide an asynchronous deserialization implementation
+        throw new NotImplementedException();
+    }
+
+    public void Serialize(object data, Stream writableStream, SerializationFormatting formatting = SerializationFormatting.Indented)
+    {
+        // provide a serialization implementation
+        throw new NotImplementedException();
+    }
+
+    public IPropertyMapping CreatePropertyMapping(MemberInfo memberInfo)
+    {
+        // provide an implementation, if the serializer can decide how properties should be mapped.
+        // Otherwise return null.
+        return null;
+    }
+}</pre>
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_changing_serializers_in_elasticsearch_net"></a>Changing serializers in Elasticsearch.Net</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/client-concepts/high-level/serialization/changing-serializers.asciidoc">edit</a></div>
+</div></div></div>
+<p>For Elasticsearch.Net, an implementation of <code class="literal">IElasticsearchSerializer</code> is all that is needed and a delegate can
+be passed to <code class="literal">ConnectionConfiguration</code> that will be called to construct an instance of the serializer</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var pool = new SingleNodeConnectionPool(new Uri("http://localhost:9200"));
+var connection = new HttpConnection();
+var connectionConfiguration =
+    new ConnectionConfiguration(pool, connection, configuration =&gt; new CustomSerializer()); <a id="CO40-1"></a><i class="conum" data-value="1"></i>
+
+var lowlevelClient = new ElasticLowLevelClient(connectionConfiguration);</pre>
+</div>
+<div class="calloutlist">
+<table border="0" summary="Callout list">
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO40-1"><i class="conum" data-value="1"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>delegate gets passed <code class="literal">ConnectionConfiguration</code> and creates a serializer.</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_changing_serializers_in_nest"></a>Changing serializers in NEST</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/client-concepts/high-level/serialization/changing-serializers.asciidoc">edit</a></div>
+</div></div></div>
+<p>With NEST however, an implementation of <code class="literal">ISerializerFactory</code> in addition to an implementation
+of <code class="literal">IElasticsearchSerializer</code> is required.</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">public class CustomSerializerFactory : ISerializerFactory
+{
+    public IElasticsearchSerializer Create(IConnectionSettingsValues settings) =&gt; new CustomSerializer();
+
+    public IElasticsearchSerializer CreateStateful(IConnectionSettingsValues settings, JsonConverter converter) =&gt;
+        new CustomSerializer();
+}</pre>
+</div>
+<p>With an implementation of <code class="literal">ISerializerFactory</code> that can create instances of our custom serializer,
+hooking this into <code class="literal">ConnectionSettings</code> is straightfoward</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var pool = new SingleNodeConnectionPool(new Uri("http://localhost:9200"));
+var connection = new HttpConnection();
+var connectionSettings =
+    new ConnectionSettings(pool, connection, new CustomSerializerFactory());
+
+var client = new ElasticClient(connectionSettings);</pre>
+</div>
+<div class="important admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>The implementation for how custom serialization is configured within the client is subject to
+change in the next major release. NEST relies heavily on stateful deserializers that have access to details
+from the original request for specialized features such a covariant search results.</p>
+<p>You may have noticed that this requirement leaks into the <code class="literal">ISerializerFactory</code> abstraction in the form of
+the <code class="literal">CreateStateful</code> method signature. There are intentions to replace or at least internalize the usage of
+JSON.Net within NEST in the future and in the process, simplifying how custom serialization can
+be integrated.</p>
+</div>
+</div>
+<p>This has provided you details on how to implement your own custom serialization, but a much more common scenario
+amongst NEST client users is the desire to change the serialization settings of the default JSON.Net serializer.
+Take a look at <a class="xref" href="modifying-default-serializer.html" title="Modifying the default serializer">modifying the default serializer</a> to see how this can be done.</p>
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="serialization.html">« Serialization</a>
+</span>
+<span class="next">
+<a href="modifying-default-serializer.html">Modifying the default serializer »</a>
+</span>
+</div>
+</body>
+</html>

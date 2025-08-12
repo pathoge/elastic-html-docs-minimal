@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Getting started | APM Real User Monitoring JavaScript Agent Reference [2.x] | Elastic</title>
+<meta class="elastic" name="content" content="Getting started | APM Real User Monitoring JavaScript Agent Reference [2.x]">
+
+<link rel="home" href="index.html" title="APM Real User Monitoring JavaScript Agent Reference [2.x]"/>
+<link rel="up" href="index.html" title="APM Real User Monitoring JavaScript Agent Reference [2.x]"/>
+<link rel="prev" href="intro.html" title="Introduction"/>
+<link rel="next" href="sourcemap.html" title="Source Maps"/>
+<meta class="elastic" name="product_version" content="2.x"/>
+<meta class="elastic" name="product_name" content="APM"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/APM Real User Monitoring JavaScript Agent/Reference/2.x"/>
+<meta name="DC.subject" content="APM"/>
+<meta name="DC.identifier" content="2.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<strong>IMPORTANT</strong>: No additional bug fixes or documentation updates
+will be released for this version. For the latest information, see the
+<a href="../current/index.html">current release documentation</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="intro.html">« Introduction</a>
+</span>
+<span class="next">
+<a href="sourcemap.html">Source Maps »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link">
+  <div id="related-products" class="dropdown">
+  <div class="related-products-title">APM:</div>
+  <div class="dropdown-anchor" tabindex="0">Real User Monitoring JavaScript Agent Reference<span class="dropdown-icon"></span></div>
+  <div class="dropdown-content">
+  <ul>
+  <li class="dropdown-category">APM</li>
+  <ul>
+  <li><a href="/guide/en/observability/current/apm.html">Observability › APM</a></li>
+  </ul>
+  <li class="dropdown-category">APM agents</li>
+  <ul>
+  <li><a href="/guide/en/apm/agent/android/current/intro.html">Android Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/go/current/introduction.html">Go Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/swift/current/intro.html">iOS Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/java/current/intro.html">Java Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/dotnet/current/intro.html">.NET Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/nodejs/current/intro.html">Node.js Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/php/current/intro.html">PHP Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/python/current/getting-started.html">Python Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/ruby/current/introduction.html">Ruby Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/rum-js/current/intro.html">Real User Monitoring JavaScript Agent Reference</a></li>
+  </ul>
+  <li class="dropdown-category">APM extensions</li>
+  <ul>
+  <li><a href="/guide/en/apm/lambda/current/aws-lambda-arch.html">AWS Lambda extension</a></li>
+  <li><a href="/guide/en/apm/attacher/current/apm-attacher.html">Attacher</a></li>
+  </ul>
+  </ul>
+  </div>
+  </div>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Getting started</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/apm-agent-rum-js/edit/2.x/docs/intro.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/apm/agents/rum-js/set-up-apm-real-user-monitoring-javascript-agent">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="getting-started"></a>Getting started</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/apm-agent-rum-js/edit/2.x/docs/intro.asciidoc">edit</a></div>
+</div></div></div>
+<p>Install the APM agent for JavaScript as a dependency to your application:</p>
+<div class="pre_wrapper lang-bash">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-bash">npm install elastic-apm-js-base --save</pre>
+</div>
+<p>Configure the agent:</p>
+<div class="pre_wrapper lang-js">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-js">import { init as initApm } from 'elastic-apm-js-base'
+var apm = initApm({
+
+  // Set required service name (allowed characters: a-z, A-Z, 0-9, -, _, and space)
+  serviceName: '',
+
+  // Set custom APM Server URL (default: http://localhost:8200)
+  serverUrl: 'http://localhost:8200',
+
+  // Set service version (required for sourcemap feature)
+  serviceVersion: ''
+})</pre>
+</div>
+<p>Alternatively, you can use a script element and the <code class="literal">elasticApm</code> global object to load and initialize the agent:</p>
+<div class="pre_wrapper lang-html">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-html">&lt;script src="elastic-apm-js-base/dist/bundles/elastic-apm-js-base.umd.min.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  elasticApm.init({
+    serviceName: '',
+    serverUrl: 'http://localhost:8200',
+  })
+&lt;/script&gt;</pre>
+</div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>Currently our minified JavaScript bundle is about 15KB (gzipped).</p>
+</div>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="intro.html">« Introduction</a>
+</span>
+<span class="next">
+<a href="sourcemap.html">Source Maps »</a>
+</span>
+</div>
+</body>
+</html>

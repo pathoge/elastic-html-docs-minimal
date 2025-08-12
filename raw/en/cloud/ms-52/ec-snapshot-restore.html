@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Snapshot and restore | Elasticsearch Service Documentation | Elastic</title>
+<link rel="home" href="index.html" title="Elasticsearch Service Documentation"/>
+<link rel="up" href="index.html" title="Elasticsearch Service Documentation"/>
+<link rel="prev" href="ec-memory-pressure.html" title="JVM memory pressure indicator"/>
+<link rel="next" href="ec_share_a_repository_across_clusters.html" title="Share a repository across clusters"/>
+<meta name="DC.type" content="Learn/Docs/Cloud/Reference"/>
+<meta name="DC.subject" content="Elastic Cloud"/>
+<meta name="DC.identifier" content="ms-52"/>
+</head>
+<body>
+<div id="content">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="index.html">Elasticsearch Service Documentation</a></span>
+»
+<span class="breadcrumb-node">Snapshot and restore</span>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="ec-memory-pressure.html">« JVM memory pressure indicator</a>
+</span>
+<span class="next">
+<a href="ec_share_a_repository_across_clusters.html">Share a repository across clusters »</a>
+</span>
+</div>
+<div class="part">
+<div class="titlepage"><div><div>
+<h1 class="title"><a id="ec-snapshot-restore"></a>Snapshot and restore<a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-52/docs/saas/snapshot-restore.asciidoc">edit</a></h1>
+</div></div></div>
+<div class="openblock partintro">
+<div class="content">
+<p>Snapshots are an efficient way to ensure that your Elasticsearch indices can be recovered in the event of an accidental deletion, or to migrate data across deployments.</p>
+<p>The information here is specific to managing repositories and snapshots in Elasticsearch Service. We also support the Elasticsearch snapshot and restore API to back up your data. For details, consult the official Elasticsearch <a href="/guide/en/elasticsearch/reference/7.11/modules-snapshots.html" class="ulink" target="_top">Snapshot and Restore documentation</a>.</p>
+<div class="tip admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>The snapshot lifecycle management API and the features associated with it are currently available only in the Elastic Stack version 7.6 and above.</p>
+</div>
+</div>
+<p>When you create a cluster in Elasticsearch Service, a default repository called <code class="literal">found-snapshots</code> is automatically added to the cluster. This repository is specific to that cluster: the deployment ID is part of the repository&#8217;s <code class="literal">base_path</code>, i.e., <code class="literal">/snapshots/[cluster-id]</code>.</p>
+<p>Other repository options are available. You can:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a class="xref" href="ec_share_a_repository_across_clusters.html#ec-share-repository">Share a repository</a>, so that you can restore a snapshot from one cluster to another.
+</li>
+<li class="listitem">
+<a class="xref" href="ec-custom-repository.html" title="Snapshot and restore with custom repositories">Add your own custom repositories</a> to snapshot to and restore from.
+</li>
+</ul>
+</div>
+<p>To configure your cluster snapshot settings or perform a restore, see <a class="xref" href="ec-restoring-snapshots.html" title="Work with snapshots">Work with snapshots</a>.</p>
+</div>
+</div>
+
+
+
+</div>
+<div class="navfooter">
+<span class="prev">
+<a href="ec-memory-pressure.html">« JVM memory pressure indicator</a>
+</span>
+<span class="next">
+<a href="ec_share_a_repository_across_clusters.html">Share a repository across clusters »</a>
+</span>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Writing aggregations | Elasticsearch.Net and NEST: the .NET clients [5.x] | Elastic</title>
+<meta class="elastic" name="content" content="Writing aggregations | Elasticsearch.Net and NEST: the .NET clients [5.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [5.x]"/>
+<link rel="up" href="aggregations.html" title="Aggregations"/>
+<link rel="prev" href="aggregations.html" title="Aggregations"/>
+<link rel="next" href="reserved-aggregation-names.html" title="Reserved aggregation names"/>
+<meta class="elastic" name="product_version" content="5.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/.Net/5.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="5.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 5.x has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="aggregations.html">« Aggregations</a>
+</span>
+<span class="next">
+<a href="reserved-aggregation-names.html">Reserved aggregation names »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch.Net and NEST:  the .NET clients [5.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="nest.html">NEST - High level client</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="aggregations.html">Aggregations</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Writing aggregations</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/aggregations/writing-aggregations.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="writing-aggregations"></a>Writing aggregations</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/aggregations/writing-aggregations.asciidoc">edit</a></div>
+</div></div></div>
+<p>NEST allows you to write your aggregations using</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+a strict fluent DSL
+</li>
+<li class="listitem">
+a verbatim object initializer syntax that maps verbatim to the Elasticsearch API
+</li>
+<li class="listitem">
+a more terse object initializer aggregation DSL
+</li>
+</ul>
+</div>
+<p>Three different ways, yikes that&#8217;s a lot to take in! Let&#8217;s go over them one at a time and explain when you might
+want to use each.</p>
+<p>This is the json output for each example</p>
+<div class="pre_wrapper lang-javascript">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-javascript">{
+  "aggs": {
+    "name_of_child_agg": {
+      "children": {
+        "type": "commits"
+      },
+      "aggs": {
+        "average_per_child": {
+          "avg": {
+            "field": "confidenceFactor"
+          }
+        },
+        "max_per_child": {
+          "max": {
+            "field": "confidenceFactor"
+          }
+        },
+        "min_per_child": {
+          "min": {
+            "field": "confidenceFactor"
+          }
+        }
+      }
+    }
+  }
+}</pre>
+</div>
+<div class="position-relative"><h3><a id="_fluent_dsl"></a>Fluent DSL</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/aggregations/writing-aggregations.asciidoc">edit</a></div>
+<p>The fluent lambda syntax is the most terse way to write aggregations.
+It benefits from types that are carried over to sub aggregations</p>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_fluent_dsl_example_2"></a>Fluent DSL example</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/aggregations/writing-aggregations.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">s =&gt; s
+.Aggregations(aggs =&gt; aggs
+    .Children&lt;CommitActivity&gt;("name_of_child_agg", child =&gt; child
+        .Aggregations(childAggs =&gt; childAggs
+            .Average("average_per_child", avg =&gt; avg.Field(p =&gt; p.ConfidenceFactor))
+            .Max("max_per_child", avg =&gt; avg.Field(p =&gt; p.ConfidenceFactor))
+            .Min("min_per_child", avg =&gt; avg.Field(p =&gt; p.ConfidenceFactor))
+        )
+    )
+)</pre>
+</div>
+<div class="position-relative"><h3><a id="_object_initializer_syntax"></a>Object Initializer syntax</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/aggregations/writing-aggregations.asciidoc">edit</a></div>
+<p>The object initializer syntax (OIS) is a one-to-one mapping with how aggregations
+have to be represented in the Elasticsearch API. While it has the benefit of being a one-to-one
+mapping, being dictionary based in C# means it can gow verbose rather quickly.</p>
+<p>Here&#8217;s the same aggregations as expressed in the Fluent API above, with the dictionary-based
+object initializer syntax</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_object_initializer_syntax_example_2"></a>Object Initializer syntax example</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/aggregations/writing-aggregations.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">new SearchRequest&lt;Project&gt;
+{
+    Aggregations = new AggregationDictionary
+    {
+        {
+            "name_of_child_agg", new ChildrenAggregation("name_of_child_agg", typeof(CommitActivity))
+            {
+                Aggregations = new AggregationDictionary
+                {
+                    {"average_per_child", new AverageAggregation("average_per_child", "confidenceFactor")},
+                    {"max_per_child", new MaxAggregation("max_per_child", "confidenceFactor")},
+                    {"min_per_child", new MinAggregation("min_per_child", "confidenceFactor")},
+                }
+            }
+        }
+    }
+}</pre>
+</div>
+<p>This starts to get hard to read, wouldn&#8217;t you agree? There is a better way however&#8230;&#8203;</p>
+<div class="position-relative"><h3><a id="_terse_object_initializer_syntax"></a>Terse Object Initializer syntax</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/aggregations/writing-aggregations.asciidoc">edit</a></div>
+<p>The Object Initializer syntax can be shortened dramatically by using <code class="literal">*Aggregation</code> types directly,
+allowing you to forego the need to introduce intermediary dictionaries to represent the aggregation DSL.
+In using these, it is also possible to combine multiple aggregations using the bitwise <code class="literal">&amp;&amp;</code> operator.</p>
+<p>Compare the following example with the previous vanilla Object Initializer syntax</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_object_initializer_syntax_example_3"></a>Object Initializer syntax example</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/aggregations/writing-aggregations.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">new SearchRequest&lt;Project&gt;
+{
+    Aggregations = new ChildrenAggregation("name_of_child_agg", typeof(CommitActivity))
+    {
+        Aggregations =
+            new AverageAggregation("average_per_child", Field&lt;CommitActivity&gt;(p =&gt; p.ConfidenceFactor))
+            &amp;&amp; new MaxAggregation("max_per_child", Field&lt;CommitActivity&gt;(p =&gt; p.ConfidenceFactor))
+            &amp;&amp; new MinAggregation("min_per_child", Field&lt;CommitActivity&gt;(p =&gt; p.ConfidenceFactor))
+    }
+}</pre>
+</div>
+<p>Now that&#8217;s much cleaner! Assigning an <code class="literal">*Aggregation</code> type directly to the <code class="literal">Aggregation</code> property
+ on a search request works because there are implicit conversions within NEST to handle this for you.</p>
+<div class="position-relative"><h3><a id="_mixed_usage_of_object_initializer_and_fluent"></a>Mixed usage of object initializer and fluent</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/aggregations/writing-aggregations.asciidoc">edit</a></div>
+<p>Sometimes its useful to mix and match fluent and object initializer, the fluent Aggregations method therefore
+also accepts <code class="literal">AggregationDictionary</code> directly.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_fluent_dsl_example_3"></a>Fluent DSL example</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/aggregations/writing-aggregations.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">s =&gt; s
+.Aggregations(new ChildrenAggregation("name_of_child_agg", typeof(CommitActivity))
+{
+    Aggregations =
+        new AverageAggregation("average_per_child", Field&lt;CommitActivity&gt;(p =&gt; p.ConfidenceFactor))
+        &amp;&amp; new MaxAggregation("max_per_child", Field&lt;CommitActivity&gt;(p =&gt; p.ConfidenceFactor))
+        &amp;&amp; new MinAggregation("min_per_child", Field&lt;CommitActivity&gt;(p =&gt; p.ConfidenceFactor))
+})</pre>
+</div>
+<div class="position-relative"><h3><a id="_binary_operators_off_the_same_descriptor"></a>Binary operators off the same descriptor</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/aggregations/writing-aggregations.asciidoc">edit</a></div>
+<p>For dynamic aggregation building using the fluent syntax it can be useful to abstract to methods as much as possible.
+You can use the binary operator <code class="literal">&amp;&amp;</code> on the same descriptor to compose the graph. Each side of the
+binary operation can return null dynamically.</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">s =&gt; s
+.Aggregations(aggs =&gt; aggs
+    .Children&lt;CommitActivity&gt;("name_of_child_agg", child =&gt; child
+        .Aggregations(Combine)
+    )
+)</pre>
+</div>
+<div class="position-relative"><h3><a id="_returning_a_different_aggregationcontainer_in_fluent_syntax"></a>Returning a different AggregationContainer in fluent syntax</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/aggregations/writing-aggregations.asciidoc">edit</a></div>
+<p>All the fluent selector expects is an <code class="literal">IAggregationContainer</code> to be returned. You could abstract this to a
+method returning <code class="literal">AggregationContainer</code> which is free to use the object initializer syntax
+to compose that <code class="literal">AggregationContainer</code>.</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">s =&gt; s
+.Aggregations(aggs =&gt; aggs
+    .Children&lt;CommitActivity&gt;("name_of_child_agg", child =&gt; child
+        .Aggregations(childAggs =&gt; Combine())
+    )
+)</pre>
+</div>
+<div class="position-relative"><h3><a id="_aggregating_over_a_collection_of_aggregations"></a>Aggregating over a collection of aggregations</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/aggregations/writing-aggregations.asciidoc">edit</a></div>
+<p>An advanced scenario may involve an existing collection of aggregation functions that should be set as aggregations
+on the request. Using LINQ&#8217;s <code class="literal">.Aggregate()</code> method, each function can be applied to the aggregation descriptor
+(<code class="literal">childAggs</code> below) in turn, returning the descriptor after each function application.</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var aggregations =
+        new List&lt;Func&lt;AggregationContainerDescriptor&lt;CommitActivity&gt;, IAggregationContainer&gt;&gt; <a id="CO62-1"></a><i class="conum" data-value="1"></i>
+        {
+            a =&gt; a.Average("average_per_child", avg =&gt; avg.Field(p =&gt; p.ConfidenceFactor)),
+            a =&gt; a.Max("max_per_child", avg =&gt; avg.Field(p =&gt; p.ConfidenceFactor)),
+            a =&gt; a.Min("min_per_child", avg =&gt; avg.Field(p =&gt; p.ConfidenceFactor))
+        };
+
+return s =&gt; s
+        .Aggregations(aggs =&gt; aggs
+            .Children&lt;CommitActivity&gt;("name_of_child_agg", child =&gt; child
+                .Aggregations(childAggs =&gt;
+                        aggregations.Aggregate(childAggs, (acc, agg) =&gt;
+                        {
+                            agg(acc);
+                            return acc;
+                        }) <a id="CO62-2"></a><i class="conum" data-value="2"></i>
+                )
+            )
+        );</pre>
+</div>
+<div class="calloutlist">
+<table border="0" summary="Callout list">
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO62-1"><i class="conum" data-value="1"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>a list of aggregation functions to apply</p>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO62-2"><i class="conum" data-value="2"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>Using LINQ&#8217;s <code class="literal">Aggregate()</code> function to accumulate/apply all of the aggregation functions</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="position-relative"><h3><a id="aggs-vs-aggregations"></a>Aggs vs. Aggregations</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/aggregations/writing-aggregations.asciidoc">edit</a></div>
+<p>The response exposes both <code class="literal">.Aggregations</code> and <code class="literal">.Aggs</code> properties for handling aggregations. Why two properties you ask?
+Well, the former is a dictionary of aggregation names to <code class="literal">IAggregate</code> types, a common interface for
+aggregation responses (termed <em>Aggregates</em> in NEST), and the latter is a convenience helper to get the right type
+of aggregation response out of the dictionary based on a key name.</p>
+<p>This is better illustrated with an example. Let&#8217;s imagine we make the following request</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">s =&gt; s
+.Aggregations(aggs =&gt; aggs
+    .Children&lt;CommitActivity&gt;("name_of_child_agg", child =&gt; child
+        .Aggregations(childAggs =&gt; childAggs
+            .Average("average_per_child", avg =&gt; avg.Field(p =&gt; p.ConfidenceFactor))
+            .Max("max_per_child", avg =&gt; avg.Field(p =&gt; p.ConfidenceFactor))
+            .Min("min_per_child", avg =&gt; avg.Field(p =&gt; p.ConfidenceFactor))
+        )
+    )
+)</pre>
+</div>
+<p>Now, using <code class="literal">.Aggs</code>, we can easily get the <code class="literal">Children</code> aggregation response out and from that,
+the <code class="literal">Average</code> and <code class="literal">Max</code> sub aggregations.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_handling_responses"></a>Handling Responses</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/aggregations/writing-aggregations.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">response.ShouldBeValid();
+
+var childAggregation = response.Aggs.Children("name_of_child_agg");
+
+var averagePerChild = childAggregation.Average("average_per_child");
+
+averagePerChild.Should().NotBeNull(); <a id="CO63-1"></a><i class="conum" data-value="1"></i>
+
+var maxPerChild = childAggregation.Max("max_per_child");
+
+maxPerChild.Should().NotBeNull(); <a id="CO63-2"></a><i class="conum" data-value="2"></i></pre>
+</div>
+<div class="calloutlist">
+<table border="0" summary="Callout list">
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO63-1"><i class="conum" data-value="1"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>Do something with the average per child. Here we just assert it&#8217;s not null</p>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO63-2"><i class="conum" data-value="2"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>Do something with the max per child. Here we just assert it&#8217;s not null</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="aggregations.html">« Aggregations</a>
+</span>
+<span class="next">
+<a href="reserved-aggregation-names.html">Reserved aggregation names »</a>
+</span>
+</div>
+</body>
+</html>

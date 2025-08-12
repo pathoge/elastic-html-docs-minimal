@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>MongoDb Fields | Packetbeat Reference [1.0.1] | Elastic</title>
+<meta class="elastic" name="content" content="MongoDb Fields | Packetbeat Reference [1.0.1]">
+
+<link rel="home" href="index.html" title="Packetbeat Reference [1.0.1]"/>
+<link rel="up" href="exported-fields.html" title="Exported Fields"/>
+<link rel="prev" href="exported-fields-redis.html" title="Redis Fields"/>
+<link rel="next" href="exported-fields-measurements.html" title="Measurements Fields"/>
+<meta class="elastic" name="product_version" content="1.0.1"/>
+<meta class="elastic" name="product_name" content="Packetbeat"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Packetbeat/Reference/1.0.1"/>
+<meta name="DC.subject" content="Packetbeat"/>
+<meta name="DC.identifier" content="1.0.1"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 1.0.1 of Packetbeat has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="exported-fields-redis.html">« Redis Fields</a>
+</span>
+<span class="next">
+<a href="exported-fields-measurements.html">Measurements Fields »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Packetbeat Reference [1.0.1]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="exported-fields.html">Exported Fields</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>MongoDb Fields</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/packetbeat/docs/fields.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/beats/packetbeat/exported-fields-mongodb">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="exported-fields-mongodb"></a>MongoDb Fields</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/packetbeat/docs/fields.asciidoc">edit</a></div>
+</div></div></div>
+<p>MongoDB-specific event fields. These fields mirror closely the fields for the MongoDB wire protocol. The higher level fields (for example, <code class="literal">query</code> and <code class="literal">resource</code>) apply to MongoDB events as well.</p>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_mongodb_error"></a>mongodb.error</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/packetbeat/docs/fields.asciidoc">edit</a></div>
+</div></div></div>
+<p>If the MongoDB request has resulted in an error, this field contains the error message returned by the server.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_mongodb_fullcollectionname"></a>mongodb.fullCollectionName</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/packetbeat/docs/fields.asciidoc">edit</a></div>
+</div></div></div>
+<p>The full collection name. The full collection name is the concatenation of the database name with the collection name, using a dot (.) for the concatenation. For example, for the database foo and the collection bar, the full collection name is foo.bar.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_mongodb_numbertoskip"></a>mongodb.numberToSkip</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/packetbeat/docs/fields.asciidoc">edit</a></div>
+</div></div></div>
+<p>type: number</p>
+<p>Sets the number of documents to omit - starting from the first document in the resulting dataset - when returning the result of the query.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_mongodb_numbertoreturn"></a>mongodb.numberToReturn</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/packetbeat/docs/fields.asciidoc">edit</a></div>
+</div></div></div>
+<p>type: number</p>
+<p>The requested maximum number of documents to be returned.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_mongodb_numberreturned"></a>mongodb.numberReturned</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/packetbeat/docs/fields.asciidoc">edit</a></div>
+</div></div></div>
+<p>type: number</p>
+<p>The number of documents in the reply.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_mongodb_startingfrom"></a>mongodb.startingFrom</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/packetbeat/docs/fields.asciidoc">edit</a></div>
+</div></div></div>
+<p>Where in the cursor this reply is starting.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_mongodb_query"></a>mongodb.query</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/packetbeat/docs/fields.asciidoc">edit</a></div>
+</div></div></div>
+<p>A JSON document that represents the query. The query will contain one or more elements, all of which must match for a document to be included in the result set. Possible elements include $query, $orderby, $hint, $explain, and $snapshot.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_mongodb_returnfieldsselector"></a>mongodb.returnFieldsSelector</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/packetbeat/docs/fields.asciidoc">edit</a></div>
+</div></div></div>
+<p>A JSON document that limits the fields in the returned documents. The returnFieldsSelector contains one or more elements, each of which is the name of a field that should be returned, and the integer value 1.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_mongodb_selector"></a>mongodb.selector</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/packetbeat/docs/fields.asciidoc">edit</a></div>
+</div></div></div>
+<p>A BSON document that specifies the query for selecting the document to update or delete.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_mongodb_update"></a>mongodb.update</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/packetbeat/docs/fields.asciidoc">edit</a></div>
+</div></div></div>
+<p>A BSON document that specifies the update to be performed. For information on specifying updates, see the Update Operations documentation from the MongoDB Manual.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_mongodb_cursorid"></a>mongodb.cursorId</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/packetbeat/docs/fields.asciidoc">edit</a></div>
+</div></div></div>
+<p>The cursor identifier returned in the OP_REPLY. This must be the value that was returned from the database.</p>
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="exported-fields-redis.html">« Redis Fields</a>
+</span>
+<span class="next">
+<a href="exported-fields-measurements.html">Measurements Fields »</a>
+</span>
+</div>
+</body>
+</html>

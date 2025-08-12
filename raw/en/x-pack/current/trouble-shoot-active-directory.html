@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Users are frequently locked out of Active Directory | X-Pack for the Elastic Stack [6.2] | Elastic</title>
+<meta class="elastic" name="content" content="Users are frequently locked out of Active Directory | X-Pack for the Elastic Stack [6.2]">
+
+<link rel="home" href="index.html" title="X-Pack for the Elastic Stack [6.2]"/>
+<link rel="up" href="security-troubleshooting.html" title="X-Pack security Troubleshooting"/>
+<link rel="prev" href="security-trb-extraargs.html" title="Users command fails due to extra arguments"/>
+<link rel="next" href="trb-security-maccurl.html" title="Certificate verification fails for curl on Mac"/>
+<meta class="elastic" name="product_version" content="6.2"/>
+<meta class="elastic" name="product_name" content="X-Pack"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/XPack/Reference/6.2"/>
+<meta name="DC.subject" content="X-Pack"/>
+<meta name="DC.identifier" content="6.2"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 6.2 of the Elastic Stack has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+<a href="https://www.elastic.co/guide/index.html">current release documentation</a>.
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="security-trb-extraargs.html">« Users command fails due to extra arguments</a>
+</span>
+<span class="next">
+<a href="trb-security-maccurl.html">Certificate verification fails for curl on Mac »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">X-Pack for the Elastic Stack [6.2]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="xpack-troubleshooting.html">Troubleshooting</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="security-troubleshooting.html">X-Pack security Troubleshooting</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Users are frequently locked out of Active Directory</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/security/troubleshooting.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="trouble-shoot-active-directory"></a>Users are frequently locked out of Active Directory</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/security/troubleshooting.asciidoc">edit</a></div>
+</div></div></div>
+<p><span class="strong strong"><strong>Symptoms:</strong></span></p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Certain users are being frequently locked out of Active Directory.
+</li>
+</ul>
+</div>
+<p><span class="strong strong"><strong>Resolution:</strong></span></p>
+<p>Check your realm configuration; realms are checked serially, one after another.
+If your Active Directory realm is being checked before other realms and there
+are usernames that appear in both Active Directory and another realm, a valid
+login for one realm might be causing failed login attempts in another realm.</p>
+<p>For example, if <code class="literal">UserA</code> exists in both Active Directory and a file realm, and
+the Active Directory realm is checked first and file is checked second, an
+attempt to authenticate as <code class="literal">UserA</code> in the file realm would first attempt to
+authenticate against Active Directory and fail, before successfully
+authenticating against the <code class="literal">file</code> realm. Because authentication is verified on
+each request, the Active Directory realm would be checked - and fail - on each
+request for <code class="literal">UserA</code> in the <code class="literal">file</code> realm. In this case, while the authentication
+request completed successfully, the account on Active Directory would have
+received several failed login attempts, and that account might become
+temporarily locked out. Plan the order of your realms accordingly.</p>
+<p>Also note that it is not typically necessary to define multiple Active Directory
+realms to handle domain controller failures. When using Microsoft DNS, the DNS
+entry for the domain should always point to an available domain controller.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="security-trb-extraargs.html">« Users command fails due to extra arguments</a>
+</span>
+<span class="next">
+<a href="trb-security-maccurl.html">Certificate verification fails for curl on Mac »</a>
+</span>
+</div>
+</body>
+</html>

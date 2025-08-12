@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Environment variables | Elastic Cloud Control Documentation [1.14] | Elastic</title>
+<meta class="elastic" name="content" content="Environment variables | Elastic Cloud Control Documentation [1.14]">
+
+<link rel="home" href="index.html" title="Elastic Cloud Control Documentation [1.14]"/>
+<link rel="up" href="ecctl-configuring.html" title="Configuring"/>
+<link rel="prev" href="ecctl-example-shared-configuration-file.html" title="Example: A shared configuration file"/>
+<link rel="next" href="ecctl-multiple-configuration-files.html" title="Multiple configuration files"/>
+<meta class="elastic" name="product_version" content="1.14"/>
+<meta class="elastic" name="product_name" content="ECCTL"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/CloudControl/Reference/1.14"/>
+<meta name="DC.subject" content="ECCTL"/>
+<meta name="DC.identifier" content="1.14"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ecctl-example-shared-configuration-file.html">« Example: A shared configuration file</a>
+</span>
+<span class="next">
+<a href="ecctl-multiple-configuration-files.html">Multiple configuration files »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Cloud Control Documentation [1.14]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ecctl-configuring.html">Configuring</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Environment variables</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/ecctl/edit/1.14/docs/ecctl-getting-started.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/ecctl/ecctl-environment-variables">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ecctl-environment-variables"></a>Environment variables</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/ecctl/edit/1.14/docs/ecctl-getting-started.asciidoc">edit</a></div>
+</div></div></div>
+<p>The same settings can be defined as environment variables instead of a
+configuration file or to override certain settings of the <code class="literal">YAML</code> file.
+If setting environment variables, you’ll need to prefix the
+configuration parameter with <code class="literal">EC_</code> and capitalize the setting,
+i.e. <code class="literal">EC_HOST</code> or <code class="literal">EC_USER</code>.</p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">export EC_API_KEY=bWFyYzo4ZTJmNmZkNjY5ZmQ0MDBkOTQ3ZjI3MTg3ZWI5MWZhYjpOQktHY05jclE0cTBzcUlnTXg3QTd3</pre>
+</div>
+<div class="position-relative"><h4><a id="ecctl-special-environment-variables"></a>Special Environment Variables</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/ecctl/edit/1.14/docs/ecctl-getting-started.asciidoc">edit</a></div>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">export EC_CONFIG=$HOME/.ecctl/cloud.yaml</pre>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ecctl-example-shared-configuration-file.html">« Example: A shared configuration file</a>
+</span>
+<span class="next">
+<a href="ecctl-multiple-configuration-files.html">Multiple configuration files »</a>
+</span>
+</div>
+</body>
+</html>

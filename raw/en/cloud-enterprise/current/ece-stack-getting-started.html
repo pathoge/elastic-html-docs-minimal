@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Working with deployments | Elastic Cloud Enterprise Reference [3.8] | Elastic</title>
+<meta class="elastic" name="content" content="Working with deployments | Elastic Cloud Enterprise Reference [3.8]">
+
+<link rel="home" href="index.html" title="Elastic Cloud Enterprise Reference [3.8]"/>
+<link rel="up" href="index.html" title="Elastic Cloud Enterprise Reference [3.8]"/>
+<link rel="prev" href="ece-3-0-removals.html" title="Removals for ECE 3.0"/>
+<link rel="next" href="ece-create-deployment.html" title="Create a hosted deployment"/>
+<meta class="elastic" name="product_version" content="3.8"/>
+<meta class="elastic" name="product_name" content="ECE"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/CloudEnterprise/Reference/3.8"/>
+<meta name="DC.subject" content="ECE"/>
+<meta name="DC.identifier" content="3.8"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ece-3-0-removals.html">« Removals for ECE 3.0</a>
+</span>
+<span class="next">
+<a href="ece-create-deployment.html">Create a hosted deployment »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Cloud Enterprise Reference [3.8]</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Working with deployments</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/shared/ec-ce-getting-started.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/deploy/cloud-enterprise/working-with-deployments">latest documentation</a>.
+</div>
+<div class="part">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ece-stack-getting-started"></a>Working with deployments</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/shared/ec-ce-getting-started.asciidoc">edit</a></div>
+</div></div></div>
+<div class="openblock partintro">
+<div class="content">
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>Are you just discovering Elastic or are unfamiliar with the core concepts of the Elastic Stack? Would you like to be guided through the very first steps and understand how Elastic can help you?
+Try one of our <a href="/guide/en/starting-with-the-elasticsearch-platform-and-its-solutions/8.19/getting-started-guides.html" class="ulink" target="_top">getting started guides</a> first.</p>
+</div>
+</div>
+<div class="position-relative"><h2><a id="ece_introducing_deployments"></a>Introducing deployments</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/shared/ec-ce-getting-started.asciidoc">edit</a></div>
+<p><span class="strong strong"><strong>The Elastic Stack, managed through Elastic Cloud deployments.</strong></span></p>
+<p>Elastic Cloud Enterprise allows you to manage one or more instances of the Elastic Stack through <span class="strong strong"><strong>deployments</strong></span>.</p>
+<p>A <em>deployment</em> helps you manage an Elasticsearch cluster and instances of other Elastic products, like Kibana or APM instances, in one place. Spin up, scale, upgrade, and delete your Elastic Stack products without having to manage each one separately. In a deployment, everything works together.</p>
+<p><span class="strong strong"><strong>Hardware profiles to optimize deployments for your usage.</strong></span></p>
+<p>You can optimize the configuration and performance of a deployment by selecting a <span class="strong strong"><strong>hardware profile</strong></span> that matches your usage.</p>
+<p><em>Hardware profiles</em> are presets that provide a unique blend of storage, memory and vCPU for each component of a deployment. They support a specific purpose, such as a hot-warm architecture that helps you manage your data storage retention.</p>
+<p>You can use these presets, or start from them to get the unique configuration you need. They can vary slightly from one cloud provider or region to another to align with the available virtual hardware.</p>
+<p>All of these profiles are based on <em>deployment templates</em>, which are a reusable configuration of Elastic products that you can deploy. With the flexibility of Elastic Cloud Enterprise, you can take it a step further by customizing a deployment template to your own needs.</p>
+<p><span class="strong strong"><strong>Solutions to help you make the most out of your data in each deployment.</strong></span></p>
+<p>Building a rich search experience, gaining actionable insight into your environment, or protecting your systems and endpoints? You can implement each of these major use cases, and more, with the solutions that are pre-built in each Elastic deployment.</p>
+<div class="imageblock">
+<div class="content">
+<img src="images/ec-stack-components.png" alt="Elastic Stack components and solutions with Enterprise Search" width="Observability and Security">
+</div>
+</div>
+<p>These solutions help you accomplish your use cases: Ingest data into the deployment and set up specific capabilities of the Elastic Stack.</p>
+<p>Of course, you can choose to follow your own path and use Elastic components available in your deployment to ingest, visualize, and analyze your data independently from solutions.</p>
+<div class="position-relative"><h2><a id="ece_how_to_operate_elastic_cloud_enterprise"></a>How to operate Elastic Cloud Enterprise?</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/shared/ec-ce-getting-started.asciidoc">edit</a></div>
+<p><span class="strong strong"><strong>Where to start?</strong></span></p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Try one of our solutions by following our <a href="/guide/en/starting-with-the-elasticsearch-platform-and-its-solutions/8.19/getting-started-guides.html" class="ulink" target="_top">getting started guides</a>.
+</li>
+<li class="listitem">
+<a class="xref" href="ece-create-deployment.html" title="Create a hosted deployment">Create a deployment</a> - Get up and running very quickly. Select your desired configuration and let Elastic deploy Elasticsearch, Kibana, and the Elastic products that you need for you. In a deployment, everything works together, everything runs on hardware that is optimized for your use case.
+</li>
+<li class="listitem">
+<a class="xref" href="ece-cloud-ingest-data.html" title="Adding data to Elasticsearch">Connect your data to your deployment</a> - Ingest and index the data you want, from a variety of sources, and take action on it.
+</li>
+</ul>
+</div>
+<p><span class="strong strong"><strong>And then?</strong></span></p>
+<p>Now is the time for you to work with your data. The content of the Elastic Cloud Enterprise section helps you get your environment up and ready to handle your data the way you need.
+You can always adjust your deployments and their configuration as your usage evolves over time.</p>
+<p>To get the most out of the solutions that the Elastic Stack offers, <a href="https://cloud.elastic.co" class="ulink" target="_top">log in to Elastic Cloud</a> or <a href="/docs" class="ulink" target="_top">browse the documentation</a>.</p>
+</div>
+</div>
+
+
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ece-3-0-removals.html">« Removals for ECE 3.0</a>
+</span>
+<span class="next">
+<a href="ece-create-deployment.html">Create a hosted deployment »</a>
+</span>
+</div>
+</body>
+</html>

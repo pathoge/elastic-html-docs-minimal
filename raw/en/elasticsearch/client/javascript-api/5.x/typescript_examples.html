@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Typescript | Elasticsearch Node.js client [5.x] | Elastic</title>
+<meta class="elastic" name="content" content="Typescript | Elasticsearch Node.js client [5.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch Node.js client [5.x]"/>
+<link rel="up" href="examples.html" title="Examples"/>
+<link rel="prev" href="transport_request_examples.html" title="transport.request"/>
+<meta class="elastic" name="product_version" content="5.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/JavaScript/5.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="5.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 5.x has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="transport_request_examples.html">« transport.request</a>
+</span>
+<span class="next">
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch Node.js client [5.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="examples.html">Examples</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Typescript</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-js/edit/5.x/docs/examples/typescript.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="typescript_examples"></a>Typescript</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-js/edit/5.x/docs/examples/typescript.asciidoc">edit</a></div>
+</div></div></div>
+<p>The client offers a first-class support for TypeScript, since it ships the type definitions for every exposed API.</p>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>If you are using TypeScript you will be required to use <em>snake_case</em> style to define the API parameters instead of <em>camelCase</em>.</p>
+</div>
+</div>
+<div class="pre_wrapper lang-ts">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-ts">'use strict'
+
+import { Client, ApiResponse, RequestParams } from '@elastic/elasticsearch'
+const client = new Client({ node: 'http://localhost:9200' })
+
+async function run (): void {
+  // Let's start by indexing some data
+  const doc1: RequestParams.Index = {
+    index: 'game-of-thrones',
+    body: {
+      character: 'Ned Stark',
+      quote: 'Winter is coming.'
+    }
+  }
+  await client.index(doc1)
+
+  const doc2: RequestParams.Index = {
+    index: 'game-of-thrones',
+    body: {
+      character: 'Daenerys Targaryen',
+      quote: 'I am the blood of the dragon.'
+    }
+  }
+  await client.index(doc2)
+
+  const doc3: RequestParams.Index = {
+    index: 'game-of-thrones',
+    // here we are forcing an index refresh,
+    // otherwise we will not get any result
+    // in the consequent search
+    refresh: true,
+    body: {
+      character: 'Tyrion Lannister',
+      quote: 'A mind needs books like a sword needs a whetstone.'
+    }
+  }
+  await client.index(doc3)
+
+  // Let's search!
+  const params: RequestParams.Search = {
+    index: 'game-of-thrones',
+    body: {
+      query: {
+        match: {
+          quote: 'winter'
+        }
+      }
+    }
+  }
+  client
+    .search(params)
+    .then((result: ApiResponse) =&gt; {
+      console.log(result.body.hits.hits)
+    })
+    .catch((err: Error) =&gt; {
+      console.log(err)
+    })
+}
+
+run()</pre>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="transport_request_examples.html">« transport.request</a>
+</span>
+<span class="next">
+</span>
+</div>
+</body>
+</html>

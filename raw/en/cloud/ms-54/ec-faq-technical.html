@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Technical FAQ | Elasticsearch Service Documentation | Elastic</title>
+<link rel="home" href="index.html" title="Elasticsearch Service Documentation"/>
+<link rel="up" href="ec-configure.html" title="Configuring your deployment"/>
+<link rel="prev" href="ec-regional-deployment-aliases.html" title="Custom endpoint aliases"/>
+<link rel="next" href="ec-security.html" title="Securing your deployment"/>
+<meta name="DC.type" content="Learn/Docs/Cloud/Reference"/>
+<meta name="DC.subject" content="Elastic Cloud"/>
+<meta name="DC.identifier" content="ms-54"/>
+</head>
+<body>
+<div id="content">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="index.html">Elasticsearch Service Documentation</a></span>
+»
+<span class="breadcrumb-link"><a href="ec-configure.html">Configuring your deployment</a></span>
+»
+<span class="breadcrumb-node">Technical FAQ</span>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="ec-regional-deployment-aliases.html">« Custom endpoint aliases</a>
+</span>
+<span class="next">
+<a href="ec-security.html">Securing your deployment »</a>
+</span>
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<h2 class="title"><a id="ec-faq-technical"></a>Technical FAQ<a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-54/docs/saas/ec-faq-technical.asciidoc">edit</a></h2>
+</div></div></div>
+<p>This frequently-asked-questions list answers some of your more common questions about configuring Elasticsearch Service.</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a class="xref" href="ec-faq-technical.html#faq-hw-architecture">Can I implement a Hot-Warm architecture?</a>
+</li>
+<li class="listitem">
+<a class="xref" href="ec-faq-technical.html#faq-tribe-node">Can I run tribe nodes or cross-cluster search?</a>
+</li>
+<li class="listitem">
+<a class="xref" href="ec-faq-technical.html#faq-master-nodes">What about dedicated master nodes?</a>
+</li>
+<li class="listitem">
+<a class="xref" href="ec-faq-technical.html#faq-ssl">Can I use a Custom SSL certificate?</a>
+</li>
+<li class="listitem">
+<a class="xref" href="ec-faq-technical.html#faq-peering">Do you support VPC peering to Elasticsearch Service?</a>
+</li>
+<li class="listitem">
+<a class="xref" href="ec-faq-technical.html#faq-autoscale">Can Elasticsearch Service autoscale?</a>
+</li>
+<li class="listitem">
+<a class="xref" href="ec-faq-technical.html#faq-ip-sniffing">Do you support IP sniffing?</a>
+</li>
+<li class="listitem">
+<a class="xref" href="ec-faq-technical.html#faq-encryption-at-rest">Does Elasticsearch Service support encryption at rest?</a>
+</li>
+<li class="listitem">
+<p><a class="xref" href="ec-faq-technical.html#faq-nodes-count-greyed-out">Why is the Nodes count option greyed out on my deployment Edit page?</a></p>
+<div class="variablelist">
+<dl class="variablelist">
+<dt>
+<span class="term">
+<a id="faq-hw-architecture"></a>Can I implement a hot-warm architecture?
+</span>
+</dt>
+<dd>
+<a href="/blog/hot-warm-architecture" class="ulink" target="_top"><em>hot-warm architecture</em></a> refers to an Elasticsearch setup for larger time-data analytics use cases with two different types of nodes, hot and warm.
+Elasticsearch Service supports hot-warm architectures in all of the solutions provided by allowing you to add warm nodes to any of your deployments.
+</dd>
+<dt>
+<span class="term">
+<a id="faq-tribe-node"></a>Can I run tribe nodes or cross-cluster search?
+</span>
+</dt>
+<dd>
+<a href="/guide/en/elasticsearch/reference/6.8/modules-tribe.html" class="ulink" target="_top">Tribe nodes</a> act as federated clients across multiple clusters, meaning they can issue read and write operations against the nodes in all clusters. <a href="/guide/en/elasticsearch/reference/7.11/modules-cross-cluster-search.html" class="ulink" target="_top">Cross-cluster search</a> allows any node to act as a federated client across multiple clusters, without joining those clusters as a node. Elasticsearch Service supports cross-cluster search, which is our newer feature and preferred over tribe nodes.
+</dd>
+<dt>
+<span class="term">
+<a id="faq-master-nodes"></a>What about dedicated master nodes?
+</span>
+</dt>
+<dd>
+<a href="/guide/en/elasticsearch/reference/7.11/modules-node.html#master-node" class="ulink" target="_top">Master nodes</a> are responsible for cluster-wide actions, such as creating or deleting an index, tracking which nodes are part of the cluster, and deciding which shards to allocate to which nodes.
+Elasticsearch Service supports dedicated master nodes through our <a class="xref" href="ec-getting-started-profiles.html" title="What are hardware profiles?">hardware profiles</a>.
+</dd>
+<dt>
+<span class="term">
+<a id="faq-ssl"></a>Can I use a Custom SSL certificate?
+</span>
+</dt>
+<dd>
+We don&#8217;t support custom SSL certificates, which means that a custom CNAME for an Elasticsearch Service endpoint such as <em>mycluster.mycompanyname.com</em> also is not supported.
+</dd>
+<dt>
+<span class="term">
+<a id="faq-peering"></a>Do you support VPC peering to Elasticsearch Service?
+</span>
+</dt>
+<dd>
+<a href="http://docs.aws.amazon.com/AmazonVPC/latest/PeeringGuide/vpc-peering-overview.html" class="ulink" target="_top">VPC peering</a> is a type of connection between virtual private networks that is used to route network traffic. We support secure peering using AWS Private Link. To run Elasticsearch Service in a dedicated VPC with a secure connection from your environment, use the Elasticsearch Service Private subscription. For more information, see <a class="xref" href="ec-getting-started-private.html" title="Set up Elasticsearch Service Private">Set up Elasticsearch Service Private</a>.
+</dd>
+<dt>
+<span class="term">
+<a id="faq-autoscale"></a>Can Elasticsearch Service autoscale?
+</span>
+</dt>
+<dd>
+Elasticsearch Service now supports autoscaling. To learn how to enable it through the console or the API, see <a class="xref" href="ec-autoscaling.html" title="Deployment autoscaling">Deployment autoscaling</a>.
+</dd>
+<dt>
+<span class="term">
+<a id="faq-ip-sniffing"></a>Do you support IP sniffing?
+</span>
+</dt>
+<dd>
+IP sniffing is not supported by design and will not return the expected results. We prevent IP sniffing from returning the expected results to improve the security of our underlying Elasticsearch Service infrastructure.
+</dd>
+<dt>
+<span class="term">
+<a id="faq-encryption-at-rest"></a>Does Elasticsearch Service support encryption at rest?
+</span>
+</dt>
+<dd>
+Yes, encryption at rest (EAR) is enabled in Elasticsearch Service by default. We support EAR for both the data stored in your clusters and the snapshots we take for backup, on all cloud platforms and across all regions.
+</dd>
+<dt>
+<span class="term">
+<a id="faq-nodes-count-greyed-out"></a>Why is the <span class="strong strong"><strong>Nodes</strong></span> count option greyed out on my deployment <span class="strong strong"><strong>Edit</strong></span> page?
+</span>
+</dt>
+<dd>
+To increase the number of nodes assigned to an instance configuration you must first scale up to the maximum RAM for that instance type. For example, if the maximum value on the <span class="strong strong"><strong>RAM per Node</strong></span> slider for your Elasticsearch data node is 64GB, you need to scale up to that value before you can add additional nodes. Vertical scaling (increasing the JVM heap size) is preferred over horizontal scaling (adding more nodes) to benefit the performance of your deployment.
+</dd>
+</dl>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="navfooter">
+<span class="prev">
+<a href="ec-regional-deployment-aliases.html">« Custom endpoint aliases</a>
+</span>
+<span class="next">
+<a href="ec-security.html">Securing your deployment »</a>
+</span>
+</div>
+</div>
+</body>
+</html>

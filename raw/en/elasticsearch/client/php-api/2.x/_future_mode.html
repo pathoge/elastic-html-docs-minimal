@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Future Mode | Elasticsearch-PHP [2.x] | Elastic</title>
+<meta class="elastic" name="content" content="Future Mode | Elasticsearch-PHP [2.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch-PHP [2.x]"/>
+<link rel="up" href="index.html" title="Elasticsearch-PHP [2.x]"/>
+<link rel="prev" href="_ssl_encryption.html" title="SSL Encryption"/>
+<link rel="next" href="_using_future_mode.html" title="Using Future Mode"/>
+<meta class="elastic" name="product_version" content="2.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/PHP/2.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="2.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<strong>IMPORTANT</strong>: No additional bug fixes or documentation updates
+will be released for this version. For the latest information, see the
+<a href="../current/index.html">current release documentation</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="_ssl_encryption.html">« SSL Encryption</a>
+</span>
+<span class="next">
+<a href="_using_future_mode.html">Using Future Mode »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch-PHP [2.x]</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Future Mode</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-php/edit/2.x/docs/futures.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="_future_mode"></a>Future Mode</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-php/edit/2.x/docs/futures.asciidoc">edit</a></div>
+</div></div></div>
+<p>The client offers a mode called "future" or "async" mode.  This allows batch processing of requests (sent in parallel
+to the cluster), which can have a dramatic impact on performance and throughput.</p>
+<p>PHP is fundamentally single-threaded, however libcurl provides functionality called the "multi interface".  This allows
+languages like PHP to gain concurrency by providing a batch of requests to process.  The batch is executed in a parallel
+fashion by the underlying multithreaded libcurl library, and the batch of responses is then returned to PHP.</p>
+<p>In a single-threaded environment, the time to execute <code class="literal">n</code> requests is the sum of those <code class="literal">n</code> requests' latencies.  With
+the multi interface, the time to execute <code class="literal">n</code> requests is the latency of the slowest request (assuming enough handles
+are available to execute all requests in parallel).</p>
+<p>Furthermore, the multi-interface allows requests to different hosts simultaneously, which means the Elasticsearch-PHP
+client can more effectively utilize your full cluster.</p>
+
+
+
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="_ssl_encryption.html">« SSL Encryption</a>
+</span>
+<span class="next">
+<a href="_using_future_mode.html">Using Future Mode »</a>
+</span>
+</div>
+</body>
+</html>

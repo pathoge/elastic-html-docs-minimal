@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Why is performance degrading over time? | Elasticsearch Service Documentation | Elastic</title>
+<meta class="elastic" name="content" content="Why is performance degrading over time? | Elasticsearch Service Documentation">
+
+<link rel="home" href="index.html" title="Elasticsearch Service Documentation"/>
+<link rel="up" href="ec-monitoring-diagnose-resolve.html" title="Diagnose and resolve issues"/>
+<link rel="prev" href="ec-scenario_why_are_shards_unavailable.html" title="Why are my shards unavailable?"/>
+<link rel="next" href="ec-scenario_is_my_cluster_really_highly_available.html" title="Is my cluster really highly available?"/>
+<meta class="elastic" name="product_version" content="latest"/>
+<meta class="elastic" name="product_name" content="Elastic Cloud"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Cloud/Reference"/>
+<meta name="DC.subject" content="Elastic Cloud"/>
+<meta name="DC.identifier" content="latest"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ec-scenario_why_are_shards_unavailable.html">« Why are my shards unavailable?</a>
+</span>
+<span class="next">
+<a href="ec-scenario_is_my_cluster_really_highly_available.html">Is my cluster really highly available? »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch Service Documentation</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ec-monitoring.html">Monitoring your deployment</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ec-monitoring-diagnose-resolve.html">Diagnose and resolve issues</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Why is performance degrading over time?</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-monitoring-scenarios.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/troubleshoot/monitoring/performance">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ec-scenario_why_is_performance_degrading_over_time"></a>Why is performance degrading over time?</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-monitoring-scenarios.asciidoc">edit</a></div>
+</div></div></div>
+<p>You have a smaller Elasticsearch cluster and you&#8217;ve noticed that performance seems to have declined recently. The response time during searches seems to have gone up, and overall the system just doesn&#8217;t seem to perform quite as well as it used to. You have already looked at the cluster performance metrics and have confirmed that both index and search response times have increased steadily and remained higher than before. So what explains the performance degradation?</p>
+<p>When you look in the <span class="strong strong"><strong>Cluster Performance Metrics</strong></span> section of the <a href="https://cloud.elastic.co?page=docs&amp;placement=docs-body" class="ulink" target="_top">Elasticsearch Service Console</a>, you get the following metrics:</p>
+<div class="imageblock">
+<div class="content">
+<img src="images/metrics-credits.png" alt="CPU usage versus CPU credits over time">
+</div>
+</div>
+<p>Between just after 00:10 and 00:20, excessively high CPU usage consumes all CPU credits until no more credits are available. CPU credits enable boosting the assigned CPU resources temporarily to improve performance on smaller clusters up to and including 8 GB of RAM when it is needed most, but CPU credits are by their nature limited. You accumulate CPU credits when you use less than your assigned share of CPU resources, and you consume credits when you use more CPU resources than assigned. As you max out your CPU resources, CPU credits permit your cluster to consume more than 100% of the assigned resources temporarily, which explains why CPU usage exceeds 100%, with usage peaks that reach well over 400% for one node. As CPU credits are depleted, CPU usage gradually drops until it returns to 100% at 00:30 when no more CPU credits are available. You can also notice that after 00:30 credits gradually begin to accumulate again.</p>
+<p>If you need your cluster to be able to sustain a certain level of performance, you cannot rely on CPU boosting to handle the workload except temporarily. To ensure that performance can be sustained, consider increasing the size of your cluster.</p>
+<div class="sidebar">
+<div class="titlepage"></div>
+<p>If you’re using Elastic Cloud Hosted, then you can use AutoOps to monitor your cluster. AutoOps significantly simplifies cluster management with performance recommendations, resource utilization visibility, real-time issue detection and resolution paths. For more information, refer to <a class="xref" href="ec-autoops.html" title="Monitor with AutoOps">Monitor with AutoOps</a>.</p>
+</div>
+<p>If your issue is not addressed here, then <a class="xref" href="ec-get-help.html" title="Getting help">contact Elastic support for help</a>.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ec-scenario_why_are_shards_unavailable.html">« Why are my shards unavailable?</a>
+</span>
+<span class="next">
+<a href="ec-scenario_is_my_cluster_really_highly_available.html">Is my cluster really highly available? »</a>
+</span>
+</div>
+</body>
+</html>

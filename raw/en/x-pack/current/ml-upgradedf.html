@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Upgraded nodes fail to start due to datafeed issues | X-Pack for the Elastic Stack [6.2] | Elastic</title>
+<meta class="elastic" name="content" content="Upgraded nodes fail to start due to datafeed issues | X-Pack for the Elastic Stack [6.2]">
+
+<link rel="home" href="index.html" title="X-Pack for the Elastic Stack [6.2]"/>
+<link rel="up" href="ml-troubleshooting.html" title="X-Pack machine learning Troubleshooting"/>
+<link rel="prev" href="ml-jobnames.html" title="Kibana cannot display jobs with invalid characters in their name"/>
+<link rel="next" href="xpack-limitations.html" title="Limitations"/>
+<meta class="elastic" name="product_version" content="6.2"/>
+<meta class="elastic" name="product_name" content="X-Pack"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/XPack/Reference/6.2"/>
+<meta name="DC.subject" content="X-Pack"/>
+<meta name="DC.identifier" content="6.2"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 6.2 of the Elastic Stack has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+<a href="https://www.elastic.co/guide/index.html">current release documentation</a>.
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="ml-jobnames.html">« Kibana cannot display jobs with invalid characters in their name</a>
+</span>
+<span class="next">
+<a href="xpack-limitations.html">Limitations »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">X-Pack for the Elastic Stack [6.2]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="xpack-troubleshooting.html">Troubleshooting</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ml-troubleshooting.html">X-Pack machine learning Troubleshooting</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Upgraded nodes fail to start due to datafeed issues</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/ml/troubleshooting.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ml-upgradedf"></a>Upgraded nodes fail to start due to datafeed issues</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/ml/troubleshooting.asciidoc">edit</a></div>
+</div></div></div>
+<p>This problem occurs when you have a datafeed that contains search or query
+domain specific language (DSL) that was discontinued. For example, if you
+created a datafeed query in 5.x using search syntax that was deprecated in 5.x
+and removed in 6.0, you must fix the datafeed before you upgrade to 6.0.</p>
+<p><span class="strong strong"><strong>Symptoms:</strong></span></p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+If <a href="/guide/en/elasticsearch/reference/6.2/logging.html#deprecation-logging" class="ulink" target="_top">deprecation logging</a> is enabled
+before the upgrade, deprecation messages are generated when the datafeeds attempt
+to retrieve data.
+</li>
+<li class="listitem">
+After the upgrade, nodes fail to start and the error indicates that they
+failed to read the local state.
+</li>
+</ul>
+</div>
+<p><span class="strong strong"><strong>Resolution:</strong></span></p>
+<p>Before you upgrade, identify the problematic search or query DSL. In 5.6.5 and
+later, the Upgrade Assistant detects these scenarios. If you cannot fix the DSL
+before the upgrade, you must delete the datafeed then re-create it with valid DSL
+after the upgrade.</p>
+<p>If you do not fix or delete the datafeed before the upgrade, in order to successfully
+start the failing nodes you must downgrade the nodes then fix the problem per
+above.</p>
+<p>See also <a href="/guide/en/elastic-stack/6.2/upgrading-elastic-stack.html" class="ulink" target="_top">Upgrading the Elastic Stack</a>.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ml-jobnames.html">« Kibana cannot display jobs with invalid characters in their name</a>
+</span>
+<span class="next">
+<a href="xpack-limitations.html">Limitations »</a>
+</span>
+</div>
+</body>
+</html>

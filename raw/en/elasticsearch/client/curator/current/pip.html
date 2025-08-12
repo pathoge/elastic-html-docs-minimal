@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>pip | Curator Reference [8.0] | Elastic</title>
+<meta class="elastic" name="content" content="pip | Curator Reference [8.0]">
+
+<link rel="home" href="index.html" title="Curator Reference [8.0]"/>
+<link rel="up" href="installation.html" title="Installation"/>
+<link rel="prev" href="installation.html" title="Installation"/>
+<link rel="next" href="python-source.html" title="Installation from source"/>
+<meta class="elastic" name="product_version" content="8.0"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/Curator/8.0"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="8.0"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="installation.html">« Installation</a>
+</span>
+<span class="next">
+<a href="python-source.html">Installation from source »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Curator Reference [8.0]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="installation.html">Installation</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>pip</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/curator/edit/8.0/docs/asciidoc/installation.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/elasticsearch/curator/pip">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="pip"></a>pip</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/curator/edit/8.0/docs/asciidoc/installation.asciidoc">edit</a></div>
+</div></div></div>
+<p>This installation procedure requires a functional Python <code class="literal">pip</code> executable and requires that the
+target machine has internet connectivity for downloading Curator and the dependencies from
+<a href="https://pypi.org" class="ulink" target="_top">The Python Package Index</a>.</p>
+<pre class="screen">pip install elasticsearch-curator</pre>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="_upgrading_with_pip"></a>Upgrading with pip</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/curator/edit/8.0/docs/asciidoc/installation.asciidoc">edit</a></div>
+</div></div></div>
+<p>If you already have Elasticsearch Curator installed, and want to upgrade to the
+latest version, use the <code class="literal">-U</code> flag:</p>
+<pre class="screen">pip install -U elasticsearch-curator</pre>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="_installing_a_specific_version_with_pip"></a>Installing a specific version with pip</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/curator/edit/8.0/docs/asciidoc/installation.asciidoc">edit</a></div>
+</div></div></div>
+<p>The <code class="literal">-U</code> flag uninstalls the current version (if any), then installs the latest
+version, or a specified one.  Specify a specific version by adding <code class="literal">==</code> followed
+by the version you&#8217;d like to install, like this:</p>
+<pre class="screen">pip install -U elasticsearch-curator==X.Y.Z</pre>
+<p>For this release, you would type:
+<code class="literal">pip install -U elasticsearch-curator==</code><code class="literal">8.0.21</code></p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="_system_wide_vs_user_only_installation"></a>System-wide vs. User-only installation</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/curator/edit/8.0/docs/asciidoc/installation.asciidoc">edit</a></div>
+</div></div></div>
+<p>The above commands each imply a system-wide installation.  This usually
+requires super-user access, or the <code class="literal">sudo</code> command.  There is a way to install
+Curator into a path for just the current user, using the <code class="literal">--user</code> flag.</p>
+<pre class="screen">pip install --user elasticsearch-curator</pre>
+<p>This will result in the <code class="literal">curator</code> end-point being installed in the current
+user&#8217;s home directory, in the <code class="literal">.local</code> directory, in the <code class="literal">bin</code> subdirectory. The
+full path might look something like this:</p>
+<pre class="screen">/home/user/.local/bin/curator</pre>
+<p>You can make an alias or a symlink to this so you can call it more easily.</p>
+<p>The <code class="literal">--user</code> flag can also be used in conjunction with the <code class="literal">-U</code> flag:</p>
+<pre class="screen">pip install -U --user elasticsearch-curator==X.Y.Z</pre>
+<p>&nbsp;</p>
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="installation.html">« Installation</a>
+</span>
+<span class="next">
+<a href="python-source.html">Installation from source »</a>
+</span>
+</div>
+</body>
+</html>

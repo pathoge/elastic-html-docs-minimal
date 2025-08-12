@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Singleton Command Line Interface | Curator Reference [8.0] | Elastic</title>
+<meta class="elastic" name="content" content="Singleton Command Line Interface | Curator Reference [8.0]">
+
+<link rel="home" href="index.html" title="Curator Reference [8.0]"/>
+<link rel="up" href="cli.html" title="Running Curator"/>
+<link rel="prev" href="command-line.html" title="Command Line Interface"/>
+<link rel="next" href="exit-codes.html" title="Exit Codes"/>
+<meta class="elastic" name="product_version" content="8.0"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/Curator/8.0"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="8.0"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="command-line.html">« Command Line Interface</a>
+</span>
+<span class="next">
+<a href="exit-codes.html">Exit Codes »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Curator Reference [8.0]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="cli.html">Running Curator</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Singleton Command Line Interface</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/curator/edit/8.0/docs/asciidoc/command-line.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/elasticsearch/curator/singleton-cli">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="singleton-cli"></a>Singleton Command Line Interface</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/curator/edit/8.0/docs/asciidoc/command-line.asciidoc">edit</a></div>
+</div></div></div>
+<p>The <code class="literal">curator_cli</code> command allows users to run a single, supported action from
+the command-line, without needing either the client or action YAML configuration
+file, though it does support using the client configuration file if you want.
+As an important bonus, the command-line options allow you to override the
+settings in the <code class="literal">curator.yml</code> file!</p>
+<div class="important admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>While both the configuration file and the command-line arguments can be used together,
+  it is important to note that command-line options will override file-based configuration of the
+  same setting.</p>
+</div>
+</div>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">$ curator_cli --help
+Usage: curator_cli [OPTIONS] COMMAND [ARGS]...
+
+  Curator CLI (Singleton Tool)
+
+  Run a single action from the command-line.
+
+  The default $HOME/.curator/curator.yml configuration file (--config) can be used but is not needed.
+
+  Command-line settings will always override YAML configuration settings.
+
+Options:
+  --config PATH                   Path to configuration file.
+  --hosts TEXT                    Elasticsearch URL to connect to.
+  --cloud_id TEXT                 Elastic Cloud instance id
+  --api_token TEXT                The base64 encoded API Key token
+  --id TEXT                       API Key "id" value
+  --api_key TEXT                  API Key "api_key" value
+  --username TEXT                 Elasticsearch username
+  --password TEXT                 Elasticsearch password
+  --bearer_auth TEXT              Bearer authentication token
+  --opaque_id TEXT                X-Opaque-Id HTTP header value
+  --request_timeout FLOAT         Request timeout in seconds
+  --http_compress / --no-http_compress
+                                  Enable HTTP compression  [default: no-http_compress]
+  --verify_certs / --no-verify_certs
+                                  Verify SSL/TLS certificate(s)  [default: verify_certs]
+  --ca_certs TEXT                 Path to CA certificate file or directory
+  --client_cert TEXT              Path to client certificate file
+  --client_key TEXT               Path to client key file
+  --ssl_assert_hostname TEXT      Hostname or IP address to verify on the node's certificate.
+  --ssl_assert_fingerprint TEXT   SHA-256 fingerprint of the node's certificate. If this value is given then root-of-trust
+                                  verification isn't done and only the node's certificate fingerprint is verified.
+  --ssl_version TEXT              Minimum acceptable TLS/SSL version
+  --master-only / --no-master-only
+                                  Only run if the single host provided is the elected master  [default: no-master-only]
+  --skip_version_test / --no-skip_version_test
+                                  Elasticsearch version compatibility check  [default: no-skip_version_test]
+  --dry-run                       Do not perform any changes.
+  --loglevel [DEBUG|INFO|WARNING|ERROR|CRITICAL]
+                                  Log level
+  --logfile TEXT                  Log file
+  --logformat [default|ecs]       Log output format
+  -v, --version                   Show the version and exit.
+  -h, --help                      Show this message and exit.
+
+Commands:
+  alias             Add/Remove Indices to/from Alias
+  allocation        Shard Routing Allocation
+  close             Close Indices
+  delete-indices    Delete Indices
+  delete-snapshots  Delete Snapshots
+  forcemerge        forceMerge Indices (reduce segment count)
+  open              Open Indices
+  replicas          Change Replica Count
+  restore           Restore Indices
+  rollover          Rollover Index associated with Alias
+  show-indices      Show Indices
+  show-snapshots    Show Snapshots
+  shrink            Shrink Indices to --number_of_shards
+  snapshot          Snapshot Indices
+
+  Learn more at https://www.elastic.co/guide/en/elasticsearch/client/curator/8.0/singleton-cli.html</pre>
+</div>
+<p>The option flags for the given commands match those used for the same
+<a class="xref" href="actions.html" title="Actions">actions</a>.  The only difference is how filtering is handled.</p>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="_running_curator_from_docker_2"></a>Running Curator from Docker</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/curator/edit/8.0/docs/asciidoc/command-line.asciidoc">edit</a></div>
+</div></div></div>
+<p>Running <code class="literal">curator_cli</code> from the command-line using Docker requires only a few additional steps.</p>
+<p>Should you desire to use them, Docker-based <code class="literal">curator_cli</code> requires you to map a volume for your
+configuration and/or log files. Attempting to read a YAML configuration file if you have
+neglected to volume map your configuration directory to <code class="literal">/.curator</code> will not work.</p>
+<p>It looks like this:</p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">docker run [-t] --rm --name myimagename  \
+  --entrypoint /curator/curator_cli      \
+  -v /PATH/TO/MY/CONFIGS:/.curator       \
+  untergeek/curator:mytag                \
+  --config /.curator/config.yml [OPTIONS] COMMAND [ARGS]...</pre>
+</div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>While testing, adding the <code class="literal">-t</code> flag will allocate a pseudo-tty, allowing you to see terminal
+  output that would otherwise be hidden.</p>
+</div>
+</div>
+<p>The <code class="literal">config.yml</code> file should already exist in the path <code class="literal">/PATH/TO/MY/CONFIGS</code> before run time.</p>
+<p>The <code class="literal">--rm</code> in the command means that the container (not the image) will be deleted after
+completing execution. You definitely want this as there is no reason to keep creating
+containers for each run. The eventual cleanup from this would be unpleasant.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="_command_line_filtering"></a>Command-line filtering</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/curator/edit/8.0/docs/asciidoc/command-line.asciidoc">edit</a></div>
+</div></div></div>
+<p>Recent improvements in Curator include schema and setting validation.  With
+these improvements, it is possible to validate filters and their many
+permutations if passed in a way that Curator can easily digest.</p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">--filter_list TEXT  JSON string representing an array of filters.</pre>
+</div>
+<p>This means that filters need to be passed as a single object, or an array of
+objects in JSON format.</p>
+<p>Single:</p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">--filter_list '{"filtertype":"none"}'</pre>
+</div>
+<p>Multiple:</p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">--filter_list '[{"filtertype":"age","source":"creation_date","direction":"older","unit":"days","unit_count":13},{"filtertype":"pattern","kind":"prefix","value":"logstash"}]'</pre>
+</div>
+<p>This preserves the power of chained filters, making them available on the
+command line.</p>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>You may need to escape all of the double quotes on some platforms, or
+  shells like PowerShell, for instance.</p>
+</div>
+</div>
+<p>Caveats to this approach:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Only one action can be taken at a time.
+</li>
+<li class="listitem">
+Not all actions have singleton analogs. For example, <a class="xref" href="alias.html" title="Alias">Alias</a> and<br>
+<a class="xref" href="restore.html" title="Restore">Restore</a> do not have singleton actions.
+</li>
+</ol>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="_show_indicessnapshots"></a>Show Indices/Snapshots</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/curator/edit/8.0/docs/asciidoc/command-line.asciidoc">edit</a></div>
+</div></div></div>
+<p>One feature that the singleton command offers that the other cannot is to show
+which indices and snapshots are in the system.  It&#8217;s a great way to visually
+test your filters without causing any harm to the system.</p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">$ curator_cli show-indices --help
+Usage: curator_cli show-indices [OPTIONS]
+
+  Show indices
+
+Options:
+  --verbose           Show verbose output.
+  --header            Print header if --verbose
+  --epoch             Print time as epoch if --verbose
+  --filter_list TEXT  JSON string representing an array of filters.
+                      [required]
+  --help              Show this message and exit.
+
+  Learn more at https://www.elastic.co/guide/en/elasticsearch/client/curator/8.0/singleton-cli.html#_show_indicessnapshots</pre>
+</div>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">$ curator_cli show-snapshots --help
+Usage: curator_cli show-snapshots [OPTIONS]
+
+  Show snapshots
+
+Options:
+  --repository TEXT   Snapshot repository name  [required]
+  --filter_list TEXT  JSON string representing an array of filters.
+                      [required]
+  --help              Show this message and exit.
+
+  Learn more at https://www.elastic.co/guide/en/elasticsearch/client/curator/8.0/singleton-cli.html#_show_indicessnapshots</pre>
+</div>
+<p>The <code class="literal">show-snapshots</code> command will only show snapshots matching the provided
+filters.  The <code class="literal">show-indices</code> command will also do this, but also offers a few
+extra features.</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<code class="literal">--verbose</code> adds state, total size of primary and all replicas, the document
+count, the number of primary and replica shards, and the creation date in
+ISO8601 format.
+</li>
+<li class="listitem">
+<code class="literal">--header</code> adds a header that shows the column names.  This only occurs if
+<code class="literal">--verbose</code> is also selected.
+</li>
+<li class="listitem">
+<code class="literal">--epoch</code> changes the date format from ISO8601 to epoch time.  If <code class="literal">--header</code>
+is also selected, the column header title will change to <code class="literal">creation_date</code>
+</li>
+</ul>
+</div>
+<p>There are no extra columns or <code class="literal">--verbose</code> output for the <code class="literal">show-snapshots</code>
+command.</p>
+<p>Without <code class="literal">--epoch</code></p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">Index               State     Size     Docs Pri Rep   Creation Timestamp
+logstash-2016.10.20 close     0.0B        0   5   1 2016-10-20T00:00:03Z
+logstash-2016.10.21  open  763.3MB  5860016   5   1 2016-10-21T00:00:03Z
+logstash-2016.10.22  open  759.1MB  5858450   5   1 2016-10-22T00:00:04Z
+logstash-2016.10.23  open  757.8MB  5857456   5   1 2016-10-23T00:00:04Z
+logstash-2016.10.24  open  771.5MB  5859720   5   1 2016-10-24T00:00:00Z
+logstash-2016.10.25  open  771.0MB  5860112   5   1 2016-10-25T00:00:01Z
+logstash-2016.10.27  open  658.3MB  4872830   5   1 2016-10-27T00:00:03Z
+logstash-2016.10.28  open  655.1MB  5237250   5   1 2016-10-28T00:00:00Z</pre>
+</div>
+<p>With <code class="literal">--epoch</code></p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">Index               State     Size     Docs Pri Rep creation_date
+logstash-2016.10.20 close     0.0B        0   5   1    1476921603
+logstash-2016.10.21  open  763.3MB  5860016   5   1    1477008003
+logstash-2016.10.22  open  759.1MB  5858450   5   1    1477094404
+logstash-2016.10.23  open  757.8MB  5857456   5   1    1477180804
+logstash-2016.10.24  open  771.5MB  5859720   5   1    1477267200
+logstash-2016.10.25  open  771.0MB  5860112   5   1    1477353601
+logstash-2016.10.27  open  658.3MB  4872830   5   1    1477526403
+logstash-2016.10.28  open  655.1MB  5237250   5   1    1477612800</pre>
+</div>
+<p>&nbsp;</p>
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="command-line.html">« Command Line Interface</a>
+</span>
+<span class="next">
+<a href="exit-codes.html">Exit Codes »</a>
+</span>
+</div>
+</body>
+</html>

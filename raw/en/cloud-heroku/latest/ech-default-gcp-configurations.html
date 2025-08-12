@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Elasticsearch Add-On for Heroku GCP default provider instance configurations | Elasticsearch Add-On for Heroku Documentation | Elastic</title>
+<meta class="elastic" name="content" content="Elasticsearch Add-On for Heroku GCP default provider instance configurations | Elasticsearch Add-On for Heroku Documentation">
+
+<link rel="home" href="index.html" title="Elasticsearch Add-On for Heroku Documentation"/>
+<link rel="up" href="ech-reference-hardware.html" title="Elasticsearch Add-On for Heroku hardware"/>
+<link rel="prev" href="ech-gcp-instance-configuration.html" title="Elasticsearch Add-On for Heroku GCP instance configurations"/>
+<link rel="next" href="ech-aws-instance-configuration.html" title="Elasticsearch Add-On for Heroku AWS instance configurations"/>
+<meta class="elastic" name="product_version" content="latest"/>
+<meta class="elastic" name="product_name" content="Elasticsearch Add-On for Heroku"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Cloud-Heroku/Reference"/>
+<meta name="DC.subject" content="Elasticsearch Add-On for Heroku"/>
+<meta name="DC.identifier" content="latest"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ech-gcp-instance-configuration.html">« Elasticsearch Add-On for Heroku GCP instance configurations</a>
+</span>
+<span class="next">
+<a href="ech-aws-instance-configuration.html">Elasticsearch Add-On for Heroku AWS instance configurations »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch Add-On for Heroku Documentation</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ech-about.html">About</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ech-reference-hardware.html">Elasticsearch Add-On for Heroku hardware</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Elasticsearch Add-On for Heroku GCP default provider instance configurations</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/saas/ec-reference-hardware.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/cloud/cloud-hosted/gcp-default-provider">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ech-default-gcp-configurations"></a>Elasticsearch Add-On for Heroku GCP default provider instance configurations</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/saas/ec-reference-hardware.asciidoc">edit</a></div>
+</div></div></div>
+<p>Following are the preferred instance types / machine configurations, storage types, disk to memory ratios, and virtual CPU to RAM ratios for all instance configurations available on Elasticsearch Service and provided by GCP.</p>
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+<col class="col_3"/>
+<col class="col_4"/>
+<col class="col_5"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">Instance configuration</th>
+<th align="left" valign="top">Preferred Instance Type or Machine Configuration<sup>1</sup></th>
+<th align="left" valign="top">Storage Type<sup>1</sup></th>
+<th align="left" valign="top">Disk:Memory Ratio<sup>2</sup></th>
+<th align="left" valign="top">vCPU/RAM Ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p>gcp.es.datahot.n2.68x10x45</p></td>
+<td align="left" valign="top"><p>N2</p></td>
+<td align="left" valign="top"><p>NVMe</p></td>
+<td align="left" valign="top"><p>45:1</p></td>
+<td align="left" valign="top"><p>0.156</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>gcp.es.datahot.n2.68x10x95</p></td>
+<td align="left" valign="top"><p>N2</p></td>
+<td align="left" valign="top"><p>NVMe</p></td>
+<td align="left" valign="top"><p>95:1</p></td>
+<td align="left" valign="top"><p>0.156</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>gcp.es.datahot.n2.68x16x45</p></td>
+<td align="left" valign="top"><p>N2</p></td>
+<td align="left" valign="top"><p>NVMe</p></td>
+<td align="left" valign="top"><p>45:1</p></td>
+<td align="left" valign="top"><p>0.250</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>gcp.es.datahot.n2.68x32x45</p></td>
+<td align="left" valign="top"><p>N2</p></td>
+<td align="left" valign="top"><p>NVMe</p></td>
+<td align="left" valign="top"><p>45:1</p></td>
+<td align="left" valign="top"><p>0.500</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>gcp.es.datahot.n2d.64x8x11</p></td>
+<td align="left" valign="top"><p>N2d</p></td>
+<td align="left" valign="top"><p>NVMe</p></td>
+<td align="left" valign="top"><p>11:1</p></td>
+<td align="left" valign="top"><p>0.133</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>gcp.es.datawarm.n2.68x10x190</p></td>
+<td align="left" valign="top"><p>N2</p></td>
+<td align="left" valign="top"><p>Zonal standard persistent disk</p></td>
+<td align="left" valign="top"><p>190:1</p></td>
+<td align="left" valign="top"><p>0.156</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>gcp.es.datacold.n2.68x10x190</p></td>
+<td align="left" valign="top"><p>N2</p></td>
+<td align="left" valign="top"><p>Zonal standard persistent disk</p></td>
+<td align="left" valign="top"><p>190:1</p></td>
+<td align="left" valign="top"><p>0.156</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>gcp.es.datafrozen.n2.68x10x95</p></td>
+<td align="left" valign="top"><p>N2</p></td>
+<td align="left" valign="top"><p>NVMe</p></td>
+<td align="left" valign="top"><p>95:1</p></td>
+<td align="left" valign="top"><p>0.156</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="position-relative"><h3><a id="ech-gcp-additional-instances"></a>Additional instances</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/saas/ec-reference-hardware.asciidoc">edit</a></div>
+<p>Following are the preferred instance configuration and virtual CPU to RAM ratios for additional instance configurations available on Elasticsearch Service and provided by GCP.</p>
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+<col class="col_3"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">Instance configuration</th>
+<th align="left" valign="top">Preferred Instance Type or Machine Configuration<sup>1</sup></th>
+<th align="left" valign="top">vCPU/RAM Ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p>gcp.es.master.n2.68x32x45</p></td>
+<td align="left" valign="top"><p>N2</p></td>
+<td align="left" valign="top"><p>0.500</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>gcp.es.ml.n2.68x16x45</p></td>
+<td align="left" valign="top"><p>N2</p></td>
+<td align="left" valign="top"><p>0.250</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>gcp.es.ml.n2.68x32x45</p></td>
+<td align="left" valign="top"><p>N2</p></td>
+<td align="left" valign="top"><p>0.500</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>gcp.es.coordinating.n2.68x16x45</p></td>
+<td align="left" valign="top"><p>N2</p></td>
+<td align="left" valign="top"><p>0.250</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>gcp.kibana.n2.68x32x45</p></td>
+<td align="left" valign="top"><p>N2</p></td>
+<td align="left" valign="top"><p>0.500</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>gcp.apm.n2.68x32x45</p></td>
+<td align="left" valign="top"><p>N2</p></td>
+<td align="left" valign="top"><p>0.500</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>gcp.integrationsserver.n2.68x32x45</p></td>
+<td align="left" valign="top"><p>N2</p></td>
+<td align="left" valign="top"><p>0.500</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>gcp.enterprisesearch.n2.68x32x45</p></td>
+<td align="left" valign="top"><p>N2</p></td>
+<td align="left" valign="top"><p>0.500</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><sup>1</sup> Preferred instance and storage types are subject to provider availability. To learn more about our provider instances, check the <a href="https://cloud.google.com/compute/docs/machine-types" class="ulink" target="_top">GCP</a> reference page.</p>
+<p><sup>2</sup> Ratios are estimations.</p>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="ech-gcp-list-region"></a>Regional availability of instances per GCP region</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/saas/ec-reference-hardware.asciidoc">edit</a></div>
+</div></div></div>
+<p>The following table contains the complete list of instances available in Elastic Cloud deployments per GCP region:</p>
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+<col class="col_3"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">Regions</th>
+<th align="left" valign="top">Instances</th>
+<th align="left" valign="top"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p></p></td>
+<td align="left" valign="top"><p>N2</p></td>
+<td align="left" valign="top"><p>N2d</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Asia Pacific East 1 (Taiwan)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Asia Pacific Northeast 1 (Tokyo)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Asia Pacific Northeast 3 (Seoul)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Asia Pacific South 1 (Mumbai)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Asia Pacific Southeast 1 (Singapore)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Asia Pacific Southeast 2 (Jakarta)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Australia Southeast 1 (Sydney)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Europe North 1 (Finland)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Europe West 1 (Belgium)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Europe West 2 (London)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Europe West 3 (Frankfurt)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Europe West 4 (Netherlands)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Europe West 9 (Paris)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>ME West 1 (Tel Aviv)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>North America Northeast 1 (Montreal)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>South America East 1 (Sao Paulo)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>US Central 1 (Iowa)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>US East 1 (South Carolina)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>US East 4 (N. Virginia)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>US West 1 (Oregon)</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+<td align="left" valign="top"><p>✓</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ech-gcp-instance-configuration.html">« Elasticsearch Add-On for Heroku GCP instance configurations</a>
+</span>
+<span class="next">
+<a href="ech-aws-instance-configuration.html">Elasticsearch Add-On for Heroku AWS instance configurations »</a>
+</span>
+</div>
+</body>
+</html>

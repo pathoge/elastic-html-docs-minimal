@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Run Options (Optional) | Topbeat Reference [1.0.1] | Elastic</title>
+<meta class="elastic" name="content" content="Run Options (Optional) | Topbeat Reference [1.0.1]">
+
+<link rel="home" href="index.html" title="Topbeat Reference [1.0.1]"/>
+<link rel="up" href="topbeat-configuration-options.html" title="Configuration Options"/>
+<link rel="prev" href="configuration-logging.html" title="Logging (Optional)"/>
+<link rel="next" href="command-line-options.html" title="Command Line Options"/>
+<meta class="elastic" name="product_version" content="1.0.1"/>
+<meta class="elastic" name="product_name" content="Topbeat"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/Topbeat/Reference/1.0.1"/>
+<meta name="DC.subject" content="Topbeat"/>
+<meta name="DC.identifier" content="1.0.1"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+Topbeat was replaced by <a href="https://www.elastic.co/products/beats/metricbeat">
+Metricbeat</a> in 5.0. To learn more about Metricbeat, see the
+<a href="https://www.elastic.co/guide/en/beats/metricbeat/current/index.html">
+Metricbeat documentation</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="configuration-logging.html">« Logging (Optional)</a>
+</span>
+<span class="next">
+<a href="command-line-options.html">Command Line Options »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Topbeat Reference [1.0.1]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="topbeat-configuration-options.html">Configuration Options</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Run Options (Optional)</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/beats/edit/1.0.1/libbeat/docs/runconfig.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="configuration-run-options"></a>Run Options (Optional)</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/beats/edit/1.0.1/libbeat/docs/runconfig.asciidoc">edit</a></div>
+</div></div></div>
+<p>The Beat can drop privileges after creating the sniffing socket.
+Root access is required for opening the socket, but everything else requires no
+privileges. Therefore, it is recommended that you have the Beat switch users after
+the initialization phase. The <code class="literal">uid</code> and <code class="literal">gid</code> settings set the User Id and Group
+Id under which the Beat runs.</p>
+<div class="warning admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>On Linux, Setuid doesn&#8217;t change the uid of all threads, so the Go
+         garbage collector will continue to run as root. Also note that process
+         monitoring only works when running as root.</p>
+</div>
+</div>
+<p>Example configuration:</p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">runoptions:
+  uid=501
+  gid=501</pre>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="configuration-logging.html">« Logging (Optional)</a>
+</span>
+<span class="next">
+<a href="command-line-options.html">Command Line Options »</a>
+</span>
+</div>
+</body>
+</html>

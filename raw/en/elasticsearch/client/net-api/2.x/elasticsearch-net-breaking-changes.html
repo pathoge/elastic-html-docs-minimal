@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Elasticsearch.Net breaking changes | Elasticsearch.Net and NEST: the .NET clients [2.x] | Elastic</title>
+<meta class="elastic" name="content" content="Elasticsearch.Net breaking changes | Elasticsearch.Net and NEST: the .NET clients [2.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [2.x]"/>
+<link rel="up" href="breaking-changes.html" title="Breaking Changes"/>
+<link rel="prev" href="breaking-changes.html" title="Breaking Changes"/>
+<link rel="next" href="nest-breaking-changes.html" title="NEST breaking changes"/>
+<meta class="elastic" name="product_version" content="2.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/.Net/2.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="2.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 5.x has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="breaking-changes.html">« Breaking Changes</a>
+</span>
+<span class="next">
+<a href="nest-breaking-changes.html">NEST breaking changes »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch.Net and NEST:  the .NET clients [2.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="breaking-changes.html">Breaking Changes</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Elasticsearch.Net breaking changes</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/2.0-breaking-changes/elasticsearch-net-breaking-changes.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="elasticsearch-net-breaking-changes"></a>Elasticsearch.Net breaking changes</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/2.0-breaking-changes/elasticsearch-net-breaking-changes.asciidoc">edit</a></div>
+</div></div></div>
+<p>This document rudimentally documents the breaking changes from 1.x to 2.x; Our 2.0 refactor comprises 1000+ commits and nearly six months of work, so if we missed anything
+<a href="https://github.com/elastic/elasticsearch-net/issues" class="ulink" target="_top">feel free to give us a shout</a>!</p>
+<div class="position-relative"><h3><a id="_dependency_graph_changes"></a>Dependency graph changes</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/2.0-breaking-changes/elasticsearch-net-breaking-changes.asciidoc">edit</a></div>
+<p>The first thing you might notice is that the dependency graph for the client has changed slightly.  It has also been renamed from <code class="literal">IElasticsearchClient</code> to <code class="literal">ILowLevelElasticClient</code>, to align better with the high level (NEST) client and better differentiate itself.</p>
+<pre class="literallayout">`IElasticLowLevelClient`
+ ├─`ITransport`
+ ├──`IConnectionConfiguration`
+ ├───`IConnectionPool`
+ ├───`IConnection`
+ └───`Func&lt;IConnectionConfiguration, IElasticsearchSerializer&gt;`</pre>
+
+<p>a client can still be <code class="literal">new</code>'ed with no arguments</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var lowLevelClient = new ElasticLowLevelClient();</pre>
+</div>
+<p>Wich will default to a <a class="xref" href="connection-pooling.html" title="Connection pools"><code class="literal">SingleNodeConnectionPool</code></a> talking to <code class="literal">http://localhost:9200</code></p>
+<p>The next most common overload of the constructor is the one taking <code class="literal">ConnectionConfiguration</code></p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var lowLevelClient = new ElasticLowLevelClient(connectionSettings);</pre>
+</div>
+<p>There are many overloads to the constructor of <a class="xref" href="connecting.html" title="Connecting"><code class="literal">ConnectionConfiguration</code></a> that allow you to inject a custom connection or serializer factory if needed.
+What they all have in common is that you have to specify an <a class="xref" href="connection-pooling.html" title="Connection pools"><code class="literal">IConnectionPool</code></a> implementation e.g</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var pool = new StaticConnectionPool(nodes);
+var settings = new ConnectionConfiguration(pool);
+var client = new ElasticLowLevelClient(settings);</pre>
+</div>
+<p>Another big change in Elasticsearch.NET 2.0 is that internally we deal with <code class="literal">Node`s and not `Uri`s. However `nodes</code> in the above example can be either
+an <code class="literal">IEnumerable&lt;Uri&gt;</code> or <code class="literal">IEnumerable&lt;Node&gt;</code>.</p>
+<p>For the super advanced usecases a custom <code class="literal">ITransport</code> can be injected.</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var pool = new StaticConnectionPool(nodes);
+var settings = new ConnectionConfiguration(pool);
+var transport = new Transport(pool);
+var client = new ElasticLowLevelClient(pool);</pre>
+</div>
+<p>This is what we call internally if you use the previous <code class="literal">ElasticLowLevelClient</code> constructor.
+Our implementation of <a class="xref" href="transports.html" title="Transports"><code class="literal">ITransport</code></a> can be injected with a custom <a class="xref" href="request-pipelines.html" title="Request pipelines"><code class="literal">IRequestPipelineFactory</code></a>, <a class="xref" href="date-time-providers.html" title="Date time providers"><code class="literal">IDateTimeProvider</code></a> and <code class="literal">IMemoryStreamFactory</code>.</p>
+<p><a class="xref" href="transports.html" title="Transports"><code class="literal">Transport</code></a> is in control of managing our request pipelining, asking connection pools for other nodes to fall over to and marking nodes dead or alive.</p>
+<p>Each individual moving part is further explained in the index.html[documentation].</p>
+<div class="position-relative"><h3><a id="_connectionsettings_changes"></a>ConnectionSettings Changes</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/2.0-breaking-changes/elasticsearch-net-breaking-changes.asciidoc">edit</a></div>
+<p>This lists the methods that have been renamed or removed on ConnectionConfiguration</p>
+<div class="pre_wrapper lang-diff">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-diff">class ConnectionConfiguration`1
+-     method: EnableCompressedResponses
++     method: EnableHttpCompression
+-     method: EnableMetrics
+-     method: EnableTrace
+-     method: ExposeRawResponse
++     method: DisableDirectStreaming
+-     method: HttpPipeliningEnabled
++     method: EnableHttpPipelining
+-     method: SetBasicAuthentication
++     method: BasicAuthentication
+-     method: SetBasicAuthorization
++     method: BasicAuthentication
+-     method: SetConnectionStatusHandler
++     method: OnRequestCompleted
+-     method: SetConnectTimeout
+-     method: SetDeadTimeout
++     method: DeadTimeout
+-     method: SetGlobalQueryStringParameters
++     method: GlobalQueryStringParameters
+-     method: SetMaxDeadTimeout
++     method: MaxDeadTimeout
+-     method: SetMaximumAsyncConnections
+-     method: SetMaxRetryTimeout
++     method: MaxRetryTimeout
+-     method: SetPingTimeout
++     method: PingTimeout
+-     method: SetProxy
++     method: Proxy
+-     method: SetTimeout
++     method: RequestTimeout
+-     method: ThrowOnElasticsearchServerExceptions
++     method: ThrowExceptions
+-     method: UsePrettyRequests
++     method: PrettyJson
+-     method: UsePrettyResponses
++     method: PrettyJson</pre>
+</div>
+<p>The same goes for the values they are settings:</p>
+<div class="pre_wrapper lang-diff">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-diff">interface IConnectionConfigurationValues
+-     prop: BasicAuthorizationCredentials
++     prop: BasicAuthenticationCredentials
+-     prop: ConnectionStatusHandler
++     prop: OnRequestCompleted
+-     prop: ConnectTimeout
+-     prop: EnableCompressedResponses
++     prop: EnableHttpCompression
+-     prop: KeepRawResponse
++     prop: DisableDirectStreaming
+-     prop: MaximumAsyncConnections
+-     prop: MetricsEnabled
+-     prop: ThrowOnElasticsearchServerExceptions
++     prop: ThrowExceptions
+-     prop: Timeout
++     prop: RequestTimeout
+-     prop: TraceEnabled
+-     prop: TraceWriter
+-     prop: UsesPrettyRequests
++     prop: PrettyJson
+-     prop: UsesPrettyResponses
++     prop: PrettyJson</pre>
+</div>
+<div class="position-relative"><h4><a id="_iconnectionpool"></a>IConnectionPool</h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/2.0-breaking-changes/elasticsearch-net-breaking-changes.asciidoc">edit</a></div>
+<p>The interface for <code class="literal">IConnectionPool</code> has been greatly simplified, its no longer in charge of mark nodes alive or dead</p>
+<div class="pre_wrapper lang-diff">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-diff">interface IConnectionPool
+-     prop: AcceptsUpdates
++     prop: SupportsReseeding
+-     method: GetNext
+-     method: MarkAlive
+-     method: MarkDead
+-     method: UpdateNodeList
++     method: Reseed</pre>
+</div>
+<div class="position-relative"><h4><a id="_iconnection"></a>IConnection</h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/2.0-breaking-changes/elasticsearch-net-breaking-changes.asciidoc">edit</a></div>
+<p>The connection interface has been stripped to the bare minimum it now only has a <code class="literal">Request</code> and <code class="literal">RequestAsync</code> method</p>
+<div class="pre_wrapper lang-diff">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-diff">interface IConnection
+-     prop: AddressScheme
+-     method: Delete
+-     method: DeleteSync
+-     method: Get
+-     method: GetSync
+-     method: Head
+-     method: HeadSync
+-     method: Post
+-     method: PostSync
+-     method: Put
+-     method: PutSync
++     method: Request
++     method: RequestAsync</pre>
+</div>
+<p>The methods take a <code class="literal">RequestData</code> a new state object that holds all the information to build the request.</p>
+<div class="position-relative"><h4><a id="_renamed_types"></a>Renamed Types</h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/2.0-breaking-changes/elasticsearch-net-breaking-changes.asciidoc">edit</a></div>
+<p>This lists the types that have been renamed</p>
+<div class="pre_wrapper lang-diff">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-diff">- class AliasRequestParameters
++ class BulkAliasRequestParameters
+
+- class BasicAuthorizationCredentials
++ class BasicAuthenticationCredentials
+
+- class ClusterSettingsRequestParameters
++ class ClusterPutSettingsRequestParameters
+
+- class DeleteTemplateRequestParameters
++ class DeleteSearchTemplateRequestParameters
+
+- class DynamicDictionary
++ class DynamicResponse
+
+- class GetTemplateRequestParameters
++ class GetSearchTemplateRequestParameters
+
+- interface IElasticsearchResponse
++ interface IApiCallDetails
+
+- interface IMemoryStreamProvider
++ interface IMemoryStreamFactory
+
+- class IndicesExistsAliasRequestParameters
++ class AliasExistsRequestParameters
+
+- class IndicesExistsTemplateRequestParameters
++ class IndexTemplateExistsRequestParameters
+
+- class IndicesExistsTypeRequestParameters
++ class TypeExistsRequestParameters
+
+- class IndicesPutAliasRequestParameters
++ class PutAliasRequestParameters
+
+- class IndicesRecoveryRequestParameters
++ class RecoveryStatusRequestParameters
+
+- class InfoRequestParameters
++ class RootNodeInfoRequestParameters
+
+- interface IResponseWithRequestInformation
++ interface IBodyWithApiCallDetails
+
+- class MemoryStreamProvider
++ class MemoryStreamFactory
+
+- class MpercolateRequestParameters
++ class MultiPercolateRequestParameters
+
+- class PutTemplateRequestParameters
++ class PutIndexTemplateRequestParameters
+
+- class TemplateExistsRequestParameters
++ class IndexTemplateExistsRequestParameters</pre>
+</div>
+<div class="position-relative"><h4><a id="_removed_types"></a>Removed Types</h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/2.0-breaking-changes/elasticsearch-net-breaking-changes.asciidoc">edit</a></div>
+<p>This lists the removed types</p>
+<div class="pre_wrapper lang-diff">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-diff">- class AbortBenchmarkRequestParameters
+- class CallMetrics
+- class ConnectionException
+- class DeleteMappingRequestParameters
+- class ElasticsearchAuthenticationException
+- class ElasticsearchAuthException
+- class ElasticsearchAuthorizationException
+- class ElasticsearchResponse
+- class ElasticsearchServerError
+- class ElasticsearchServerException
+- class EndpointState
+- class FlushRequestParametersObsoleteExtensions
+- interface IConnectionConfiguration
+- interface IConnectionConfiguration`1
+- class IndicesDeleteAliasClientExtensions
+- class IndicesDeleteAliasRequestParameters
+- class IndicesExistsAliasClientExtensions
+- class IndicesExistsTemplateClientExtensions
+- class IndicesExistsTypeClientExtensions
+- class IndicesGetFieldMappingClientExtensions
+- class IndicesGetFieldMappingRequestParameters
+- class IndicesPutAliasClientExtensions
+- class IndicesRecoveryStatusClientExtensions
+- class IndicesStatusRequestParameters
+- interface IRequestTimings
+- interface ITransport
+- interface ITransportRequestState
+- class ListBenchmarksRequestParameters
+- class MaxRetryException
+- class MoreLikeThisRequestParameters
+- class MpercolateClientExtensions
+- class NodesShutdownRequestParameters
+- class PingException
+- enum Replication
+- class RequestMetrics
+- class RequestParameters
+- enum RequestType
+- class Sniffer
+- class SniffException
+- class TermvectorRequestParameters
+- class Transport
+- enum TransportAddressScheme
+- class TransportRequestState`1
+- class UpdateSettingsRequestParameters</pre>
+</div>
+<div class="position-relative"><h4><a id="_member_changes"></a>Member Changes</h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/2.0-breaking-changes/elasticsearch-net-breaking-changes.asciidoc">edit</a></div>
+<p>This lists changes of class members that might bite you during the upgrade</p>
+<div class="pre_wrapper lang-diff">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-diff">class BulkRequestParameters
+-     method: Replication
+class ClearCacheRequestParameters
+-     method: Filter
+-     method: FilterCache
+-     method: FilterKeys
+-     method: Id
+-     method: IdCache
+-     method: QueryCache
+class CountRequestParameters
+-     method: Q
+class DateTimeProvider
+-     method: AliveTime
+class DeleteByQueryRequestParameters
+-     method: Consistency
+-     method: Q
+-     method: Replication
+class DeleteRequestParameters
+-     method: Replication
+class ElasticLowLevelClient
+-     method: AbortBenchmark
+-     method: AbortBenchmarkAsync
+-     method: Encoded
+-     method: IndicesDeleteMapping
+-     method: IndicesDeleteMappingAsync
+-     method: IndicesStatus
+-     method: IndicesStatusAsync
+-     method: IndicesStatusForAll
+-     method: IndicesStatusForAllAsync
+-     method: ListBenchmarks
+-     method: ListBenchmarksAsync
+-     method: Mlt
+-     method: MltAsync
+-     method: MltGet
+-     method: MltGetAsync
+-     method: NodesShutdown
+-     method: NodesShutdownAsync
+-     method: NodesShutdownForAll
+-     method: NodesShutdownForAllAsync
+-     method: Termvector
++     method: Termvectors
+-     method: TermvectorAsync
++     method: TermvectorsAsync
+-     method: TermvectorGet
++     method: TermvectorsGet
+-     method: TermvectorGetAsync
++     method: TermvectorsGetAsync
+class ElasticsearchDefaultSerializer
+-     method: Iterate
+-     method: ReadStreamAsync
+-     method: Stringify
+class ElasticsearchResponse`1
+-     prop: Metrics
+-     prop: NumberOfRetries
+-     prop: Request
+-     prop: RequestMethod
+-     prop: RequestUrl
+-     prop: Response
+-     prop: ResponseRaw
+-     prop: Serializer
+-     prop: Settings
+class ExplainRequestParameters
+-     method: EnableSource
+-     method: Q
+class FieldStatsRequestParameters
+-     method: Fields
+class FluentRequestParameters`1
+-     method: CopyQueryStringValuesFrom
+-     method: DeserializationState
+class GetRequestParameters
+-     method: EnableSource
+class HttpConnection
+-     prop: AddressScheme
+-     method: Delete
+-     method: DeleteSync
+-     method: Get
+-     method: GetSync
+-     method: Head
+-     method: HeadSync
+-     method: Post
+-     method: PostSync
+-     method: Put
+-     method: PutSync
+interface IDateTimeProvider
+-     method: AliveTime
+interface IElasticLowLevelClient
+-     method: AbortBenchmark
+-     method: AbortBenchmarkAsync
+-     method: Encoded
+-     method: IndicesDeleteMapping
+-     method: IndicesDeleteMappingAsync
+-     method: IndicesStatus
+-     method: IndicesStatusAsync
+-     method: IndicesStatusForAll
+-     method: IndicesStatusForAllAsync
+-     method: ListBenchmarks
+-     method: ListBenchmarksAsync
+-     method: Mlt
+-     method: MltAsync
+-     method: MltGet
+-     method: MltGetAsync
+-     method: NodesShutdown
+-     method: NodesShutdownAsync
+-     method: NodesShutdownForAll
+-     method: NodesShutdownForAllAsync
+-     method: Termvector
++     method: Termvectors
+-     method: TermvectorAsync
++     method: TermvectorsAsync
+-     method: TermvectorGet
++     method: TermvectorsGet
+-     method: TermvectorGetAsync
++     method: TermvectorsGetAsync
+- interface IElasticsearchResponse
++ interface IApiCallDetails
+-     prop: Metrics
+-     prop: NumberOfRetries
+-     prop: Request
+-     prop: RequestMethod
+-     prop: RequestUrl
+-     prop: ResponseRaw
+-     prop: Settings
+interface IElasticsearchSerializer
+-     method: Stringify
+- interface IMemoryStreamProvider
++ interface IMemoryStreamFactory
+-     method: New
+class IndexRequestParameters
+-     method: Replication
+class InMemoryConnection
+-     prop: AddressScheme
+-     prop: RecordRequests
+interface IRequestConfiguration
+-     prop: BasicAuthorizationCredentials
++     prop: BasicAuthenticationCredentials
+-     prop: ConnectTimeout
+interface IRequestParameters
+-     prop: DeserializationState
++     prop: DeserializationOverride
+- interface IResponseWithRequestInformation
++ interface IBodyWithApiCallDetails
+-     prop: RequestInformation
++     prop: CallDetails
+- class MemoryStreamProvider
++ class MemoryStreamFactory
+-     method: New
+class MultiGetRequestParameters
+-     method: EnableSource
+class OptimizeRequestParameters
+-     method: Force
+class PutMappingRequestParameters
+-     method: IgnoreConflicts
+class RequestConfiguration
+-     prop: BasicAuthorizationCredentials
++     prop: BasicAuthenticationCredentials
+-     prop: ConnectTimeout
+class RequestConfigurationDescriptor
+-     method: BasicAuthorization
+-     method: ConnectTimeout
+class SearchExistsRequestParameters
+-     method: Q
+class SearchRequestParameters
+-     method: QueryCache
+class SingleNodeConnectionPool
+-     prop: AcceptsUpdates
++     prop: SupportsReseeding
+-     method: GetNext
+-     method: MarkAlive
+-     method: MarkDead
+-     method: UpdateNodeList
++     method: Reseed
+class SniffingConnectionPool
+-     prop: AcceptsUpdates
++     prop: SupportsReseeding
+-     method: GetNext
+-     method: MarkAlive
+-     method: MarkDead
+-     method: UpdateNodeList
++     method: Reseed
+class SourceRequestParameters
+-     method: EnableSource
+class StaticConnectionPool
+-     prop: AcceptsUpdates
++     prop: SupportsReseeding
+-     method: GetNext
+-     method: MarkAlive
+-     method: MarkDead
+-     method: UpdateNodeList
++     method: Reseed
+class UpdateRequestParameters
+-     method: Replication
+class ValidateQueryRequestParameters
+-     method: Q</pre>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="breaking-changes.html">« Breaking Changes</a>
+</span>
+<span class="next">
+<a href="nest-breaking-changes.html">NEST breaking changes »</a>
+</span>
+</div>
+</body>
+</html>

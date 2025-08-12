@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Restrictions and limitations | Elasticsearch Add-On for Heroku Documentation | Elastic</title>
+<meta class="elastic" name="content" content="Restrictions and limitations | Elasticsearch Add-On for Heroku Documentation">
+
+<link rel="home" href="index.html" title="Elasticsearch Add-On for Heroku Documentation"/>
+<link rel="up" href="ech-enable-logging-and-monitoring.html" title="Enable logging and monitoring"/>
+<link rel="prev" href="ech-enable-logging-and-monitoring.html" title="Enable logging and monitoring"/>
+<link rel="next" href="ech-upgrade-deployment.html" title="Upgrade versions"/>
+<meta class="elastic" name="product_version" content="latest"/>
+<meta class="elastic" name="product_name" content="Elasticsearch Add-On for Heroku"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Cloud-Heroku/Reference"/>
+<meta name="DC.subject" content="Elasticsearch Add-On for Heroku"/>
+<meta name="DC.identifier" content="latest"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ech-enable-logging-and-monitoring.html">« Enable logging and monitoring</a>
+</span>
+<span class="next">
+<a href="ech-upgrade-deployment.html">Upgrade versions »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch Add-On for Heroku Documentation</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ech-configure.html">Configuring your deployment</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ech-enable-logging-and-monitoring.html">Enable logging and monitoring</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Restrictions and limitations</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-enable-logging-and-monitoring.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/monitor/stack-monitoring/ece-ech-stack-monitoring">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ech-restrictions-monitoring"></a>Restrictions and limitations</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-enable-logging-and-monitoring.asciidoc">edit</a></div>
+</div></div></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+To avoid compatibility issues, ensure your monitoring cluster and production cluster run on the same Elastic Stack version. Monitoring clusters that use 8.x do work with production clusters that use the latest release of 7.x, but this setup should only occur when upgrading clusters to the same version.
+</li>
+<li class="listitem">
+<a id="cross-region-monitor"></a> Monitoring across regions is not supported. If you need to move your existing monitoring to the same region, you can do a reindex or create a new deployment and select the snapshot from the old deployment.
+</li>
+<li class="listitem">
+The logs shipped to a monitoring cluster use an ILM managed data stream (elastic-cloud-logs-&lt;version&gt;). If you need to delete indices due to space, do not delete the current is_write_enabled: true index.
+</li>
+<li class="listitem">
+When sending metrics to a dedicated monitoring deployment, the graph for IO Operations Rate(/s) is blank. This is due to the fact that this graph actually contains metrics from of all of the virtualized resources from the provider.
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ech-enable-logging-and-monitoring.html">« Enable logging and monitoring</a>
+</span>
+<span class="next">
+<a href="ech-upgrade-deployment.html">Upgrade versions »</a>
+</span>
+</div>
+</body>
+</html>

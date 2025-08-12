@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Quick Start | Elasticsearch.Net and NEST: the .NET clients [1.x] | Elastic</title>
+<meta class="elastic" name="content" content="Quick Start | Elasticsearch.Net and NEST: the .NET clients [1.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [1.x]"/>
+<link rel="up" href="elasticsearch-net.html" title="Elasticsearch.Net"/>
+<link rel="prev" href="elasticsearch-net.html" title="Elasticsearch.Net"/>
+<link rel="next" href="elasticsearch-net-connecting.html" title="Connecting"/>
+<meta class="elastic" name="product_version" content="1.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/.Net/1.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="1.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 5.x has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="elasticsearch-net.html">« Elasticsearch.Net</a>
+</span>
+<span class="next">
+<a href="elasticsearch-net-connecting.html">Connecting »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch.Net and NEST:    the .NET clients [1.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="elasticsearch-net.html">Elasticsearch.Net</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Quick Start</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/elasticsearch-net/quick-start.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="elasticsearch-net-quick-start"></a>Quick Start</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/elasticsearch-net/quick-start.asciidoc">edit</a></div>
+</div></div></div>
+<p><code class="literal">Elasticsearch.Net</code> is a low level client to talk to Elasticsearch.</p>
+<div class="position-relative"><h3><a id="_installing"></a>Installing</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/elasticsearch-net/quick-start.asciidoc">edit</a></div>
+<p>From the package manager console inside visual studio</p>
+<div class="pre_wrapper lang-shell">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-shell">PM&gt; Install-Package Elasticsearch.Net</pre>
+</div>
+<p>Or search in the Package Manager UI for <code class="literal">Elasticsearch.Net</code> and go from there</p>
+<div class="position-relative"><h3><a id="_connecting"></a>Connecting</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/elasticsearch-net/quick-start.asciidoc">edit</a></div>
+<p>Assumming Elasticsearch is already installed and running on your machine, go to <a href="http://localhost:9200" class="ulink" target="_top">http://localhost:9200</a> in your browser. You should see a similar response to this:</p>
+<div class="pre_wrapper lang-javascript">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-javascript">{
+  "status" : 200,
+  "name" : "Sin-Eater",
+  "version" : {
+    "number" : "1.0.0",
+    "build_hash" : "a46900e9c72c0a623d71b54016357d5f94c8ea32",
+    "build_timestamp" : "2014-02-12T16:18:34Z",
+    "build_snapshot" : false,
+    "lucene_version" : "4.6"
+  },
+  "tagline" : "You Know, for Search"
+}</pre>
+</div>
+<p>To connect to your local node from C# simply:</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var client = new ElasticsearchClient();
+
+//index a document under /myindex/mytype/1
+var indexResponse = client.Index("myindex","mytype","1", new { Hello = "World" });</pre>
+</div>
+<p>Please be sure to read the full documentation on <a class="xref" href="elasticsearch-net-connecting.html" title="Connecting">connecting with elasticsearch.net</a> to see all the available options.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="elasticsearch-net.html">« Elasticsearch.Net</a>
+</span>
+<span class="next">
+<a href="elasticsearch-net-connecting.html">Connecting »</a>
+</span>
+</div>
+</body>
+</html>

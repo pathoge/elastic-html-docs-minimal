@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Top Hits Aggregation Usage | Elasticsearch.Net and NEST: the .NET clients [2.x] | Elastic</title>
+<meta class="elastic" name="content" content="Top Hits Aggregation Usage | Elasticsearch.Net and NEST: the .NET clients [2.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [2.x]"/>
+<link rel="up" href="metric-aggregations.html" title="Metric Aggregations"/>
+<link rel="prev" href="sum-aggregation-usage.html" title="Sum Aggregation Usage"/>
+<link rel="next" href="value-count-aggregation-usage.html" title="Value Count Aggregation Usage"/>
+<meta class="elastic" name="product_version" content="2.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/.Net/2.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="2.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 5.x has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="sum-aggregation-usage.html">« Sum Aggregation Usage</a>
+</span>
+<span class="next">
+<a href="value-count-aggregation-usage.html">Value Count Aggregation Usage »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch.Net and NEST:  the .NET clients [2.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="reference-aggregations.html">Aggregations</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="metric-aggregations.html">Metric Aggregations</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Top Hits Aggregation Usage</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/aggregations/metric/top-hits/top-hits-aggregation-usage.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="top-hits-aggregation-usage"></a>Top Hits Aggregation Usage</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/aggregations/metric/top-hits/top-hits-aggregation-usage.asciidoc">edit</a></div>
+</div></div></div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_fluent_dsl_example_114"></a>Fluent DSL example</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/aggregations/metric/top-hits/top-hits-aggregation-usage.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">s =&gt; s
+.Aggregations(a =&gt; a
+    .Terms("states", t =&gt; t
+        .Field(p =&gt; p.State)
+        .Aggregations(aa =&gt; aa
+            .TopHits("top_state_hits", th =&gt; th
+                .Sort(srt =&gt; srt
+                    .Field(sf =&gt; sf
+                        .Field(p =&gt; p.StartedOn)
+                        .Order(SortOrder.Descending)
+                    )
+                    .Script(ss =&gt; ss
+                        .Type("number")
+                        .Script(sss =&gt; sss
+                            .Inline("sin(doc['numberOfCommits'].value)")
+                            .Lang("groovy")
+                        )
+                        .Order(SortOrder.Descending)
+                    )
+                )
+                .Source(src =&gt; src
+                    .Include(fs =&gt; fs
+                        .Field(p =&gt; p.Name)
+                        .Field(p =&gt; p.StartedOn)
+                    )
+                )
+                .Size(1)
+                .Version()
+                .Explain()
+                .FielddataFields(fd =&gt; fd
+                    .Field(p =&gt; p.State)
+                    .Field(p =&gt; p.NumberOfCommits)
+                )
+                .Fields(f =&gt; f
+                    .Field(p =&gt; p.LastActivity)
+                )
+                .Highlight(h =&gt; h
+                    .Fields(
+                        hf =&gt; hf.Field(p =&gt; p.Tags),
+                        hf =&gt; hf.Field(p =&gt; p.Description)
+                    )
+                )
+                .ScriptFields(sfs =&gt; sfs
+                    .ScriptField("commit_factor", sf =&gt; sf
+                        .Inline("doc['numberOfCommits'].value * 2")
+                    )
+                )
+            )
+        )
+    )
+)</pre>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_object_initializer_syntax_example_114"></a>Object Initializer syntax example</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/aggregations/metric/top-hits/top-hits-aggregation-usage.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">new SearchRequest&lt;Project&gt;
+{
+    Aggregations = new TermsAggregation("states")
+    {
+        Field = Field&lt;Project&gt;(p =&gt; p.State),
+        Aggregations = new TopHitsAggregation("top_state_hits")
+        {
+            Sort = new List&lt;ISort&gt;
+            {
+                new SortField { Field = Field&lt;Project&gt;(p =&gt; p.StartedOn), Order = SortOrder.Descending },
+                new ScriptSort
+                {
+                    Type = "number",
+                    Script = new InlineScript("sin(doc['numberOfCommits'].value)") { Lang = "groovy" },
+                    Order = SortOrder.Descending
+                },
+            },
+            Source = new SourceFilter
+            {
+                Include = new [] { "name", "startedOn" }
+            },
+            Size = 1,
+            Version = true,
+            Explain = true,
+            FielddataFields = new [] { "state", "numberOfCommits" },
+            Fields = new[] { "lastActivity" },
+            Highlight = new Highlight
+            {
+                Fields = new Dictionary&lt;Nest.Field, IHighlightField&gt;
+                {
+                    { Field&lt;Project&gt;(p =&gt; p.Tags), new HighlightField() },
+                    { Field&lt;Project&gt;(p =&gt; p.Description), new HighlightField() }
+                }
+            },
+            ScriptFields = new ScriptFields
+            {
+                { "commit_factor", new ScriptField { Script = new InlineScript("doc['numberOfCommits'].value * 2") } }
+            }
+        }
+    }
+}</pre>
+</div>
+<p><strong>Example json output.</strong></p>
+<div class="pre_wrapper lang-javascript">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-javascript">{
+  "aggs": {
+    "states": {
+      "terms": {
+        "field": "state"
+      },
+      "aggs": {
+        "top_state_hits": {
+          "top_hits": {
+            "sort": [
+              {
+                "startedOn": {
+                  "order": "desc"
+                }
+              },
+              {
+                "_script": {
+                  "type": "number",
+                  "script": {
+                    "lang": "groovy",
+                    "inline": "sin(doc['numberOfCommits'].value)"
+                  },
+                  "order": "desc"
+                }
+              }
+            ],
+            "_source": {
+              "include": [
+                "name",
+                "startedOn"
+              ]
+            },
+            "size": 1,
+            "version": true,
+            "explain": true,
+            "fielddata_fields": [
+              "state",
+              "numberOfCommits"
+            ],
+            "fields": [
+              "lastActivity"
+            ],
+            "highlight": {
+              "fields": {
+                "tags": {},
+                "description": {}
+              }
+            },
+            "script_fields": {
+              "commit_factor": {
+                "script": {
+                  "inline": "doc['numberOfCommits'].value * 2"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}</pre>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_handling_responses_20"></a>Handling Responses</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/aggregations/metric/top-hits/top-hits-aggregation-usage.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">response.IsValid.Should().BeTrue();
+var states = response.Aggs.Terms("states");
+states.Should().NotBeNull();
+states.Buckets.Should().NotBeNullOrEmpty();
+foreach(var state in states.Buckets)
+{
+    state.Key.Should().NotBeNullOrEmpty();
+    state.DocCount.Should().BeGreaterThan(0);
+    var topStateHits = state.TopHits("top_state_hits");
+    topStateHits.Should().NotBeNull();
+    topStateHits.Total.Should().BeGreaterThan(0);
+    var hits = topStateHits.Hits&lt;Project&gt;();
+    hits.Should().NotBeNullOrEmpty();
+    hits.All(h =&gt; h.Explanation != null).Should().BeTrue();
+    hits.All(h =&gt; h.Version.HasValue).Should().BeTrue();
+    hits.All(h =&gt; h.Fields.ValuesOf&lt;StateOfBeing&gt;("state").Any()).Should().BeTrue();
+    hits.All(h =&gt; h.Fields.ValuesOf&lt;int&gt;("numberOfCommits").Any()).Should().BeTrue();
+    hits.All(h =&gt; h.Fields.ValuesOf&lt;int&gt;("commit_factor").Any()).Should().BeTrue();
+    hits.All(h =&gt; h.Fields.ValuesOf&lt;DateTime&gt;("lastActivity").Any()).Should().BeTrue();
+    topStateHits.Documents&lt;Project&gt;().Should().NotBeEmpty();
+}</pre>
+</div>
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="sum-aggregation-usage.html">« Sum Aggregation Usage</a>
+</span>
+<span class="next">
+<a href="value-count-aggregation-usage.html">Value Count Aggregation Usage »</a>
+</span>
+</div>
+</body>
+</html>

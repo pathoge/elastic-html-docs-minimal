@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>API Anatomy | Groovy API [2.4] | Elastic</title>
+<meta class="elastic" name="content" content="API Anatomy | Groovy API [2.4]">
+
+<link rel="home" href="index.html" title="Groovy API [2.4]"/>
+<link rel="up" href="index.html" title="Groovy API [2.4]"/>
+<link rel="prev" href="_preface.html" title="Preface"/>
+<link rel="next" href="client.html" title="Client"/>
+<meta class="elastic" name="product_version" content="2.4"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/Clients/Groovy/2.4"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="2.4"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+The Groovy API is no longer actively maintained or supported.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="_preface.html">« Preface</a>
+</span>
+<span class="next">
+<a href="client.html">Client »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Groovy API [2.4]</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>API Anatomy</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch/edit/2.4/docs/groovy-api/anatomy.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="anatomy"></a>API Anatomy</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch/edit/2.4/docs/groovy-api/anatomy.asciidoc">edit</a></div>
+</div></div></div>
+<p>Once a <a class="xref" href="client.html" title="Client">GClient</a> has been
+obtained, all of Elasticsearch APIs can be executed on it. Each Groovy
+API is exposed using three different mechanisms.</p>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="closure"></a>Closure Request</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch/edit/2.4/docs/groovy-api/anatomy.asciidoc">edit</a></div>
+</div></div></div>
+<p>The first type is to simply provide the request as a Closure, which
+automatically gets resolved into the respective request instance (for
+the index API, its the <code class="literal">IndexRequest</code> class). The API returns a special
+future, called <code class="literal">GActionFuture</code>. This is a groovier version of
+elasticsearch Java <code class="literal">ActionFuture</code> (in turn a nicer extension to Java own
+<code class="literal">Future</code>) which allows to register listeners (closures) on it for
+success and failures, as well as blocking for the response. For example:</p>
+<div class="pre_wrapper lang-js">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-js">def indexR = client.index {
+    index "test"
+    type "type1"
+    id "1"
+    source {
+        test = "value"
+        complex {
+            value1 = "value1"
+            value2 = "value2"
+        }
+    }
+}
+
+println "Indexed $indexR.response.id into $indexR.response.index/$indexR.response.type"</pre>
+</div>
+<p>In the above example, calling <code class="literal">indexR.response</code> will simply block for
+the response. We can also block for the response for a specific timeout:</p>
+<div class="pre_wrapper lang-js">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-js">IndexResponse response = indexR.response "5s" // block for 5 seconds, same as:
+response = indexR.response 5, TimeValue.SECONDS //</pre>
+</div>
+<p>We can also register closures that will be called on success and on
+failure:</p>
+<div class="pre_wrapper lang-js">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-js">indexR.success = {IndexResponse response -&gt;
+    println "Indexed $response.id into $response.index/$response.type"
+}
+indexR.failure = {Throwable t -&gt;
+    println "Failed to index: $t.message"
+}</pre>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="request"></a>Request</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch/edit/2.4/docs/groovy-api/anatomy.asciidoc">edit</a></div>
+</div></div></div>
+<p>This option allows to pass the actual instance of the request (instead
+of a closure) as a parameter. The rest is similar to the closure as a
+parameter option (the <code class="literal">GActionFuture</code> handling). For example:</p>
+<div class="pre_wrapper lang-js">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-js">def indexR = client.index (new IndexRequest(
+        index: "test",
+        type: "type1",
+        id: "1",
+        source: {
+            test = "value"
+            complex {
+                value1 = "value1"
+                value2 = "value2"
+            }
+        }))
+
+println "Indexed $indexR.response.id into $indexR.response.index/$indexR.response.type"</pre>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="java-like"></a>Java Like</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch/edit/2.4/docs/groovy-api/anatomy.asciidoc">edit</a></div>
+</div></div></div>
+<p>The last option is to provide an actual instance of the API request, and
+an <code class="literal">ActionListener</code> for the callback. This is exactly like the Java API
+with the added <code class="literal">gexecute</code> which returns the <code class="literal">GActionFuture</code>:</p>
+<div class="pre_wrapper lang-js">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-js">def indexR = node.client.prepareIndex("test", "type1", "1").setSource({
+    test = "value"
+    complex {
+        value1 = "value1"
+        value2 = "value2"
+    }
+}).gexecute()</pre>
+</div>
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="_preface.html">« Preface</a>
+</span>
+<span class="next">
+<a href="client.html">Client »</a>
+</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    
+<meta charset="UTF-8">
+<title>Transforms | Elasticsearch Watcher [2.4] | Elastic</title>
+<meta class="elastic" name="content" content="Transforms | Elasticsearch Watcher [2.4]">
+
+<link rel="home" href="index.html" title="Elasticsearch Watcher [2.4]"/>
+<link rel="up" href="reference.html" title="Reference"/>
+<link rel="prev" href="actions.html" title="Actions"/>
+<link rel="next" href="api-java.html" title="Java API"/>
+<meta class="elastic" name="product_version" content="2.4"/>
+<meta class="elastic" name="product_name" content="Watcher"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/Watcher/Reference/2.4"/>
+<meta name="DC.subject" content="Watcher"/>
+<meta name="DC.identifier" content="2.4"/>
+<meta name="robots" content="noindex,nofollow"/>
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://cdn.optimizely.com/js/18132920325.js"></script>
+    <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="/android-chrome-192x192.png" sizes="192x192">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="apple-mobile-web-app-title" content="Elastic">
+    <meta name="application-name" content="Elastic">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/mstile-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="naver-site-verification" content="936882c1853b701b3cef3721758d80535413dbfd" />
+    <meta name="yandex-verification" content="d8a47e95d0972434" />
+    <meta name="localized" content="true" />
+    <meta name="st:robots" content="follow,index" />
+    <meta property="og:image" content="https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/blt280217a63b82a734/6202d3378b1f312528798412/elastic-logo.svg" />
+    <meta property="og:image:width" content="500" />
+    <meta property="og:image:height" content="172" />
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon-precomposed" sizes="64x64" href="/favicon_64x64_16bit.png">
+    <link rel="apple-touch-icon-precomposed" sizes="32x32" href="/favicon_32x32.png">
+    <link rel="apple-touch-icon-precomposed" sizes="16x16" href="/favicon_16x16.png">
+    <!-- Give IE8 a fighting chance -->
+    <!--[if lt IE 9]>
+    <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+    <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+    <link rel="stylesheet" type="text/css" href="/guide/static/styles-v1.css" />
+  </head>
+
+  <!--© 2015-2025 Elasticsearch B.V. -->
+  <!-- All Elastic documentation is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License. -->
+  <!-- http://creativecommons.org/licenses/by-nc-nd/4.0/ -->
+
+  <body>
+    <!-- Google Tag Manager -->
+    <script>dataLayer = [];</script><noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-58RLH5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src= '//www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f); })(window,document,'script','dataLayer','GTM-58RLH5');</script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-12395217-16"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'UA-12395217-16');
+    </script>
+
+    <!-- Google Tag Manager for GA4 -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KNJMG2M');</script>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KNJMG2M" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager for GA4-->
+
+    <div id='elastic-nav' style="display:none;"></div>
+    <script src='https://www.elastic.co/elastic-nav.js'></script>
+
+    <div class="main-container">
+      <section id="content" >
+        <div class="content-wrapper">
+
+          <section id="guide" lang="en">
+            <div class="container-fluid">
+              <div class="row pb-3">
+                <div class="col-12 order-2 col-md-4 order-md-1 col-lg-3 h-almost-full-md sticky-top-md" id="left_col">
+                  <!-- The TOC is appended here -->
+                </div>
+
+                <div class="col-12 order-1 col-md-8 order-md-2 col-lg-7 order-lg-2 guide-section" id="middle_col">
+                  <!-- start body -->
+                  
+<div class="page_header">
+From version 5.0 onward, Watcher is part of X-Pack. For more information, see 
+<a href=https://www.elastic.co/guide/en/elastic-stack-overview/current/xpack-alerting.html>
+    Alerting on cluster and index events</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="actions.html">« Actions</a>
+</span>
+<span class="next">
+<a href="api-java.html">Java API »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch Watcher [2.4]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="reference.html">Reference</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Transforms</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/watcher/reference/transform.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="transform"></a>Transforms</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/watcher/reference/transform.asciidoc">edit</a></div>
+</div></div></div>
+<p>A <em>transform</em> processes the payload in the watch execution context to prepare the payload for  watch actions.</p>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>If no transforms are defined, the actions have access to the payload as loaded by the watch input.</p>
+</div>
+</div>
+<p>You can define transforms in two places:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+As a top level construct in the watch definition. In this case, the payload is
+transformed before any of the watch actions are executed.
+</li>
+<li class="listitem">
+As part of the definition of a particular action. In this case, the payload is
+transformed before that action is executed. The transformation is only applied to the payload for that specific action.
+</li>
+</ol>
+</div>
+<p>If all actions require the same view of the payload, define a transform as part of the watch definition. If each action requires a different view of the payload, define different
+transforms as part of the action definitions so each action has the payload prepared by its own dedicated transform.</p>
+<p>The following example defines two transforms, one at the watch level and one as part of the definition of the <code class="literal">my_webhook</code> action.</p>
+<p><strong>Watch Transform Constructs.</strong></p>
+<div class="pre_wrapper lang-json">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-json">{
+  "trigger" : { ...}
+  "input" : { ... },
+  "condition" : { ... },
+  "transform" : { <a id="CO34-1"></a><i class="conum" data-value="1"></i>
+    "search" : {
+      "body" : { "query" : { "match_all" : {} } }
+    }
+  }
+  "actions" : {
+    "my_webhook": {
+      "transform" : { <a id="CO34-2"></a><i class="conum" data-value="2"></i>
+      	"script" : "return ctx.payload.hits"
+      }
+      "webhook" : {
+      	"host" : "host.domain",
+      	"port" : 8089,
+      	"path" : "/notify/{{ctx.watch_id}}"
+      }
+    }
+  ]
+  ...
+}</pre>
+</div>
+<div class="calloutlist">
+<table border="0" summary="Callout list">
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO34-1"><i class="conum" data-value="1"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>A watch level <code class="literal">transform</code></p>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO34-2"><i class="conum" data-value="2"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>An action level <code class="literal">transform</code></p>
+</td>
+</tr>
+</table>
+</div>
+<p>Watcher supports three types of transforms: <a class="xref" href="transform.html#transform-search" title="Search Transform"><code class="literal">search</code></a>, <a class="xref" href="transform.html#transform-script" title="Script Transform"><code class="literal">script</code></a>
+and <a class="xref" href="transform.html#transform-chain" title="Chain Transform"><code class="literal">chain</code></a>.</p>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="transform-search"></a>Search Transform</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/watcher/reference/transform/search.asciidoc">edit</a></div>
+</div></div></div>
+<p>A <a class="xref" href="transform.html" title="Transforms">Transform</a> that executes a search on the cluster and replaces the current payload in
+the watch execution context with the returned search results. The following snippet shows how a simple search
+transform can be defined on the watch level:</p>
+<p><strong>Simple Search Transform.</strong></p>
+<div class="pre_wrapper lang-json">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-json">{
+  ...
+
+  "transform" : {
+    "search" : {
+      "request" : {
+        "body" : { "query" : { "match_all" : {} }}
+      }
+    }
+  }
+  ...
+}</pre>
+</div>
+<p>Like every other search based construct, one can make use of elasticsearch&#8217;s full search API by providing
+additional parameters:</p>
+<p><strong>Simple Search Transform.</strong></p>
+<div class="pre_wrapper lang-json">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-json">{
+  "transform" : {
+    "search" : {
+      "request" : {
+        "indices" : [ "logstash-*" ],
+        "body" : {
+          "size" : 0,
+          "query" : {
+            "match" : { "priority" : "error"}
+          }
+        }
+      }
+    }
+  }
+}</pre>
+</div>
+<p>The above example executes a <a href="http://www.elastic.co/guide/en/elasticsearch/reference/2.4/search-request-search-type.html#count" class="ulink" target="_top">count</a> search over all the logstash indices, matching all
+the events with <code class="literal">error</code> priority.</p>
+<p>The following table lists all available settings for the search transform:</p>
+<div class="table">
+<a id="transform-search-settings"></a>
+<p class="title"><strong>Table 17. Search Transform Settings</strong></p>
+<div class="table-contents">
+<table border="1" cellpadding="4px" summary="Search Transform Settings">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+<col class="col_3"/>
+<col class="col_4"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">Name</th>
+<th align="left" valign="top">Required</th>
+<th align="left" valign="top">Default</th>
+<th align="left" valign="top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p><code class="literal">request.search_type</code></p></td>
+<td align="left" valign="top"><p>no</p></td>
+<td align="left" valign="top"><p><a href="http://www.elastic.co/guide/en/elasticsearch/reference/2.4/search-request-search-type.html#query-then-fetch" class="ulink" target="_top">query_then_fetch</a></p></td>
+<td align="left" valign="top"><p>The search <a href="http://www.elastic.co/guide/en/elasticsearch/reference/2.4/search-request-search-type.html" class="ulink" target="_top">search type</a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><code class="literal">request.indices</code></p></td>
+<td align="left" valign="top"><p>no</p></td>
+<td align="left" valign="top"><p>all indices</p></td>
+<td align="left" valign="top"><p>One or more indices to search on (may be a comma-delimited string or an array of indices names).</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><code class="literal">request.types</code></p></td>
+<td align="left" valign="top"><p>no</p></td>
+<td align="left" valign="top"><p>all types</p></td>
+<td align="left" valign="top"><p>One or more document types to search on (may be a comma-delimited string or an array of document types names)</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><code class="literal">request.body</code></p></td>
+<td align="left" valign="top"><p>no</p></td>
+<td align="left" valign="top"><p><code class="literal">match_all</code> query</p></td>
+<td align="left" valign="top"><p>The body of the request. The <a href="http://www.elastic.co/guide/en/elasticsearch/reference/2.4/search-request-body.html" class="ulink" target="_top">request body</a> follows the same structure you normally send in the body of a REST <code class="literal">_search</code> request. The body can be static text or include <code class="literal">mustache</code> <a class="xref" href="scripts-templates.html#templates" title="Using Templates">templates</a>.</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><code class="literal">request.indices_options.expand_wildcards</code></p></td>
+<td align="left" valign="top"><p>no</p></td>
+<td align="left" valign="top"><p><code class="literal">open</code></p></td>
+<td align="left" valign="top"><p>Determines how to expand indices wildcards. Can be one of <code class="literal">open</code>, <code class="literal">closed</code>, <code class="literal">none</code> or <code class="literal">all</code> (see <a href="http://www.elastic.co/guide/en/elasticsearch/reference/2.4/multi-index.html" class="ulink" target="_top">multi-index support</a>)</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><code class="literal">request.indices_options.ignore_unavailable</code></p></td>
+<td align="left" valign="top"><p>no</p></td>
+<td align="left" valign="top"><p><code class="literal">true</code></p></td>
+<td align="left" valign="top"><p>A boolean value that determines whether the search should leniently ignore unavailable indices ((see <a href="http://www.elastic.co/guide/en/elasticsearch/reference/2.4/multi-index.html" class="ulink" target="_top">multi-index support</a>)</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><code class="literal">request.indices_options.allow_no_indices</code></p></td>
+<td align="left" valign="top"><p>no</p></td>
+<td align="left" valign="top"><p><code class="literal">true</code></p></td>
+<td align="left" valign="top"><p>A boolean value that determines whether the search should leniently return no results when no indices are resolved ((see <a href="http://www.elastic.co/guide/en/elasticsearch/reference/2.4/multi-index.html" class="ulink" target="_top">multi-index support</a>)</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><code class="literal">request.template</code></p></td>
+<td align="left" valign="top"><p>no</p></td>
+<td align="left" valign="top"><p>-</p></td>
+<td align="left" valign="top"><p>The body of the search template. See <a class="xref" href="scripts-templates.html#templates" title="Using Templates">configure templates</a> for more information.</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><code class="literal">timeout</code></p></td>
+<td align="left" valign="top"><p>no</p></td>
+<td align="left" valign="top"><p>30s</p></td>
+<td align="left" valign="top"><p>The timeout for waiting for the search api call to return. If no response is returned within this time, the search transform times out and fails.
+                                                                                                                                         This setting overrides the default internal search operations <a class="xref" href="configuring-default-internal-ops-timeouts.html#default-internal-ops-timeouts">timeouts</a>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h4 class="title"><a id="transform-search-template"></a>Template Support</h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/watcher/reference/transform/search.asciidoc">edit</a></div>
+</div></div></div>
+<p>As can be seen in the <a class="xref" href="transform.html#transform-search-settings" title="Search Transform Settings">table</a> above, the search transform support mustache templates.
+This can either be as part of the body definition, or alternatively, point to a pre defined/registered template (either
+defined in a file or <a href="http://www.elastic.co/guide/en/elasticsearch/reference/2.4/search-template.html#pre-registered-templates" class="ulink" target="_top">registered</a> as a script in elasticsearch).
+The following snippet shows an example of a search that refers to the scheduled time of the watch:</p>
+<p><strong>Simple Search Transform using body template support.</strong></p>
+<div class="pre_wrapper lang-json">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-json">{
+  "transform" : {
+    "search" : {
+      "index" : [ "logstash-*" ],
+      "type" : "event",
+      "body" : {
+        "size" : 0,
+        "query" : {
+          "filtered" : {
+            "filter" : {
+              "bool" : {
+                "must" : [
+                  {
+                    "range" : {
+                      "@timestamp" : {
+                        "from" : "{{ctx.trigger.scheduled_time}}||-30s",
+                        "to" : "{{ctx.trigger.triggered_time}}"
+                      }
+                    }
+                  },
+                  {
+                    "query" : {
+                      "match" : { "priority" : "error"}
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}</pre>
+</div>
+<p>The model of the template (based on which the mustache template will be evaluated) is a union between the provided
+<code class="literal">template.params</code> settings and the <a class="xref" href="scripts-templates.html#watch-execution-context" title="Watch Execution Context">standard watch execution context model</a>.</p>
+<p><strong>Simple Search Transform using an inline template.</strong></p>
+<div class="pre_wrapper lang-json">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-json">{
+  "transform" : {
+    "search" : {
+      "index" : [ "logstash-*" ],
+      "type" : "event",
+      "body" : {
+        "size" : 0,
+        "template" {
+          "inline" : {
+            "query" : {
+              "filtered" : {
+                "filter" : {
+                  "bool" : {
+                    "must" : [
+                      {
+                        "range" : {
+                          "@timestamp" : {
+                            "from" : "{{ctx.trigger.scheduled_time}}||-30s",
+                            "to" : "{{ctx.trigger.triggered_time}}"
+                          }
+                        }
+                      },
+                      {
+                        "query" : {
+                          "match" : { "priority" : "{{priority}}"}
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "params" : {
+              "priority" : "error"
+            }
+          }
+        }
+      }
+    }
+  }
+}</pre>
+</div>
+</div>
+
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="transform-script"></a>Script Transform</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/watcher/reference/transform/script.asciidoc">edit</a></div>
+</div></div></div>
+<p>A <a class="xref" href="transform.html" title="Transforms">Transform</a> that executes a script on the current payload in the watch execution context
+and replaces it with a newly generated one. The following snippet shows how a simple script transform can be defined on the watch level:</p>
+<p><strong>Simple Script Transform.</strong></p>
+<div class="pre_wrapper lang-json">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-json">{
+  ...
+
+  "transform" : {
+    "script" : "return [ time : ctx.trigger.scheduled_time ]" <a id="CO35-1"></a><i class="conum" data-value="1"></i>
+  }
+  ...
+}</pre>
+</div>
+<div class="calloutlist">
+<table border="0" summary="Callout list">
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO35-1"><i class="conum" data-value="1"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>A simple <code class="literal">groovy</code> script that creates a new payload with a single <code class="literal">time</code> field holding the scheduled time.</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>The executed script may either return a valid model that is the equivalent of a Java&#8482; Map or a JSON object (you
+        will need to consult the documentation of the specific scripting language to find out what this construct is). Any
+        other value that is returned will be assigned and accessible to/via the <code class="literal">_value</code> variable.</p>
+</div>
+</div>
+<p>As seen above, the <code class="literal">script</code> may hold a string value in which case it will be treated as the script itself and the default
+elasticsearch script languages will be assumed (as described <a href="http://www.elastic.co/guide/en/elasticsearch/reference/2.4/modules-scripting.html#modules-scripting" class="ulink" target="_top">here</a>). It
+is possible to have more control over the scripting languages and also utilize pre-registered/pre-configured scripts
+in elasticsearch. For this, the <code class="literal">script</code> field will be defined as an object, and the following table lists the possible
+settings that can be configured:</p>
+<div class="table">
+<a id="transform-script-settings"></a>
+<p class="title"><strong>Table 18. Script Transform Settings</strong></p>
+<div class="table-contents">
+<table border="1" cellpadding="4px" summary="Script Transform Settings">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+<col class="col_3"/>
+<col class="col_4"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">Name</th>
+<th align="left" valign="top">Required</th>
+<th align="left" valign="top">Default</th>
+<th align="left" valign="top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p><code class="literal">inline</code></p></td>
+<td align="left" valign="top"><p>yes*</p></td>
+<td align="left" valign="top"><p>-</p></td>
+<td align="left" valign="top"><p>When using an inline script, this field holds the script itself.</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><code class="literal">file</code></p></td>
+<td align="left" valign="top"><p>yes*</p></td>
+<td align="left" valign="top"><p>-</p></td>
+<td align="left" valign="top"><p>When refering to a script file, this field holds the name of the file.</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><code class="literal">id</code></p></td>
+<td align="left" valign="top"><p>yes*</p></td>
+<td align="left" valign="top"><p>-</p></td>
+<td align="left" valign="top"><p>When refering to an indexed script, this field holds the id of the script.</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><code class="literal">lang</code></p></td>
+<td align="left" valign="top"><p>no</p></td>
+<td align="left" valign="top"><p><code class="literal">groovy</code></p></td>
+<td align="left" valign="top"><p>The script language</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><code class="literal">params</code></p></td>
+<td align="left" valign="top"><p>no</p></td>
+<td align="left" valign="top"><p>-</p></td>
+<td align="left" valign="top"><p>Additional parameters/variables that are accessible by the script</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+When using the object notation of the script, one (and only one) of <code class="literal">inline</code>, <code class="literal">file</code> or <code class="literal">id</code> fields must be defined
+</li>
+</ul>
+</div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>In addition to the provided <code class="literal">params</code>, the scripts also have access to the <a class="xref" href="scripts-templates.html#watch-execution-context" title="Watch Execution Context">Standard Watch Execution Context Parameters</a></p>
+</div>
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h4 class="title"><a id="_script_type"></a>Script Type</h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/watcher/reference/transform/script.asciidoc">edit</a></div>
+</div></div></div>
+<div class="important admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>When suing <code class="literal">inline</code> scripts, if you&#8217;re running Elasticsearch 1.3.8 or above, or 1.4.3 or above,
+            you will need to explicitly <a href="http://www.elastic.co/guide/en/elasticsearch/reference/2.4/modules-scripting.html#enable-dynamic-scripting" class="ulink" target="_top">enable dynamic scripts</a>
+            in <code class="literal">elasticsearch.yml</code>.</p>
+</div>
+</div>
+<p>As indicated by the table above, it is possible to utilize the full scripting support in elasticsearch and to base the script
+on pre-registered indexed scripts or pre-defined scripts in file. Please note, for security reasons, starting from elasticsearch
+<code class="literal">v1.4.3</code>, inline groovy scripts are disabled by default. Furthermore, it is considered a best practice to pre-define the script
+in stored files. To read more about elasticsearch search scripting support and possible related vulnerabilities, please
+see <a href="http://www.elastic.co/guide/en/elasticsearch/reference/2.4/modules-scripting.html" class="ulink" target="_top">here</a>.</p>
+<div class="tip admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>The <code class="literal">script</code> transform is often useful when used in combination with the <a class="xref" href="transform.html#transform-script" title="Script Transform"><code class="literal">search</code></a>
+        transform, where the script can extract only the significant data from a search result, and by that, keep the payload
+        minimal. This can be achieved with the <a class="xref" href="transform.html#transform-chain" title="Chain Transform"><code class="literal">chain</code></a> transform.</p>
+</div>
+</div>
+</div>
+
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="transform-chain"></a>Chain Transform</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/watcher/reference/transform/chain.asciidoc">edit</a></div>
+</div></div></div>
+<p>A <a class="xref" href="transform.html" title="Transforms">Transform</a> that executes an ordereed list of configured transforms in a chain, where
+the output of one transform serves as the input of the next transform in the chain. The payload that is
+accepted by this transform serves as the input of the first transform in the chain and the output of the last
+transform in the chain is the output of the <code class="literal">chain</code> transform as a whole.</p>
+<p>You can use chain transforms to build more complex transforms out of the other available transforms. For example,
+you can combine a <a class="xref" href="transform.html#transform-search" title="Search Transform"><code class="literal">search</code></a> transform and a <a class="xref" href="transform.html#transform-script" title="Script Transform"><code class="literal">script</code></a> transform,
+as shown in the following snippet:</p>
+<div class="pre_wrapper lang-json">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-json">"transform" : {
+  "chain" : [ <a id="CO36-1"></a><i class="conum" data-value="1"></i>
+    {
+      "search" : {  <a id="CO36-2"></a><i class="conum" data-value="2"></i>
+        "indices" : [ "logstash-*" ],
+        "body" : {
+          "size" : 0,
+          "query" : {
+            "match" : { "priority" : "error" }
+          }
+        }
+      }
+    },
+    {
+      "script" : "return [ error_count : ctx.payload.hits.total ]"  <a id="CO36-3"></a><i class="conum" data-value="3"></i>
+    }
+  ]
+}</pre>
+</div>
+<div class="calloutlist">
+<table border="0" summary="Callout list">
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO36-1"><i class="conum" data-value="1"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>The <code class="literal">chain</code> transform definition</p>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO36-2"><i class="conum" data-value="2"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>The first transform in the chain (in this case, a <code class="literal">search</code> transform)</p>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO36-3"><i class="conum" data-value="3"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>The second and final transform in the chain (in this case, a <code class="literal">script</code> transform)</p>
+</td>
+</tr>
+</table>
+</div>
+<p>This example executes a <code class="literal">count</code> search on the cluster to look for <code class="literal">error</code> events. The
+search results are then passed to the second <code class="literal">script</code> transform. The <code class="literal">script</code> transform
+extracts the total hit count and assigns it to the <code class="literal">error_count</code> field in a newly-generated payload.
+This newly-generated payload is the output of the <code class="literal">chain</code> transform and replaces the
+payload in the watch execution context.</p>
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="actions.html">« Actions</a>
+</span>
+<span class="next">
+<a href="api-java.html">Java API »</a>
+</span>
+</div>
+
+                  <!-- end body -->
+                </div>
+
+                <div class="col-12 order-3 col-lg-2 order-lg-3 h-almost-full-lg sticky-top-lg" id="right_col">
+                  <div id="sticky_content">
+                    <!-- The OTP is appended here -->
+                    <div class="row">
+                      <div class="col-0 col-md-4 col-lg-0" id="bottom_left_col"></div>
+                      <div class="col-12 col-md-8 col-lg-12">
+                        <div id="rtpcontainer">
+                          <div class="mktg-promo" id="most-popular">
+                            <p class="aside-heading">Most Popular</p>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/getting-started-elasticsearch?page=docs&placement=top-video">
+                                <p class="mb-0">Get Started with Elasticsearch</p>
+                              </a>
+                            </div>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/getting-started-kibana?page=docs&placement=top-video">
+                                <p class="mb-0">Intro to Kibana</p>
+                              </a>
+                            </div>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/introduction-elk-stack?page=docs&placement=top-video">
+                                <p class="mb-0">ELK for Logs & Metrics</p>
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Feedback widget -->
+                        <div id="feedbackWidgetContainer"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+
+        <div id='elastic-footer'></div>
+        <script src='https://www.elastic.co/elastic-footer.js'></script>
+        <!-- Footer Section end-->
+
+      </section>
+    </div>
+
+    <!-- Feedback modal -->
+    <div id="feedbackModalContainer"></div>
+
+    <script src="/guide/static/jquery.js"></script>
+    <script type="text/javascript" src="/guide/static/docs-v1.js"></script>
+    <script type="text/javascript">
+  window.initial_state = {}</script>
+  </body>
+</html>

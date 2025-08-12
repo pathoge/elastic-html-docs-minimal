@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Connecting | Elasticsearch Java API Client [7.x] | Elastic</title>
+<link rel="home" href="index.html" title="Elasticsearch Java API Client [7.x]"/>
+<link rel="up" href="index.html" title="Elasticsearch Java API Client [7.x]"/>
+<link rel="prev" href="installation.html" title="Installation"/>
+<link rel="next" href="java-rest-low.html" title="Java Low Level REST Client"/>
+<meta name="DC.type" content="Learn/Docs/Clients/Java/7.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="7.x"/>
+</head>
+<body>
+<div id="content">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="index.html">Elasticsearch Java API Client [7.x]</a></span>
+»
+<span class="breadcrumb-node">Connecting</span>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="installation.html">« Installation</a>
+</span>
+<span class="next">
+<a href="java-rest-low.html">Java Low Level REST Client »</a>
+</span>
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<h1 class="title"><a id="connecting"></a>Connecting<a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/elasticsearch-java/edit/7.x/docs/connecting.asciidoc">edit</a></h1>
+</div></div></div>
+<div class="warning admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>This functionality is in beta and is subject to change. The design and code is less mature than official GA features and is being provided as-is with no warranties. Beta features are not subject to the support SLA of official GA features.</p>
+</div>
+</div>
+<p>The code snippet below shows how to initialize a low level REST client and the
+Jackson object mapper to configure an ElasticsearchClient:</p>
+<div class="pre_wrapper lang-java">
+<pre class="programlisting prettyprint lang-java">// Create the low-level client
+RestClient restClient = RestClient.builder(new HttpHost("localhost", 9200)).build();
+
+// Create the transport that provides JSON and http services to API clients
+Transport transport = new RestClientTransport(restClient, new JacksonJsonpMapper());
+
+// And create our API client
+ElasticsearchClient client = new ElasticsearchClient(transport);</pre>
+</div>
+<p>Authentication is managed by the
+<a href="/guide/en/elasticsearch/client/java-rest/current/java-rest-low.html" class="ulink" target="_top">low-level Rest Client</a>.
+For further details on configuring authentication, refer to the
+<a href="/guide/en/elasticsearch/client/java-rest/current/_basic_authentication.html" class="ulink" target="_top">documentation</a>.</p>
+</div>
+<div class="navfooter">
+<span class="prev">
+<a href="installation.html">« Installation</a>
+</span>
+<span class="next">
+<a href="java-rest-low.html">Java Low Level REST Client »</a>
+</span>
+</div>
+</div>
+</body>
+</html>

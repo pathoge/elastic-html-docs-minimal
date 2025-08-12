@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Constructor(params) | elasticsearch.js | Elastic</title>
+<meta class="elastic" name="content" content="Constructor(params) | elasticsearch.js">
+
+<link rel="home" href="index.html" title="elasticsearch.js"/>
+<link rel="up" href="host-reference.html" title="Host"/>
+<link rel="prev" href="host-reference.html" title="Host"/>
+<link rel="next" href="_examples_2.html" title="Examples"/>
+<meta class="elastic" name="product_version" content="16.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/Clients/Elasticsearch-js"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="16.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>IMPORTANT:</strong> elasticsearch.js has been replaced by the new <a href="https://www.elastic.co/guide/en/elasticsearch/client/javascript-api/current/index.html">Elasticsearch JavaScript client</a>. We strongly advise you to migrate to the new client. To learn more, see the <a href="https://www.elastic.co/guide/en/elasticsearch/client/javascript-api/current/breaking-changes.html">migration guide</a>.
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="host-reference.html">« Host</a>
+</span>
+<span class="next">
+<a href="_examples_2.html">Examples »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">elasticsearch.js</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="host-reference.html">Host</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Constructor(params)</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-js-legacy/edit/16.x/docs/host.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="_constructorparams"></a>Constructor(params)</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-js-legacy/edit/16.x/docs/host.asciidoc">edit</a></div>
+</div></div></div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_params"></a>Params</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-js-legacy/edit/16.x/docs/host.asciidoc">edit</a></div>
+</div></div></div>
+<p>Params can either be URL string, or an object with the following properties</p>
+<div class="informaltable">
+<table border="0" cellpadding="4px">
+<colgroup>
+<col/>
+<col/>
+</colgroup>
+<tbody valign="top">
+<tr>
+<td valign="top">
+<p>
+<code class="literal">host</code>
+</p>
+</td>
+<td valign="top">
+<p>
+<p>
+<code class="literal">String</code>&#8201;&#8212;&#8201;The name of the host
+</p>
+<div class="variablelist">
+<dl class="variablelist">
+<dt>
+<span class="term">
+Default
+</span>
+</dt>
+<dd>
+<code class="literal">"localhost"</code>
+</dd>
+</dl>
+</div>
+</p>
+</td>
+</tr>
+<tr>
+<td valign="top">
+<p>
+<code class="literal">port</code>
+</p>
+</td>
+<td valign="top">
+<p>
+<p>
+<code class="literal">Number</code>&#8201;&#8212;&#8201;The port number to use for this host. Note the default of 9200 is only true if the params are passed as an object. If a string, then default port is evaluated based on the protocol (<code class="literal">80</code> for http, <code class="literal">443</code> for https).
+</p>
+<div class="variablelist">
+<dl class="variablelist">
+<dt>
+<span class="term">
+Default
+</span>
+</dt>
+<dd>
+<code class="literal">9200</code>
+</dd>
+</dl>
+</div>
+</p>
+</td>
+</tr>
+<tr>
+<td valign="top">
+<p>
+<code class="literal">protocol</code>
+</p>
+</td>
+<td valign="top">
+<p>
+<p>
+<code class="literal">String</code>&#8201;&#8212;&#8201;The name of the protocol this host is reachable on
+</p>
+<div class="variablelist">
+<dl class="variablelist">
+<dt>
+<span class="term">
+Default
+</span>
+</dt>
+<dd>
+<code class="literal">"http"</code>
+</dd>
+<dt>
+<span class="term">
+Options
+</span>
+</dt>
+<dd>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<code class="literal">"http"</code>
+</li>
+<li class="listitem">
+<code class="literal">"https"</code>
+</li>
+</ul>
+</div>
+</dd>
+</dl>
+</div>
+</p>
+</td>
+</tr>
+<tr>
+<td valign="top">
+<p>
+<code class="literal">path</code>
+</p>
+</td>
+<td valign="top">
+<p>
+<code class="literal">String</code>&#8201;&#8212;&#8201;A path prefix that should be prepended to every path requested.
+</p>
+</td>
+</tr>
+<tr>
+<td valign="top">
+<p>
+<code class="literal">auth</code>
+</p>
+</td>
+<td valign="top">
+<p>
+<code class="literal">String</code>&#8201;&#8212;&#8201;Basic authentication i.e. <em>user:password</em> to compute an Authorization header.
+</p>
+</td>
+</tr>
+<tr>
+<td valign="top">
+<p>
+<code class="literal">query</code>
+</p>
+</td>
+<td valign="top">
+<p>
+<code class="literal">String,Object</code>&#8201;&#8212;&#8201;A default set of query string parameters to use on every request.
+</p>
+</td>
+</tr>
+<tr>
+<td valign="top">
+<p>
+<code class="literal">headers</code>
+</p>
+</td>
+<td valign="top">
+<p>
+<code class="literal">Object</code>&#8201;&#8212;&#8201;An object describing the headers to send for every request to this node.
+</p>
+</td>
+</tr>
+<tr>
+<td valign="top">
+<p>
+<code class="literal">...</code>
+</p>
+</td>
+<td valign="top">
+<p>
+<code class="literal">Any</code>&#8201;&#8212;&#8201;When the host receives a configuration object, it assigns all of the object&#8217;s keys to itself. This allows you to pass in arbitrary keys and values that can be used within selectors, or other custom functionality.
+</p>
+</td>
+</tr>
+<tr>
+<td valign="top">
+<p>
+<code class="literal">ssl</code>
+</p>
+</td>
+<td valign="top">
+<p>
+<code class="literal">Object</code>&#8201;&#8212;&#8201;Host specific version of the <a class="xref" href="config-options.html#config-ssl">ssl config</a>.
+</p>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="host-reference.html">« Host</a>
+</span>
+<span class="next">
+<a href="_examples_2.html">Examples »</a>
+</span>
+</div>
+</body>
+</html>

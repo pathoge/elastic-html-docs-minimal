@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>How do I resolve deployment health warnings? | Elasticsearch Service Documentation | Elastic</title>
+<meta class="elastic" name="content" content="How do I resolve deployment health warnings? | Elasticsearch Service Documentation">
+
+<link rel="home" href="index.html" title="Elasticsearch Service Documentation"/>
+<link rel="up" href="ec-monitoring-diagnose-resolve.html" title="Diagnose and resolve issues"/>
+<link rel="prev" href="ec-scenario_why_are_my_cluster_response_times_suddenly_so_much_worse.html" title="Why are my cluster response times suddenly so much worse?"/>
+<link rel="next" href="ec-config-change-errors.html" title="How do I resolve node bootlooping?"/>
+<meta class="elastic" name="product_version" content="latest"/>
+<meta class="elastic" name="product_name" content="Elastic Cloud"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Cloud/Reference"/>
+<meta name="DC.subject" content="Elastic Cloud"/>
+<meta name="DC.identifier" content="latest"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ec-scenario_why_are_my_cluster_response_times_suddenly_so_much_worse.html">« Why are my cluster response times suddenly so much worse?</a>
+</span>
+<span class="next">
+<a href="ec-config-change-errors.html">How do I resolve node bootlooping? »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch Service Documentation</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ec-monitoring.html">Monitoring your deployment</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ec-monitoring-diagnose-resolve.html">Diagnose and resolve issues</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>How do I resolve deployment health warnings?</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-monitoring-scenarios.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/troubleshoot/monitoring/deployment-health-warnings">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ec-deployment-no-op"></a>How do I resolve deployment health warnings?</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-monitoring-scenarios.asciidoc">edit</a></div>
+</div></div></div>
+<p>The Elasticsearch Service <a href="https://cloud.elastic.co/deployments" class="ulink" target="_top">Deployments</a> page shows the current status of your active deployments. From time to time you may get one or more health warnings, such as the following:</p>
+<div class="imageblock">
+<div class="content">
+<img src="images/ec-ce-deployment-health-warning.png" alt="A screen capture of the deployment page showing a typical warning: Deployment health warning: Latest change to Elasticsearch configuration failed.">
+</div>
+</div>
+<p><span class="strong strong"><strong>Seeing only one warning?</strong></span></p>
+<p>To resolve a single health warning, we recommended first re-applying any pending changes: Select <span class="strong strong"><strong>Edit</strong></span> in the deployment menu to open the Edit page and then click <span class="strong strong"><strong>Save</strong></span> without making any changes. This will check all components for pending changes and will apply the changes as needed. This may impact the uptime of clusters which are not <a class="xref" href="ec-planning.html#ec-ha" title="Does your data need to be highly available?">highly available</a>.</p>
+<p>Re-saving the deployment configuration without making any changes is often all that&#8217;s needed to resolve a transient health warning on the UI. Saving will redirect you to the Elasticsearch Service deployment <a class="xref" href="ec-activity-page.html" title="Keep track of deployment activity">Activity page</a> where you can monitor plan completion. Repeat errors should be investigated; for more information refer to <a class="xref" href="ec-config-change-errors.html" title="How do I resolve node bootlooping?">resolving configuration change errors</a>.</p>
+<p><span class="strong strong"><strong>Seeing multiple warnings?</strong></span></p>
+<p>If multiple health warnings appear for one of your deployments, or if your deployment is unhealthy, we recommend <a class="xref" href="ec-get-help.html" title="Getting help">Getting help</a> through the Elastic Support Portal.</p>
+<p><span class="strong strong"><strong>Warning about system changes</strong></span></p>
+<p>If the warning refers to a system change, check the deployment&#8217;s <a class="xref" href="ec-activity-page.html" title="Keep track of deployment activity">Activity</a> page.</p>
+<div class="sidebar">
+<div class="titlepage"></div>
+<p>If you’re using Elastic Cloud Hosted, then you can use AutoOps to monitor your cluster. AutoOps significantly simplifies cluster management with performance recommendations, resource utilization visibility, real-time issue detection and resolution paths. For more information, refer to <a class="xref" href="ec-autoops.html" title="Monitor with AutoOps">Monitor with AutoOps</a>.</p>
+</div>
+<p>If your issue is not addressed here, then <a class="xref" href="ec-get-help.html" title="Getting help">contact Elastic support for help</a>.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ec-scenario_why_are_my_cluster_response_times_suddenly_so_much_worse.html">« Why are my cluster response times suddenly so much worse?</a>
+</span>
+<span class="next">
+<a href="ec-config-change-errors.html">How do I resolve node bootlooping? »</a>
+</span>
+</div>
+</body>
+</html>

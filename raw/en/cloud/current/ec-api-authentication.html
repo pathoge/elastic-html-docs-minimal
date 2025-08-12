@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Access and authentication | Elasticsearch Service Documentation | Elastic</title>
+<meta class="elastic" name="content" content="Access and authentication | Elasticsearch Service Documentation">
+
+<link rel="home" href="index.html" title="Elasticsearch Service Documentation"/>
+<link rel="up" href="ec-restful-api.html" title="RESTful API"/>
+<link rel="prev" href="ec-api-principles.html" title="Principles"/>
+<link rel="next" href="ec-openapi-specification.html" title="OpenAPI specification"/>
+<meta class="elastic" name="product_version" content="latest"/>
+<meta class="elastic" name="product_name" content="Elastic Cloud"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Cloud/Reference"/>
+<meta name="DC.subject" content="Elastic Cloud"/>
+<meta name="DC.identifier" content="latest"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ec-api-principles.html">« Principles</a>
+</span>
+<span class="next">
+<a href="ec-openapi-specification.html">OpenAPI specification »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch Service Documentation</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ec-restful-api.html">RESTful API</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Access and authentication</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/saas/ec-restful-api.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/api-keys/elastic-cloud-api-keys">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ec-api-authentication"></a>Access and authentication</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/saas/ec-restful-api.asciidoc">edit</a></div>
+</div></div></div>
+<p>With a valid Elastic Cloud API key, you can access the API from its base URL at <code class="literal">api.elastic-cloud.com</code>.</p>
+<p>Only <span class="strong strong"><strong>Organization owners</strong></span> can create and manage API keys.
+An API key is not tied to the user who created it. When creating a key, you assign it specific roles to control its access to organizational resources, including hosted deployments and serverless projects. If a user leaves the organization, the API keys they have created will still function until they expire.</p>
+<p>You can have multiple API keys for different purposes, and you can revoke them when you no longer need them.</p>
+<div class="position-relative"><h3><a id="ec-api-keys"></a>Create an API key</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/saas/ec-restful-api.asciidoc">edit</a></div>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Log in to the <a href="https://cloud.elastic.co?page=docs&amp;placement=docs-body" class="ulink" target="_top">Elasticsearch Service Console</a>.
+</li>
+<li class="listitem">
+Go to your avatar in the upper right corner and choose <span class="strong strong"><strong>Organization</strong></span>.
+</li>
+<li class="listitem">
+<p>On the API keys tab of the <span class="strong strong"><strong>Organization</strong></span> page, click <span class="strong strong"><strong>Create API Key</strong></span>.</p>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>This key provides access to the API that enables you to manage your
+deployments. It does not provide access to Elasticsearch. To access Elasticsearch with an API key,
+create a key <a href="/guide/en/kibana/8.19/api-keys.html" class="ulink" target="_top">in Kibana</a> or
+<a href="/guide/en/elasticsearch/reference/8.19/security-api-create-api-key.html" class="ulink" target="_top">using the Elasticsearch API</a>.</p>
+</div>
+</div>
+</li>
+<li class="listitem">
+<p>From the <span class="strong strong"><strong>Create API Key</strong></span> page, you can configure your new key by adding a name, set expiration, or assign <a class="xref" href="ec-user-privileges.html" title="User roles and privileges">roles</a>.</p>
+<p>By default, API keys expire after three months. You can set the expiration to a different preset value or to a specific date, up to one year. If you need the key to work indefinitely, you can also set its expiration to Never. In this case, the key won&#8217;t expire.</p>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>When an API key is nearing expiration, Elastic sends an email to the creator of the API key and each of the operational contacts.
+When you use an API key to authenticate, the API response header <code class="literal">X-Elastic-Api-Key-Expiration</code> indicates the key&#8217;s expiration date.
+You can log this value to detect API keys that are nearing expiration.</p>
+</div>
+</div>
+</li>
+<li class="listitem">
+Click <span class="strong strong"><strong>Create API key</strong></span>, copy the generated API key, and store it in a safe place. You can also download the key as a CSV file.
+</li>
+</ol>
+</div>
+<p>The API key needs to be supplied in the <code class="literal">Authorization</code> header of a request, in the following format:</p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">Authorization: ApiKey $EC_API_KEY</pre>
+</div>
+<div class="position-relative"><h3><a id="ec_revoke_an_api_key"></a>Revoke an API key</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/saas/ec-restful-api.asciidoc">edit</a></div>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Log in to the <a href="https://cloud.elastic.co?page=docs&amp;placement=docs-body" class="ulink" target="_top">Elasticsearch Service Console</a>.
+</li>
+<li class="listitem">
+<p>Go to your avatar in the upper right corner and choose <span class="strong strong"><strong>Organization</strong></span>.</p>
+<p>The keys currently associated with your organization are listed under the API keys tab of the <span class="strong strong"><strong>Organization</strong></span> page.</p>
+</li>
+<li class="listitem">
+Find the key you want to revoke, and click the trash icon under <span class="strong strong"><strong>Actions</strong></span>.
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ec-api-principles.html">« Principles</a>
+</span>
+<span class="next">
+<a href="ec-openapi-specification.html">OpenAPI specification »</a>
+</span>
+</div>
+</body>
+</html>

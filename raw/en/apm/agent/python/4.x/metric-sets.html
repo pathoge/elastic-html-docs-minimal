@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Metric Sets | APM Python Agent Reference [4.x] | Elastic</title>
+<meta class="elastic" name="content" content="Metric Sets | APM Python Agent Reference [4.x]">
+
+<link rel="home" href="index.html" title="APM Python Agent Reference [4.x]"/>
+<link rel="up" href="metrics.html" title="Metrics"/>
+<link rel="prev" href="metrics.html" title="Metrics"/>
+<link rel="next" href="opentracing-bridge.html" title="Elastic APM OpenTracing bridge"/>
+<meta class="elastic" name="product_version" content="4.x"/>
+<meta class="elastic" name="product_name" content="APM"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/APM Python Agent/Reference/4.x"/>
+<meta name="DC.subject" content="APM"/>
+<meta name="DC.identifier" content="4.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<strong>IMPORTANT</strong>: No additional bug fixes or documentation updates
+will be released for this version. For the latest information, see the
+<a href="../current/index.html">current release documentation</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="metrics.html">« Metrics</a>
+</span>
+<span class="next">
+<a href="opentracing-bridge.html">Elastic APM OpenTracing bridge »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link">
+  <div id="related-products" class="dropdown">
+  <div class="related-products-title">APM:</div>
+  <div class="dropdown-anchor" tabindex="0">Python Agent Reference<span class="dropdown-icon"></span></div>
+  <div class="dropdown-content">
+  <ul>
+  <li class="dropdown-category">APM</li>
+  <ul>
+  <li><a href="/guide/en/observability/current/apm.html">Observability › APM</a></li>
+  </ul>
+  <li class="dropdown-category">APM agents</li>
+  <ul>
+  <li><a href="/guide/en/apm/agent/android/current/intro.html">Android Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/go/current/introduction.html">Go Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/swift/current/intro.html">iOS Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/java/current/intro.html">Java Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/dotnet/current/intro.html">.NET Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/nodejs/current/intro.html">Node.js Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/php/current/intro.html">PHP Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/python/current/getting-started.html">Python Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/ruby/current/introduction.html">Ruby Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/rum-js/current/intro.html">Real User Monitoring JavaScript Agent Reference</a></li>
+  </ul>
+  <li class="dropdown-category">APM extensions</li>
+  <ul>
+  <li><a href="/guide/en/apm/lambda/current/aws-lambda-arch.html">AWS Lambda extension</a></li>
+  <li><a href="/guide/en/apm/attacher/current/apm-attacher.html">Attacher</a></li>
+  </ul>
+  </ul>
+  </div>
+  </div>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="metrics.html">Metrics</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Metric Sets</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/apm-agent-python/edit/4.x/docs/metrics.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="metric-sets"></a>Metric Sets</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/apm-agent-python/edit/4.x/docs/metrics.asciidoc">edit</a></div>
+</div></div></div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="cpu-memory-metricset"></a>CPU/Memory Metric Set</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/apm-agent-python/edit/4.x/docs/metrics.asciidoc">edit</a></div>
+</div></div></div>
+<p><code class="literal">elasticapm.metrics.sets.cpu.CPUMetricSet</code></p>
+<p>This metric set collects various system metrics and metrics of the current process.</p>
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+<col class="col_3"/>
+<col class="col_4"/>
+</colgroup>
+<tbody>
+<tr>
+<td align="left" valign="top"><p>Metric</p></td>
+<td align="left" valign="top"><p>Type</p></td>
+<td align="left" valign="top"><p>Format</p></td>
+<td align="left" valign="top"><p>Description</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><code class="literal">system.cpu.total.norm.pct</code></p></td>
+<td align="left" valign="top"><p>scaled_float</p></td>
+<td align="left" valign="top"><p>percent</p></td>
+<td align="left" valign="top"><p>The percentage of CPU time in states other than Idle and IOWait, normalised by the number of cores.</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><code class="literal">system.memory.total</code></p></td>
+<td align="left" valign="top"><p>long</p></td>
+<td align="left" valign="top"><p>bytes</p></td>
+<td align="left" valign="top"><p>The total memory of the system in bytes</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><code class="literal">system.memory.actual.free</code></p></td>
+<td align="left" valign="top"><p>long</p></td>
+<td align="left" valign="top"><p>bytes</p></td>
+<td align="left" valign="top"><p>Actual free memory in bytes</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><code class="literal">system.process.cpu.total.norm.pct</code></p></td>
+<td align="left" valign="top"><p>scaled_float</p></td>
+<td align="left" valign="top"><p>percent</p></td>
+<td align="left" valign="top"><p>The percentage of CPU time spent by the process since the last event. This value is normalized by the number of CPU cores and it ranges from 0 to 100%.</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><code class="literal">system.process.memory.size</code></p></td>
+<td align="left" valign="top"><p>long</p></td>
+<td align="left" valign="top"><p>bytes</p></td>
+<td align="left" valign="top"><p>The total virtual memory the process has.</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><code class="literal">system.process.memory.rss.bytes</code></p></td>
+<td align="left" valign="top"><p>long</p></td>
+<td align="left" valign="top"><p>bytes</p></td>
+<td align="left" valign="top"><p>The Resident Set Size. The amount of memory the process occupied in main memory (RAM).</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>if you do <span class="strong strong"><strong>not</strong></span> use Linux, you need to install <a href="https://pypi.org/project/psutil/" class="ulink" target="_top"><code class="literal">psutil</code></a> for this metric set.</p>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="metrics.html">« Metrics</a>
+</span>
+<span class="next">
+<a href="opentracing-bridge.html">Elastic APM OpenTracing bridge »</a>
+</span>
+</div>
+</body>
+</html>

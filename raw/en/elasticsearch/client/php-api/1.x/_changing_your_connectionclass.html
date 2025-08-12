@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Changing your ConnectionClass | Elasticsearch-PHP [1.x] | Elastic</title>
+<meta class="elastic" name="content" content="Changing your ConnectionClass | Elasticsearch-PHP [1.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch-PHP [1.x]"/>
+<link rel="up" href="_connections.html" title="Connections"/>
+<link rel="prev" href="_curlmulticonnection.html" title="CurlMultiConnection"/>
+<link rel="next" href="_extending_an_existing_connection_class.html" title="Extending an existing Connection Class"/>
+<meta class="elastic" name="product_version" content="1.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/PHP/1.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="1.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<strong>IMPORTANT</strong>: No additional bug fixes or documentation updates
+will be released for this version. For the latest information, see the
+<a href="../current/index.html">current release documentation</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="_curlmulticonnection.html">« CurlMultiConnection</a>
+</span>
+<span class="next">
+<a href="_extending_an_existing_connection_class.html">Extending an existing Connection Class »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch-PHP [1.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="_connections.html">Connections</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Changing your ConnectionClass</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-php/edit/1.x/docs/connections.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="_changing_your_connectionclass"></a>Changing your ConnectionClass</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-php/edit/1.x/docs/connections.asciidoc">edit</a></div>
+</div></div></div>
+<p>Changing the connection class is very simple: instantiate the client with your chosen connection implementation:</p>
+<div class="pre_wrapper lang-php">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-php">$params['connectionClass'] = '\Elasticsearch\Connections\CurlMultiConnection';
+$client = new Elasticsearch\Client($params);</pre>
+</div>
+<p>&#8203;<br></p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="_curlmulticonnection.html">« CurlMultiConnection</a>
+</span>
+<span class="next">
+<a href="_extending_an_existing_connection_class.html">Extending an existing Connection Class »</a>
+</span>
+</div>
+</body>
+</html>

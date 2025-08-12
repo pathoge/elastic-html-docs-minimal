@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>AWS S3 bucket metrics | Metrics Monitoring Guide [7.9] | Elastic</title>
+<meta class="elastic" name="content" content="AWS S3 bucket metrics | Metrics Monitoring Guide [7.9]">
+
+<link rel="home" href="index.html" title="Metrics Monitoring Guide [7.9]"/>
+<link rel="up" href="infrastructure-metrics.html" title="Infrastructure metrics"/>
+<link rel="prev" href="aws-ec2-metricset.html" title="AWS ECS Instance metrics"/>
+<link rel="next" href="aws-sqs-metricset.html" title="AWS SQS queue metrics"/>
+<meta class="elastic" name="product_version" content="7.9"/>
+<meta class="elastic" name="product_name" content="Metrics"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Metrics/Guide/7.9"/>
+<meta name="DC.subject" content="Metrics"/>
+<meta name="DC.identifier" content="7.9"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+A newer version is available. For the latest information, see the
+<a href="https://www.elastic.co/guide/en/observability/current/analyze-metrics.html">current release documentation</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="aws-ec2-metricset.html">« AWS ECS Instance metrics</a>
+</span>
+<span class="next">
+<a href="aws-sqs-metricset.html">AWS SQS queue metrics »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Metrics Monitoring Guide [7.9]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="infrastructure-metrics.html">Infrastructure metrics</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>AWS S3 bucket metrics</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/observability-docs/edit/7.9/docs/en/metrics/aws-s3-metricset.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter xpack">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="aws-s3-metricset"></a>AWS S3 bucket metrics<a class="xpack_tag" href="/subscriptions"></a></h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/observability-docs/edit/7.9/docs/en/metrics/aws-s3-metricset.asciidoc">edit</a></div>
+</div></div></div>
+<div class="variablelist">
+<dl class="variablelist">
+<dt>
+<span class="term">
+<span class="strong strong"><strong>Bucket Size</strong></span>
+</span>
+</dt>
+<dd>
+Average of <code class="literal">aws.s3_daily_storage.bucket.size.bytes</code>
+</dd>
+<dt>
+<span class="term">
+<span class="strong strong"><strong>Total Requests</strong></span>
+</span>
+</dt>
+<dd>
+Average of <code class="literal">aws.s3_request.requests.total</code>
+</dd>
+<dt>
+<span class="term">
+<span class="strong strong"><strong>Number of Objects</strong></span>
+</span>
+</dt>
+<dd>
+Average of <code class="literal">aws.s3_daily_storage.number_of_objects</code>
+</dd>
+<dt>
+<span class="term">
+<span class="strong strong"><strong>Downloads (Bytes)</strong></span>
+</span>
+</dt>
+<dd>
+Average of <code class="literal">aws.s3_request.downloaded.bytes</code>
+</dd>
+<dt>
+<span class="term">
+<span class="strong strong"><strong>Uploads (Bytes)</strong></span>
+</span>
+</dt>
+<dd>
+Average of <code class="literal">aws.s3_request.uploaded.bytes</code>
+</dd>
+</dl>
+</div>
+<p>For information about which required fields the Metrics app uses to display S3 bucket metrics, see the <a class="xref" href="metrics-fields-reference.html" title="Metrics fields reference">metrics field reference</a>.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="aws-ec2-metricset.html">« AWS ECS Instance metrics</a>
+</span>
+<span class="next">
+<a href="aws-sqs-metricset.html">AWS SQS queue metrics »</a>
+</span>
+</div>
+</body>
+</html>

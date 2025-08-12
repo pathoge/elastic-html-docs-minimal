@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    
+<meta charset="UTF-8">
+<title>Writing Queries | Elasticsearch.Net and NEST: the .NET clients [1.x] | Elastic</title>
+<meta class="elastic" name="content" content="Writing Queries | Elasticsearch.Net and NEST: the .NET clients [1.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [1.x]"/>
+<link rel="up" href="nest.html" title="NEST"/>
+<link rel="prev" href="nest-handling-responses.html" title="Handling Responses"/>
+<link rel="next" href="tips-tricks.html" title="Tips and Tricks"/>
+<meta class="elastic" name="product_version" content="1.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/.Net/1.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="1.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://cdn.optimizely.com/js/18132920325.js"></script>
+    <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="/android-chrome-192x192.png" sizes="192x192">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="apple-mobile-web-app-title" content="Elastic">
+    <meta name="application-name" content="Elastic">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/mstile-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="naver-site-verification" content="936882c1853b701b3cef3721758d80535413dbfd" />
+    <meta name="yandex-verification" content="d8a47e95d0972434" />
+    <meta name="localized" content="true" />
+    <meta name="st:robots" content="follow,index" />
+    <meta property="og:image" content="https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/blt280217a63b82a734/6202d3378b1f312528798412/elastic-logo.svg" />
+    <meta property="og:image:width" content="500" />
+    <meta property="og:image:height" content="172" />
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon-precomposed" sizes="64x64" href="/favicon_64x64_16bit.png">
+    <link rel="apple-touch-icon-precomposed" sizes="32x32" href="/favicon_32x32.png">
+    <link rel="apple-touch-icon-precomposed" sizes="16x16" href="/favicon_16x16.png">
+    <!-- Give IE8 a fighting chance -->
+    <!--[if lt IE 9]>
+    <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+    <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+    <link rel="stylesheet" type="text/css" href="/guide/static/styles-v1.css" />
+  </head>
+
+  <!--© 2015-2025 Elasticsearch B.V. -->
+  <!-- All Elastic documentation is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License. -->
+  <!-- http://creativecommons.org/licenses/by-nc-nd/4.0/ -->
+
+  <body>
+    <!-- Google Tag Manager -->
+    <script>dataLayer = [];</script><noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-58RLH5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src= '//www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f); })(window,document,'script','dataLayer','GTM-58RLH5');</script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-12395217-16"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'UA-12395217-16');
+    </script>
+
+    <!-- Google Tag Manager for GA4 -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KNJMG2M');</script>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KNJMG2M" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager for GA4-->
+
+    <div id='elastic-nav' style="display:none;"></div>
+    <script src='https://www.elastic.co/elastic-nav.js'></script>
+
+    <div class="main-container">
+      <section id="content" >
+        <div class="content-wrapper">
+
+          <section id="guide" lang="en">
+            <div class="container-fluid">
+              <div class="row pb-3">
+                <div class="col-12 order-2 col-md-4 order-md-1 col-lg-3 h-almost-full-md sticky-top-md" id="left_col">
+                  <!-- The TOC is appended here -->
+                </div>
+
+                <div class="col-12 order-1 col-md-8 order-md-2 col-lg-7 order-lg-2 guide-section" id="middle_col">
+                  <!-- start body -->
+                  
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 5.x has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="nest-handling-responses.html">« Handling Responses</a>
+</span>
+<span class="next">
+<a href="tips-tricks.html">Tips and Tricks »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch.Net and NEST:    the .NET clients [1.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="nest.html">NEST</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Writing Queries</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/writing-queries.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="writing-queries"></a>Writing Queries</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/writing-queries.asciidoc">edit</a></div>
+</div></div></div>
+<p>One of the most important things to grasp when using NEST is how to write queries. NEST offers you several possibilities.</p>
+<p>All the examples in this section are assumed to be wrapped in:</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var result = client.Search&lt;ElasticSearchProject&gt;(s=&gt;s
+    .From(0)
+    .Size(10)
+    // Query here
+);</pre>
+</div>
+<p>Or if using the object initializer syntax:</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var result = new SearchRequest
+{
+    From = 0,
+    Size = 10,
+    // Query here
+};</pre>
+</div>
+<div class="position-relative"><h3><a id="_raw_strings"></a>Raw Strings</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/writing-queries.asciidoc">edit</a></div>
+<p>Although not preferred, many folks like to build their own JSON strings and just pass that along:</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">// for queries
+.QueryRaw(@"{""match_all"": {} }")
+
+// for filters
+.FilterRaw(@"{""match_all"": {} }")</pre>
+</div>
+<p>NEST does not modify this in anyway and just writes this straight into the JSON output.</p>
+<div class="position-relative"><h3><a id="_query_dsl"></a>Query DSL</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/writing-queries.asciidoc">edit</a></div>
+<p>The preferred way to write queries, since it gives you alot of cool features.</p>
+<div class="position-relative"><h4><a id="_fluent_dsl_with_lambda_expressions"></a>Fluent DSL with lambda Expressions</h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/writing-queries.asciidoc">edit</a></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">.Query(q=&gt;q
+    .Term(p=&gt;p.Name, "NEST")
+)</pre>
+</div>
+<p>Here you&#8217;ll see we can use expressions to address properties in a type safe matter. This also works for <code class="literal">IEnumerable</code> types e.g.</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">.Query(q=&gt;q
+    .Term(p=&gt;p.Followers.First().FirstName, "NEST")
+)</pre>
+</div>
+<p>Because these property lookups are expressions you don&#8217;t have to do any null checks.
+The previous would expand to the <code class="literal">followers.firstName</code> property name.</p>
+<p>Of course if you need to pass the property name as string NEST will allow you to do so:</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">.Query(q=&gt;q
+    .Term("followers.firstName", "martijn")
+)</pre>
+</div>
+<div class="position-relative"><h4><a id="_object_initializer_syntax_ois_2"></a>Object Initializer Syntax (OIS)</h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/writing-queries.asciidoc">edit</a></div>
+<p>The previous example can be alternatively written using the object initializer syntax:</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">QueryContainer query = new TermQuery
+{
+    Field = "followers.firstName",
+    Value = "NEST"
+};
+
+Query = query</pre>
+</div>
+<div class="position-relative"><h4><a id="_static_queryfilter_generator"></a>Static Query/Filter Generator</h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/writing-queries.asciidoc">edit</a></div>
+<p>Sometimes you&#8217;ll need to reuse a filter or query often. To aid with this you can also write queries like this:</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var termQuery = Query&lt;ElasticSearchProject&gt;
+    .Term(p=&gt;p
+        .Followers.First().FirstName, "martijn");
+
+.Query(q=&gt;q
+    .Bool(bq=&gt;bq
+        .Must(
+            mq=&gt;mq.MatchAll()
+            , termQuery
+        )
+    )
+)</pre>
+</div>
+<p>Similarly <code class="literal">Filter&lt;T&gt;.[Filter]()</code> methods exist for filters.</p>
+<div class="position-relative"><h3><a id="_boolean_queries"></a>Boolean Queries</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/writing-queries.asciidoc">edit</a></div>
+<p>As can be seen in the previous example writing out boolean queries can turn into a really tedious and verbose effort.
+Luckily, NEST supports bitwise operators, so we can rewrite the previous as such:</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">.Query(q=&gt;q.MatchAll() &amp;&amp; termQuery)</pre>
+</div>
+<p>Note how we are mixing and matching the lambda and static queries here.</p>
+<p>We can also do the same thing using the OIS:</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">QueryContainer query = new MatchAllQuery() &amp;&amp; new TermQuery
+{
+    Field = "firstName",
+    Value = "martijn"
+};</pre>
+</div>
+<p>Similary an <code class="literal">OR</code> looks like this:</p>
+<p>Fluent&#8230;&#8203;</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">.Query(q=&gt;q
+    q.Term("name", "Nest")
+    || q.Term("name", "Elastica")
+)</pre>
+</div>
+<p>OIS&#8230;&#8203;</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">QueryContainer query1 = new TermQuery
+{
+    Field = "name",
+    Value = "Nest"
+};
+QueryContainer query2 = new TermQuery
+{
+    Field = "name",
+    Value = "Elastica"
+};
+
+Query = query1 || query2</pre>
+</div>
+<p><code class="literal">NOT</code>'s are also supported:</p>
+<p>Fluent&#8230;&#8203;</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">.Query(q=&gt;q
+    q.Term("language", "php")
+    &amp;&amp; !q.Term("name", "Elastica")
+)</pre>
+</div>
+<p>OIS&#8230;&#8203;</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">Query = query1 &amp;&amp; !query2</pre>
+</div>
+<p>This will query for all the php clients except <code class="literal">Elastica</code>.</p>
+<p>You can mix and match this to any level of complexity until it satisfies your query requirements.</p>
+<p>Fluent&#8230;&#8203;</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">.Query(q=&gt;q
+    (q.Term("language", "php")
+        &amp;&amp; !q.Term("name", "Elastica")
+    )
+    ||
+    q.Term("name", "NEST")
+)</pre>
+</div>
+<p>OIS&#8230;&#8203;</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">Query = (query1 &amp;&amp; !query2) || query3</pre>
+</div>
+<p>Will query all php clients except <code class="literal">Elastica</code> or where the name equals <code class="literal">NEST</code>.</p>
+<div class="position-relative"><h3><a id="_clean_output_support"></a>Clean Output Support</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/writing-queries.asciidoc">edit</a></div>
+<p>Normally writing three boolean must clauses looks like this (psuedo code)</p>
+<pre class="literallayout">must
+    clause1
+    clause2
+    clause3</pre>
+
+<p>A naive implemenation of the bitwise operators would make all the queries sent to Elasticsearch look like</p>
+<pre class="literallayout">must
+    must
+        clause1
+        clause2
+    clause3</pre>
+
+<p>This degrades rather rapidly and makes inspecting generated queries quite a chore. NEST does its best to detect these cases and will always write them in the first, cleaner form.</p>
+<div class="position-relative"><h2><a id="conditionless-queries"></a>Conditionless Queries</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/writing-queries.asciidoc">edit</a></div>
+<p>Writing complex boolean queries is one thing, but more often then not you&#8217;ll want to make decisions on how to query based on user input.</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">public class UserInput
+{
+    public string Name { get; set; }
+    public string FirstName { get; set; }
+    public int? LOC { get; set; }
+}</pre>
+</div>
+<p>and then</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">.Query(q=&gt; {
+        BaseQuery query = null;
+        if (!string.IsNullOrEmpty(userInput.Name))
+            query &amp;= q.Term(p=&gt;p.Name, userInput.Name);
+        if (!string.IsNullOrEmpty(userInput.FirstName))
+            query &amp;= q
+                .Term("followers.firstName", userInput.FirstName);
+        if (userInput.LOC.HasValue)
+            query &amp;= q.Range(r=&gt;r.OnField(p=&gt;p.Loc).From(userInput.Loc.Value))
+        return query;
+    })</pre>
+</div>
+<p>This again becomes tedious and verbose rather quickly as well. Therefore, NEST allows you to write the previous query as:</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">.Query(q=&gt;
+    q.Term(p=&gt;p.Name, userInput.Name);
+    &amp;&amp; q.Term("followers.firstName", userInput.FirstName)
+    &amp;&amp; q.Range(r=&gt;r.OnField(p=&gt;p.Loc).From(userInput.Loc))
+)</pre>
+</div>
+<p>If any of the queries would result in an empty query they won&#8217;t be sent to Elasticsearch.</p>
+<p>So if all the terms are null (or empty string) on <code class="literal">userInput</code> except <code class="literal">userInput.Loc</code> it wouldn&#8217;t
+even wrap the range query in a boolean query but just issue a plain range query.</p>
+<p>If all of them are empty it will result in a <code class="literal">match_all</code> query.</p>
+<p>This conditionless behavior is turned on by default but can be turned of like so:</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp"> var result = client.Search&lt;ElasticSearchProject&gt;(s=&gt;s
+    .From(0)
+    .Size(10)
+    .Strict() //disable conditionless queries by default
+    ...
+);</pre>
+</div>
+<p>However queries themselves can opt back in or out.</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">.Query(q=&gt;
+    q.Strict().Term(p=&gt;p.Name, userInput.Name);
+    &amp;&amp; q.Term("followers.firstName", userInput.FirstName)
+    &amp;&amp; q.Strict(false).Range(r=&gt;r.OnField(p=&gt;p.Loc).From(userInput.Loc))
+)</pre>
+</div>
+<p>In this example if <code class="literal">userInput.Name</code> is null or empty it will result in a <code class="literal">DslException</code>.
+The range query will use conditionless logic no matter if the SearchDescriptor uses <code class="literal">.Strict()</code> or not.</p>
+<p>Please note that conditionless query logic propagates:</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">q.Strict().Term(p=&gt;p.Name, userInput.Name);
+&amp;&amp; q.Term("followers.firstName", userInput.FirstName)
+&amp;&amp; q.Filtered(fq =&gt; fq
+    .Query(qff =&gt;
+        qff.Terms(p =&gt; p.Country, userInput.Countries)
+        &amp;&amp; qff.Terms(p =&gt; p.Loc, userInput.Loc)
+    )
+)</pre>
+</div>
+<p>If both <code class="literal">userInput.Countries</code> and <code class="literal">userInput.Loc</code> are null or empty the entire <code class="literal">filtered</code> query will not be issued.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="nest-handling-responses.html">« Handling Responses</a>
+</span>
+<span class="next">
+<a href="tips-tricks.html">Tips and Tricks »</a>
+</span>
+</div>
+
+                  <!-- end body -->
+                </div>
+
+                <div class="col-12 order-3 col-lg-2 order-lg-3 h-almost-full-lg sticky-top-lg" id="right_col">
+                  <div id="sticky_content">
+                    <!-- The OTP is appended here -->
+                    <div class="row">
+                      <div class="col-0 col-md-4 col-lg-0" id="bottom_left_col"></div>
+                      <div class="col-12 col-md-8 col-lg-12">
+                        <div id="rtpcontainer">
+                          <div class="mktg-promo" id="most-popular">
+                            <p class="aside-heading">Most Popular</p>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/getting-started-elasticsearch?page=docs&placement=top-video">
+                                <p class="mb-0">Get Started with Elasticsearch</p>
+                              </a>
+                            </div>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/getting-started-kibana?page=docs&placement=top-video">
+                                <p class="mb-0">Intro to Kibana</p>
+                              </a>
+                            </div>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/introduction-elk-stack?page=docs&placement=top-video">
+                                <p class="mb-0">ELK for Logs & Metrics</p>
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Feedback widget -->
+                        <div id="feedbackWidgetContainer"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+
+        <div id='elastic-footer'></div>
+        <script src='https://www.elastic.co/elastic-footer.js'></script>
+        <!-- Footer Section end-->
+
+      </section>
+    </div>
+
+    <!-- Feedback modal -->
+    <div id="feedbackModalContainer"></div>
+
+    <script src="/guide/static/jquery.js"></script>
+    <script type="text/javascript" src="/guide/static/docs-v1.js"></script>
+    <script type="text/javascript">
+  window.initial_state = {}</script>
+  </body>
+</html>

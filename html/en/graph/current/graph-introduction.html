@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    
+<meta charset="UTF-8">
+<title>Introduction | Elasticsearch Graph [2.4] | Elastic</title>
+<meta class="elastic" name="content" content="Introduction | Elasticsearch Graph [2.4]">
+
+<link rel="home" href="index.html" title="Elasticsearch Graph [2.4]"/>
+<link rel="up" href="index.html" title="Elasticsearch Graph [2.4]"/>
+<link rel="prev" href="index.html" title="Elasticsearch Graph [2.4]"/>
+<link rel="next" href="graph-getting-started.html" title="Getting Started"/>
+<meta class="elastic" name="product_version" content="2.4"/>
+<meta class="elastic" name="product_name" content="Graph"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/Graph/Reference/2.4"/>
+<meta name="DC.subject" content="Graph"/>
+<meta name="DC.identifier" content="2.4"/>
+<meta name="robots" content="noindex,nofollow"/>
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://cdn.optimizely.com/js/18132920325.js"></script>
+    <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="/android-chrome-192x192.png" sizes="192x192">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="apple-mobile-web-app-title" content="Elastic">
+    <meta name="application-name" content="Elastic">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/mstile-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="naver-site-verification" content="936882c1853b701b3cef3721758d80535413dbfd" />
+    <meta name="yandex-verification" content="d8a47e95d0972434" />
+    <meta name="localized" content="true" />
+    <meta name="st:robots" content="follow,index" />
+    <meta property="og:image" content="https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/blt280217a63b82a734/6202d3378b1f312528798412/elastic-logo.svg" />
+    <meta property="og:image:width" content="500" />
+    <meta property="og:image:height" content="172" />
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon-precomposed" sizes="64x64" href="/favicon_64x64_16bit.png">
+    <link rel="apple-touch-icon-precomposed" sizes="32x32" href="/favicon_32x32.png">
+    <link rel="apple-touch-icon-precomposed" sizes="16x16" href="/favicon_16x16.png">
+    <!-- Give IE8 a fighting chance -->
+    <!--[if lt IE 9]>
+    <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+    <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+    <link rel="stylesheet" type="text/css" href="/guide/static/styles-v1.css" />
+  </head>
+
+  <!--© 2015-2025 Elasticsearch B.V. -->
+  <!-- All Elastic documentation is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License. -->
+  <!-- http://creativecommons.org/licenses/by-nc-nd/4.0/ -->
+
+  <body>
+    <!-- Google Tag Manager -->
+    <script>dataLayer = [];</script><noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-58RLH5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src= '//www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f); })(window,document,'script','dataLayer','GTM-58RLH5');</script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-12395217-16"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'UA-12395217-16');
+    </script>
+
+    <!-- Google Tag Manager for GA4 -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KNJMG2M');</script>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KNJMG2M" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager for GA4-->
+
+    <div id='elastic-nav' style="display:none;"></div>
+    <script src='https://www.elastic.co/elastic-nav.js'></script>
+
+    <div class="main-container">
+      <section id="content" >
+        <div class="content-wrapper">
+
+          <section id="guide" lang="en">
+            <div class="container-fluid">
+              <div class="row pb-3">
+                <div class="col-12 order-2 col-md-4 order-md-1 col-lg-3 h-almost-full-md sticky-top-md" id="left_col">
+                  <!-- The TOC is appended here -->
+                </div>
+
+                <div class="col-12 order-1 col-md-8 order-md-2 col-lg-7 order-lg-2 guide-section" id="middle_col">
+                  <!-- start body -->
+                  
+<div class="page_header">
+From version 5.0 onward, Graph is part of X-Pack. For more information, see 
+<a href=https://www.elastic.co/guide/en/kibana/current/xpack-graph.html>
+    Graphing connections in your data</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+</span>
+<span class="next">
+<a href="graph-getting-started.html">Getting Started »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch Graph [2.4]</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Introduction</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/graph/introduction.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="graph-introduction"></a>Introduction</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/graph/introduction.asciidoc">edit</a></div>
+</div></div></div>
+<p><em>Graph</em> provides a way to discover how items in an Elasticsearch index are related. You can
+explore the connections between indexed terms and see which connections are the most meaningful.
+This can be useful in a variety of applications, from fraud detection to recommendation engines.</p>
+<div class="imageblock">
+<div class="content">
+<img src="images/graph-network.jpg" alt="Graph network">
+</div>
+</div>
+<p>For example, you might use Graph to uncover website vulnerabilities that hackers are targeting
+so you can harden your website. Or, you might provide Graph-based personalized recommendations
+to your e-commerce customers.</p>
+<p>Graph consists of two components: an Elasticsearch plugin that provides a simple, yet powerful
+graph exploration API, and a Kibana plugin that provides an interactive Graph visualization tool.</p>
+<p>You can use Graph with your existing Elasticsearch indices&#8212;&#8203;simply install it and start exploring!</p>
+<div class="position-relative"><h3><a id="how-graph-works"></a>How Graph Works</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/graph/introduction.asciidoc">edit</a></div>
+<p>Graph provides an alternative way to extract and summarize information about the documents and terms in your Elasticsearch index. A <em>graph</em> is really just a network of related items. In our case, this means a network of related terms in the index.</p>
+<p>In the Graph API, the terms you want to include in the graph are called <em>vertices</em>.
+The relationship between any two vertices is a <em>connection</em>. The connection
+summarizes the documents that contain both vertices' terms.</p>
+<div class="imageblock">
+<div class="content">
+<img src="images/graph-vertices-connections.jpg" alt="Graph components">
+</div>
+</div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>If you&#8217;re into <a href="https://en.wikipedia.org/wiki/Graph_theory" class="ulink" target="_top">Graph theory</a>, you might know
+vertices and connections as <em>nodes</em> and <em>edges</em>. They&#8217;re the same thing, we just want to use
+terminology that makes sense to people who aren&#8217;t graph geeks and avoid any confusion with the
+nodes in an Elasticsearch cluster.</p>
+</div>
+</div>
+<p>The beauty of Graph is that it works out of the box with existing Elasticsearch indices and doesn&#8217;t
+require you to store any additional data. How? The vertices are simply the terms that you&#8217;ve
+already indexed. The connections are derived on the fly using Elasticsearch aggregations. What&#8217;s
+more, Graph is able to identify the most <em>meaningful</em> connections by taking advantage of Elasticsearch
+relevance scoring. The same data structures and relevance ranking tools built into Elasticsearch to
+support text searches enable the Graph API to separate useful signals from the noise that is typical
+of most connected data.</p>
+<p>This foundation lets you easily answer questions like:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+What are the shared behaviors of people trying to hack my website?
+</li>
+<li class="listitem">
+If users bought this type of gardening gloves, what other products might they be interested in?
+</li>
+<li class="listitem">
+Which people on Stack Overflow have expertise in both Hadoop-related technologies and Python-related tech?
+</li>
+</ul>
+</div>
+<p>But what about performance, you ask? The Elasticsearch aggregation framework enables Graph to quickly
+summarize millions of documents as a single super-connection. Instead of retrieving every banking transaction
+between accounts A and B, Graph can derive a single connection that represents that relationship. And, of course,
+this summarization process works across multi-node clusters and scales with your Elasticsearch deployment.
+Advanced options let you control how Graph samples and summarizes the data. You can also set timeouts to
+prevent Graph queries from adversely affecting the cluster.</p>
+<div class="position-relative"><h3><a id="exploring-connections"></a>Visualizing Connections with Graph</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/graph/introduction.asciidoc">edit</a></div>
+<p>The Graph plugin for Kibana lets you interactively explore connections within your data. This
+is a great way to get acquainted with what the Graph API has to offer.</p>
+<p>When you open the Graph app, getting started is as easy as 1, 2, 3:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Select an index.
+</li>
+<li class="listitem">
+Select a multi-value field that contains the terms you want to graph. (The vertices
+in the graph will be selected from these terms.)
+</li>
+<li class="listitem">
+Enter a search query to discover relationships between terms in the selected field.
+</li>
+</ol>
+</div>
+<p>For example, we indexed user data from Last.fm that contains the top artists played by each
+user. To use the Graph UI to find artists we might like, we can select the Last.fm index, select the field that contains the raw artist information, and search for an artist we like:</p>
+<div class="imageblock">
+<div class="content">
+<img src="images/graph-init-screen.jpg" alt="Getting started with graph">
+</div>
+</div>
+<p>The weight of the connection between two vertices indicates how strongly they are related.
+You can click any connection to view more information about the relationship:</p>
+<div class="imageblock">
+<div class="content">
+<img src="images/graph-link-summary.jpg" alt="Link summary">
+</div>
+</div>
+<p>Once you have your initial graph, you can use the toolbar buttons to explore additional connections. Click the Expand button <span class="image"><img src="images/graph-expand-button.jpg" alt="Expand Selection"></span> to display additional vertices that connect to your graph. Click the Link button <span class="image"><img src="images/graph-link-button.jpg" alt="Add links to existing terms"></span> to display additional connections between the displayed vertices. To explore a particular area of the graph, select the vertices you are interested in and click the Expand or Link button. To step back through your changes to the graph, click the Undo button <span class="image"><img src="images/graph-undo-button.jpg" alt="Undo"></span>.</p>
+<p>To see more relationships within your data, you can submit additional queries.</p>
+<div class="imageblock">
+<div class="content">
+<img src="images/graph-add-query.jpg" alt="Adding networks">
+</div>
+</div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>By default, when you submit a search query Graph searches all available fields. You can constrain your search to a particular field using the Lucene query syntax. For example,
+<code class="literal">country: ireland</code>.</p>
+</div>
+</div>
+<p>To access advanced features such as visualizing connections across multiple fields and grouping vertices, click the Advanced button <span class="image"><img src="images/graph-advanced-button.jpg" alt="Advanced mode"></span>.</p>
+<div class="position-relative"><h2><a id="_where_to_go_next"></a>Where to Go Next</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/graph/introduction.asciidoc">edit</a></div>
+<div class="variablelist">
+<dl class="variablelist">
+<dt>
+<span class="term">
+<a class="xref" href="graph-getting-started.html" title="Getting Started">Getting Started</a>
+</span>
+</dt>
+<dd>
+Install the Graph plugin and Kibana app to start
+exploring relationships in your data.
+</dd>
+</dl>
+</div>
+<div class="position-relative"><h2><a id="_have_comments_questions_or_feedback"></a>Have Comments, Questions, or Feedback?</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/graph/introduction.asciidoc">edit</a></div>
+<p>Head over to our <a href="https://discuss.elastic.co/c/x-pack/graph" class="ulink" target="_top">Graph Discussion Forum</a> to share your experience, questions, and
+suggestions.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+</span>
+<span class="next">
+<a href="graph-getting-started.html">Getting Started »</a>
+</span>
+</div>
+
+                  <!-- end body -->
+                </div>
+
+                <div class="col-12 order-3 col-lg-2 order-lg-3 h-almost-full-lg sticky-top-lg" id="right_col">
+                  <div id="sticky_content">
+                    <!-- The OTP is appended here -->
+                    <div class="row">
+                      <div class="col-0 col-md-4 col-lg-0" id="bottom_left_col"></div>
+                      <div class="col-12 col-md-8 col-lg-12">
+                        <div id="rtpcontainer">
+                          <div class="mktg-promo" id="most-popular">
+                            <p class="aside-heading">Most Popular</p>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/getting-started-elasticsearch?page=docs&placement=top-video">
+                                <p class="mb-0">Get Started with Elasticsearch</p>
+                              </a>
+                            </div>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/getting-started-kibana?page=docs&placement=top-video">
+                                <p class="mb-0">Intro to Kibana</p>
+                              </a>
+                            </div>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/introduction-elk-stack?page=docs&placement=top-video">
+                                <p class="mb-0">ELK for Logs & Metrics</p>
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Feedback widget -->
+                        <div id="feedbackWidgetContainer"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+
+        <div id='elastic-footer'></div>
+        <script src='https://www.elastic.co/elastic-footer.js'></script>
+        <!-- Footer Section end-->
+
+      </section>
+    </div>
+
+    <!-- Feedback modal -->
+    <div id="feedbackModalContainer"></div>
+
+    <script src="/guide/static/jquery.js"></script>
+    <script type="text/javascript" src="/guide/static/docs-v1.js"></script>
+    <script type="text/javascript">
+  window.initial_state = {}</script>
+  </body>
+</html>

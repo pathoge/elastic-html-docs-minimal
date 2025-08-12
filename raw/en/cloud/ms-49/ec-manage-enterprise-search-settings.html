@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Add Enterprise Search user settings | Elasticsearch Service Documentation | Elastic</title>
+<link rel="home" href="index.html" title="Elasticsearch Service Documentation"/>
+<link rel="up" href="ec-editing-user-settings.html" title="Edit your user settings"/>
+<link rel="prev" href="ec-manage-appsearch-settings.html" title="Add App Search user settings"/>
+<link rel="next" href="ec-migrate-templates.html" title="Migrate to a hot-warm architecture"/>
+<meta name="DC.type" content="Learn/Docs/Cloud/Reference"/>
+<meta name="DC.subject" content="Elastic Cloud"/>
+<meta name="DC.identifier" content="ms-49"/>
+</head>
+<body>
+<div id="content">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="index.html">Elasticsearch Service Documentation</a></span>
+»
+<span class="breadcrumb-link"><a href="ec-configure.html">Configuring your deployment</a></span>
+»
+<span class="breadcrumb-link"><a href="ec-editing-user-settings.html">Edit your user settings</a></span>
+»
+<span class="breadcrumb-node">Add Enterprise Search user settings</span>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="ec-manage-appsearch-settings.html">« Add App Search user settings</a>
+</span>
+<span class="next">
+<a href="ec-migrate-templates.html">Migrate to a hot-warm architecture »</a>
+</span>
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<h2 class="title"><a id="ec-manage-enterprise-search-settings"></a>Add Enterprise Search user settings<a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-49/docs/shared/ec-ce-manage-enterprise-search-settings.asciidoc">edit</a></h2>
+</div></div></div>
+<p>Change how Enterprise Search runs by providing your own user settings. User settings are appended to the <code class="literal">ent-search.yml</code> configuration file for your instance and provide custom configuration options.</p>
+<div class="tip admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>Some settings that could break your cluster if set incorrectly are blacklisted. Review the <a class="xref" href="ec-manage-enterprise-search-settings.html#ec-enterprise-search-settings" title="Supported Enterprise Search settings">list of settings</a> that are generally safe in cloud environments. For detailed information about Enterprise Search settings, see the <a href="/guide/en/enterprise-search/current/configuration.html" class="ulink" target="_top">Enterprise Search documentation</a>.</p>
+</div>
+</div>
+<p>To add user settings:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Log in to the <a href="https://cloud.elastic.co?baymax=docs-body&amp;elektra=docs" class="ulink" target="_top">Elasticsearch Service Console</a>.
+</li>
+<li class="listitem">
+<p>Select your deployment on the home page in the Elasticsearch Service card or go to the deployments page.</p>
+<p>Narrow your deployments by name, ID, or choose from several other filters. To customize your view, use a combination of filters, or change the format from a grid to a list.</p>
+</li>
+<li class="listitem">
+From your deployment menu, go to the <span class="strong strong"><strong>Edit</strong></span> page.
+</li>
+<li class="listitem">
+At the bottom of the <span class="strong strong"><strong>Enterprise Search</strong></span> section, expand the <span class="strong strong"><strong>User settings overrides</strong></span> caret.
+</li>
+<li class="listitem">
+Update the user settings.
+</li>
+<li class="listitem">
+Click <span class="strong strong"><strong>Save changes</strong></span>.
+</li>
+</ol>
+</div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>If a setting is not supported by Elasticsearch Service, an error message displays when you try to save your settings.</p>
+</div>
+</div>
+<h4><a id="ec-enterprise-search-settings"></a>Supported Enterprise Search settings<a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-49/docs/shared/ec-ce-manage-enterprise-search-settings.asciidoc">edit</a></h4>
+<p>Elasticsearch Service supports the following Enterprise Search settings.</p>
+<p><span class="strong strong"><strong>For version 7.10 and later:</strong></span></p>
+<div class="variablelist">
+<dl class="variablelist">
+<dt>
+<span class="term">
+<code class="literal">workplace_search.content_source.sync.max_errors</code>
+</span>
+</dt>
+<dd>
+If an indexing job encounters more total errors than this value, the job will fail.
+</dd>
+<dt>
+<span class="term">
+<code class="literal">workplace_search.content_source.sync.max_consecutive_errors</code>
+</span>
+</dt>
+<dd>
+If an indexing job encounters more errors in a row than this value, the job will fail.
+</dd>
+<dt>
+<span class="term">
+<code class="literal">workplace_search.content_source.sync.max_error_ratio</code>
+</span>
+</dt>
+<dd>
+If an indexing job encounters an error ratio greater than this value in a given window, or overall at the end of the job, the job will fail.
+</dd>
+<dt>
+<span class="term">
+<code class="literal">workplace_search.content_source.sync.error_ratio_window_size</code>
+</span>
+</dt>
+<dd>
+Configure how large of a window to consider when calculating an error ratio (see <code class="literal">workplace_search.content_source.sync.max_error_ratio</code>).
+</dd>
+</dl>
+</div>
+<p><span class="strong strong"><strong>For version 7.9 and later:</strong></span></p>
+<div class="variablelist">
+<dl class="variablelist">
+<dt>
+<span class="term">
+<code class="literal">ent_search.auth.&lt;auth_name&gt;.source</code>
+</span>
+</dt>
+<dd>
+(7.9.2+) The origin of authenticated Enterprise Search users. <code class="literal">&lt;auth_name&gt;</code> is the name of the SAML realm as defined in Elasticsearch. Set this to <code class="literal">elasticsearch-saml</code> if you are adding your own custom SAML realm. Otherwise, leave this unset.
+</dd>
+<dt>
+<span class="term">
+<code class="literal">ent_search.auth.&lt;auth_name&gt;.order</code>
+</span>
+</dt>
+<dd>
+(7.9.2+) The order in which to display this provider on the login screen. <code class="literal">&lt;auth_name&gt;</code> is the name of the SAML realm as defined in Elasticsearch. Required when <code class="literal">ent_search.auth.&lt;auth_name&gt;.source</code> is set.
+</dd>
+<dt>
+<span class="term">
+<code class="literal">ent_search.auth.&lt;auth_name&gt;.description</code>
+</span>
+</dt>
+<dd>
+(7.9.2+) The name to be displayed on the login screen associated with this provider. <code class="literal">&lt;auth_name&gt;</code> is the name of the SAML realm as defined in Elasticsearch. Required when <code class="literal">ent_search.auth.&lt;auth_name&gt;.source</code> is set.
+</dd>
+<dt>
+<span class="term">
+<code class="literal">ent_search.auth.&lt;auth_name&gt;.icon</code>
+</span>
+</dt>
+<dd>
+(7.9.2+) The URL to an icon to be displayed on the login screen associated with this provider. <code class="literal">&lt;auth_name&gt;</code> is the name of the SAML realm as defined in Elasticsearch. Required when <code class="literal">ent_search.auth.&lt;auth_name&gt;.source</code> is set.
+</dd>
+<dt>
+<span class="term">
+<code class="literal">ent_search.auth.&lt;auth_name&gt;.hidden</code>
+</span>
+</dt>
+<dd>
+(7.9.2+) Boolean value to determine whether or not to display this login option on the login screen. <code class="literal">&lt;auth_name&gt;</code> is the name of the SAML realm as defined in Elasticsearch. Optional when <code class="literal">ent_search.auth.&lt;auth_name&gt;.source</code> is set.
+</dd>
+<dt>
+<span class="term">
+<code class="literal">ent_search.login_assistance_message</code>
+</span>
+</dt>
+<dd>
+Adds a message to the login screen. This field supports Markdown.
+</dd>
+</dl>
+</div>
+<p><span class="strong strong"><strong>For version 7.7 and later:</strong></span></p>
+<div class="variablelist">
+<dl class="variablelist">
+<dt>
+<span class="term">
+<code class="literal">ent_search.auth.source</code>
+</span>
+</dt>
+<dd>
+(7.7-7.9.1) The origin of authenticated Enterprise Search users. Set this to <code class="literal">elasticsearch-saml</code> if you are adding your own custom SAML realm. Otherwise, leave this unset.
+</dd>
+<dt>
+<span class="term">
+<code class="literal">ent_search.auth.name</code>
+</span>
+</dt>
+<dd>
+(7.7-7.9.1) The name of your SAML authentication realm as defined in Elasticsearch. Required when <code class="literal">ent_search.auth.source</code> is set.
+</dd>
+<dt>
+<span class="term">
+<code class="literal">workplace_search.custom_api_source.document_size.limit</code>
+</span>
+</dt>
+<dd>
+Maximum allowed document size for Custom API Sources (in bytes).
+</dd>
+<dt>
+<span class="term">
+<code class="literal">workplace_search.custom_api_source.total_fields.limit</code>
+</span>
+</dt>
+<dd>
+Number of fields a Custom API Source can have.
+</dd>
+<dt>
+<span class="term">
+<code class="literal">app_search.engine.document_size.limit</code>
+</span>
+</dt>
+<dd>
+Maximum allowed document size in App Search engines (in bytes).
+</dd>
+<dt>
+<span class="term">
+<code class="literal">app_search.engine.total_fields.limit</code>
+</span>
+</dt>
+<dd>
+Number of fields an App Search engine can have.
+</dd>
+<dt>
+<span class="term">
+<code class="literal">app_search.engine.source_engines_per_meta_engine.limit</code>
+</span>
+</dt>
+<dd>
+Number of source engines a meta engine can have.
+</dd>
+<dt>
+<span class="term">
+<code class="literal">app_search.engine.total_facet_values_returned.limit</code>
+</span>
+</dt>
+<dd>
+Number of facet values that can be returned by a search.
+</dd>
+<dt>
+<span class="term">
+<code class="literal">app_search.engine.query.limit</code>
+</span>
+</dt>
+<dd>
+Size of full-text queries that are allowed.
+</dd>
+<dt>
+<span class="term">
+<code class="literal">app_search.engine.synonyms.sets.limit</code>
+</span>
+</dt>
+<dd>
+Total number of synonym sets an engine can have.
+</dd>
+<dt>
+<span class="term">
+<code class="literal">app_search.engine.synonyms.terms_per_set.limit</code>
+</span>
+</dt>
+<dd>
+Total number of terms a synonym set can have.
+</dd>
+<dt>
+<span class="term">
+<code class="literal">app_search.engine.analytics.total_tags.limit</code>
+</span>
+</dt>
+<dd>
+Number of analytics tags that can be associated with a single query or clickthrough.
+</dd>
+<dt>
+<span class="term">
+<code class="literal">log_level</code>
+</span>
+</dt>
+<dd>
+Minimum log level. One of <em>debug</em>, <em>info</em>, <em>warn</em>, <em>error</em>, <em>fatal</em> or <em>unknown</em>. Defaults to <em>info</em>.
+</dd>
+</dl>
+</div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>To change log level you must first <a class="xref" href="ec-enable-logging-and-monitoring.html" title="Enable logging and monitoring">enable deployment logging</a>.</p>
+</div>
+</div>
+</div>
+<div class="navfooter">
+<span class="prev">
+<a href="ec-manage-appsearch-settings.html">« Add App Search user settings</a>
+</span>
+<span class="next">
+<a href="ec-migrate-templates.html">Migrate to a hot-warm architecture »</a>
+</span>
+</div>
+</div>
+</body>
+</html>

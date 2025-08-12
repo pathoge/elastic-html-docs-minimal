@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Native User Authentication | X-Pack for the Elastic Stack [6.2] | Elastic</title>
+<meta class="elastic" name="content" content="Native User Authentication | X-Pack for the Elastic Stack [6.2]">
+
+<link rel="home" href="index.html" title="X-Pack for the Elastic Stack [6.2]"/>
+<link rel="up" href="setting-up-authentication.html" title="Setting Up User Authentication"/>
+<link rel="prev" href="anonymous-access.html" title="Enabling Anonymous Access"/>
+<link rel="next" href="ldap-realm.html" title="LDAP User Authentication"/>
+<meta class="elastic" name="product_version" content="6.2"/>
+<meta class="elastic" name="product_name" content="X-Pack"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/XPack/Reference/6.2"/>
+<meta name="DC.subject" content="X-Pack"/>
+<meta name="DC.identifier" content="6.2"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 6.2 of the Elastic Stack has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+<a href="https://www.elastic.co/guide/index.html">current release documentation</a>.
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="anonymous-access.html">« Enabling Anonymous Access</a>
+</span>
+<span class="next">
+<a href="ldap-realm.html">LDAP User Authentication »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">X-Pack for the Elastic Stack [6.2]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="elasticsearch-security.html">Securing the Elastic Stack</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="setting-up-authentication.html">Setting Up User Authentication</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Native User Authentication</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/security/authentication/native-realm.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="native-realm"></a>Native User Authentication</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/security/authentication/native-realm.asciidoc">edit</a></div>
+</div></div></div>
+<p>The easiest way to manage and authenticate users is with the internal <code class="literal">native</code>
+realm. You can use the REST APIs or Kibana to add and remove users, assign user roles, and
+manage user passwords.</p>
+<div class="position-relative"><h4><a id="native-realm-configuration"></a>Configuring a Native Realm</h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/security/authentication/native-realm.asciidoc">edit</a></div>
+<p>The native realm is added to the realm chain by default. You don&#8217;t need to
+explicitly configure a native realm to manage users through the REST APIs.</p>
+<div class="important admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>When you configure realms in <code class="literal">elasticsearch.yml</code>, only the
+realms you specify are used for authentication. To use the
+<code class="literal">native</code> realm as a fallback, you must include it in the realm chain.</p>
+</div>
+</div>
+<p>You can, however, configure options for the <code class="literal">native</code> realm in the
+<code class="literal">xpack.security.authc.realms</code> namespace in <code class="literal">elasticsearch.yml</code>. Explicitly
+configuring a native realm enables you to set the order in which it appears in
+the realm chain, temporary disable the realm, and control its cache options.</p>
+<p>To configure a native realm:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+<p>Add a realm configuration of type <code class="literal">native</code> to <code class="literal">elasticsearch.yml</code> under the
+<code class="literal">xpack.security.authc.realms</code> namespace. At a minimum, you must set the realm
+<code class="literal">type</code> to <code class="literal">native</code>. If you are configuring multiple realms, you should also
+explicitly set the <code class="literal">order</code> attribute. See <a class="xref" href="native-realm.html#native-settings" title="Native Realm Settings">Native Realm Settings</a>
+for all of the options you can set for the <code class="literal">native</code> realm.</p>
+<p>For example, the following snippet shows a <code class="literal">native</code> realm configuration that
+sets the <code class="literal">order</code> to zero so the realm is checked first:</p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">xpack:
+  security:
+    authc:
+      realms:
+        native1:
+          type: native
+          order: 0</pre>
+</div>
+</li>
+<li class="listitem">
+Restart Elasticsearch.
+</li>
+</ol>
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="native-settings"></a>Native Realm Settings</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/security/authentication/native-realm.asciidoc">edit</a></div>
+</div></div></div>
+<p>See <a href="/guide/en/elasticsearch/reference/6.2/security-settings.html#ref-native-settings" class="ulink" target="_top">Native realm settings</a>.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="managing-native-users"></a>Managing Native Users</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/security/authentication/native-realm.asciidoc">edit</a></div>
+</div></div></div>
+<p>X-Pack security enables you to easily manage users in Kibana on the
+<span class="strong strong"><strong>Management / Security / Users</strong></span> page.</p>
+<p>Alternatively, you can manage users through the <code class="literal">user</code> API. For more
+information and examples, see <a href="/guide/en/elasticsearch/reference/6.2/security-api-users.html" class="ulink" target="_top">User Management APIs</a>.</p>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<a id="migrating-from-file"></a>
+<p>To migrate file-based users to the <code class="literal">native</code> realm, use the
+<a href="/guide/en/elasticsearch/reference/6.2/migrate-tool.html" class="ulink" target="_top">migrate tool</a>.</p>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="anonymous-access.html">« Enabling Anonymous Access</a>
+</span>
+<span class="next">
+<a href="ldap-realm.html">LDAP User Authentication »</a>
+</span>
+</div>
+</body>
+</html>

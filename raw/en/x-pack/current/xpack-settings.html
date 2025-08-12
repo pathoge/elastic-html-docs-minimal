@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>X-Pack Settings | X-Pack for the Elastic Stack [6.2] | Elastic</title>
+<meta class="elastic" name="content" content="X-Pack Settings | X-Pack for the Elastic Stack [6.2]">
+
+<link rel="home" href="index.html" title="X-Pack for the Elastic Stack [6.2]"/>
+<link rel="up" href="xpack-setup.html" title="Setting Up X-Pack"/>
+<link rel="prev" href="xpack-uninstalling.html" title="Uninstalling X-Pack"/>
+<link rel="next" href="xpack-breaking-changes.html" title="Breaking Changes"/>
+<meta class="elastic" name="product_version" content="6.2"/>
+<meta class="elastic" name="product_name" content="X-Pack"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/XPack/Reference/6.2"/>
+<meta name="DC.subject" content="X-Pack"/>
+<meta name="DC.identifier" content="6.2"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 6.2 of the Elastic Stack has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+<a href="https://www.elastic.co/guide/index.html">current release documentation</a>.
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="xpack-uninstalling.html">« Uninstalling X-Pack</a>
+</span>
+<span class="next">
+<a href="xpack-breaking-changes.html">Breaking Changes »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">X-Pack for the Elastic Stack [6.2]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="xpack-setup.html">Setting Up X-Pack</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>X-Pack Settings</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/6.2/docs/en/xpack-settings.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="xpack-settings"></a>X-Pack Settings</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/6.2/docs/en/xpack-settings.asciidoc">edit</a></div>
+</div></div></div>
+<p>You configure settings for X-Pack features in the <code class="literal">elasticsearch.yml</code>,
+<code class="literal">kibana.yml</code>, and <code class="literal">logstash.yml</code> configuration files.</p>
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+<col class="col_3"/>
+<col class="col_4"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">X-Pack Feature</th>
+<th align="left" valign="top">Elasticsearch Settings</th>
+<th align="left" valign="top">Kibana Settings</th>
+<th align="left" valign="top">Logstash Settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top">
+<p>APM UI</p>
+</td>
+<td align="left" valign="top"><p>No</p></td>
+<td align="left" valign="top"><p><a href="/guide/en/kibana/6.2/apm-settings-kb.html" class="ulink" target="_top">Yes</a></p></td>
+<td align="left" valign="top"><p>No</p></td>
+</tr>
+<tr>
+<td align="left" valign="top">
+<p>Development Tools</p>
+</td>
+<td align="left" valign="top"><p>No</p></td>
+<td align="left" valign="top"><p><a href="/guide/en/kibana/6.2/dev-settings-kb.html" class="ulink" target="_top">Yes</a></p></td>
+<td align="left" valign="top"><p>No</p></td>
+</tr>
+<tr>
+<td align="left" valign="top">
+<p>Graph</p>
+</td>
+<td align="left" valign="top"><p>No</p></td>
+<td align="left" valign="top"><p><a href="/guide/en/kibana/6.2/graph-settings-kb.html" class="ulink" target="_top">Yes</a></p></td>
+<td align="left" valign="top"><p>No</p></td>
+</tr>
+<tr>
+<td align="left" valign="top">
+<p>Machine learning</p>
+</td>
+<td align="left" valign="top"><p><a href="/guide/en/elasticsearch/reference/6.2/ml-settings.html" class="ulink" target="_top">Yes</a></p></td>
+<td align="left" valign="top"><p><a href="/guide/en/kibana/6.2/ml-settings-kb.html" class="ulink" target="_top">Yes</a></p></td>
+<td align="left" valign="top"><p>No</p></td>
+</tr>
+<tr>
+<td align="left" valign="top">
+<p>Management</p>
+</td>
+<td align="left" valign="top"><p>No</p></td>
+<td align="left" valign="top"><p>No</p></td>
+<td align="left" valign="top"><p><a href="/guide/en/logstash/6.2/configuring-centralized-pipelines.html#configuration-management-settings" class="ulink" target="_top">Yes</a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top">
+<p>Monitoring</p>
+</td>
+<td align="left" valign="top"><p><a href="/guide/en/elasticsearch/reference/6.2/monitoring-settings.html" class="ulink" target="_top">Yes</a></p></td>
+<td align="left" valign="top"><p><a href="/guide/en/kibana/6.2/monitoring-settings-kb.html" class="ulink" target="_top">Yes</a></p></td>
+<td align="left" valign="top"><p><a href="/guide/en/logstash/6.2/configuring-logstash.html#monitoring-settings" class="ulink" target="_top">Yes</a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top">
+<p>Reporting</p>
+</td>
+<td align="left" valign="top"><p>No</p></td>
+<td align="left" valign="top"><p><a href="/guide/en/kibana/6.2/reporting-settings-kb.html" class="ulink" target="_top">Yes</a></p></td>
+<td align="left" valign="top"><p>No</p></td>
+</tr>
+<tr>
+<td align="left" rowspan="2" valign="top">
+<p>Security</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Auditing
+</li>
+</ul>
+</div>
+</td>
+<td align="left" valign="top"><p><a href="/guide/en/elasticsearch/reference/6.2/security-settings.html" class="ulink" target="_top">Yes</a></p></td>
+<td align="left" valign="top"><p><a href="/guide/en/kibana/6.2/security-settings-kb.html" class="ulink" target="_top">Yes</a></p></td>
+<td align="left" valign="top"><p>No</p></td>
+</tr>
+<tr>
+<td align="left" valign="top">
+<p><a href="/guide/en/elasticsearch/reference/6.2/auditing-settings.html" class="ulink" target="_top">Yes</a></p>
+</td>
+<td align="left" valign="top"><p>No</p></td>
+<td align="left" valign="top"><p>No</p></td>
+</tr>
+<tr>
+<td align="left" valign="top">
+<p>Watcher</p>
+</td>
+<td align="left" valign="top"><p><a href="/guide/en/elasticsearch/reference/6.2/notification-settings.html" class="ulink" target="_top">Yes</a></p></td>
+<td align="left" valign="top"><p>No</p></td>
+<td align="left" valign="top"><p>No</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>There are also <a href="/guide/en/elasticsearch/reference/6.2/license-settings.html" class="ulink" target="_top">X-Pack license settings</a> in the
+<code class="literal">elasticsearch.yml</code> file.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="xpack-uninstalling.html">« Uninstalling X-Pack</a>
+</span>
+<span class="next">
+<a href="xpack-breaking-changes.html">Breaking Changes »</a>
+</span>
+</div>
+</body>
+</html>

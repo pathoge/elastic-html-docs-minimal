@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Manual Instrumentation | APM Android Agent Reference [0.x] | Elastic</title>
+<meta class="elastic" name="content" content="Manual Instrumentation | APM Android Agent Reference [0.x]">
+
+<link rel="home" href="index.html" title="APM Android Agent Reference [0.x]"/>
+<link rel="up" href="index.html" title="APM Android Agent Reference [0.x]"/>
+<link rel="prev" href="faq.html" title="Frequently asked questions"/>
+<link rel="next" href="release-notes.html" title="Release notes"/>
+<meta class="elastic" name="product_version" content="0.x"/>
+<meta class="elastic" name="product_name" content="APM"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/APM Android Agent/Reference/0.x"/>
+<meta name="DC.subject" content="APM"/>
+<meta name="DC.identifier" content="0.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<strong>IMPORTANT</strong>: No additional bug fixes or documentation updates
+will be released for this version. For the latest information, see the
+<a href="../current/index.html">current release documentation</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="faq.html">« Frequently asked questions</a>
+</span>
+<span class="next">
+<a href="release-notes.html">Release notes »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link">
+  <div id="related-products" class="dropdown">
+  <div class="related-products-title">APM:</div>
+  <div class="dropdown-anchor" tabindex="0">Android Agent Reference<span class="dropdown-icon"></span></div>
+  <div class="dropdown-content">
+  <ul>
+  <li class="dropdown-category">APM</li>
+  <ul>
+  <li><a href="/guide/en/observability/current/apm.html">Observability › APM</a></li>
+  </ul>
+  <li class="dropdown-category">APM agents</li>
+  <ul>
+  <li><a href="/guide/en/apm/agent/android/current/intro.html">Android Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/go/current/introduction.html">Go Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/swift/current/intro.html">iOS Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/java/current/intro.html">Java Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/dotnet/current/intro.html">.NET Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/nodejs/current/intro.html">Node.js Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/php/current/intro.html">PHP Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/python/current/getting-started.html">Python Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/ruby/current/introduction.html">Ruby Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/rum-js/current/intro.html">Real User Monitoring JavaScript Agent Reference</a></li>
+  </ul>
+  <li class="dropdown-category">APM extensions</li>
+  <ul>
+  <li><a href="/guide/en/apm/lambda/current/aws-lambda-arch.html">AWS Lambda extension</a></li>
+  <li><a href="/guide/en/apm/attacher/current/apm-attacher.html">Attacher</a></li>
+  </ul>
+  </ul>
+  </div>
+  </div>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Manual Instrumentation</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/apm-agent-android/edit/0.x/docs/manual-instrumentation.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/apm/agents/android/manual-instrumentation">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="manual-instrumentation"></a>Manual Instrumentation</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/apm-agent-android/edit/0.x/docs/manual-instrumentation.asciidoc">edit</a></div>
+</div></div></div>
+<div class="warning admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>This functionality is in technical preview and may be changed or removed in a future release. Elastic will work to fix any issues, but features in technical preview are not subject to the support SLA of official GA features.</p>
+</div>
+</div>
+<p>The Elastic APM Android Agent automatically instruments <a class="xref" href="supported-technologies.html" title="Supported technologies"><em>Supported technologies</em></a>, creating spans for interesting events for each case, and some of those automated spans can be <a class="xref" href="configuration.html" title="Configuration">configured</a> to better suit different app&#8217;s needs.
+However, if you need to create your own, custom spans, metrics and logs, you can do so by accessing the <a href="https://opentelemetry.io/docs/instrumentation/java/manual/" class="ulink" target="_top">OpenTelemetry Java SDK APIs</a> that this agent is built on top.</p>
+<div class="position-relative"><h3><a id="opentelemetry-entrypoint"></a>OpenTelemetry Entrypoint</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/apm-agent-android/edit/0.x/docs/manual-instrumentation.asciidoc">edit</a></div>
+<p>After completing the <a class="xref" href="setup.html" title="Set up the Agent">setup</a> process, the Agent will have configured the OpenTelemetry entrypoint for you and made it globally accessible.
+In order to access to the configured OpenTelemetry instance you need to use the <code class="literal">GlobalOpenTelemetry</code> class as shown below.</p>
+<div class="pre_wrapper lang-java">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-java">class MyClass {
+
+    // Example of how to obtain an OpenTelemetry tracer, meter, and logger to create custom Spans, Metrics and Logs.
+    public void myMethod() {
+        // Span example
+        Tracer tracer = GlobalOpenTelemetry.getTracer("my-tracer-scope-name");
+        Span span = tracer.spanBuilder("spanName").startSpan();
+        //...
+        span.end();
+
+        // Metric example
+        LongCounter counter = GlobalOpenTelemetry.meterBuilder("meterScope").build().counterBuilder("myCounter").build();
+        counter.add(1);
+
+        // Logs example
+        Logger logger = GlobalOpenTelemetry.get().getLogsBridge().get("logScope");
+        logger.logRecordBuilder().setBody("Log body").emit();
+    }
+}</pre>
+</div>
+<p>You can find more details on how to create and customize all kinds of <a href="https://opentelemetry.io/docs/concepts/signals/" class="ulink" target="_top">signals</a> by following <a href="https://opentelemetry.io/docs/languages/java/instrumentation/" class="ulink" target="_top">OpenTelemetry&#8217;s Java SDK guide</a> on manually creating signals.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="faq.html">« Frequently asked questions</a>
+</span>
+<span class="next">
+<a href="release-notes.html">Release notes »</a>
+</span>
+</div>
+</body>
+</html>

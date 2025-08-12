@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>HTTP settings &amp; TLS SANs | Elastic Cloud on Kubernetes [1.0-beta] | Elastic</title>
+<meta class="elastic" name="content" content="HTTP settings &amp; TLS SANs | Elastic Cloud on Kubernetes [1.0-beta]">
+
+<link rel="home" href="index.html" title="Elastic Cloud on Kubernetes [1.0-beta]"/>
+<link rel="up" href="k8s-elasticsearch-specification.html" title="Running Elasticsearch on ECK"/>
+<link rel="prev" href="k8s-volume-claim-templates.html" title="Volume claim templates"/>
+<link rel="next" href="k8s-virtual-memory.html" title="Virtual memory"/>
+<meta class="elastic" name="product_version" content="1.0-beta"/>
+<meta class="elastic" name="product_name" content="ECK"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Kubernetes/Reference/1.0-beta"/>
+<meta name="DC.subject" content="ECK"/>
+<meta name="DC.identifier" content="1.0-beta"/>
+</head>
+<body>
+<div class="page_header">
+You are looking at the documentation for a beta release.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="k8s-volume-claim-templates.html">« Volume claim templates</a>
+</span>
+<span class="next">
+<a href="k8s-virtual-memory.html">Virtual memory »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Cloud on Kubernetes [1.0-beta]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="k8s-elasticsearch-specification.html">Running Elasticsearch on ECK</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>HTTP settings &amp; TLS SANs</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/cloud-on-k8s/edit/1.0-beta/docs/elasticsearch-specification.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="k8s-http-settings-tls-sans"></a>HTTP settings &amp; TLS SANs</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/cloud-on-k8s/edit/1.0-beta/docs/elasticsearch-specification.asciidoc">edit</a></div>
+</div></div></div>
+<p>In the <code class="literal">spec.http.service.spec</code> section, you can change the Kubernetes service used to expose Elasticsearch:</p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">spec:
+  http:
+    service:
+      spec:
+        type: LoadBalancer</pre>
+</div>
+<p>Check the <a href="https://kubernetes.io/docs/concepts/services-networking/service/#publishing-services-service-types" class="ulink" target="_top">Kubernetes Publishing Services (ServiceTypes)</a> that are currently available.</p>
+<p>You can add an IP or a DNS name in the SAN of the self-signed certificate configured by default to secure the HTTP layer with TLS in the <code class="literal">spec.http.tls.selfSignedCertificate</code> section.</p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">spec:
+  http:
+    tls:
+      selfSignedCertificate:
+        subjectAltNames:
+        - ip: 1.2.3.4
+        - dns: hulk.example.com</pre>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="k8s-volume-claim-templates.html">« Volume claim templates</a>
+</span>
+<span class="next">
+<a href="k8s-virtual-memory.html">Virtual memory »</a>
+</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Supported Technologies | APM Real User Monitoring JavaScript Agent Reference [4.x] | Elastic</title>
+<meta class="elastic" name="content" content="Supported Technologies | APM Real User Monitoring JavaScript Agent Reference [4.x]">
+
+<link rel="home" href="index.html" title="APM Real User Monitoring JavaScript Agent Reference [4.x]"/>
+<link rel="up" href="index.html" title="APM Real User Monitoring JavaScript Agent Reference [4.x]"/>
+<link rel="prev" href="configuring-cors.html" title="Configure CORS"/>
+<link rel="next" href="configuration.html" title="Configuration"/>
+<meta class="elastic" name="product_version" content="4.x"/>
+<meta class="elastic" name="product_name" content="APM"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/APM Real User Monitoring JavaScript Agent/Reference/4.x"/>
+<meta name="DC.subject" content="APM"/>
+<meta name="DC.identifier" content="4.x"/>
+</head>
+<body>
+<div class="page_header">
+A newer version is available. For the latest information, see the
+<a href="../current/index.html">current release documentation</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="configuring-cors.html">« Configure CORS</a>
+</span>
+<span class="next">
+<a href="configuration.html">Configuration »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link">
+  <div id="related-products" class="dropdown">
+  <div class="related-products-title">APM:</div>
+  <div class="dropdown-anchor" tabindex="0">Real User Monitoring JavaScript Agent Reference<span class="dropdown-icon"></span></div>
+  <div class="dropdown-content">
+  <ul>
+  <li class="dropdown-category">APM</li>
+  <ul>
+  <li><a href="/guide/en/observability/current/apm.html">Observability › APM</a></li>
+  </ul>
+  <li class="dropdown-category">APM agents</li>
+  <ul>
+  <li><a href="/guide/en/apm/agent/android/current/intro.html">Android Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/go/current/introduction.html">Go Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/swift/current/intro.html">iOS Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/java/current/intro.html">Java Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/dotnet/current/intro.html">.NET Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/nodejs/current/intro.html">Node.js Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/php/current/intro.html">PHP Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/python/current/getting-started.html">Python Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/ruby/current/introduction.html">Ruby Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/rum-js/current/intro.html">Real User Monitoring JavaScript Agent Reference</a></li>
+  </ul>
+  <li class="dropdown-category">APM extensions</li>
+  <ul>
+  <li><a href="/guide/en/apm/lambda/current/aws-lambda-arch.html">AWS Lambda extension</a></li>
+  <li><a href="/guide/en/apm/attacher/current/apm-attacher.html">Attacher</a></li>
+  </ul>
+  </ul>
+  </div>
+  </div>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Supported Technologies</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-rum-js/edit/4.x/docs/supported-technologies.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/apm/agents/rum-js/supported-technologies">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="supported-technologies"></a>Supported Technologies</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-rum-js/edit/4.x/docs/supported-technologies.asciidoc">edit</a></div>
+</div></div></div>
+<div class="position-relative"><h3><a id="page-load-metrics"></a>Page load metrics</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-rum-js/edit/4.x/docs/supported-technologies.asciidoc">edit</a></div>
+<p>The RUM agent tries to capture the overall user experience on how the page is loaded/rendered as part of the page load Transaction.
+It includes all of the dependent resources, like JavaScript, stylesheets, images, etc., which are included as part of the page. In addition
+to capturing the resource timing information as Spans, the transaction also includes navigation spans that are associated with the rest
+of the captured information to make the waterfall more appealing.</p>
+<div class="variablelist">
+<dl class="variablelist">
+<dt>
+<span class="term">
+<code class="literal">Domain lookup</code>
+</span>
+</dt>
+<dd>
+Duration of the DNS query for the current page: <code class="literal">domainLookupEnd</code> - <code class="literal">domainLookupStart</code>.
+</dd>
+<dt>
+<span class="term">
+<code class="literal">Making a connection to the server</code>
+</span>
+</dt>
+<dd>
+Duration of the TCP connection to the server, including the TLS negotiation time for HTTPS pages: <code class="literal">connectEnd</code> - <code class="literal">connectStart</code>.
+</dd>
+<dt>
+<span class="term">
+<code class="literal">Requesting and receiving the document</code>
+</span>
+</dt>
+<dd>
+Overall response time of the server including the last byte: <code class="literal">responseEnd</code> - <code class="literal">requestStart</code>.
+</dd>
+<dt>
+<span class="term">
+<code class="literal">Parsing the document, executing sync. scripts</code>
+</span>
+</dt>
+<dd>
+HTML document parsing time, including synchronous Stylesheets and Script: <code class="literal">tagsdomInteractive</code> - <code class="literal">domLoading</code>.
+</dd>
+<dt>
+<span class="term">
+<code class="literal">Fire "DOMContentLoaded" event</code>
+</span>
+</dt>
+<dd>
+Triggered when the browser completes parsing the document. Helpful when there are multiple listeners, or logic
+is executed: <code class="literal">domContentLoadedEventEnd</code> - <code class="literal">domContentLoadedEventStart</code>.
+</dd>
+<dt>
+<span class="term">
+<code class="literal">Fire "load" event</code>
+</span>
+</dt>
+<dd>
+Trigged when the browser finishes loading its document and dependent resources: <code class="literal">loadEventEnd</code> - <code class="literal">loadEventStart</code>.
+</dd>
+</dl>
+</div>
+<p>To capture the overall user experience of the page including all of the above information plus additional resource requests that might be
+triggered during the execution of dependent resources, the <code class="literal">page-load</code> transaction duration might not always reflect the
+<a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/load_event" class="ulink" target="_top">Load</a> event of the browser and can extend beyond the event.</p>
+<p>If you are interested in accurately measuring the duration of load event, the information can be extracted by using
+<code class="literal">Fire load event</code> Span or from the Transaction marks available as <code class="literal">transaction.marks.agent.domComplete</code> in the Elasticsearch document.</p>
+<div class="position-relative"><h3><a id="user-interactions"></a>User Interactions</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-rum-js/edit/4.x/docs/supported-technologies.asciidoc">edit</a></div>
+<p>The RUM agent automatically instruments click event listeners that are
+registered by the application. The click events are captured as <code class="literal">user-interaction</code>
+transactions. However, to avoid sending too many <code class="literal">user-interaction</code> transactions
+to the server, the agent discards transactions with no spans (e.g. no network activity). Furthermore,
+if the click interaction results in route change, then a <code class="literal">route-change</code>
+transaction would be captured instead.</p>
+<div class="position-relative"><h3><a id="spa"></a>Single Page Applications</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-rum-js/edit/4.x/docs/supported-technologies.asciidoc">edit</a></div>
+<p>All history <code class="literal">pushState</code> events will be captured as transactions.
+Most of these transactions can be enhanced by using framework specific integrations.
+For all unsupported frameworks/libraries, you can instrument the application
+by creating <a class="xref" href="custom-transactions.html" title="Custom Transactions">custom transactions</a> and custom spans with the <a class="xref" href="agent-api.html#apm-start-span" title="apm.startSpan()">span API</a>.</p>
+<div class="position-relative"><h3><a id="frameworks"></a>Frameworks</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-rum-js/edit/4.x/docs/supported-technologies.asciidoc">edit</a></div>
+<p>The agent supports <a class="xref" href="framework-integrations.html" title="Framework-specific integrations">integrations with certain frameworks</a>.</p>
+<p>To instrument custom metrics, like rendering time or mounting time of components on frameworks like React, Angular, Vue,
+etc., use the <a class="xref" href="custom-transactions.html" title="Custom Transactions">custom transactions API</a>.</p>
+<div class="position-relative"><h3><a id="platforms"></a>Platforms</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-rum-js/edit/4.x/docs/supported-technologies.asciidoc">edit</a></div>
+<p>The following platforms are supported:</p>
+<div class="imageblock">
+<div class="content">
+<img src="images/compatibility.png" alt="Elastic APM RUM Agent compatibility">
+</div>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="configuring-cors.html">« Configure CORS</a>
+</span>
+<span class="next">
+<a href="configuration.html">Configuration »</a>
+</span>
+</div>
+</body>
+</html>

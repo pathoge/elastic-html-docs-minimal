@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Configuration-based | APM Java Agent Reference [1.x] | Elastic</title>
+<meta class="elastic" name="content" content="Configuration-based | APM Java Agent Reference [1.x]">
+
+<link rel="home" href="index.html" title="APM Java Agent Reference [1.x]"/>
+<link rel="up" href="java-method-monitoring.html" title="How to find slow methods"/>
+<link rel="prev" href="method-annotations.html" title="Annotations"/>
+<link rel="next" href="tuning-and-overhead.html" title="Overhead and Performance tuning"/>
+<meta class="elastic" name="product_version" content="1.x"/>
+<meta class="elastic" name="product_name" content="APM"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/APM Java Agent/Reference/1.x"/>
+<meta name="DC.subject" content="APM"/>
+<meta name="DC.identifier" content="1.x"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="method-annotations.html">« Annotations</a>
+</span>
+<span class="next">
+<a href="tuning-and-overhead.html">Overhead and Performance tuning »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link">
+  <div id="related-products" class="dropdown">
+  <div class="related-products-title">APM:</div>
+  <div class="dropdown-anchor" tabindex="0">Java Agent Reference<span class="dropdown-icon"></span></div>
+  <div class="dropdown-content">
+  <ul>
+  <li class="dropdown-category">APM</li>
+  <ul>
+  <li><a href="/guide/en/observability/current/apm.html">Observability › APM</a></li>
+  </ul>
+  <li class="dropdown-category">APM agents</li>
+  <ul>
+  <li><a href="/guide/en/apm/agent/android/current/intro.html">Android Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/go/current/introduction.html">Go Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/swift/current/intro.html">iOS Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/java/current/intro.html">Java Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/dotnet/current/intro.html">.NET Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/nodejs/current/intro.html">Node.js Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/php/current/intro.html">PHP Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/python/current/getting-started.html">Python Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/ruby/current/introduction.html">Ruby Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/rum-js/current/intro.html">Real User Monitoring JavaScript Agent Reference</a></li>
+  </ul>
+  <li class="dropdown-category">APM extensions</li>
+  <ul>
+  <li><a href="/guide/en/apm/lambda/current/aws-lambda-arch.html">AWS Lambda extension</a></li>
+  <li><a href="/guide/en/apm/attacher/current/apm-attacher.html">Attacher</a></li>
+  </ul>
+  </ul>
+  </div>
+  </div>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="java-method-monitoring.html">How to find slow methods</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Configuration-based</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-java/edit/do-not-delete_legacy-docs/docs/method-monitoring.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/apm/agents/java/method-config-based">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="method-config-based"></a>Configuration-based</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-java/edit/do-not-delete_legacy-docs/docs/method-monitoring.asciidoc">edit</a></div>
+</div></div></div>
+<p>Use the <a class="xref" href="config-core.html#config-trace-methods" title="trace_methods ()"><code class="literal">trace_methods</code></a> configuration option to specify additional methods to instrument.
+You can match methods via wildcards in the package, class or method name, by their modifier (like public),
+by a particular annotation, and more.
+Because you don’t need to modify your source code, this makes it possible to monitor code in 3rd party libraries.</p>
+<p>Be careful, it&#8217;s easy to overuse <code class="literal">trace_methods</code> by matching too many methods&#8212;&#8203;hurting both runtime and startup performance.
+Use in conjunction with <a class="xref" href="config-core.html#config-span-min-duration" title="span_min_duration ()"><code class="literal">span_min_duration</code></a> when setting for entire packages
+in order to avoid having too many spans in the APM app.</p>
+<p>For more information, and examples, see the <a class="xref" href="config-core.html#config-trace-methods" title="trace_methods ()"><code class="literal">trace_methods</code></a> configuration reference.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="method-annotations.html">« Annotations</a>
+</span>
+<span class="next">
+<a href="tuning-and-overhead.html">Overhead and Performance tuning »</a>
+</span>
+</div>
+</body>
+</html>

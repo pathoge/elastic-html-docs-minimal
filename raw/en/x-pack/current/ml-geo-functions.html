@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Geographic Functions | X-Pack for the Elastic Stack [6.2] | Elastic</title>
+<meta class="elastic" name="content" content="Geographic Functions | X-Pack for the Elastic Stack [6.2]">
+
+<link rel="home" href="index.html" title="X-Pack for the Elastic Stack [6.2]"/>
+<link rel="up" href="ml-functions.html" title="Function Reference"/>
+<link rel="prev" href="ml-count-functions.html" title="Count Functions"/>
+<link rel="next" href="ml-info-functions.html" title="Information Content Functions"/>
+<meta class="elastic" name="product_version" content="6.2"/>
+<meta class="elastic" name="product_name" content="X-Pack"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/XPack/Reference/6.2"/>
+<meta name="DC.subject" content="X-Pack"/>
+<meta name="DC.identifier" content="6.2"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 6.2 of the Elastic Stack has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+<a href="https://www.elastic.co/guide/index.html">current release documentation</a>.
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="ml-count-functions.html">« Count Functions</a>
+</span>
+<span class="next">
+<a href="ml-info-functions.html">Information Content Functions »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">X-Pack for the Elastic Stack [6.2]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="xpack-ml.html">Machine Learning in the Elastic Stack</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ml-functions.html">Function Reference</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Geographic Functions</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/ml/functions/geo.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ml-geo-functions"></a>Geographic Functions</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/ml/functions/geo.asciidoc">edit</a></div>
+</div></div></div>
+<p>The geographic functions detect anomalies in the geographic location of the
+input data.</p>
+<p>The X-Pack machine learning features include the following geographic function: <code class="literal">lat_long</code>.</p>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>You cannot create forecasts for jobs that contain geographic functions.</p>
+</div>
+</div>
+<div class="position-relative"><h4><a id="ml-lat-long"></a>Lat_long</h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/ml/functions/geo.asciidoc">edit</a></div>
+<p>The <code class="literal">lat_long</code> function detects anomalies in the geographic location of the
+input data.</p>
+<p>This function supports the following properties:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<code class="literal">field_name</code> (required)
+</li>
+<li class="listitem">
+<code class="literal">by_field_name</code> (optional)
+</li>
+<li class="listitem">
+<code class="literal">over_field_name</code> (optional)
+</li>
+<li class="listitem">
+<code class="literal">partition_field_name</code> (optional)
+</li>
+</ul>
+</div>
+<p>For more information about those properties,
+see <a href="/guide/en/elasticsearch/reference/6.2/ml-job-resource.html#ml-detectorconfig" class="ulink" target="_top">Detector Configuration Objects</a>.</p>
+<p><strong>Example 1: Analyzing transactions with the lat_long function.</strong></p>
+<div class="pre_wrapper lang-js">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-js">{
+  "function" : "lat_long",
+  "field_name" : "transactionCoordinates",
+  "by_field_name" : "creditCardNumber"
+}</pre>
+</div>
+<p>If you use this <code class="literal">lat_long</code> function in a detector in your job, it
+detects anomalies where the geographic location of a credit card transaction is
+unusual for a particular customer’s credit card. An anomaly might indicate fraud.</p>
+<div class="important admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>The <code class="literal">field_name</code> that you supply must be a single string that contains
+two comma-separated numbers of the form <code class="literal">latitude,longitude</code>. The <code class="literal">latitude</code> and
+<code class="literal">longitude</code> must be in the range -180 to 180 and represent a point on the
+surface of the Earth.</p>
+</div>
+</div>
+<p>For example, JSON data might contain the following transaction coordinates:</p>
+<div class="pre_wrapper lang-js">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-js">{
+  "time": 1460464275,
+  "transactionCoordinates": "40.7,-74.0",
+  "creditCardNumber": "1234123412341234"
+}</pre>
+</div>
+<p>In Elasticsearch, location data is likely to be stored in <code class="literal">geo_point</code> fields. For more
+information, see <a href="/guide/en/elasticsearch/reference/6.2/geo-point.html" class="ulink" target="_top">Geo-point datatype</a>. This data type is not
+supported natively in X-Pack machine learning features. You can, however, use Painless scripts
+in <code class="literal">script_fields</code> in your datafeed to transform the data into an appropriate
+format. For example, the following Painless script transforms
+<code class="literal">"coords": {"lat" : 41.44, "lon":90.5}</code> into <code class="literal">"lat-lon": "41.44,90.5"</code>:</p>
+<div class="pre_wrapper lang-js">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-js">{
+  "script_fields": {
+    "lat-lon": {
+      "script": {
+        "source": "doc['coords'].lat + ',' + doc['coords'].lon",
+        "lang": "painless"
+      }
+    }
+  }
+}</pre>
+</div>
+<p>For more information, see <a class="xref" href="ml-configuring-transform.html" title="Transforming Data With Script Fields">Transforming Data With Script Fields</a>.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ml-count-functions.html">« Count Functions</a>
+</span>
+<span class="next">
+<a href="ml-info-functions.html">Information Content Functions »</a>
+</span>
+</div>
+</body>
+</html>

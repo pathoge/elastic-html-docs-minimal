@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Overview | Filebeat Reference [1.0.1] | Elastic</title>
+<meta class="elastic" name="content" content="Overview | Filebeat Reference [1.0.1]">
+
+<link rel="home" href="index.html" title="Filebeat Reference [1.0.1]"/>
+<link rel="up" href="index.html" title="Filebeat Reference [1.0.1]"/>
+<link rel="prev" href="index.html" title="Filebeat Reference [1.0.1]"/>
+<link rel="next" href="filebeat-getting-started.html" title="Getting Started"/>
+<meta class="elastic" name="product_version" content="1.0.1"/>
+<meta class="elastic" name="product_name" content="Filebeat"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Filebeat/Reference/1.0.1"/>
+<meta name="DC.subject" content="Filebeat"/>
+<meta name="DC.identifier" content="1.0.1"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 1.0.1 of Filebeat has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+</span>
+<span class="next">
+<a href="filebeat-getting-started.html">Getting Started »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Filebeat Reference [1.0.1]</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Overview</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/filebeat/docs/overview.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="_overview"></a>Overview</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/filebeat/docs/overview.asciidoc">edit</a></div>
+</div></div></div>
+<p>Filebeat is a log data shipper initially based on the <a href="https://github.com/elastic/logstash-forwarder" class="ulink" target="_top">Logstash-Forwarder</a>
+source code. Installed as an agent on your servers, Filebeat monitors the log directories or specific log files, tails the files,
+and forwards them either to <a href="/products/logstash" class="ulink" target="_top">Logstash</a> for parsing or directly to
+<a href="/products/elasticsearch" class="ulink" target="_top">Elasticsearch</a> for indexing.</p>
+<p>Here&#8217;s how Filebeat works: When you start Filebeat, it starts one or more prospectors that look in the paths you&#8217;ve specified for log files. For each log file that the prospector locates, Filebeat starts a harvester. Each harvester reads a single log file for new content and sends the new log data to the spooler, which aggregates the events and sends the aggregated data to the output that you&#8217;ve configured for Filebeat.</p>
+<p><span class="image"><img src="./images/filebeat.png" alt="Beats design"></span></p>
+<p>Filebeat is a <a href="/products/beats" class="ulink" target="_top">Beat</a>, and it is based on the libbeat framework.
+General information about libbeat and setting up Elasticsearch, Logstash, and Kibana are covered in the <a href="http://www.elastic.co/guide/en/beats/libbeat/1.0.1/index.html" class="ulink" target="_top">Beats Platform Reference</a>.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+</span>
+<span class="next">
+<a href="filebeat-getting-started.html">Getting Started »</a>
+</span>
+</div>
+</body>
+</html>

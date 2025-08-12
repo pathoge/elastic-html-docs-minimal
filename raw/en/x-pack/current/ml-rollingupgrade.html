@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Machine learning features unavailable after rolling upgrade | X-Pack for the Elastic Stack [6.2] | Elastic</title>
+<meta class="elastic" name="content" content="Machine learning features unavailable after rolling upgrade | X-Pack for the Elastic Stack [6.2]">
+
+<link rel="home" href="index.html" title="X-Pack for the Elastic Stack [6.2]"/>
+<link rel="up" href="ml-troubleshooting.html" title="X-Pack machine learning Troubleshooting"/>
+<link rel="prev" href="ml-troubleshooting.html" title="X-Pack machine learning Troubleshooting"/>
+<link rel="next" href="ml-mappingclash.html" title="Job creation failure due to mapping clash"/>
+<meta class="elastic" name="product_version" content="6.2"/>
+<meta class="elastic" name="product_name" content="X-Pack"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/XPack/Reference/6.2"/>
+<meta name="DC.subject" content="X-Pack"/>
+<meta name="DC.identifier" content="6.2"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 6.2 of the Elastic Stack has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+<a href="https://www.elastic.co/guide/index.html">current release documentation</a>.
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="ml-troubleshooting.html">« X-Pack machine learning Troubleshooting</a>
+</span>
+<span class="next">
+<a href="ml-mappingclash.html">Job creation failure due to mapping clash »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">X-Pack for the Elastic Stack [6.2]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="xpack-troubleshooting.html">Troubleshooting</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ml-troubleshooting.html">X-Pack machine learning Troubleshooting</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Machine learning features unavailable after rolling upgrade</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/ml/troubleshooting.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ml-rollingupgrade"></a>Machine learning features unavailable after rolling upgrade</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/ml/troubleshooting.asciidoc">edit</a></div>
+</div></div></div>
+<p>This problem occurs after you upgrade all of the nodes in your cluster to
+6.2.4 by using rolling upgrades. When you try to use X-Pack machine learning features for
+the first time, all attempts fail, though <code class="literal">GET _xpack</code> and <code class="literal">GET _xpack/usage</code>
+indicate that X-Pack is enabled.</p>
+<p><span class="strong strong"><strong>Symptoms:</strong></span></p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Errors when you click <span class="strong strong"><strong>Machine Learning</strong></span> in Kibana.
+For example: <code class="literal">Jobs list could not be created</code> and <code class="literal">An internal server error occurred</code>.
+</li>
+<li class="listitem">
+Null pointer and remote transport exceptions when you run machine learning APIs such as
+<code class="literal">GET _xpack/ml/anomaly_detectors</code> and <code class="literal">GET _xpack/ml/datafeeds</code>.
+</li>
+<li class="listitem">
+Errors in the log files on the master nodes.
+For example: <code class="literal">unable to install ml metadata upon startup</code>
+</li>
+</ul>
+</div>
+<p><span class="strong strong"><strong>Resolution:</strong></span></p>
+<p>After you upgrade all master-eligible nodes to Elasticsearch 6.2.4 and X-Pack
+6.2.4, restart the current master node, which triggers the X-Pack machine learning
+features to re-initialize.</p>
+<p>For more information, see <a href="/guide/en/elasticsearch/reference/6.2/rolling-upgrades.html" class="ulink" target="_top">Rolling upgrades</a>.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ml-troubleshooting.html">« X-Pack machine learning Troubleshooting</a>
+</span>
+<span class="next">
+<a href="ml-mappingclash.html">Job creation failure due to mapping clash »</a>
+</span>
+</div>
+</body>
+</html>

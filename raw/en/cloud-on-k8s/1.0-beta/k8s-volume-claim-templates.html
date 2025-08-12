@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Volume claim templates | Elastic Cloud on Kubernetes [1.0-beta] | Elastic</title>
+<meta class="elastic" name="content" content="Volume claim templates | Elastic Cloud on Kubernetes [1.0-beta]">
+
+<link rel="home" href="index.html" title="Elastic Cloud on Kubernetes [1.0-beta]"/>
+<link rel="up" href="k8s-elasticsearch-specification.html" title="Running Elasticsearch on ECK"/>
+<link rel="prev" href="k8s-node-configuration.html" title="Node configuration"/>
+<link rel="next" href="k8s-http-settings-tls-sans.html" title="HTTP settings &amp; TLS SANs"/>
+<meta class="elastic" name="product_version" content="1.0-beta"/>
+<meta class="elastic" name="product_name" content="ECK"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Kubernetes/Reference/1.0-beta"/>
+<meta name="DC.subject" content="ECK"/>
+<meta name="DC.identifier" content="1.0-beta"/>
+</head>
+<body>
+<div class="page_header">
+You are looking at the documentation for a beta release.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="k8s-node-configuration.html">« Node configuration</a>
+</span>
+<span class="next">
+<a href="k8s-http-settings-tls-sans.html">HTTP settings &amp; TLS SANs »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Cloud on Kubernetes [1.0-beta]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="k8s-elasticsearch-specification.html">Running Elasticsearch on ECK</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Volume claim templates</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/cloud-on-k8s/edit/1.0-beta/docs/elasticsearch-specification.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/deploy/cloud-on-k8s/volume-claim-templates">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="k8s-volume-claim-templates"></a>Volume claim templates</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/cloud-on-k8s/edit/1.0-beta/docs/elasticsearch-specification.asciidoc">edit</a></div>
+</div></div></div>
+<p>By default, the operator creates a <a href="https://kubernetes.io/docs/concepts/storage/persistent-volumes/" class="ulink" target="_top"><code class="literal">PersistentVolumeClaim</code></a> with a capacity of 1Gi for each pod in an Elasticsearch cluster to prevent data loss in case of accidental pod deletion. For production workloads, you should define your own volume claim template with the desired storage capacity and (optionally) the Kubernetes <a href="https://kubernetes.io/docs/concepts/storage/storage-classes/" class="ulink" target="_top">storage class</a> to associate with the persistent volume. The name of the volume claim must always be <code class="literal">elasticsearch-data</code>.</p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">spec:
+  nodeSets:
+  - name: default
+    count: 3
+    volumeClaimTemplates:
+    - metadata:
+        name: elasticsearch-data
+      spec:
+        accessModes:
+        - ReadWriteOnce
+        resources:
+          requests:
+            storage: 5Gi
+        storageClassName: standard</pre>
+</div>
+<p>ECK automatically deletes PersistentVolumeClaim resources if they are not required for any Elasticsearch node. The corresponding PersistentVolume may be preserved, depending on the configured <a href="https://kubernetes.io/docs/concepts/storage/storage-classes/#reclaim-policy" class="ulink" target="_top">storage class reclaim policy</a>.</p>
+<div class="important admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>Depending on the Kubernetes configuration and the underlying file system, some persistent volumes <a class="xref" href="k8s-orchestration.html#k8s-orchestration-limitations" title="Limitations">cannot be resized after they are created</a>. When you define volume claims, consider future storage requirements and make sure you have enough space to support the expected growth.</p>
+</div>
+</div>
+<p>If you are not concerned about data loss, you can use an <code class="literal">emptyDir</code> volume for Elasticsearch data as well:</p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">spec:
+  nodeSets:
+  - name: data
+    count: 10
+    podTemplate:
+      spec:
+        volumes:
+        - name: elasticsearch-data
+          emptyDir: {}</pre>
+</div>
+<div class="caution admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>Using <code class="literal">emptyDir</code> is not recommended due to the high likelihood of permanent data loss.</p>
+</div>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="k8s-node-configuration.html">« Node configuration</a>
+</span>
+<span class="next">
+<a href="k8s-http-settings-tls-sans.html">HTTP settings &amp; TLS SANs »</a>
+</span>
+</div>
+</body>
+</html>

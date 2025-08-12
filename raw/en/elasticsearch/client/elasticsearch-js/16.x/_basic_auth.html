@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Basic Auth | elasticsearch.js | Elastic</title>
+<meta class="elastic" name="content" content="Basic Auth | elasticsearch.js">
+
+<link rel="home" href="index.html" title="elasticsearch.js"/>
+<link rel="up" href="auth-reference.html" title="SSL and Authentication"/>
+<link rel="prev" href="auth-reference.html" title="SSL and Authentication"/>
+<link rel="next" href="_httpsssl.html" title="HTTPS/SSL"/>
+<meta class="elastic" name="product_version" content="16.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/Clients/Elasticsearch-js"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="16.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>IMPORTANT:</strong> elasticsearch.js has been replaced by the new <a href="https://www.elastic.co/guide/en/elasticsearch/client/javascript-api/current/index.html">Elasticsearch JavaScript client</a>. We strongly advise you to migrate to the new client. To learn more, see the <a href="https://www.elastic.co/guide/en/elasticsearch/client/javascript-api/current/breaking-changes.html">migration guide</a>.
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="auth-reference.html">« SSL and Authentication</a>
+</span>
+<span class="next">
+<a href="_httpsssl.html">HTTPS/SSL »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">elasticsearch.js</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="auth-reference.html">SSL and Authentication</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Basic Auth</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-js-legacy/edit/16.x/docs/ssl_authentication.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="_basic_auth"></a>Basic Auth</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-js-legacy/edit/16.x/docs/ssl_authentication.asciidoc">edit</a></div>
+</div></div></div>
+<p>Basic authentication credentials can be configured on a per-host basis using URL notation, or at the <code class="literal">auth:</code> property of a host config object.</p>
+<p><strong>Credentials directly in the host url:</strong></p>
+<div class="pre_wrapper lang-js">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-js">var client = new elasticsearch.Client({
+  host: 'https://user:password@my-site.com:9200'
+})</pre>
+</div>
+<p><strong>Credentials as a property of the host config:</strong></p>
+<div class="pre_wrapper lang-js">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-js">var client = new elasticsearch.Client({
+  host: [
+    {
+      host: 'es1.internal.org',
+      auth: 'user:password',
+      protocol: 'https',
+      port: 9200
+    }
+  ]
+});</pre>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="auth-reference.html">« SSL and Authentication</a>
+</span>
+<span class="next">
+<a href="_httpsssl.html">HTTPS/SSL »</a>
+</span>
+</div>
+</body>
+</html>

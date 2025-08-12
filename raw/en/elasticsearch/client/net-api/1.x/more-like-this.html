@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>More Like This | Elasticsearch.Net and NEST: the .NET clients [1.x] | Elastic</title>
+<meta class="elastic" name="content" content="More Like This | Elasticsearch.Net and NEST: the .NET clients [1.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [1.x]"/>
+<link rel="up" href="core.html" title="Core"/>
+<link rel="prev" href="count.html" title="Count"/>
+<link rel="next" href="indices.html" title="Indices"/>
+<meta class="elastic" name="product_version" content="1.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/.Net/1.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="1.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 5.x has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="count.html">« Count</a>
+</span>
+<span class="next">
+<a href="indices.html">Indices »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch.Net and NEST:    the .NET clients [1.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="core.html">Core</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>More Like This</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/more-like-this.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="more-like-this"></a>More Like This</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/more-like-this.asciidoc">edit</a></div>
+</div></div></div>
+<p>The more like this (mlt) API allows to get documents that are "like" a specified document.</p>
+<div class="position-relative"><h3><a id="_fluent_dsl_6"></a>Fluent DSL</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/more-like-this.asciidoc">edit</a></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var result = client.MoreLikeThis&lt;ElasticsearchProject&gt;(mlt =&gt; mlt
+    .Id(1)
+    .MltFields(p =&gt; p.Country, p =&gt; p.Content)
+    .MinDocFreq(1)
+    .Search(s =&gt; s
+        .From(0)
+        .Size(20)
+    )
+);</pre>
+</div>
+<div class="position-relative"><h3><a id="_object_initializer_syntax_7"></a>Object Initializer Syntax</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/more-like-this.asciidoc">edit</a></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var request = new MoreLikeThisRequest&lt;ElasticsearchProject&gt;(1)
+{
+    MltFields = new PropertyPathMarker[] { "country", "content"},
+    MinDocFreq = 1,
+    Search = new SearchRequest
+    {
+        From = 0,
+        Size = 10
+    }
+};
+
+var result = client.MoreLikeThis&lt;ElasticsearchProject&gt;(request);</pre>
+</div>
+<div class="position-relative"><h3><a id="_handling_the_mlt_response"></a>Handling the MLT response</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/more-like-this.asciidoc">edit</a></div>
+<p><code class="literal">.MoreLikeThis&lt;T&gt;</code> behaves just like <code class="literal">.Search&lt;T&gt;</code> in that it also returns an <code class="literal">ISearchResponse&lt;T&gt;</code>.</p>
+<p>See the {ref_current}/search-more-like-this.html[original docs] for more information.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="count.html">« Count</a>
+</span>
+<span class="next">
+<a href="indices.html">Indices »</a>
+</span>
+</div>
+</body>
+</html>

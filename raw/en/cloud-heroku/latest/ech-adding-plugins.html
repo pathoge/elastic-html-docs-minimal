@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Add plugins and extensions | Elasticsearch Add-On for Heroku Documentation | Elastic</title>
+<meta class="elastic" name="content" content="Add plugins and extensions | Elasticsearch Add-On for Heroku Documentation">
+
+<link rel="home" href="index.html" title="Elasticsearch Add-On for Heroku Documentation"/>
+<link rel="up" href="ech-configure.html" title="Configuring your deployment"/>
+<link rel="prev" href="ech-customize-deployment-components.html" title="How can I customize the components of my deployment?"/>
+<link rel="next" href="ech-adding-elastic-plugins.html" title="Add plugins provided with Elasticsearch Add-On for Heroku"/>
+<meta class="elastic" name="product_version" content="latest"/>
+<meta class="elastic" name="product_name" content="Elasticsearch Add-On for Heroku"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Cloud-Heroku/Reference"/>
+<meta name="DC.subject" content="Elasticsearch Add-On for Heroku"/>
+<meta name="DC.identifier" content="latest"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ech-customize-deployment-components.html">« How can I customize the components of my deployment?</a>
+</span>
+<span class="next">
+<a href="ech-adding-elastic-plugins.html">Add plugins provided with Elasticsearch Add-On for Heroku »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch Add-On for Heroku Documentation</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ech-configure.html">Configuring your deployment</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Add plugins and extensions</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/saas/ec-add-plugins.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/deploy/elastic-cloud/add-plugins-extensions">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ech-adding-plugins"></a>Add plugins and extensions</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/saas/ec-add-plugins.asciidoc">edit</a></div>
+</div></div></div>
+<p>Plugins extend the core functionality of Elasticsearch. There are many suitable plugins, including:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Discovery plugins, such as the cloud AWS plugin that allows discovering nodes on EC2 instances.
+</li>
+<li class="listitem">
+Analysis plugins, to provide analyzers targeted at languages other than English.
+</li>
+<li class="listitem">
+Scripting plugins, to provide additional scripting languages.
+</li>
+</ul>
+</div>
+<p>Plugins can come from different sources: the official ones created or at least maintained by Elastic, community-sourced plugins from other users, and plugins that you provide. Some of the official plugins are always provided with our service, and can be <a class="xref" href="ech-adding-elastic-plugins.html" title="Add plugins provided with Elasticsearch Add-On for Heroku">enabled per deployment</a>.</p>
+<p>There are two ways to add plugins to a deployment in Elasticsearch Add-On for Heroku:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a class="xref" href="ech-adding-elastic-plugins.html" title="Add plugins provided with Elasticsearch Add-On for Heroku">Enable one of the official plugins already available in Elasticsearch Add-On for Heroku</a>.
+</li>
+<li class="listitem">
+<a class="xref" href="ech-custom-bundles.html" title="Upload custom plugins and bundles">Upload a custom plugin and then enable it per deployment</a>.
+</li>
+</ul>
+</div>
+<p>Custom plugins can include the official Elasticsearch plugins not provided with Elasticsearch Add-On for Heroku, any of the community-sourced plugins, or <a href="/guide/en/elasticsearch/plugins/8.19/plugin-authors.html" class="ulink" target="_top">plugins that you write yourself</a>. Uploading custom plugins is available only to Gold, Platinum, and Enterprise subscriptions. For more information, check <a class="xref" href="ech-custom-bundles.html" title="Upload custom plugins and bundles">Upload custom plugins and bundles</a>.</p>
+<p>To learn more about the official and community-sourced plugins, refer to <a href="/guide/en/elasticsearch/plugins/8.19/index.html" class="ulink" target="_top">Elasticsearch Plugins and Integrations</a>.</p>
+<p>Plugins are not supported for Kibana. To learn more, check <a class="xref" href="ech-restrictions.html#ech-restrictions-plugins" title="Elasticsearch and Kibana plugins">Restrictions for Elasticsearch and Kibana plugins</a>.</p>
+
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ech-customize-deployment-components.html">« How can I customize the components of my deployment?</a>
+</span>
+<span class="next">
+<a href="ech-adding-elastic-plugins.html">Add plugins provided with Elasticsearch Add-On for Heroku »</a>
+</span>
+</div>
+</body>
+</html>

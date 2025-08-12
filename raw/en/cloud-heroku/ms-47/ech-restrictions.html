@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Restrictions and known problems | Elasticsearch Add-On for Heroku Documentation | Elastic</title>
+<link rel="home" href="index.html" title="Elasticsearch Add-On for Heroku Documentation"/>
+<link rel="up" href="ech-about.html" title="About"/>
+<link rel="prev" href="ech-get-help.html" title="Getting help"/>
+<link rel="next" href="ech-release-notes.html" title="Release notes"/>
+<meta name="DC.type" content="Learn/Docs/Cloud-Heroku/Reference"/>
+<meta name="DC.subject" content="Elasticsearch Add-On for Heroku"/>
+<meta name="DC.identifier" content="ms-47"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div id="content">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="index.html">Elasticsearch Add-On for Heroku Documentation</a></span>
+»
+<span class="breadcrumb-link"><a href="ech-about.html">About</a></span>
+»
+<span class="breadcrumb-node">Restrictions and known problems</span>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="ech-get-help.html">« Getting help</a>
+</span>
+<span class="next">
+<a href="ech-release-notes.html">Release notes »</a>
+</span>
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<h2 class="title"><a id="ech-restrictions"></a>Restrictions and known problems<a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-47/docs/saas/ec-restrictions-known-problems.asciidoc">edit</a></h2>
+</div></div></div>
+<p>When using Elasticsearch Add-On for Heroku, there are some limitations you should be aware of:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a class="xref" href="ech-restrictions.html#ech-restrictions-heroku" title="Elasticsearch Add-On for Heroku">Elasticsearch Add-On for Heroku</a>
+</li>
+<li class="listitem">
+<a class="xref" href="ech-restrictions.html#ech-restrictions-elastic-stack" title="Elastic Stack">Elastic Stack</a>
+</li>
+<li class="listitem">
+<a class="xref" href="ech-enable-logging-and-monitoring.html#ech-restrictions-monitoring" title="Restrictions and limitations">Monitoring</a>
+</li>
+<li class="listitem">
+<a class="xref" href="ech-restrictions.html#ech-restrictions-security" title="Security">Security</a>
+</li>
+<li class="listitem">
+<a class="xref" href="ech-restrictions.html#ech-restrictions-transport-client" title="Transport client">Transport client</a>
+</li>
+<li class="listitem">
+<a class="xref" href="ech-restrictions.html#ech-restrictions-plugins" title="Elasticsearch and Kibana plugins">Elasticsearch and Kibana plugins</a>
+</li>
+<li class="listitem">
+<a class="xref" href="ech-restrictions.html#ech-restrictions-watcher" title="Alerting (formerly Watcher)">Alerting (formerly Watcher)</a>
+</li>
+<li class="listitem">
+<a class="xref" href="ech-restrictions.html#ech-restrictions-apm" title="APM with AWS Marketplace subscriptions">APM with AWS Marketplace subscriptions</a>
+</li>
+<li class="listitem">
+<a class="xref" href="ech-restrictions.html#ech-restrictions-apm-traffic-filters" title="APM Agent central configuration with PrivateLink or traffic filters">APM Agent central configuration with PrivateLink or traffic filters</a>
+</li>
+<li class="listitem">
+<a class="xref" href="ech-restrictions.html#ech-restrictions-search-aws" title="Enterprise Search unavailable for AWS Marketplace subscriptions">Enterprise Search and AWS Marketplace subscriptions</a>
+</li>
+<li class="listitem">
+<a class="xref" href="ech-restrictions.html#ech-known-problems" title="Known problems">Known problems</a>
+</li>
+</ul>
+</div>
+<p>Occasionally, we also publish information about <a class="xref" href="ech-restrictions.html#ech-known-problems" title="Known problems">Known problems</a> with our Elasticsearch Add-On for Heroku or the Elastic Stack.</p>
+<p>To learn more about the features that are supported by Elasticsearch Add-On for Heroku, see <a href="/cloud/elasticsearch-service/subscriptions?baymax=docs-body&amp;elektra=docs" class="ulink" target="_top">Elastic Cloud Subscriptions</a>.</p>
+<h3><a id="ech-restrictions-heroku"></a>Elasticsearch Add-On for Heroku<a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-47/docs/saas/ec-restrictions-known-problems.asciidoc">edit</a></h3>
+<p>Not all features of our Elasticsearch Service are available to Heroku users. Specifically, you cannot create additional deployments or use different deployment templates.</p>
+<p>Generally, if a feature is shown as available in the <a href="https://cloud.elastic.co?baymax=docs-body&amp;elektra=docs" class="ulink" target="_top">Elasticsearch Add-On for Heroku console</a>, you can use it.</p>
+<h3><a id="ech-restrictions-elastic-stack"></a>Elastic Stack<a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-47/docs/saas/ec-restrictions-known-problems.asciidoc">edit</a></h3>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Cross-cluster replication is not supported.
+</li>
+</ul>
+</div>
+<h3><a id="ech-restrictions-security"></a>Security<a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-47/docs/saas/ec-restrictions-known-problems.asciidoc">edit</a></h3>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+LDAP and Active Directory realms are not supported. Alternatively, authentication protocols such as SAML, OpenID Connect, or Kerberos can be used.
+</li>
+<li class="listitem">
+Audit logging is disabled.
+</li>
+<li class="listitem">
+Client certificates, such as PKI certificates, are not supported.
+</li>
+<li class="listitem">
+Traffic filters cannot be used for monitoring clusters, clusters used for storing leader indices for cross-cluster replication, or clusters that are searched across as part of cross-cluster search.
+</li>
+</ul>
+</div>
+<h3><a id="ech-restrictions-transport-client"></a>Transport client<a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-47/docs/saas/ec-restrictions-known-problems.asciidoc">edit</a></h3>
+<p>The transport client is not considered thread safe in a cloud environment. We recommend that you use the Java REST client instead. This restriction relates to the fact that your deployments hosted on Elasticsearch Add-On for Heroku are behind proxies, which prevent the transport client from communicating directly with Elasticsearch clusters.</p>
+<h3><a id="ech-restrictions-plugins"></a>Elasticsearch and Kibana plugins<a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-47/docs/saas/ec-restrictions-known-problems.asciidoc">edit</a></h3>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Kibana plugins are not supported.
+</li>
+<li class="listitem">
+Some Elasticsearch plugins do not apply to Elasticsearch Add-On for Heroku. For example, you won&#8217;t ever need to change discovery, as Elasticsearch Add-On for Heroku handles how nodes discover one another.
+</li>
+<li class="listitem">
+In Elasticsearch 5.0 and later, site plugins are no longer supported. This change does not affect the site plugins Elasticsearch Add-On for Heroku might provide out of the box, such as Kopf or Head, since these site plugins are serviced by our proxies and not Elasticsearch itself.
+</li>
+<li class="listitem">
+In Elasticsearch 5.0 and later, site plugins such as Kopf and Paramedic are no longer provided. We recommend that you use our <a class="xref" href="ech-monitoring.html" title="Keeping your cluster healthy">cluster performance metrics</a>, <a class="xref" href="ech-monitoring.html" title="Keeping your cluster healthy">X-Pack monitoring features</a> and Kibana&#8217;s (6.3+) <a href="/guide/en/kibana/7.10/managing-indices.html" class="ulink" target="_top">Index Management UI</a> if you want more detailed information or perform index management actions.
+</li>
+</ul>
+</div>
+<h3><a id="ech-restrictions-watcher"></a>Alerting (formerly Watcher)<a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-47/docs/saas/ec-restrictions-known-problems.asciidoc">edit</a></h3>
+<p>Changing the default throttle period is not possible. You can specify a throttle period per watch, however.</p>
+<div class="important admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>You cannot use your own SMTP server. All emails are sent through our servers, and the recipient must be <a class="xref" href="ech-watcher.html#ech-watcher-whitelist" title="Send alerts by email">whitelisted</a>.</p>
+</div>
+</div>
+<h3><a id="ech-restrictions-apm"></a>APM with AWS Marketplace subscriptions<a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-47/docs/saas/ec-restrictions-known-problems.asciidoc">edit</a></h3>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+You cannot spin up an APM Server as part of a deployment hosted on Elasticsearch Add-On for Heroku. If you want to use APM, you can still host it on your own host and connect it to your Cloud deployment. To learn more, see <a href="/guide/en/apm/server/7.10/configure-cloud-id.html" class="ulink" target="_top">Configure the output for the Elastic Cloud</a>.
+</li>
+</ul>
+</div>
+<h3><a id="ech-restrictions-apm-traffic-filters"></a>APM Agent central configuration with PrivateLink or traffic filters<a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-47/docs/saas/ec-restrictions-known-problems.asciidoc">edit</a></h3>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+You cannot use <a href="/guide/en/kibana/7.10/agent-configuration.html" class="ulink" target="_top">APM Agent central configuration</a> if your deployment is secured by <a class="xref" href="ech-traffic-filtering-deployment-configuration.html" title="Traffic Filtering">traffic filters</a>.
+</li>
+<li class="listitem">
+If you access your APM deployment over <a class="xref" href="ech-traffic-filtering-vpc.html" title="Private link traffic filters">PrivateLink</a>, to use APM Agent central configuration you need to allow access to the APM deployment over public internet.
+</li>
+</ul>
+</div>
+<h3><a id="ech-restrictions-ccs"></a>Cross-cluster search unavailable for AWS Marketplace subscriptions<a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-47/docs/saas/ec-restrictions-known-problems.asciidoc">edit</a></h3>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+You cannot spin up a cross-cluster search deployment hosted on Elasticsearch Add-On for Heroku. Cross-cluster search functionality is not supported.
+</li>
+</ul>
+</div>
+<h3><a id="ech-restrictions-search-aws"></a>Enterprise Search unavailable for AWS Marketplace subscriptions<a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-47/docs/saas/ec-restrictions-known-problems.asciidoc">edit</a></h3>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+If you have an AWS Marketplace subscription, you cannot spin up an Enterprise Search deployment hosted on Elasticsearch Add-On for Heroku.
+</li>
+</ul>
+</div>
+<h3><a id="ech-known-problems"></a>Known problems<a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-47/docs/saas/ec-restrictions-known-problems.asciidoc">edit</a></h3>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+There is a known problem affecting clusters with versions 7.7.0 and 7.7.1 due to <a href="https://github.com/elastic/elasticsearch/issues/56739" class="ulink" target="_top">a bug in Elasticsearch</a>.
+Although rare, this bug can prevent you from running plans. If this occurs we recommend that you retry the plan, and if that fails please contact support to get your plan through.
+Because of this bug we recommend you to upgrade to version 7.8 and higher, where the problem has already been addressed.
+</li>
+<li class="listitem">
+A known issue can prevent direct rolling upgrades from Elasticsearch version 5.6.10 to version 6.3.0. As a workaround, we have removed version 6.3.0 from the <a href="https://cloud.elastic.co?baymax=docs-body&amp;elektra=docs" class="ulink" target="_top">Elasticsearch Add-On for Heroku console</a> for new cluster deployments and for upgrading existing ones. If you are affected by this issue, see <a href="https://elastic.my.salesforce.com/articles/Support_Article/Rolling-upgrades-to-6-3-0-from-5-x-fails-with-java-lang-IllegalStateException-commit-doesn-t-contain-history-uuid?popup=false&amp;id=kA0610000005JFG" class="ulink" target="_top">Rolling upgrades from 5.6.x to 6.3.0 fails with "java.lang.IllegalStateException: commit doesn&#8217;t contain history uuid"</a> in our Elastic Support Portal. If these steps do not work or you do not have access to the support portal, you can contact <a href="mailto:support@elastic.co" class="ulink" target="_top">support@elastic.co</a>.
+</li>
+</ul>
+</div>
+</div>
+<div class="navfooter">
+<span class="prev">
+<a href="ech-get-help.html">« Getting help</a>
+</span>
+<span class="next">
+<a href="ech-release-notes.html">Release notes »</a>
+</span>
+</div>
+</div>
+</body>
+</html>

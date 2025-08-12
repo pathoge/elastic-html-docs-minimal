@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Work with snapshots | Elasticsearch Service Documentation | Elastic</title>
+<meta class="elastic" name="content" content="Work with snapshots | Elasticsearch Service Documentation">
+
+<link rel="home" href="index.html" title="Elasticsearch Service Documentation"/>
+<link rel="up" href="ec-snapshot-restore.html" title="Snapshot and restore"/>
+<link rel="prev" href="ec-azure-snapshotting.html" title="Configure a snapshot repository using Azure Blob storage"/>
+<link rel="next" href="ec-restore-across-clusters.html" title="Restore a snapshot across clusters"/>
+<meta class="elastic" name="product_version" content="latest"/>
+<meta class="elastic" name="product_name" content="Elastic Cloud"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Cloud/Reference"/>
+<meta name="DC.subject" content="Elastic Cloud"/>
+<meta name="DC.identifier" content="latest"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ec-azure-snapshotting.html">« Configure a snapshot repository using Azure Blob storage</a>
+</span>
+<span class="next">
+<a href="ec-restore-across-clusters.html">Restore a snapshot across clusters »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch Service Documentation</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ec-snapshot-restore.html">Snapshot and restore</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Work with snapshots</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-working-with-snapshots.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/tools/snapshot-and-restore">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ec-restoring-snapshots"></a>Work with snapshots</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-working-with-snapshots.asciidoc">edit</a></div>
+</div></div></div>
+<p>Snapshots provide a way to restore your Elasticsearch indices. They can be used to copy indices for testing, to recover from failures or accidental deletions, or to migrate data to other deployments.</p>
+<p>By default, Elasticsearch Service takes a snapshot of all the indices in your Elasticsearch cluster every 30 minutes. You can set a different snapshot interval, if needed for your environment. You can also take snapshots on demand, without having to wait for the next interval. Taking a snapshot on demand does not affect the retention schedule for existing snapshots, it just adds an additional snapshot to the repository. This might be helpful if you are about to make a deployment change and you don&#8217;t have a current snapshot.</p>
+<p>Use Kibana to manage your snapshots. In Kibana, you can set up additional repositories where the snapshots are stored, other than the one currently managed by Elasticsearch Service. You can view and delete snapshots, and configure a snapshot lifecycle management (SLM) policy to automate when snapshots are created and deleted. To learn more, check the <a href="/guide/en/elasticsearch/reference/8.19/snapshots-take-snapshot.html" class="ulink" target="_top">Snapshot and Restore</a> documentation.</p>
+<div class="important admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>Snapshots back up only open indices. If you close an index, it is not included in snapshots and you will not be able to restore the data.</p>
+</div>
+</div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>A snapshot taken using the default <code class="literal">found-snapshots</code> repository can only be restored to deployments in the same region. If you need to restore snapshots across regions, create the destination deployment, connect to the <a class="xref" href="ec-custom-repository.html" title="Snapshot and restore with custom repositories">custom repository</a>, and then <a href="/guide/en/elasticsearch/reference/8.19/snapshots-restore-snapshot.html" class="ulink" target="_top">restore from a snapshot</a>.</p>
+</div>
+</div>
+<p>From within Elasticsearch Service, you can <a class="xref" href="ec-restore-across-clusters.html" title="Restore a snapshot across clusters">restore a snapshot</a> from a different deployment in the same region.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ec-azure-snapshotting.html">« Configure a snapshot repository using Azure Blob storage</a>
+</span>
+<span class="next">
+<a href="ec-restore-across-clusters.html">Restore a snapshot across clusters »</a>
+</span>
+</div>
+</body>
+</html>

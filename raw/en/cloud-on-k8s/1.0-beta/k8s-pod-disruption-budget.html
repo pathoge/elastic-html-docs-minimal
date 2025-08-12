@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Pod disruption budget | Elastic Cloud on Kubernetes [1.0-beta] | Elastic</title>
+<meta class="elastic" name="content" content="Pod disruption budget | Elastic Cloud on Kubernetes [1.0-beta]">
+
+<link rel="home" href="index.html" title="Elastic Cloud on Kubernetes [1.0-beta]"/>
+<link rel="up" href="k8s-elasticsearch-specification.html" title="Running Elasticsearch on ECK"/>
+<link rel="prev" href="k8s-update-strategy.html" title="Update strategy"/>
+<link rel="next" href="k8s-orchestration.html" title="Nodes orchestration"/>
+<meta class="elastic" name="product_version" content="1.0-beta"/>
+<meta class="elastic" name="product_name" content="ECK"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Kubernetes/Reference/1.0-beta"/>
+<meta name="DC.subject" content="ECK"/>
+<meta name="DC.identifier" content="1.0-beta"/>
+</head>
+<body>
+<div class="page_header">
+You are looking at the documentation for a beta release.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="k8s-update-strategy.html">« Update strategy</a>
+</span>
+<span class="next">
+<a href="k8s-orchestration.html">Nodes orchestration »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Cloud on Kubernetes [1.0-beta]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="k8s-elasticsearch-specification.html">Running Elasticsearch on ECK</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Pod disruption budget</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/cloud-on-k8s/edit/1.0-beta/docs/elasticsearch-specification.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/deploy/cloud-on-k8s/pod-disruption-budget">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="k8s-pod-disruption-budget"></a>Pod disruption budget</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/cloud-on-k8s/edit/1.0-beta/docs/elasticsearch-specification.asciidoc">edit</a></div>
+</div></div></div>
+<p>A <a href="https://kubernetes.io/docs/tasks/run-application/configure-pdb/" class="ulink" target="_top">Pod Disruption Budget</a> allows limiting disruptions on an existing set of Pods while the Kubernetes cluster administrator manages Kubernetes nodes.
+Elasticsearch makes sure some indices don&#8217;t become unavailable.</p>
+<p>A default PDB is enforced by default: it allows one Elasticsearch Pod to be taken down as long as the cluster has a <code class="literal">green</code> health.</p>
+<p>This default can be tweaked in the Elasticsearch specification:</p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">apiVersion: elasticsearch.k8s.elastic.co/v1beta1
+kind: Elasticsearch
+metadata:
+  name: quickstart
+spec:
+  version: 8.19.1
+  nodeSets:
+  - name: default
+    count: 3
+  podDisruptionBudget:
+    spec:
+      minAvailable: 2
+      selector:
+        matchLabels:
+          elasticsearch.k8s.elastic.co/cluster-name: quickstart</pre>
+</div>
+<p>Note that <a href="https://kubernetes.io/docs/tasks/run-application/configure-pdb/#arbitrary-controllers-and-selectors" class="ulink" target="_top"><code class="literal">maxUnavailable</code> cannot be used with an arbitrary label selector</a>, hence the usage of <code class="literal">minAvailable</code> in this example.</p>
+<p>The default PDB can also be explicitly disabled:</p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">apiVersion: elasticsearch.k8s.elastic.co/v1beta1
+kind: Elasticsearch
+metadata:
+  name: quickstart
+spec:
+  version: 8.19.1
+  nodeSets:
+  - name: default
+    count: 3
+  podDisruptionBudget: {}</pre>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="k8s-update-strategy.html">« Update strategy</a>
+</span>
+<span class="next">
+<a href="k8s-orchestration.html">Nodes orchestration »</a>
+</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Multiple configuration files | Elastic Cloud Control Documentation [1.14] | Elastic</title>
+<meta class="elastic" name="content" content="Multiple configuration files | Elastic Cloud Control Documentation [1.14]">
+
+<link rel="home" href="index.html" title="Elastic Cloud Control Documentation [1.14]"/>
+<link rel="up" href="ecctl-configuring.html" title="Configuring"/>
+<link rel="prev" href="ecctl-environment-variables.html" title="Environment variables"/>
+<link rel="next" href="ecctl-output-format.html" title="Output format"/>
+<meta class="elastic" name="product_version" content="1.14"/>
+<meta class="elastic" name="product_name" content="ECCTL"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/CloudControl/Reference/1.14"/>
+<meta name="DC.subject" content="ECCTL"/>
+<meta name="DC.identifier" content="1.14"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ecctl-environment-variables.html">« Environment variables</a>
+</span>
+<span class="next">
+<a href="ecctl-output-format.html">Output format »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Cloud Control Documentation [1.14]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ecctl-configuring.html">Configuring</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Multiple configuration files</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/ecctl/edit/1.14/docs/ecctl-getting-started.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/ecctl/ecctl-multiple-configuration-files">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ecctl-multiple-configuration-files"></a>Multiple configuration files</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/ecctl/edit/1.14/docs/ecctl-getting-started.asciidoc">edit</a></div>
+</div></div></div>
+<p>ecctl supports having multiple configuration files out of the box.
+This allows for easy management of multiple environments or specialized
+targets. By default it will use
+<code class="literal">$HOME/.ecctl/config.&lt;json|toml|yaml|hcl&gt;</code>, but when the <code class="literal">--config</code>
+flag is specified, it will append the <code class="literal">--config</code> name to the file:</p>
+<pre class="screen"># Default behaviour
+$ ecctl version
+# will use ~/.ecctl/config.yaml
+
+# When an environment is specified, the configuration file used will change
+$ ecctl version --config ece
+# will use ~/.ecctl/ece.yaml</pre>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ecctl-environment-variables.html">« Environment variables</a>
+</span>
+<span class="next">
+<a href="ecctl-output-format.html">Output format »</a>
+</span>
+</div>
+</body>
+</html>

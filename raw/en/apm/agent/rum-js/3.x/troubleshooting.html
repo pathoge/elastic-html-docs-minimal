@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Troubleshooting | APM Real User Monitoring JavaScript Agent Reference [3.x] | Elastic</title>
+<meta class="elastic" name="content" content="Troubleshooting | APM Real User Monitoring JavaScript Agent Reference [3.x]">
+
+<link rel="home" href="index.html" title="APM Real User Monitoring JavaScript Agent Reference [3.x]"/>
+<link rel="up" href="index.html" title="APM Real User Monitoring JavaScript Agent Reference [3.x]"/>
+<link rel="prev" href="custom-transaction-name.html" title="Custom initial page load transaction names"/>
+<link rel="next" href="distributed-tracing-guide.html" title="Distributed Tracing"/>
+<meta class="elastic" name="product_version" content="3.x"/>
+<meta class="elastic" name="product_name" content="APM"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/APM Real User Monitoring JavaScript Agent/Reference/3.x"/>
+<meta name="DC.subject" content="APM"/>
+<meta name="DC.identifier" content="3.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<strong>IMPORTANT</strong>: No additional bug fixes or documentation updates
+will be released for this version. For the latest information, see the
+<a href="../current/index.html">current release documentation</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="custom-transaction-name.html">« Custom initial page load transaction names</a>
+</span>
+<span class="next">
+<a href="distributed-tracing-guide.html">Distributed Tracing »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link">
+  <div id="related-products" class="dropdown">
+  <div class="related-products-title">APM:</div>
+  <div class="dropdown-anchor" tabindex="0">Real User Monitoring JavaScript Agent Reference<span class="dropdown-icon"></span></div>
+  <div class="dropdown-content">
+  <ul>
+  <li class="dropdown-category">APM</li>
+  <ul>
+  <li><a href="/guide/en/observability/current/apm.html">Observability › APM</a></li>
+  </ul>
+  <li class="dropdown-category">APM agents</li>
+  <ul>
+  <li><a href="/guide/en/apm/agent/android/current/intro.html">Android Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/go/current/introduction.html">Go Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/swift/current/intro.html">iOS Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/java/current/intro.html">Java Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/dotnet/current/intro.html">.NET Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/nodejs/current/intro.html">Node.js Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/php/current/intro.html">PHP Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/python/current/getting-started.html">Python Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/ruby/current/introduction.html">Ruby Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/rum-js/current/intro.html">Real User Monitoring JavaScript Agent Reference</a></li>
+  </ul>
+  <li class="dropdown-category">APM extensions</li>
+  <ul>
+  <li><a href="/guide/en/apm/lambda/current/aws-lambda-arch.html">AWS Lambda extension</a></li>
+  <li><a href="/guide/en/apm/attacher/current/apm-attacher.html">Attacher</a></li>
+  </ul>
+  </ul>
+  </div>
+  </div>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Troubleshooting</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/apm-agent-rum-js/edit/3.x/docs/troubleshooting.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/troubleshoot/observability/apm-agent-rum-js/apm-real-user-monitoring-javascript-agent">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="troubleshooting"></a>Troubleshooting</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/apm-agent-rum-js/edit/3.x/docs/troubleshooting.asciidoc">edit</a></div>
+</div></div></div>
+<div class="position-relative"><h3><a id="errors-originating-from-agent"></a>Some errors in the application appear to be originating from the agent&#8217;s JavaScript file</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/apm-agent-rum-js/edit/3.x/docs/troubleshooting.asciidoc">edit</a></div>
+<p>In some cases when you look at the stack trace of an error, it appears to be originating from
+the agent&#8217;s JavaScript file. However, since we need to patch some browser APIs in order to provide
+some of the core functionalities of the agent, our JavaScript file appears in the error stack trace.
+Often, the error is generated from another part your application, you can follow the stack trace
+further to identify the offending code.</p>
+<p>Of course, there are errors that might have been caused by the agent itself and we appreciate it if
+you <a class="xref" href="troubleshooting.html#get-in-touch" title="Get in touch">report them back to us</a>.</p>
+<div class="position-relative"><h3><a id="no-stack-trace-available"></a>No stack trace available in the Span detail view</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/apm-agent-rum-js/edit/3.x/docs/troubleshooting.asciidoc">edit</a></div>
+<p>The RUM JS agent does not support stack traces for spans due to performance concerns related to gathering stack information.</p>
+<div class="position-relative"><h3><a id="debugging"></a>Debugging</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/apm-agent-rum-js/edit/3.x/docs/troubleshooting.asciidoc">edit</a></div>
+<p>In order to debug the agent consider performing the following steps:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Add <code class="literal">logLevel: 'debug'</code> to the agent configuration
+</li>
+<li class="listitem">
+Reload the application
+</li>
+<li class="listitem">
+Wait at least 5 seconds after the page has loaded
+</li>
+<li class="listitem">
+Monitor the Console and Network panel in your browsers developer tools
+</li>
+</ol>
+</div>
+<div class="position-relative"><h3><a id="get-in-touch"></a>Get in touch</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/apm-agent-rum-js/edit/3.x/docs/troubleshooting.asciidoc">edit</a></div>
+<p>If you have any questions, please create a new topic in the <a href="https://discuss.elastic.co/c/apm" class="ulink" target="_top">Elastic APM discuss forum</a>.</p>
+<p>For bug reports and feature requests, please <a href="https://github.com/elastic/apm-agent-js-base/issues/new" class="ulink" target="_top">create an issue</a> on our <a href="https://github.com/elastic/apm-agent-js-base" class="ulink" target="_top">github repo</a>
+and include as much information as possible. See <a class="xref" href="troubleshooting.html#debugging" title="Debugging">Debugging</a> for how to gather debugging information.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="custom-transaction-name.html">« Custom initial page load transaction names</a>
+</span>
+<span class="next">
+<a href="distributed-tracing-guide.html">Distributed Tracing »</a>
+</span>
+</div>
+</body>
+</html>

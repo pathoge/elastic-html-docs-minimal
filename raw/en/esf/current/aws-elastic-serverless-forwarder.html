@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="The Elastic Serverless Forwarder is an Amazon Web Services (AWS) Lambda function that ships logs from your AWS environment to Elastic.">
+<meta name="keywords" content="serverless">
+<title>Elastic Serverless Forwarder for AWS | Elastic Serverless Forwarder Guide | Elastic</title>
+<meta class="elastic" name="content" content="Elastic Serverless Forwarder for AWS | Elastic Serverless Forwarder Guide">
+
+<link rel="home" href="index.html" title="Elastic Serverless Forwarder Guide"/>
+<link rel="up" href="index.html" title="Elastic Serverless Forwarder Guide"/>
+<link rel="prev" href="index.html" title="Elastic Serverless Forwarder Guide"/>
+<link rel="next" href="aws-deploy-elastic-serverless-forwarder.html" title="Deploy Elastic Serverless Forwarder"/>
+<meta class="elastic" name="product_version" content="master"/>
+<meta class="elastic" name="product_name" content="cloud native ingest"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Cloud Native Ingest/Reference"/>
+<meta name="DC.subject" content="cloud native ingest"/>
+<meta name="DC.identifier" content="master"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+</span>
+<span class="next">
+<a href="aws-deploy-elastic-serverless-forwarder.html">Deploy Elastic Serverless Forwarder »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Serverless Forwarder Guide</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Elastic Serverless Forwarder for AWS</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/elastic-serverless-forwarder/edit/do-not-delete_legacy-docs/docs/en/aws-elastic-serverless-forwarder.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/aws-forwarder">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="aws-elastic-serverless-forwarder"></a>Elastic Serverless Forwarder for AWS</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/elastic-serverless-forwarder/edit/do-not-delete_legacy-docs/docs/en/aws-elastic-serverless-forwarder.asciidoc">edit</a></div>
+</div></div></div>
+
+<p>The Elastic Serverless Forwarder is an Amazon Web Services (AWS) Lambda function that ships logs from your AWS environment to Elastic.</p>
+<p>The Elastic Serverless Forwarder works with Elastic Stack 7.17 and later.</p>
+<div class="important admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>Using Elastic Serverless Forwarder may result in additional charges. To learn
+how to minimize additional charges, refer to <a class="xref" href="aws-serverless-troubleshooting.html#preventing-unexpected-costs" title="Preventing unexpected costs">Preventing unexpected costs</a>.</p>
+</div>
+</div>
+<div class="position-relative"><h2><a id="aws-serverless-forwarder-overview"></a>Overview</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/elastic-serverless-forwarder/edit/do-not-delete_legacy-docs/docs/en/aws-elastic-serverless-forwarder.asciidoc">edit</a></div>
+<p>The Elastic Serverless Forwarder can forward AWS data to cloud-hosted, self-managed Elastic environments, or <span class="Admonishment Admonishment--preview">
+[<span class="Admonishment-title u-mono">preview</span>]
+<span class="Admonishment-detail">
+This functionality is in technical preview and may be changed or removed in a future release. Elastic will work to fix any issues, but features in technical preview are not subject to the support SLA of official GA features.
+</span>
+</span>Logstash. It supports the following inputs:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Amazon S3 (via SQS event notifications)
+</li>
+<li class="listitem">
+Amazon Kinesis Data Streams
+</li>
+<li class="listitem">
+Amazon CloudWatch Logs subscription filters
+</li>
+<li class="listitem">
+Amazon SQS message payload
+</li>
+</ul>
+</div>
+<div class="imageblock screenshot">
+<div class="content">
+<img src="images/aws-serverless-lambda-flow.png" alt="AWS Lambda flow">
+</div>
+</div>
+<p>Elastic Serverless Forwarder ensures <a class="xref" href="aws-elastic-serverless-forwarder.html#aws-serverless-forwarder-at-least-once-delivery" title="At-least-once delivery">at-least-once delivery</a> of the forwarded message.</p>
+<p>When you successfully deploy the forwarder, an SQS <em>continuing queue</em> is automatically created in Lambda to ensure no data is lost. By default, the forwarder runs for a maximum of 15 minutes, so it&#8217;s possible that AWS may exit the function in the middle of processing event data. The forwarder handles this scenario by keeping track of the last offset processed. When the queue triggers a new function invocation, the forwarder will start where the last function run stopped.</p>
+<p>The forwarder uses a <em>replay queue</em> (also automatically created during deployment) to handle any ingestion-related exception or fail scenarios. Data in the replay queue is stored as individual events. Lambda keeps track of any failed events and writes them to the replay queue that can then be consumed by adding it as an additional SQS trigger via Lambda.</p>
+<p>You can use the <a class="xref" href="aws-deploy-elastic-serverless-forwarder.html#sample-s3-config-file" title="Create and upload config.yaml to S3 bucket">config.yaml</a> file to configure the service for each input and output type, including information such as SQS queue ARN (Amazon Resource Number) and Elasticsearch or Logstash connection details. You can create multiple input sections within the configuration file to map different inputs to specific log types.</p>
+<p>There is no need to define a specific input in the <a class="xref" href="aws-deploy-elastic-serverless-forwarder.html#sample-s3-config-file" title="Create and upload config.yaml to S3 bucket">config.yaml</a> for the continuing queue and the replay queue.</p>
+<p>The forwarder also supports writing directly to an index, alias, or custom data stream. This enables existing Elasticsearch users to re-use index templates, ingest pipelines, or dashboards that are already created and connected to other processes.</p>
+<div class="position-relative"><h2><a id="aws-serverless-forwarder-inputs"></a>Inputs</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/elastic-serverless-forwarder/edit/do-not-delete_legacy-docs/docs/en/aws-elastic-serverless-forwarder.asciidoc">edit</a></div>
+<div class="position-relative"><h3><a id="aws-serverless-forwarder-inputs-s3"></a>Amazon S3 (via SQS event notifications)</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/elastic-serverless-forwarder/edit/do-not-delete_legacy-docs/docs/en/aws-elastic-serverless-forwarder.asciidoc">edit</a></div>
+<p>The forwarder can ingest logs contained in an Amazon Simple Storage Service (S3) bucket through a Simple Queue Service (SQS) notification (<code class="literal">s3:ObjectCreated</code>) and send them to Elastic. The SQS queue serves as a trigger for the forwarder. When a new log file is written to an S3 bucket and meets the user-defined criteria (including prefix/suffix), an SQS notification is generated that triggers the Lambda function.</p>
+<p>You can set up separate SQS queues for each type of log (for example, <code class="literal">aws.vpcflow</code>, <code class="literal">aws.cloudtrail</code>, <code class="literal">aws.waf</code>). A single configuration file can have many input sections, pointing to different SQS queues that match specific log types. The <code class="literal">es_datastream_name</code> parameter in the config file is optional. The forwarder supports automatic routing of various AWS service logs to the corresponding data streams for further processing and storage in the Elasticsearch cluster. It supports automatic routing of <code class="literal">aws.cloudtrail</code>, <code class="literal">aws.cloudwatch_logs</code>, <code class="literal">aws.elb_logs</code>, <code class="literal">aws.firewall_logs</code>, <code class="literal">aws.vpcflow</code>, and <code class="literal">aws.waf</code> logs.</p>
+<p>For other log types, you can optionally set the <code class="literal">es_datastream_name</code> value in the configuration file according to the naming convention of the Elasticsearch data stream and integration.  If the <code class="literal">es_datastream_name</code> is not specified, and the log cannot be matched with any of the above AWS services, then the dataset will be set to <code class="literal">generic</code> and the namespace set to <code class="literal">default</code>, pointing to the data stream name <code class="literal">logs-generic-default</code>.</p>
+<p>For more information on creating SQS event notifications for S3 buckets, read the <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/ways-to-add-notification-config-to-bucket.html" class="ulink" target="_top">AWS documentation</a>.</p>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>You must set a visibility timeout of <code class="literal">910</code> seconds for any SQS queues you want to use as a trigger. This is 10 seconds greater than the Elastic Serverless Forwarder Lambda timeout.</p>
+</div>
+</div>
+<div class="position-relative"><h3><a id="aws-serverless-forwarder-inputs-kinesis"></a>Amazon Kinesis Data Streams</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/elastic-serverless-forwarder/edit/do-not-delete_legacy-docs/docs/en/aws-elastic-serverless-forwarder.asciidoc">edit</a></div>
+<p>The forwarder can ingest logs contained in the payload of a Kinesis Data Stream record and send them to Elastic. The Kinesis Data Stream serves as a trigger for the forwarder. When a new record gets written to a Kinesis Data Stream, it triggers the Lambda function.</p>
+<p>You can set up separate Kinesis Data Streams for each type of log. The <code class="literal">es_datastream_name</code> parameter in the config file is mandatory. If this value is set to an Elasticsearch data stream, the type of log must be correctly defined with configuration parameters. A single configuration file can have many input sections, pointing to different data streams that match specific log types.</p>
+<div class="position-relative"><h3><a id="aws-serverless-forwarder-inputs-cloudwatch"></a>Amazon CloudWatch Logs subscription filters</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/elastic-serverless-forwarder/edit/do-not-delete_legacy-docs/docs/en/aws-elastic-serverless-forwarder.asciidoc">edit</a></div>
+<p>The forwarder can ingest logs contained in the message payload of CloudWatch Logs events and send them to Elastic. The CloudWatch Logs service serves as a trigger for the forwarder. When a new event gets written to a CloudWatch Logs log stream, it triggers the Lambda function.</p>
+<p>You can set up separate CloudWatch Logs groups for each type of log. The <code class="literal">es_datastream_name</code> parameter in the config file is mandatory. If this value is set to an Elasticsearch data stream, the type of log must be correctly defined with configuration parameters. A single configuration file can have many input sections, pointing to different CloudWatch Logs groups that match specific log types.</p>
+<div class="position-relative"><h3><a id="aws-serverless-forwarder-inputs-direct"></a>Amazon SQS message payload</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/elastic-serverless-forwarder/edit/do-not-delete_legacy-docs/docs/en/aws-elastic-serverless-forwarder.asciidoc">edit</a></div>
+<p>The forwarder can ingest logs contained within the payload of an Amazon SQS body record and send them to Elastic. The SQS queue serves as a trigger for the forwarder. When a new record gets written to an SQS queue, the Lambda function triggers.</p>
+<p>You can set up a separate SQS queue for each type of log. The config parameter for Elasticsearch output <code class="literal">es_datastream_name</code> is mandatory. If this value is set to an Elasticsearch data stream, the type of log must be correctly defined with configuration parameters. A single configuration file can have many input sections, pointing to different SQS queues that match specific log types.</p>
+<div class="position-relative"><h2><a id="aws-serverless-forwarder-at-least-once-delivery"></a>At-least-once delivery</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/elastic-serverless-forwarder/edit/do-not-delete_legacy-docs/docs/en/aws-elastic-serverless-forwarder.asciidoc">edit</a></div>
+<p>The Elastic Serverless Forwarder ensures at-least-once delivery of the forwarded messages by using the continuing queue and replay queue.</p>
+<div class="position-relative"><h3><a id="aws-serverless-forwarder-at-least-once-delivery-continuing-queue"></a>Continuing queue</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/elastic-serverless-forwarder/edit/do-not-delete_legacy-docs/docs/en/aws-elastic-serverless-forwarder.asciidoc">edit</a></div>
+<p>The Elastic Serverless Forwarder can run for a maximum amount of time of 15 minutes. Different inputs can trigger the Elastic Serverless Forwarder, with different payload sizes for each execution trigger. The size of the payload impacts the number of events to be forwarded. Configuration settings may also impact the number of events, such as <a class="xref" href="aws-elastic-serverless-forwarder-configuration.html#aws-serverless-define-include-exclude-filters" title="Define include/exclude filters">defining include/exclude filters</a>, <a class="xref" href="aws-elastic-serverless-forwarder-configuration.html#expanding-events-from-json-object-lists" title="Expanding events from JSON object lists">expanding events from JSON object lists</a>, and <a class="xref" href="aws-elastic-serverless-forwarder-configuration.html#aws-serverless-manage-multiline-messages" title="Manage multiline messages">managing multiline messages</a>.</p>
+<p>The continuing queue helps ensure at-least-once delivery when the maximum amount of time (15 minutes) is not sufficient to forward all the events resulting from a single execution of the Elastic Serverless Forwarder.</p>
+<p>For this scenario, a grace period of two minutes is reserved at the end of the 15 minute timeout to handle any remaining events that have not been processed.
+At the beginning of this grace period, event forwarding is halted. The remaining time is dedicated to sending a copy of the original messages that contain the remaining events to the continuing queue.
+This mechanism removes the need to handle partial processing of the trigger at the input level, which is not always possible (for example in the case of <a class="xref" href="aws-elastic-serverless-forwarder.html#aws-serverless-forwarder-inputs-cloudwatch" title="Amazon CloudWatch Logs subscription filters">Amazon CloudWatch Logs subscription filters</a>) or desirable because it forces users to conform to a specific configuration of the AWS resources used as inputs.</p>
+<p>Each message in the continuing queue contains metadata related to the last offset processed and a reference to the original input.</p>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>You can remove a specific input as a trigger of the Elastic Serverless Forwarder. However, before removing its definition from the <a class="xref" href="aws-deploy-elastic-serverless-forwarder.html#sample-s3-config-file" title="Create and upload config.yaml to S3 bucket">config.yaml</a>, ensure that all the events generated while the input was still a trigger are fully processed, including the ones in the messages copied to the continuing queue. The handling of the messages in the continuing queue requires a lookup of the original input in the <code class="literal">config.yml</code>.</p>
+</div>
+</div>
+<p>In the unlikely scenario that the Elastic Serverless Forwarder exceeds its maximum allocated execution time and is forcefully terminated, the continuing queue will not be properly populated with a copy of the messages left to be processed. In this scenario, all or a portion of the messages might be lost depending on the specific AWS resource used as input and its configuration.</p>
+<p>An AWS SQS <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html" class="ulink" target="_top">Dead Letter Queue</a> is created for the continuing queue.</p>
+<p>When the Elastic Serverless Forwarder is triggered by the continuing queue, in the unlikely scenario that it exceeds its maximum allocated execution time and is forcefully terminated, the messages in the payload that triggered the Elastic Serverless Forwarder execution are not deleted from the continuing queue and another Elastic Serverless Forwarder execution is triggered. The continuing queue is configured for a number of 3 maximum receives before a message is sent to the DLQ.</p>
+<div class="position-relative"><h3><a id="aws-serverless-forwarder-at-least-once-delivery-replay-queue"></a>Replay queue</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/elastic-serverless-forwarder/edit/do-not-delete_legacy-docs/docs/en/aws-elastic-serverless-forwarder.asciidoc">edit</a></div>
+<p>The Elastic Serverless Forwarder forwards events to the outputs defined for a specific input. Events to be forwarded are grouped in batches that can be configured according to the specific output.
+Failures can happen when forwarding events to an output. Depending on the output type, the granularity of the failure can either be for the whole batch of events, or for single events in the batch.
+There are multiple reasons for a failure to happen, including, but not limited to, network connectivity or the output service being unavailable or under stress.</p>
+<p>The replay queue helps ensure at-least-once delivery when a failure in forwarding an event happens.</p>
+<p>For this scenario, after a batch of events is forwarded, a copy of all the events in the batch that failed to be forwarded is sent to the replay queue. Each message sent to the replay queue contains exactly one event that failed to be forwarded.</p>
+<p>It is possible to enable the replay queue as a trigger of the Elastic Serverless Forwarder in order to forward the events in the queue again.</p>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>Before enabling or disabling the replay queue as a trigger of the Elastic Serverless Forwarder, consider the specific reason why the forwarding failures occurred. In most cases, you should resolve the underlying issue causing the failures before trying to forward the events in the queue again. Depending on the nature and impact of the issue, forwarding the events again without solving the problem may produce new failures and events going back to the replay queue. In some scenarios, like the output service being under stress, it is recommended that you disable the replay queue as a trigger of the Elastic Serverless Forwarder, since continuing to forward the events could worsen the issue.</p>
+</div>
+</div>
+<p>When the Elastic Serverless Forwarder is triggered by the replay queue and all events are successfully forwarded, the Elastic Serverless Forwarded execution succeeds, and the messages in the trigger payload are removed automatically from the replay queue.</p>
+<p>However, if any events fail again to be forwarded, all messages in the trigger payload that contain successful events are deleted, and a specific expected exception is raised. The Elastic Serverless Forwarder execution is marked as failed, and any failed messages are sent back to the replay queue.</p>
+<p>The messages in the replay queue contain metadata with references to the original input and the original output of the events.</p>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>You can remove a specific input as a trigger of the Elastic Serverless Forwarder. However, before removing its definition from <a class="xref" href="aws-deploy-elastic-serverless-forwarder.html#sample-s3-config-file" title="Create and upload config.yaml to S3 bucket">config.yaml</a>, ensure that all the events that failed to be ingested while the input was still a trigger are fully processed. The handling of the messages in the replay queue requires a lookup of the original input and output in the <code class="literal">config.yml</code>.</p>
+</div>
+</div>
+<p>An AWS SQS <a href="https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html" class="ulink" target="_top">Dead Letter Queue (DLQ)</a> is created for the replay queue.</p>
+<p>The same message can go back to the replay queue up to three times. After reaching the configured number of 3 maximum receives, the message will be sent to the DLQ.
+The same message can go back to the replay queue either because it contains an event that failed again to be forwarded, according to the planned design, or in the unlikely scenario that the Elastic Serverless Forwarder triggered by the queue exceeds its maximum allocated execution time and is forcefully terminated. In this scenario the messages will not be lost and will eventually be sent to the DQL.</p>
+<div class="position-relative"><h2><a id="aws-serverless-forwarder-get-started"></a>Get started</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/elastic-serverless-forwarder/edit/do-not-delete_legacy-docs/docs/en/aws-elastic-serverless-forwarder.asciidoc">edit</a></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a class="xref" href="aws-deploy-elastic-serverless-forwarder.html" title="Deploy Elastic Serverless Forwarder">Deploy Elastic Serverless Forwarder</a>
+</li>
+<li class="listitem">
+<a class="xref" href="aws-elastic-serverless-forwarder-configuration.html" title="Configuration options for Elastic Serverless Forwarder">Configuration options</a>
+</li>
+<li class="listitem">
+<a class="xref" href="aws-serverless-troubleshooting.html" title="Troubleshooting and error handling">Troubleshooting</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+</span>
+<span class="next">
+<a href="aws-deploy-elastic-serverless-forwarder.html">Deploy Elastic Serverless Forwarder »</a>
+</span>
+</div>
+</body>
+</html>

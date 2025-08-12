@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Frequently asked questions | APM Android Agent Reference [1.x] | Elastic</title>
+<meta class="elastic" name="content" content="Frequently asked questions | APM Android Agent Reference [1.x]">
+
+<link rel="home" href="index.html" title="APM Android Agent Reference [1.x]"/>
+<link rel="up" href="index.html" title="APM Android Agent Reference [1.x]"/>
+<link rel="prev" href="automatic-instrumentation.html" title="Automatic instrumentation"/>
+<link rel="next" href="how-tos.html" title="How-tos"/>
+<meta class="elastic" name="product_version" content="1.x"/>
+<meta class="elastic" name="product_name" content="APM"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/APM Android Agent/Reference/1.x"/>
+<meta name="DC.subject" content="APM"/>
+<meta name="DC.identifier" content="1.x"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="automatic-instrumentation.html">« Automatic instrumentation</a>
+</span>
+<span class="next">
+<a href="how-tos.html">How-tos »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link">
+  <div id="related-products" class="dropdown">
+  <div class="related-products-title">APM:</div>
+  <div class="dropdown-anchor" tabindex="0">Android Agent Reference<span class="dropdown-icon"></span></div>
+  <div class="dropdown-content">
+  <ul>
+  <li class="dropdown-category">APM</li>
+  <ul>
+  <li><a href="/guide/en/observability/current/apm.html">Observability › APM</a></li>
+  </ul>
+  <li class="dropdown-category">APM agents</li>
+  <ul>
+  <li><a href="/guide/en/apm/agent/android/current/intro.html">Android Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/go/current/introduction.html">Go Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/swift/current/intro.html">iOS Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/java/current/intro.html">Java Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/dotnet/current/intro.html">.NET Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/nodejs/current/intro.html">Node.js Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/php/current/intro.html">PHP Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/python/current/getting-started.html">Python Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/ruby/current/introduction.html">Ruby Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/rum-js/current/intro.html">Real User Monitoring JavaScript Agent Reference</a></li>
+  </ul>
+  <li class="dropdown-category">APM extensions</li>
+  <ul>
+  <li><a href="/guide/en/apm/lambda/current/aws-lambda-arch.html">AWS Lambda extension</a></li>
+  <li><a href="/guide/en/apm/attacher/current/apm-attacher.html">Attacher</a></li>
+  </ul>
+  </ul>
+  </div>
+  </div>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Frequently asked questions</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-android/edit/do-not-delete_legacy-docs/docs/faq.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/apm/agents/android/faq">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="faq"></a>Frequently asked questions</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-android/edit/do-not-delete_legacy-docs/docs/faq.asciidoc">edit</a></div>
+</div></div></div>
+<div class="position-relative"><h3><a id="why-is-enabling-desugaring-support-on-apps-with-minsdk-below-26-necessary"></a>Why is enabling desugaring support on apps with minSdk below 26 necessary?</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-android/edit/do-not-delete_legacy-docs/docs/faq.asciidoc">edit</a></div>
+<p>Android devices with an API level below 26 (older than
+<a href="https://developer.android.com/about/versions/oreo/android-8.0" class="ulink" target="_top">Android
+8.0</a>) have limited support for Java 8 features and types, which can
+cause your app to crash when using those types while running on those
+older-than-8.0 devices. For example, if one of your app&#8217;s dependencies
+uses the
+<a href="https://docs.oracle.com/javase/8/docs/api/java/util/Base64.html" class="ulink" target="_top">Base64</a>
+type (<a href="https://developer.android.com/reference/java/util/Base64" class="ulink" target="_top">added in
+API level 26</a>), and your app is installed on an Android device with OS
+version 7.0
+(<a href="https://developer.android.com/about/versions/nougat/android-7.0" class="ulink" target="_top">API
+level 24</a>), a crash will happen when the code that uses said type is
+executed due to a "class not found" error.</p>
+<p>To prevent these kinds of issues on devices using Android OS older than
+8.0, you must add
+<a href="https://developer.android.com/studio/write/java8-support#library-desugaring" class="ulink" target="_top">Java
+8 desugaring support</a> to your app. This requirement is inherited from
+the
+<a href="https://github.com/open-telemetry/opentelemetry-java/blob/main/VERSIONING.asciidoc#language-version-compatibility" class="ulink" target="_top">OpenTelemetry
+Java SDK</a>, which this project is built upon, where several of the
+unsupported types for Android versions older than 8.0 are used.</p>
+<div class="position-relative"><h3><a id="why-does-my-app-have-to-be-referred-to-as-service"></a>Why does my app have to be referred to as "service"?</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-android/edit/do-not-delete_legacy-docs/docs/faq.asciidoc">edit</a></div>
+<p>TL;DR: It&#8217;s complicated to change it to another name because of its
+widespread adoption within the OpenTelemetry community.</p>
+<p>For historic reasons, <code class="literal">service</code> has been the default way of referring to
+"an entity that produces telemetry". This term made its way into
+OpenTelemetry to a point where it was marked as one of the first
+"stable" resource names, meaning that it was no longer possible/feasible
+to make a change to another name that would better represent any kind of
+telemetry source. This has been debated several times within the
+community. A recent discussion attempts to
+<a href="https://github.com/open-telemetry/semantic-conventions/pull/630" class="ulink" target="_top">explain
+the <code class="literal">service</code> description</a> and what it should represent in an effort to
+reduce confusion. However, there doesn&#8217;t seem to be a consensus.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="automatic-instrumentation.html">« Automatic instrumentation</a>
+</span>
+<span class="next">
+<a href="how-tos.html">How-tos »</a>
+</span>
+</div>
+</body>
+</html>

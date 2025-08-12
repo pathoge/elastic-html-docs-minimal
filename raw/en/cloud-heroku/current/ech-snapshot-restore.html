@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Snapshot and restore | Elasticsearch Add-On for Heroku Documentation | Elastic</title>
+<meta class="elastic" name="content" content="Snapshot and restore | Elasticsearch Add-On for Heroku Documentation">
+
+<link rel="home" href="index.html" title="Elasticsearch Add-On for Heroku Documentation"/>
+<link rel="up" href="index.html" title="Elasticsearch Add-On for Heroku Documentation"/>
+<link rel="prev" href="ech-config-change-errors.html" title="How do I resolve node bootlooping?"/>
+<link rel="next" href="ech-restoring-snapshots.html" title="Work with snapshots"/>
+<meta class="elastic" name="product_version" content="latest"/>
+<meta class="elastic" name="product_name" content="Elasticsearch Add-On for Heroku"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Cloud-Heroku/Reference"/>
+<meta name="DC.subject" content="Elasticsearch Add-On for Heroku"/>
+<meta name="DC.identifier" content="latest"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ech-config-change-errors.html">« How do I resolve node bootlooping?</a>
+</span>
+<span class="next">
+<a href="ech-restoring-snapshots.html">Work with snapshots »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch Add-On for Heroku Documentation</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Snapshot and restore</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/saas/snapshot-restore.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/tools/snapshot-and-restore">latest documentation</a>.
+</div>
+<div class="part">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ech-snapshot-restore"></a>Snapshot and restore</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/saas/snapshot-restore.asciidoc">edit</a></div>
+</div></div></div>
+<div class="openblock partintro">
+<div class="content">
+<p>Snapshots are an efficient way to ensure that your Elasticsearch indices can be recovered in the event of an accidental deletion, or to migrate data across deployments.</p>
+<p>The information here is specific to managing repositories and snapshots in Elasticsearch Add-On for Heroku. We also support the Elasticsearch snapshot and restore API to back up your data. For details, consult the <a href="/guide/en/elasticsearch/reference/8.19/snapshot-restore.html" class="ulink" target="_top">Snapshot and Restore documentation</a>.</p>
+<p>When you create a cluster in Elasticsearch Add-On for Heroku, a default repository called <code class="literal">found-snapshots</code> is automatically added to the cluster. This repository is specific to that cluster: the deployment ID is part of the repository&#8217;s <code class="literal">base_path</code>, i.e., <code class="literal">/snapshots/[cluster-id]</code>.</p>
+<div class="important admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>Do not disable or delete the default <code class="literal">cloud-snapshot-policy</code> SLM policy, and do not change the default <code class="literal">found-snapshots</code> repository defined in that policy. These actions are not supported.</p>
+<p>The default policy and repository are used when creating a new deployment from a snapshot, when restoring a snapshot to a different deployment, and when taking automated snapshots in case of deployment changes. You can however customize the snapshot retention settings in that policy to adjust it to your needs.</p>
+<p>To use a custom snapshot repository, you can <a href="/guide/en/elasticsearch/reference/8.19/snapshots-register-repository.html" class="ulink" target="_top">register a new snapshot repository</a> and <a href="/guide/en/elasticsearch/reference/8.19/snapshots-take-snapshot.html#create-slm-policy" class="ulink" target="_top">create another SLM policy</a>.</p>
+</div>
+</div>
+<p>To get started with snapshots, check out the following pages:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a class="xref" href="ech-custom-repository.html" title="Snapshot and restore with custom repositories">Add your own custom repositories</a> to snapshot to and restore from.
+</li>
+<li class="listitem">
+To configure your cluster snapshot settings, see the <a href="/guide/en/elasticsearch/reference/8.19/snapshot-restore.html" class="ulink" target="_top">Snapshot and Restore documentation</a>.
+</li>
+</ul>
+</div>
+</div>
+</div>
+
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ech-config-change-errors.html">« How do I resolve node bootlooping?</a>
+</span>
+<span class="next">
+<a href="ech-restoring-snapshots.html">Work with snapshots »</a>
+</span>
+</div>
+</body>
+</html>

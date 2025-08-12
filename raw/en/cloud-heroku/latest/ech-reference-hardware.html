@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Elasticsearch Add-On for Heroku hardware | Elasticsearch Add-On for Heroku Documentation | Elastic</title>
+<meta class="elastic" name="content" content="Elasticsearch Add-On for Heroku hardware | Elasticsearch Add-On for Heroku Documentation">
+
+<link rel="home" href="index.html" title="Elasticsearch Add-On for Heroku Documentation"/>
+<link rel="up" href="ech-about.html" title="About"/>
+<link rel="prev" href="ech-version-policy.html" title="Version policy"/>
+<link rel="next" href="ech-gcp-instance-configuration.html" title="Elasticsearch Add-On for Heroku GCP instance configurations"/>
+<meta class="elastic" name="product_version" content="latest"/>
+<meta class="elastic" name="product_name" content="Elasticsearch Add-On for Heroku"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Cloud-Heroku/Reference"/>
+<meta name="DC.subject" content="Elasticsearch Add-On for Heroku"/>
+<meta name="DC.identifier" content="latest"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ech-version-policy.html">« Version policy</a>
+</span>
+<span class="next">
+<a href="ech-gcp-instance-configuration.html">Elasticsearch Add-On for Heroku GCP instance configurations »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch Add-On for Heroku Documentation</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ech-about.html">About</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Elasticsearch Add-On for Heroku hardware</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/saas/ec-reference-hardware.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/deploy/elastic-cloud/heroku-reference-hardware">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ech-reference-hardware"></a>Elasticsearch Add-On for Heroku hardware</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/saas/ec-reference-hardware.asciidoc">edit</a></div>
+</div></div></div>
+<div class="imageblock text-center">
+<div class="content">
+<img src="images/ec-cloud-platform-hardware.png" alt="A banner showing a plane trailing several stylized UI sliders superimposed over  cloud hardware">
+</div>
+</div>
+<p>Use this information to better understand how Elasticsearch Add-On for Heroku instance configurations (for example <code class="literal">azure.es.datahot.ddv4</code>, <code class="literal">gcp.es.datahot.n2.68x10x45</code>, or <code class="literal">aws.es.datahot.c6gd</code>) relate to the underlying cloud provider hardware that we use when you create your deployment.</p>
+<div class="position-relative"><h3><a id="ech-getting-started-configurations"></a>Instance configurations</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/saas/ec-reference-hardware.asciidoc">edit</a></div>
+<p>Deployments use a range of virtualized hardware resources from a cloud provider, such as Amazon EC2 (AWS), Google Compute Platform (GCP) or Microsoft Azure.  Instance configurations enable the products and features of the Elastic Stack to run on suitable resources that support their intended purpose. For example, if you have a logging use case that benefits from large amounts of slower but more cost-efficient storage space, you can use large spindle drives rather than more expensive SSD storage. Each instance configuration provides a combination of CPU resources, memory, and storage, all of which you can scale from small to very large.</p>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>All instances, regardless of the region or provider, are set to UTC timezone.</p>
+</div>
+</div>
+<p>To understand the naming convention of instance configuration per cloud provider, refer to <a class="xref" href="ech-azure-instance-configuration.html" title="Elasticsearch Add-On for Heroku Azure instance configurations">Azure instance configurations</a>, <a class="xref" href="ech-gcp-instance-configuration.html" title="Elasticsearch Add-On for Heroku GCP instance configurations">GCP instance configurations</a> and <a class="xref" href="ech-aws-instance-configuration.html" title="Elasticsearch Add-On for Heroku AWS instance configurations">AWS instance configurations</a>.</p>
+<div class="tip admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>Instance configurations are an Elasticsearch Add-On for Heroku abstraction of virtualized resources from the provider, but you might recognize the underlying hardware they build on in the instance configuration name. We use <em>instance types</em> on AWS and Azure, and <em>custom machine types</em> on GCP. Elasticsearch Add-On for Heroku instance configurations are not the same as AWS instance types.</p>
+</div>
+</div>
+
+
+
+
+
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ech-version-policy.html">« Version policy</a>
+</span>
+<span class="next">
+<a href="ech-gcp-instance-configuration.html">Elasticsearch Add-On for Heroku GCP instance configurations »</a>
+</span>
+</div>
+</body>
+</html>

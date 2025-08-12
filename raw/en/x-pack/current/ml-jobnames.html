@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Kibana cannot display jobs with invalid characters in their name | X-Pack for the Elastic Stack [6.2] | Elastic</title>
+<meta class="elastic" name="content" content="Kibana cannot display jobs with invalid characters in their name | X-Pack for the Elastic Stack [6.2]">
+
+<link rel="home" href="index.html" title="X-Pack for the Elastic Stack [6.2]"/>
+<link rel="up" href="ml-troubleshooting.html" title="X-Pack machine learning Troubleshooting"/>
+<link rel="prev" href="ml-mappingclash.html" title="Job creation failure due to mapping clash"/>
+<link rel="next" href="ml-upgradedf.html" title="Upgraded nodes fail to start due to datafeed issues"/>
+<meta class="elastic" name="product_version" content="6.2"/>
+<meta class="elastic" name="product_name" content="X-Pack"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/XPack/Reference/6.2"/>
+<meta name="DC.subject" content="X-Pack"/>
+<meta name="DC.identifier" content="6.2"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 6.2 of the Elastic Stack has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+<a href="https://www.elastic.co/guide/index.html">current release documentation</a>.
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="ml-mappingclash.html">« Job creation failure due to mapping clash</a>
+</span>
+<span class="next">
+<a href="ml-upgradedf.html">Upgraded nodes fail to start due to datafeed issues »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">X-Pack for the Elastic Stack [6.2]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="xpack-troubleshooting.html">Troubleshooting</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ml-troubleshooting.html">X-Pack machine learning Troubleshooting</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Kibana cannot display jobs with invalid characters in their name</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/ml/troubleshooting.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ml-jobnames"></a>Kibana cannot display jobs with invalid characters in their name</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/ml/troubleshooting.asciidoc">edit</a></div>
+</div></div></div>
+<p>This problem occurs when you create a job by using the
+<a href="/guide/en/elasticsearch/reference/6.2/ml-put-job.html" class="ulink" target="_top">Create Jobs API</a> then try to view that job in Kibana. In
+particular, the problem occurs when you use a period(.) in the job identifier.</p>
+<p><span class="strong strong"><strong>Symptoms:</strong></span></p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+When you try to open a job (named, for example, <code class="literal">job.test</code> in the
+<span class="strong strong"><strong>Anomaly Explorer</strong></span> or the <span class="strong strong"><strong>Single Metric Viewer</strong></span>, the job name is split and
+the text after the period is assumed to be the job name. If a job does not exist
+with that abbreviated name, an error occurs. For example:
+<code class="literal">Warning Requested job test does not exist</code>. If a job exists with that
+abbreviated name, it is displayed.
+</li>
+</ul>
+</div>
+<p><span class="strong strong"><strong>Resolution:</strong></span></p>
+<p>Create jobs in Kibana or ensure that you create jobs with valid identifiers when
+you use the machine learning APIs. For more information about valid identifiers, see
+<a href="/guide/en/elasticsearch/reference/6.2/ml-put-job.html" class="ulink" target="_top">Create Jobs API</a> or
+<a href="/guide/en/elasticsearch/reference/6.2/ml-job-resource.html" class="ulink" target="_top">Job Resources</a>.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ml-mappingclash.html">« Job creation failure due to mapping clash</a>
+</span>
+<span class="next">
+<a href="ml-upgradedf.html">Upgraded nodes fail to start due to datafeed issues »</a>
+</span>
+</div>
+</body>
+</html>

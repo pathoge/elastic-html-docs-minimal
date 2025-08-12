@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>reindex | Curator Reference [8.0] | Elastic</title>
+<meta class="elastic" name="content" content="reindex | Curator Reference [8.0]">
+
+<link rel="home" href="index.html" title="Curator Reference [8.0]"/>
+<link rel="up" href="examples.html" title="Examples"/>
+<link rel="prev" href="ex_open.html" title="open"/>
+<link rel="next" href="ex_replicas.html" title="replicas"/>
+<meta class="elastic" name="product_version" content="8.0"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/Curator/8.0"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="8.0"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ex_open.html">« open</a>
+</span>
+<span class="next">
+<a href="ex_replicas.html">replicas »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Curator Reference [8.0]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="examples.html">Examples</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>reindex</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/curator/edit/8.0/docs/asciidoc/examples.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/elasticsearch/curator/ex_reindex">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ex_reindex"></a>reindex</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/curator/edit/8.0/docs/asciidoc/examples.asciidoc">edit</a></div>
+</div></div></div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="_manually_selected_reindex_of_a_single_index"></a>Manually selected reindex of a single index</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/curator/edit/8.0/docs/asciidoc/examples.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">---
+# Remember, leave a key empty if there is no value.  None will be a string,
+# not a Python "NoneType"
+#
+# Also remember that all examples have 'disable_action' set to True.  If you
+# want to use this action as a template, be sure to set this to False after
+# copying it.
+actions:
+  1:
+    description: "Reindex index1 into index2"
+    action: reindex
+    options:
+      disable_action: True
+      wait_interval: 9
+      max_wait: -1
+      request_body:
+        source:
+          index: index1
+        dest:
+          index: index2
+    filters:
+    - filtertype: none</pre>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="_manually_selected_reindex_of_a_multiple_indices"></a>Manually selected reindex of a multiple indices</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/curator/edit/8.0/docs/asciidoc/examples.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">---
+# Remember, leave a key empty if there is no value.  None will be a string,
+# not a Python "NoneType"
+#
+# Also remember that all examples have 'disable_action' set to True.  If you
+# want to use this action as a template, be sure to set this to False after
+# copying it.
+actions:
+  1:
+    description: "Reindex index1,index2,index3 into new_index"
+    action: reindex
+    options:
+      disable_action: True
+      wait_interval: 9
+      max_wait: -1
+      request_body:
+        source:
+          index: ['index1', 'index2', 'index3']
+        dest:
+          index: new_index
+    filters:
+    - filtertype: none</pre>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="_filter_selected_indices_2"></a>Filter-Selected Indices</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/curator/edit/8.0/docs/asciidoc/examples.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">---
+# Remember, leave a key empty if there is no value.  None will be a string,
+# not a Python "NoneType"
+#
+# Also remember that all examples have 'disable_action' set to True.  If you
+# want to use this action as a template, be sure to set this to False after
+# copying it.
+actions:
+  1:
+    description: &gt;-
+      'Reindex all daily logstash indices from March 2017 into logstash-2017.03'
+    action: reindex
+    options:
+      disable_action: True
+      wait_interval: 9
+      max_wait: -1
+      request_body:
+        source:
+          index: REINDEX_SELECTION
+        dest:
+          index: logstash-2017.03
+    filters:
+    - filtertype: pattern
+      kind: prefix
+      value: logstash-2017.03.</pre>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="_reindex_from_remote_2"></a>Reindex From Remote</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/curator/edit/8.0/docs/asciidoc/examples.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">---
+# Remember, leave a key empty if there is no value.  None will be a string,
+# not a Python "NoneType"
+#
+# Also remember that all examples have 'disable_action' set to True.  If you
+# want to use this action as a template, be sure to set this to False after
+# copying it.
+actions:
+  1:
+    description: &gt;-
+      'Reindex all daily logstash indices from March 2017 into logstash-2017.03'
+    action: reindex
+    options:
+      disable_action: True
+      wait_interval: 9
+      max_wait: -1
+      request_body:
+        source:
+          remote:
+            host: http://otherhost:9200
+            username: myuser
+            password: mypass
+          index: index1
+        dest:
+          index: index1
+    filters:
+    - filtertype: none</pre>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="_reindex_from_remote_with_filter_selected_indices_2"></a>Reindex From Remote With Filter-Selected Indices</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/curator/edit/8.0/docs/asciidoc/examples.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">---
+# Remember, leave a key empty if there is no value.  None will be a string,
+# not a Python "NoneType"
+#
+# Also remember that all examples have 'disable_action' set to True.  If you
+# want to use this action as a template, be sure to set this to False after
+# copying it.
+actions:
+  1:
+    description: &gt;-
+      Reindex all remote daily logstash indices from March 2017 into local index
+      logstash-2017.03
+    action: reindex
+    options:
+      disable_action: True
+      wait_interval: 9
+      max_wait: -1
+      request_body:
+        source:
+          remote:
+            host: http://otherhost:9200
+            username: myuser
+            password: mypass
+          index: REINDEX_SELECTION
+        dest:
+          index: logstash-2017.03
+      remote_filters:
+      - filtertype: pattern
+      kind: prefix
+      value: logstash-2017.03.
+    filters:
+    - filtertype: none</pre>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="_manually_selected_reindex_of_a_single_index_with_query"></a>Manually selected reindex of a single index with query</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/curator/edit/8.0/docs/asciidoc/examples.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">---
+# Remember, leave a key empty if there is no value.  None will be a string,
+# not a Python "NoneType"
+#
+# Also remember that all examples have 'disable_action' set to True.  If you
+# want to use this action as a template, be sure to set this to False after
+# copying it.
+actions:
+  1:
+    description: "Reindex index1 into index2"
+    action: reindex
+    options:
+      disable_action: True
+      wait_interval: 9
+      max_wait: -1
+      request_body:
+        source:
+          query:
+            range:
+              timestamp:
+                gte: "now-1h"
+          index: index1
+        dest:
+          index: index2
+    filters:
+    - filtertype: none</pre>
+</div>
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ex_open.html">« open</a>
+</span>
+<span class="next">
+<a href="ex_replicas.html">replicas »</a>
+</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Configure a snapshot repository using AWS S3 | Elasticsearch Add-On for Heroku Documentation | Elastic</title>
+<link rel="home" href="index.html" title="Elasticsearch Add-On for Heroku Documentation"/>
+<link rel="up" href="ech-custom-repository.html" title="Snapshot and restore with custom repositories"/>
+<link rel="prev" href="ech-custom-repository.html" title="Snapshot and restore with custom repositories"/>
+<link rel="next" href="ech-gcs-snapshotting.html" title="Configure a snapshot repository using GCS"/>
+<meta name="DC.type" content="Learn/Docs/Cloud-Heroku/Reference"/>
+<meta name="DC.subject" content="Elasticsearch Add-On for Heroku"/>
+<meta name="DC.identifier" content="ms-48"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div id="content">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="index.html">Elasticsearch Add-On for Heroku Documentation</a></span>
+»
+<span class="breadcrumb-link"><a href="ech-snapshot-restore.html">Snapshot and restore</a></span>
+»
+<span class="breadcrumb-link"><a href="ech-custom-repository.html">Snapshot and restore with custom repositories</a></span>
+»
+<span class="breadcrumb-node">Configure a snapshot repository using AWS S3</span>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="ech-custom-repository.html">« Snapshot and restore with custom repositories</a>
+</span>
+<span class="next">
+<a href="ech-gcs-snapshotting.html">Configure a snapshot repository using GCS »</a>
+</span>
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<h2 class="title"><a id="ech-aws-custom-repository"></a>Configure a snapshot repository using AWS S3<a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-48/docs/saas/custom-repository.asciidoc">edit</a></h2>
+</div></div></div>
+<p>Configure a custom snapshot repository using an S3 storage bucket in your AWS account.</p>
+<h4><a id="ech-prepare-aws-bucket"></a>Prepare an S3 bucket<a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-48/docs/saas/custom-repository.asciidoc">edit</a></h4>
+<p>Create the S3 bucket in your custom AWS account. Make sure the bucket is in the same region as your cluster.</p>
+<p>Next, create an IAM user, copy the access key ID and secret, and configure the following user policy. This is important to make sure the access keys, which you will need to provide to your cluster, can only access the intended bucket.</p>
+<div class="pre_wrapper lang-json">
+<pre class="programlisting prettyprint lang-json">{
+  "Statement": [
+    {
+      "Action": [
+        "s3:*"
+      ],
+      "Effect": "Allow",
+      "Resource": [
+        "arn:aws:s3:::bucket-name",
+        "arn:aws:s3:::bucket-name/*"
+      ]
+    }
+  ]
+}</pre>
+</div>
+<p>For more information on S3 and IAM, see AWS' <a href="http://docs.aws.amazon.com/AmazonS3/latest/dev/Introduction.html" class="ulink" target="_top">S3-documentation</a> and <a href="http://aws.amazon.com/documentation/iam/" class="ulink" target="_top">IAM-documentation</a>.</p>
+<h4><a id="ech-snapshot-secrets-keystore"></a>Store your secrets in the keystore<a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-48/docs/saas/custom-repository.asciidoc">edit</a></h4>
+<p>You can use the Elasticsearch Add-On for Heroku Keystore to store the credentials to access your AWS account.</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Log in to the <a href="https://cloud.elastic.co?baymax=docs-body&amp;elektra=docs" class="ulink" target="_top">Elasticsearch Add-On for Heroku console</a>.
+</li>
+<li class="listitem">
+Navigate to the <span class="strong strong"><strong>Security</strong></span> page of the deployment you wish to configure.
+</li>
+<li class="listitem">
+Click <span class="strong strong"><strong>Create settings</strong></span>.
+</li>
+<li class="listitem">
+<p>With <span class="strong strong"><strong>Type</strong></span> set to <span class="strong strong"><strong>Single string</strong></span>, add the following keys and their values:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<code class="literal">s3.client.default.access_key</code>
+</li>
+<li class="listitem">
+<code class="literal">s3.client.default.secret_key</code>
+</li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+<h4><a id="ech-create-aws-repository"></a>Create the repository<a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-48/docs/saas/custom-repository.asciidoc">edit</a></h4>
+<p>For deployments with <span class="strong strong"><strong>Elastic Stack version 7.2 and higher</strong></span>:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Open Kibana and go to <span class="strong strong"><strong>Management</strong></span> &gt; <span class="strong strong"><strong>Snapshot and Restore</strong></span>.
+</li>
+<li class="listitem">
+On the <span class="strong strong"><strong>Repositories</strong></span> tab, click <span class="strong strong"><strong>Register a repository</strong></span>.
+</li>
+<li class="listitem">
+Provide a name for your repository and select type <span class="strong strong"><strong>AWS S3</strong></span>.
+</li>
+<li class="listitem">
+<p>Provide the following settings:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Client: <code class="literal">default</code>
+</li>
+<li class="listitem">
+Bucket: <code class="literal">YOUR_S3_BUCKET_NAME</code>
+</li>
+</ul>
+</div>
+</li>
+<li class="listitem">
+Add any other settings that you wish to configure.
+</li>
+<li class="listitem">
+Click Register.
+</li>
+<li class="listitem">
+Click <span class="strong strong"><strong>Verify</strong></span> to confirm that your settings are correct and the deployment can connect to your repository.
+</li>
+<li class="listitem">
+Your snapshot repository is now set up using S3! You can use Kibana to manage your snapshots and begin sending Elasticsearch snapshots to your own bucket. For details see the Kibana <a href="/guide/en/kibana/7.10/snapshot-repositories.html" class="ulink" target="_top">Snapshot and Restore</a> documentation.
+</li>
+</ol>
+</div>
+<p>For deployments with <span class="strong strong"><strong>Elastic Stack version 7.1 and lower</strong></span>:</p>
+<p>With the bucket ready, you can create a repository with a <code class="literal">PUT</code> request to <code class="literal">/_snapshot/repository_name</code>:</p>
+<div class="pre_wrapper lang-json">
+<pre class="programlisting prettyprint lang-json">PUT _snapshot/repository_name
+{
+  "type": "s3",
+  "settings": {
+    "bucket": "name-of-bucket",
+    "region": "region-of-bucket-same-as-cluster"
+  }
+}</pre>
+</div>
+</div>
+<div class="navfooter">
+<span class="prev">
+<a href="ech-custom-repository.html">« Snapshot and restore with custom repositories</a>
+</span>
+<span class="next">
+<a href="ech-gcs-snapshotting.html">Configure a snapshot repository using GCS »</a>
+</span>
+</div>
+</div>
+</body>
+</html>

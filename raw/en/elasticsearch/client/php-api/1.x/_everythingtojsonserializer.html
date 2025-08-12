@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>EverythingToJSONSerializer | Elasticsearch-PHP [1.x] | Elastic</title>
+<meta class="elastic" name="content" content="EverythingToJSONSerializer | Elasticsearch-PHP [1.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch-PHP [1.x]"/>
+<link rel="up" href="_serializers.html" title="Serializers"/>
+<link rel="prev" href="_arraytojsonserializer.html" title="ArrayToJSONSerializer"/>
+<link rel="next" href="_implementing_your_own_serializer.html" title="Implementing your own Serializer"/>
+<meta class="elastic" name="product_version" content="1.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/PHP/1.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="1.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<strong>IMPORTANT</strong>: No additional bug fixes or documentation updates
+will be released for this version. For the latest information, see the
+<a href="../current/index.html">current release documentation</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="_arraytojsonserializer.html">« ArrayToJSONSerializer</a>
+</span>
+<span class="next">
+<a href="_implementing_your_own_serializer.html">Implementing your own Serializer »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch-PHP [1.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="_serializers.html">Serializers</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>EverythingToJSONSerializer</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-php/edit/1.x/docs/serializers.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="_everythingtojsonserializer"></a>EverythingToJSONSerializer</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-php/edit/1.x/docs/serializers.asciidoc">edit</a></div>
+</div></div></div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_serialize_3"></a>Serialize()</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-php/edit/1.x/docs/serializers.asciidoc">edit</a></div>
+</div></div></div>
+<p>The <code class="literal">EverythingToJSONSerializer</code> tries to convert everything to JSON.</p>
+<p>If the data provided was an empty array, the serializer manually converts the
+JSON from an empty array (<code class="literal">[]</code>) to an empty object (<code class="literal">{}</code>) so that it is valid
+JSON for Elasticsearch request bodies.</p>
+<p>If the data was not an array and/or not convertible to JSON, the method returns
+<code class="literal">null</code>.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_deserialize_3"></a>Deserialize()</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-php/edit/1.x/docs/serializers.asciidoc">edit</a></div>
+</div></div></div>
+<p>When decoding the response body, everything is decoded to JSON from JSON.  If
+the data is not valid JSON, <code class="literal">null</code> will be returned.</p>
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="_arraytojsonserializer.html">« ArrayToJSONSerializer</a>
+</span>
+<span class="next">
+<a href="_implementing_your_own_serializer.html">Implementing your own Serializer »</a>
+</span>
+</div>
+</body>
+</html>

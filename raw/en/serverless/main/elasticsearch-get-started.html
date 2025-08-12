@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Get started | Serverless | Elastic</title>
+<meta class="elastic" name="content" content="Get started | Serverless">
+
+<link rel="home" href="index.html" title="Serverless"/>
+<link rel="up" href="what-is-elasticsearch-serverless.html" title="Elasticsearch Serverless"/>
+<link rel="prev" href="what-is-elasticsearch-serverless.html" title="Elasticsearch Serverless"/>
+<link rel="next" href="elasticsearch-connecting-to-es-serverless-endpoint.html" title="Connect to your Elasticsearch Serverless endpoint"/>
+<meta class="elastic" name="product_version" content="main"/>
+<meta class="elastic" name="product_name" content="Serverless"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Serverless/Guide"/>
+<meta name="DC.subject" content="Serverless"/>
+<meta name="DC.identifier" content="main"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="what-is-elasticsearch-serverless.html">« Elasticsearch Serverless</a>
+</span>
+<span class="next">
+<a href="elasticsearch-connecting-to-es-serverless-endpoint.html">Connect to your Elasticsearch Serverless endpoint »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Serverless</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="what-is-elasticsearch-serverless.html">Elasticsearch Serverless</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Get started</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/docs-content/edit/do-not-delete_legacy-docs/serverless/pages/get-started.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/solutions/search/get-started">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="elasticsearch-get-started"></a>Get started</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/docs-content/edit/do-not-delete_legacy-docs/serverless/pages/get-started.asciidoc">edit</a></div>
+</div></div></div>
+<p>On this page, you will learn how to:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a class="xref" href="elasticsearch-get-started.html#elasticsearch-get-started-create-project" title="Create an Elasticsearch Serverless project">Create an Elasticsearch Serverless project</a>.
+</li>
+<li class="listitem">
+<p>Get started with Elasticsearch:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a class="xref" href="elasticsearch-get-started.html#elasticsearch-follow-guided-index-flow" title="Option 1: Follow the guided index flow">Option 1: Guided index flow</a>:
+Follow the step-by-step tutorial provided in the UI to create an index and ingest data.
+</li>
+<li class="listitem">
+<a class="xref" href="elasticsearch-get-started.html#elasticsearch-follow-in-product-getting-started" title="Option 2: Follow the Getting Started guide">Option 2: In-product Getting Started guide</a>:
+Use the Getting Started page&#8217;s instructions to ingest data and perform your first search.
+</li>
+<li class="listitem">
+<a class="xref" href="elasticsearch-get-started.html#elasticsearch-explore-on-your-own" title="Option 3: Explore on your own">Option 3: Explore on your own</a>:
+If you&#8217;re already familiar with Elasticsearch, retrieve your connection details, select an ingest method that suits your needs, and start searching.
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="position-relative"><h4><a id="elasticsearch-get-started-create-project"></a>Create an Elasticsearch Serverless project</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/docs-content/edit/do-not-delete_legacy-docs/serverless/pages/get-started.asciidoc">edit</a></div>
+<p>Use your Elastic Cloud account to create a fully-managed Elasticsearch project:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Navigate to <a href="https://cloud.elastic.co?page=docs&amp;placement=docs-body" class="ulink" target="_top">cloud.elastic.co</a> and create a new account or log in to your existing account.
+</li>
+<li class="listitem">
+Within <span class="strong strong"><strong>Serverless Projects</strong></span>, choose <span class="strong strong"><strong>Create project</strong></span>.
+</li>
+<li class="listitem">
+Choose the Elasticsearch project type.
+</li>
+<li class="listitem">
+<p>Select a <span class="strong strong"><strong>configuration</strong></span> for your project, based on your use case.</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<span class="strong strong"><strong>General purpose</strong></span>: For general search use cases across various data types.
+</li>
+<li class="listitem">
+<span class="strong strong"><strong>Optimized for Vectors</strong></span>: For search use cases using vectors and near real-time retrieval.
+</li>
+</ul>
+</div>
+</li>
+<li class="listitem">
+Provide a name for the project and optionally edit the project settings, such as the cloud platform <a class="xref" href="regions.html" title="Serverless regions">region</a>.
+Select <span class="strong strong"><strong>Create project</strong></span> to continue.
+</li>
+<li class="listitem">
+Once the project is ready, select <span class="strong strong"><strong>Continue</strong></span>.
+</li>
+</ol>
+</div>
+<div class="tip admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>Learn how billing works for your project in <a class="xref" href="elasticsearch-billing.html" title="Elasticsearch billing dimensions">Elasticsearch billing dimensions</a>.</p>
+</div>
+</div>
+<p>Now your project is ready to start creating indices, adding data, and performing searches. You can choose one of the following options to proceed.</p>
+<div class="position-relative"><h4><a id="elasticsearch-follow-guided-index-flow"></a>Option 1: Follow the guided index flow</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/docs-content/edit/do-not-delete_legacy-docs/serverless/pages/get-started.asciidoc">edit</a></div>
+<p>Once your project is set up, you&#8217;ll be directed to a page where you can create your first index.
+An index is where documents are stored and organized, making it possible to search and retrieve data.</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Enter a name for your index.
+</li>
+<li class="listitem">
+<p>Click <span class="strong strong"><strong>Create my index</strong></span>. You can also create the index by clicking on <span class="strong strong"><strong>Code</strong></span> to view and run code through the command line.</p>
+<div class="imageblock">
+<div class="content">
+<img src="images/get-started-create-an-index.png" alt="Create an index.">
+</div>
+</div>
+</li>
+<li class="listitem">
+<p>You’ll be directed to the <span class="strong strong"><strong>Index Management</strong></span> page. Here, copy and save the following:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Elasticsearch URL
+</li>
+<li class="listitem">
+API key
+</li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>You won’t be able to view this API key again. If needed, refer to <a class="xref" href="elasticsearch-connecting-to-es-serverless-endpoint.html#elasticsearch-get-started-create-api-key" title="Create a new API key">Create a new API key</a> to generate a new one.</p>
+</div>
+</div>
+<p>The UI provides ready-to-use code examples for ingesting data via the REST API.
+Choose your preferred tool for making these requests:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a class="xref" href="devtools-run-api-requests-in-the-console.html" title="Console">Console</a> in your project&#8217;s UI
+</li>
+<li class="listitem">
+Python
+</li>
+<li class="listitem">
+JavaScript
+</li>
+<li class="listitem">
+cURL
+</li>
+</ul>
+</div>
+<div class="position-relative"><h4><a id="elasticsearch-follow-in-product-getting-started"></a>Option 2: Follow the Getting Started guide</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/docs-content/edit/do-not-delete_legacy-docs/serverless/pages/get-started.asciidoc">edit</a></div>
+<p>To get started using the in-product tutorial, navigate to the <span class="strong strong"><strong>Getting Started</strong></span> page and follow the on-screen steps.</p>
+<div class="imageblock">
+<div class="content">
+<img src="images/getting-started-page.png" alt="Getting Started page.">
+</div>
+</div>
+<div class="position-relative"><h4><a id="elasticsearch-explore-on-your-own"></a>Option 3: Explore on your own</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/docs-content/edit/do-not-delete_legacy-docs/serverless/pages/get-started.asciidoc">edit</a></div>
+<p>If you&#8217;re already familiar with Elasticsearch, you can jump right into setting up a connection and ingesting data as per your needs.</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Retrieve your <a class="xref" href="elasticsearch-connecting-to-es-serverless-endpoint.html" title="Connect to your Elasticsearch Serverless endpoint">connection details</a>.
+</li>
+<li class="listitem">
+<p>Ingest your data. Elasticsearch provides several methods for ingesting data:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a class="xref" href="elasticsearch-ingest-data-through-api.html" title="Ingest data through API">Elasticsearch API</a>
+</li>
+<li class="listitem">
+<a class="xref" href="elasticsearch-ingest-data-through-integrations-connector-client.html" title="Connector clients">Connector clients</a>
+</li>
+<li class="listitem">
+<a class="xref" href="elasticsearch-ingest-data-file-upload.html" title="Upload a file">File Uploader</a>
+</li>
+<li class="listitem">
+<a class="xref" href="elasticsearch-ingest-data-through-beats.html" title="Beats">Beats</a>
+</li>
+<li class="listitem">
+<a class="xref" href="elasticsearch-ingest-data-through-logstash.html" title="Logstash">Logstash</a>
+</li>
+<li class="listitem">
+<a href="https://github.com/elastic/crawler" class="ulink" target="_top">Elastic Open Web Crawler</a>
+</li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+<div class="position-relative"><h4><a id="elasticsearch-next-steps"></a>Next steps</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/docs-content/edit/do-not-delete_legacy-docs/serverless/pages/get-started.asciidoc">edit</a></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Once you&#8217;ve added data to your Elasticsearch Serverless project, you can use <a href="/guide/en/kibana/8.19/playground.html" class="ulink" target="_top">Playground</a> to test and tweak Elasticsearch queries and chat with your data, using GenAI.
+</li>
+<li class="listitem">
+You can also try our hands-on <a href="/guide/en/elasticsearch/reference/8.19/quickstart.html#quickstart-list" class="ulink" target="_top">quick start tutorials</a> in the core Elasticsearch documentation.
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="what-is-elasticsearch-serverless.html">« Elasticsearch Serverless</a>
+</span>
+<span class="next">
+<a href="elasticsearch-connecting-to-es-serverless-endpoint.html">Connect to your Elasticsearch Serverless endpoint »</a>
+</span>
+</div>
+</body>
+</html>

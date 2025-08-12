@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Using scrolls in Java | Java Transport Client (deprecated) [7.17] | Elastic</title>
+<meta class="elastic" name="content" content="Using scrolls in Java | Java Transport Client (deprecated) [7.17]">
+
+<link rel="home" href="index.html" title="Java Transport Client (deprecated) [7.17]"/>
+<link rel="up" href="java-search.html" title="Search API"/>
+<link rel="prev" href="java-search.html" title="Search API"/>
+<link rel="next" href="java-search-msearch.html" title="MultiSearch API"/>
+<meta class="elastic" name="product_version" content="7.17"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/Java/7.17"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="7.17"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="java-search.html">« Search API</a>
+</span>
+<span class="next">
+<a href="java-search-msearch.html">MultiSearch API »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Java Transport Client (deprecated) [7.17]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="java-search.html">Search API</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Using scrolls in Java</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/elasticsearch/edit/7.17/docs/java-api/search.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="java-search-scrolling"></a>Using scrolls in Java</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/elasticsearch/edit/7.17/docs/java-api/search.asciidoc">edit</a></div>
+</div></div></div>
+<p>Read the <a href="/guide/en/elasticsearch/reference/7.17/search-request-body.html#request-body-search-scroll" class="ulink" target="_top">scroll documentation</a>
+first!</p>
+<div class="pre_wrapper lang-java">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-java">import static org.elasticsearch.index.query.QueryBuilders.*;
+
+QueryBuilder qb = termQuery("multi", "test");
+
+SearchResponse scrollResp = client.prepareSearch(test)
+        .addSort(FieldSortBuilder.DOC_FIELD_NAME, SortOrder.ASC)
+        .setScroll(new TimeValue(60000))
+        .setQuery(qb)
+        .setSize(100).get(); //max of 100 hits will be returned for each scroll
+//Scroll until no hits are returned
+do {
+    for (SearchHit hit : scrollResp.getHits().getHits()) {
+        //Handle the hit...
+    }
+
+    scrollResp = client.prepareSearchScroll(scrollResp.getScrollId()).setScroll(new TimeValue(60000)).execute().actionGet();
+} while(scrollResp.getHits().getHits().length != 0); // Zero hits mark the end of the scroll and the while loop.</pre>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="java-search.html">« Search API</a>
+</span>
+<span class="next">
+<a href="java-search-msearch.html">MultiSearch API »</a>
+</span>
+</div>
+</body>
+</html>

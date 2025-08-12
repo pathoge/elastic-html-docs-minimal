@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Indexing | Elasticsearch.Net and NEST: the .NET clients [1.x] | Elastic</title>
+<meta class="elastic" name="content" content="Indexing | Elasticsearch.Net and NEST: the .NET clients [1.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [1.x]"/>
+<link rel="up" href="core.html" title="Core"/>
+<link rel="prev" href="core.html" title="Core"/>
+<link rel="next" href="delete.html" title="Delete API"/>
+<meta class="elastic" name="product_version" content="1.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/.Net/1.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="1.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 5.x has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="core.html">« Core</a>
+</span>
+<span class="next">
+<a href="delete.html">Delete API »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch.Net and NEST:    the .NET clients [1.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="core.html">Core</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Indexing</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/indexing.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="indexing"></a>Indexing</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/indexing.asciidoc">edit</a></div>
+</div></div></div>
+<p>Indexing is as simple as:</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var post = new Post() { Id = 12, ... }
+var status = client.Index&lt;Post&gt;(post);</pre>
+</div>
+<p>Of course C# is smart enough to infer <code class="literal">Post</code> so</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var status = client.Index(post);</pre>
+</div>
+<p>is sufficient. This will index <code class="literal">post</code> to <code class="literal">/[default index]/posts/12</code>. The type name <code class="literal">posts</code> is automatically inferred from the type.</p>
+<p>If you need more control, there are plenty of overloads, i.e:</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp"> client.Index(post, i =&gt; i
+    .Index(index)
+    .Type(type)
+    .Id(post.Id)
+);</pre>
+</div>
+<p>You can also construct the index request using the object initializer syntax instead:</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var request = new IndexRequest&lt;Post&gt;
+{
+    Index = index,
+    Type = type,
+    Id = post.Id
+};
+
+client.Index&lt;Post&gt;(post);</pre>
+</div>
+<div class="position-relative"><h3><a id="_asynchronous"></a>Asynchronous</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/indexing.asciidoc">edit</a></div>
+<p>Indexing asynchronously is as easy as:</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var task = client.IndexAsync(post); // IndexAsync returns a Task&lt;ConnectionStatus&gt;</pre>
+</div>
+<div class="position-relative"><h3><a id="_bulk_indexing"></a>Bulk Indexing</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/indexing.asciidoc">edit</a></div>
+<p>See the section dedicated to using the <a class="xref" href="bulk.html" title="Bulk">bulk api</a> for details on how to construct bulk indexing requests.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="core.html">« Core</a>
+</span>
+<span class="next">
+<a href="delete.html">Delete API »</a>
+</span>
+</div>
+</body>
+</html>

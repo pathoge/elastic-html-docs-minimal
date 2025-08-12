@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Count | Elasticsearch.Net and NEST: the .NET clients [1.x] | Elastic</title>
+<meta class="elastic" name="content" content="Count | Elasticsearch.Net and NEST: the .NET clients [1.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [1.x]"/>
+<link rel="up" href="core.html" title="Core"/>
+<link rel="prev" href="bulk.html" title="Bulk"/>
+<link rel="next" href="more-like-this.html" title="More Like This"/>
+<meta class="elastic" name="product_version" content="1.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/.Net/1.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="1.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 5.x has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="bulk.html">« Bulk</a>
+</span>
+<span class="next">
+<a href="more-like-this.html">More Like This »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch.Net and NEST:    the .NET clients [1.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="core.html">Core</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Count</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/count.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="count"></a>Count</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/count.asciidoc">edit</a></div>
+</div></div></div>
+<p>The count API allows to easily execute a query and get the number of matches for that query.
+It can be executed across one or more indices and across one or more types. The query can either
+be provided using a simple query string as a parameter, or using the Query DSL defined within the request body.</p>
+<div class="position-relative"><h3><a id="_fluent_dsl_5"></a>Fluent DSL</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/count.asciidoc">edit</a></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var result = client.Count();</pre>
+</div>
+<p>The above will do a count query across all indices. (The result type here is not limited)</p>
+<p>If you want to limit the scope to a specific index:</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var result = client.Count&lt;ElasticsearchProject&gt;();</pre>
+</div>
+<p>NEST will infer the index and type, but as usual, you can override the inferrence by specifying the index and type explicitly:</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var result = client.Count(c =&gt; c
+    .Index("elasticsearchprojects")
+    .Type("elasticsearchproject")
+);</pre>
+</div>
+<p>You can also specify multiple indices and types:</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var result = client.Count(c =&gt; c
+    .Indices("elasticsearchprojects", "foo", "bar")
+    .Types("elasticsearchproject", "foo", "bar")
+);</pre>
+</div>
+<p><code class="literal">result</code> is an <code class="literal">ICountResponse</code> which contains the document count found in the <code class="literal">Count</code> property, along with the shards
+meta data (total, successful, failed) contained in the <code class="literal">Shards</code> property.</p>
+<div class="position-relative"><h2><a id="_count_by_query"></a>Count by Query</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/count.asciidoc">edit</a></div>
+<p>Counting the number of documents that match a query is as simple as:</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var result = client.Count&lt;ElasticsearchProject&gt;(c =&gt; c
+    .Query(q =&gt; q
+        .Match(m =&gt; m
+            .OnField(p =&gt; p.Name)
+            .Query("NEST")
+        )
+    )
+);</pre>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="bulk.html">« Bulk</a>
+</span>
+<span class="next">
+<a href="more-like-this.html">More Like This »</a>
+</span>
+</div>
+</body>
+</html>

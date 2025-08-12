@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Distributed Tracing | APM Real User Monitoring JavaScript Agent Reference [3.x] | Elastic</title>
+<meta class="elastic" name="content" content="Distributed Tracing | APM Real User Monitoring JavaScript Agent Reference [3.x]">
+
+<link rel="home" href="index.html" title="APM Real User Monitoring JavaScript Agent Reference [3.x]"/>
+<link rel="up" href="index.html" title="APM Real User Monitoring JavaScript Agent Reference [3.x]"/>
+<link rel="prev" href="troubleshooting.html" title="Troubleshooting"/>
+<link rel="next" href="opentracing.html" title="OpenTracing"/>
+<meta class="elastic" name="product_version" content="3.x"/>
+<meta class="elastic" name="product_name" content="APM"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/APM Real User Monitoring JavaScript Agent/Reference/3.x"/>
+<meta name="DC.subject" content="APM"/>
+<meta name="DC.identifier" content="3.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<strong>IMPORTANT</strong>: No additional bug fixes or documentation updates
+will be released for this version. For the latest information, see the
+<a href="../current/index.html">current release documentation</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="troubleshooting.html">« Troubleshooting</a>
+</span>
+<span class="next">
+<a href="opentracing.html">OpenTracing »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link">
+  <div id="related-products" class="dropdown">
+  <div class="related-products-title">APM:</div>
+  <div class="dropdown-anchor" tabindex="0">Real User Monitoring JavaScript Agent Reference<span class="dropdown-icon"></span></div>
+  <div class="dropdown-content">
+  <ul>
+  <li class="dropdown-category">APM</li>
+  <ul>
+  <li><a href="/guide/en/observability/current/apm.html">Observability › APM</a></li>
+  </ul>
+  <li class="dropdown-category">APM agents</li>
+  <ul>
+  <li><a href="/guide/en/apm/agent/android/current/intro.html">Android Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/go/current/introduction.html">Go Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/swift/current/intro.html">iOS Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/java/current/intro.html">Java Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/dotnet/current/intro.html">.NET Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/nodejs/current/intro.html">Node.js Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/php/current/intro.html">PHP Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/python/current/getting-started.html">Python Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/ruby/current/introduction.html">Ruby Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/rum-js/current/intro.html">Real User Monitoring JavaScript Agent Reference</a></li>
+  </ul>
+  <li class="dropdown-category">APM extensions</li>
+  <ul>
+  <li><a href="/guide/en/apm/lambda/current/aws-lambda-arch.html">AWS Lambda extension</a></li>
+  <li><a href="/guide/en/apm/attacher/current/apm-attacher.html">Attacher</a></li>
+  </ul>
+  </ul>
+  </div>
+  </div>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Distributed Tracing</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/apm-agent-rum-js/edit/3.x/docs/distributed-tracing-guide.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/apm/agents/rum-js/distributed-tracing">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="distributed-tracing-guide"></a>Distributed Tracing</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/apm-agent-rum-js/edit/3.x/docs/distributed-tracing-guide.asciidoc">edit</a></div>
+</div></div></div>
+<p>Elastic APM supports distributed tracing to enable you to analyze performance through your microservices
+architecture by tracing all the requests from the initial web request to your front-end service,
+to queries made to your back-end services all in one view.</p>
+<p>Distributed tracing is enabled by default in the RUM agent, however,
+it only includes requests made to the same origin. In order to include cross-origin
+requests you must set the <code class="literal">distributedTracingOrigins</code> configuration option.</p>
+<p>For example, consider an application that is served from: <code class="literal">https://example.com</code>.
+By default, all of the HTTP requests made to <code class="literal">https://example.com</code> will be included in the trace.
+To also include requests made to: <code class="literal">https://api.example.com</code>,
+you would need to add the following configuration:</p>
+<div class="pre_wrapper lang-js">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-js">var apm = initApm({
+  ...
+  distributedTracingOrigins: ['https://api.example.com']
+})</pre>
+</div>
+<p>This effectively tells the agent to add the distributed tracing HTTP header (<code class="literal">elastic-apm-traceparent</code>)
+to requests made to <code class="literal">https://api.example.com</code>.</p>
+<div class="position-relative"><h3><a id="server-configuration"></a>Server configuration</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/apm-agent-rum-js/edit/3.x/docs/distributed-tracing-guide.asciidoc">edit</a></div>
+<p>The RUM agent is only one of the components in a distributed trace, therefore,
+you need to properly configure other components in order to use distributed tracing.
+In our example above you need to make sure <code class="literal">https://api.example.com</code>
+can respond to requests that include the distributed tracing header.</p>
+<p>Specifically, <code class="literal">https://api.example.com</code> will receive an <code class="literal">OPTIONS</code> request with the following headers:</p>
+<pre class="screen">Access-Control-Request-Headers: elastic-apm-traceparent
+Access-Control-Request-Method: [request-method]
+Origin: [request-origin]</pre>
+<p>And should respond to it with these headers:</p>
+<pre class="screen">Access-Control-Allow-Headers: elastic-apm-traceparent
+Access-Control-Allow-Methods: [allowed-methods]
+Access-Control-Allow-Origin: [request-origin]</pre>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p><code class="literal">Access-Control-Request-Headers</code> might include more headers than just <code class="literal">elastic-apm-traceparent</code>.
+The response should include all headers if the server wishes to let the browser send the original request.</p>
+</div>
+</div>
+<p>To read more about cross-origin requests and why this process is necessary,
+please see the MDN page on <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS" class="ulink" target="_top">Cross-Origin Resource Sharing</a>.</p>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>To make sure all components in a distributed trace are included,
+the sampling rate of backend agents might be affected by the sampling rate of the RUM agent.</p>
+</div>
+</div>
+<div class="position-relative"><h3><a id="dynamic-html-doc"></a>Dynamically-generated HTML</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/apm-agent-rum-js/edit/3.x/docs/distributed-tracing-guide.asciidoc">edit</a></div>
+<p>To inculde the transactions generated by the back-end agents for the dynamically-generated initial HTML document,
+you should provide the following configuration options while initializing the RUM agent:</p>
+<div class="pre_wrapper lang-js">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-js">var apm = initApm({
+    ...
+    pageLoadTraceId: &lt;trace-id&gt;,
+    pageLoadSpanId: &lt;span-id&gt;,
+    pageLoadSampled: &lt;is-sampled&gt;
+})</pre>
+</div>
+<p>Our back-end agents provide APIs to extract this information,
+please refer to <a href="/guide/en/apm/agent/index.html" class="ulink" target="_top">the documentation of the agent</a> for more detail.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="troubleshooting.html">« Troubleshooting</a>
+</span>
+<span class="next">
+<a href="opentracing.html">OpenTracing »</a>
+</span>
+</div>
+</body>
+</html>

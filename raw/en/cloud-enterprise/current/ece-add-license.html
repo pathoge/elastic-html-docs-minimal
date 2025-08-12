@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Manage licenses | Elastic Cloud Enterprise Reference [3.8] | Elastic</title>
+<meta class="elastic" name="content" content="Manage licenses | Elastic Cloud Enterprise Reference [3.8]">
+
+<link rel="home" href="index.html" title="Elastic Cloud Enterprise Reference [3.8]"/>
+<link rel="up" href="ece-configuring-ece.html" title="Configuring your installation"/>
+<link rel="prev" href="ece-configuring-minio.html" title="Snapshotting to Minio on-premise storage"/>
+<link rel="next" href="ece-config-api-base-url.html" title="Change the ECE API URL"/>
+<meta class="elastic" name="product_version" content="3.8"/>
+<meta class="elastic" name="product_name" content="ECE"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/CloudEnterprise/Reference/3.8"/>
+<meta name="DC.subject" content="ECE"/>
+<meta name="DC.identifier" content="3.8"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ece-configuring-minio.html">« Snapshotting to Minio on-premise storage</a>
+</span>
+<span class="next">
+<a href="ece-config-api-base-url.html">Change the ECE API URL »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Cloud Enterprise Reference [3.8]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ece-configuring-ece.html">Configuring your installation</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Manage licenses</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-configuring-ece-licenses.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/license/manage-your-license-in-ece">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ece-add-license"></a>Manage licenses</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-configuring-ece-licenses.asciidoc">edit</a></div>
+</div></div></div>
+<p>The use of Elastic Cloud Enterprise requires a valid license, which you can obtain from Elastic and add to your installation following the steps described in this document. When you first install ECE we automatically activate ECE with a trial license that is valid for 30 days.</p>
+<p>Full ECE licenses that you obtain from Elastic enable all ECE hosted deployments with the same products, features, and support that are available at our Enterprise subscription level on Elastic Cloud for the respective stack version, as described on the <a href="/subscriptions/cloud" class="ulink" target="_top">Subscriptions page</a>.</p>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>The licenses used to activate the deployments might have a different expiration date than the license used to activate ECE. ECE manages the licenses of the hosted deployments and will automatically update the deployment license when needed.</p>
+</div>
+</div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>If you have a license from 2018 or earlier, you might receive a warning that your cluster license is about to expire. Don&#8217;t panic, it isn&#8217;t really. Elastic Cloud Enterprise manages the cluster licenses so that you don&#8217;t have to. In rare cases, such as when a cluster is overloaded, it can take longer for Elastic Cloud Enterprise to reapply the cluster license.</p>
+</div>
+</div>
+<div class="position-relative"><h3><a id="ece_licenses_expiration"></a>Licenses Expiration</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-configuring-ece-licenses.asciidoc">edit</a></div>
+<p>Elastic Cloud Enterprise Licenses contains two types of licenses - the actual license for Elastic Cloud Enterprise that is validated to enable Elastic Cloud Enterprise features and the <em>cluster licenses</em>, which Elastic Cloud Enterprise installs into the individual clusters.</p>
+<p>Elastic Cloud Enterprise installs those cluster licenses with an approximately 3 month window, and updates the cluster licenses automatically as they get within a month of expiration. This is the same system that we use for our Elasticsearch Service on Cloud.</p>
+<p>When the Elastic Cloud Enterprise license expires, and consequently the cluster license that&#8217;s currently installed for all managed clusters since it has the same expiration date, the following takes place:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<span class="strong strong"><strong>Users cannot create new clusters or modify existing clusters</strong></span>: They can only delete them. These clusters are still fully accessible for the client though.
+</li>
+<li class="listitem">
+<span class="strong strong"><strong>X-Pack features are degraded</strong></span>: For the details about what functionality will be reduced when cluster license expires, read more about the <a href="/guide/en/elastic-stack-overview/current/license-expiration.html" class="ulink" target="_top">Elastic Stack license expiration</a>.
+</li>
+</ul>
+</div>
+<div class="position-relative"><h3><a id="ece_download_a_license"></a>Download a license</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-configuring-ece-licenses.asciidoc">edit</a></div>
+<p>To download a license from Elastic:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Locate the email sent to you from Elastic that includes the link to the license.
+</li>
+<li class="listitem">
+Open the link, accept the licensing agreement, and select <span class="strong strong"><strong>Send</strong></span>.
+</li>
+<li class="listitem">
+Download the ECE license.
+</li>
+</ol>
+</div>
+<div class="position-relative"><h3><a id="ece_add_a_license"></a>Add a license</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-configuring-ece-licenses.asciidoc">edit</a></div>
+<p>To add a license to your ECE installation:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+<a class="xref" href="ece-login.html" title="Log into the Cloud UI">Log into the Cloud UI</a>.
+</li>
+<li class="listitem">
+From the <span class="strong strong"><strong>Platform</strong></span> menu, select <span class="strong strong"><strong>Settings</strong></span>.
+</li>
+<li class="listitem">
+Select <span class="strong strong"><strong>Update license</strong></span> and choose the license file that you downloaded. License files are in the JSON format.
+</li>
+<li class="listitem">
+<p>Select <span class="strong strong"><strong>Add license</strong></span>.</p>
+<p>If the operation is successful, the license is added.</p>
+</li>
+</ol>
+</div>
+<div class="position-relative"><h3><a id="ece_check_your_license_expiry"></a>Check your license expiry</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-configuring-ece-licenses.asciidoc">edit</a></div>
+<p>To check your current license expiry date:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+<a class="xref" href="ece-login.html" title="Log into the Cloud UI">Log into the Cloud UI</a>.
+</li>
+<li class="listitem">
+From the <span class="strong strong"><strong>Platform</strong></span> menu, select <span class="strong strong"><strong>Settings</strong></span>.
+</li>
+<li class="listitem">
+Check the <span class="strong strong"><strong>Expires</strong></span> row under <span class="strong strong"><strong>License</strong></span>:
+</li>
+</ol>
+</div>
+<div class="position-relative"><h3><a id="ece_request_a_trial_extension"></a>Request a trial extension</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-configuring-ece-licenses.asciidoc">edit</a></div>
+<p>To request a trial license extension from Elastic:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+<p>Fill in the form at <a href="/contact" class="ulink" target="_top">https://www.elastic.co/contact</a>. Make sure to choose Elastic Cloud Enterprise as the area of interest and state that you request a trial license extension.</p>
+<p>Someone from Elastic will be in touch to respond to your trial extension request.</p>
+</li>
+</ol>
+</div>
+<div class="position-relative"><h3><a id="ece_delete_a_license"></a>Delete a license</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-configuring-ece-licenses.asciidoc">edit</a></div>
+<p>To delete an existing license for your ECE installation:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+<a class="xref" href="ece-login.html" title="Log into the Cloud UI">Log into the Cloud UI</a>.
+</li>
+<li class="listitem">
+From the <span class="strong strong"><strong>Platform</strong></span> menu, select <span class="strong strong"><strong>Settings</strong></span>.
+</li>
+<li class="listitem">
+In the <span class="strong strong"><strong>License</strong></span> section, select <span class="strong strong"><strong>Delete license</strong></span> and confirm the action.
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ece-configuring-minio.html">« Snapshotting to Minio on-premise storage</a>
+</span>
+<span class="next">
+<a href="ece-config-api-base-url.html">Change the ECE API URL »</a>
+</span>
+</div>
+</body>
+</html>

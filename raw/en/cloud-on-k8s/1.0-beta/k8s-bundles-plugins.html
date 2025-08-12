@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Custom configuration files and plugins | Elastic Cloud on Kubernetes [1.0-beta] | Elastic</title>
+<meta class="elastic" name="content" content="Custom configuration files and plugins | Elastic Cloud on Kubernetes [1.0-beta]">
+
+<link rel="home" href="index.html" title="Elastic Cloud on Kubernetes [1.0-beta]"/>
+<link rel="up" href="k8s-elasticsearch-specification.html" title="Running Elasticsearch on ECK"/>
+<link rel="prev" href="k8s-es-secure-settings.html" title="Secure settings"/>
+<link rel="next" href="k8s-init-containers-plugin-downloads.html" title="Init containers for plugin downloads"/>
+<meta class="elastic" name="product_version" content="1.0-beta"/>
+<meta class="elastic" name="product_name" content="ECK"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Kubernetes/Reference/1.0-beta"/>
+<meta name="DC.subject" content="ECK"/>
+<meta name="DC.identifier" content="1.0-beta"/>
+</head>
+<body>
+<div class="page_header">
+You are looking at the documentation for a beta release.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="k8s-es-secure-settings.html">« Secure settings</a>
+</span>
+<span class="next">
+<a href="k8s-init-containers-plugin-downloads.html">Init containers for plugin downloads »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Cloud on Kubernetes [1.0-beta]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="k8s-elasticsearch-specification.html">Running Elasticsearch on ECK</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Custom configuration files and plugins</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/cloud-on-k8s/edit/1.0-beta/docs/elasticsearch-specification.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/deploy/cloud-on-k8s/custom-configuration-files-plugins">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="k8s-bundles-plugins"></a>Custom configuration files and plugins</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/cloud-on-k8s/edit/1.0-beta/docs/elasticsearch-specification.asciidoc">edit</a></div>
+</div></div></div>
+<p>To run Elasticsearch with specific plugins or configuration files installed on ECK you have two options:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Create a custom Docker image with the plugins or files pre-installed.
+</li>
+<li class="listitem">
+Install the plugins or configuration files at Pod startup time.
+</li>
+</ol>
+</div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>The first option has the advantage that you can verify the correctness of the image before rolling it out to your ECK installation, while the second option gives you
+maximum flexibility. But the second option also means you might catch any errors only at runtime. Plugin installation at runtime has another drawback in that it needs access to the Internet from your cluster
+and downloads each plugin multiple times, once for each Elasticsearch node.</p>
+</div>
+</div>
+<p>See <a class="xref" href="k8s-custom-images.html" title="Creating custom images">Creating custom images</a> for instructions on how to build custom Docker images based on the official Elastic images.</p>
+<p>The following example describes option 2, using a repository plugin. To install the plugin before the Elasticsearch
+nodes start, use an init container to run the <a href="/guide/en/elasticsearch/plugins/current/installation.html" class="ulink" target="_top">plugin installation tool</a>.</p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">spec:
+  nodeSets:
+  - name: default
+    count: 3
+    podTemplate:
+      spec:
+        initContainers:
+        - name: install-plugins
+          command:
+          - sh
+          - -c
+          - |
+            bin/elasticsearch-plugin install --batch repository-azure</pre>
+</div>
+<p>To install custom configuration files you can use volumes and volume mounts.</p>
+<p>The next example shows how to add a synonyms file for the
+<a href="/guide/en/elasticsearch/reference/current/analysis-synonym-tokenfilter.html" class="ulink" target="_top">synonym token filter</a> in Elasticsearch.
+But you can use the same approach for any kind of file you want to mount into the configuration directory of Elasticsearch.</p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">spec:
+  nodeSets:
+  - name: default
+    count: 3
+    podTemplate:
+      spec:
+        containers:
+        - name: elasticsearch <a id="CO1-1"></a><i class="conum" data-value="1"></i>
+          volumeMounts:
+          - name: synonyms
+            mountPath: /usr/share/elasticsearch/config/dictionaries
+        volumes:
+        - name: synonyms
+          configMap:
+            name: synonyms <a id="CO1-2"></a><i class="conum" data-value="2"></i></pre>
+</div>
+<div class="calloutlist">
+<table border="0" summary="Callout list">
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO1-1"><i class="conum" data-value="1"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>Elasticsearch runs by convention in a container called <em>elasticsearch</em></p>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO1-2"><i class="conum" data-value="2"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>Assuming you have created a config map in the same namespace as Elasticsearch with the name <em>synonyms</em> containing the synonyms file(s)</p>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="k8s-es-secure-settings.html">« Secure settings</a>
+</span>
+<span class="next">
+<a href="k8s-init-containers-plugin-downloads.html">Init containers for plugin downloads »</a>
+</span>
+</div>
+</body>
+</html>

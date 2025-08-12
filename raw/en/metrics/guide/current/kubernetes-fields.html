@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Kubernetes pod fields | Metrics Monitoring Guide [7.9] | Elastic</title>
+<meta class="elastic" name="content" content="Kubernetes pod fields | Metrics Monitoring Guide [7.9]">
+
+<link rel="home" href="index.html" title="Metrics Monitoring Guide [7.9]"/>
+<link rel="up" href="metrics-fields-reference.html" title="Metrics fields reference"/>
+<link rel="prev" href="docker-fields.html" title="Docker container fields"/>
+<link rel="next" href="aws-ec2-fields.html" title="AWS EC2 instance fields"/>
+<meta class="elastic" name="product_version" content="7.9"/>
+<meta class="elastic" name="product_name" content="Metrics"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Metrics/Guide/7.9"/>
+<meta name="DC.subject" content="Metrics"/>
+<meta name="DC.identifier" content="7.9"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+A newer version is available. For the latest information, see the
+<a href="https://www.elastic.co/guide/en/observability/current/analyze-metrics.html">current release documentation</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="docker-fields.html">« Docker container fields</a>
+</span>
+<span class="next">
+<a href="aws-ec2-fields.html">AWS EC2 instance fields »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Metrics Monitoring Guide [7.9]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="metrics-fields-reference.html">Metrics fields reference</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Kubernetes pod fields</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/observability-docs/edit/7.9/docs/en/metrics/metrics-fields-reference.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="kubernetes-fields"></a>Kubernetes pod fields</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/observability-docs/edit/7.9/docs/en/metrics/metrics-fields-reference.asciidoc">edit</a></div>
+</div></div></div>
+<p>These fields must be mapped to display Kubernetes pod data in the Metrics app.</p>
+<div class="variablelist">
+<dl class="variablelist">
+<dt>
+<span class="term">
+<code class="literal">kubernetes.pod.uid</code>
+</span>
+</dt>
+<dd>
+<p>
+Kubernetes Pod UID.
+</p>
+<p>type: keyword</p>
+<p>required: True</p>
+<p>ECS field: False</p>
+<p>example: <code class="literal">8454328b-673d-11ea-7d80-21010a840123</code></p>
+</dd>
+<dt>
+<span class="term">
+<code class="literal">kubernetes.pod.name</code>
+</span>
+</dt>
+<dd>
+<p>
+Kubernetes pod name.
+</p>
+<p>type: keyword</p>
+<p>required: True</p>
+<p>ECS field: False</p>
+<p>example: <code class="literal">nginx-demo</code></p>
+</dd>
+<dt>
+<span class="term">
+<code class="literal">kubernetes.pod.ip</code>
+</span>
+</dt>
+<dd>
+<p>
+IP of the Kubernetes pod.
+</p>
+<p>type: keyword</p>
+<p>required: True</p>
+<p>ECS field: False</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="docker-fields.html">« Docker container fields</a>
+</span>
+<span class="next">
+<a href="aws-ec2-fields.html">AWS EC2 instance fields »</a>
+</span>
+</div>
+</body>
+</html>

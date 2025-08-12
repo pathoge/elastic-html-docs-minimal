@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Breaking changes | Logstash Reference [master] | Elastic</title>
+<meta class="elastic" name="content" content="Breaking changes | Logstash Reference [master]">
+
+<link rel="home" href="index.html" title="Logstash Reference [master]"/>
+<link rel="up" href="index.html" title="Logstash Reference [master]"/>
+<link rel="prev" href="java-output-plugin.html" title="How to write a Java output plugin"/>
+<link rel="next" href="breaking-8.0.html" title="Breaking changes in 8.0 series"/>
+<meta class="elastic" name="product_version" content="master"/>
+<meta class="elastic" name="product_name" content="Logstash"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Logstash/Reference/master"/>
+<meta name="DC.subject" content="Logstash"/>
+<meta name="DC.identifier" content="master"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+This documentation contains work-in-progress information for future Elastic Stack and Cloud releases. Use the version selector to view supported release docs. It also contains some Elastic Cloud serverless information. Check out our <a href="https://www.elastic.co/docs/current/serverless">serverless docs</a> for more details.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="java-output-plugin.html">« How to write a Java output plugin</a>
+</span>
+<span class="next">
+<a href="breaking-8.0.html">Breaking changes in 8.0 series »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Logstash Reference [master]</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Breaking changes</h1></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="breaking-changes"></a>Breaking changes</h2></div>
+</div></div></div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>Coming in 9.0.0.</p>
+</div>
+</div>
+<p>We strive to maintain backward compatibility between minor versions (8.x to 8.y,
+for example) so that you can upgrade without changing any configuration files.
+On occasion, we are forced to break compatibility within a given major release
+to ensure correctness of operation.</p>
+<p>This section covers the changes that you need to be aware of when migrating to
+Logstash 9.0.0 and later.</p>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>Migrating directly between non-consecutive major versions (7.x to
+9.x) is not recommended.
+We suggest that you upgrade to the last release in the 8.x series before you upgrade to 9.0.</p>
+</div>
+</div>
+<p>Check out our <a class="xref" href="releasenotes.html" title="Release Notes"><em>Release Notes</em></a> for additional release information.</p>
+<div class="position-relative"><h3><a id="breaking-9.0"></a>Breaking changes in 9.0</h3></div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>Coming in 9.0.0.</p>
+</div>
+</div>
+<div class="position-relative"><h5><a id="ssl-settings-9.0"></a>Changes to SSL settings in Logstash plugins</h5></div>
+<p>We&#8217;ve removed deprecated SSL settings in some Logstash plugins, and have replaced them with updated settings.
+If your plugin configuration contains any of these obsolete options, the plugin may fail to start.</p>
+<p>Click the arrow beside a plugin name to see the list of settings that have been
+removed and their replacements.</p>
+<p><span class="strong strong"><strong>Plugins with changes to SSL settings</strong></span></p>
+<details id="input-beats-ssl-9.0">
+<summary class="title"><code class="literal">logstash-input-beats</code></summary>
+<div class="content">
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">Setting</th>
+<th align="left" valign="top">Replaced by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p>cipher_suites</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-beats.html#plugins-inputs-beats-ssl_cipher_suites" title="ssl_cipher_suites"><code class="literal">ssl_cipher_suites</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>ssl</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-beats.html#plugins-inputs-beats-ssl_enabled" title="ssl_enabled"><code class="literal">ssl_enabled</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>ssl_peer_metadata</p></td>
+<td align="left" valign="top"><p><code class="literal">ssl_peer_metadata</code> option of <a class="xref" href="plugins-inputs-beats.html#plugins-inputs-beats-enrich" title="enrich"><code class="literal">enrich</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>ssl_verify_mode</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-beats.html#plugins-inputs-beats-ssl_client_authentication" title="ssl_client_authentication"><code class="literal">ssl_client_authentication</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>tls_min_version</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-beats.html#plugins-inputs-beats-ssl_supported_protocols" title="ssl_supported_protocols"><code class="literal">ssl_supported_protocols</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>tls_max_version</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-beats.html#plugins-inputs-beats-ssl_supported_protocols" title="ssl_supported_protocols"><code class="literal">ssl_supported_protocols</code></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</details>
+<details id="input-elastic_agent-ssl-9.0">
+<summary class="title"><code class="literal">logstash-input-elastic_agent</code></summary>
+<div class="content">
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">Setting</th>
+<th align="left" valign="top">Replaced by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p>cipher_suites</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-elastic_agent.html#plugins-inputs-elastic_agent-ssl_cipher_suites" title="ssl_cipher_suites"><code class="literal">ssl_cipher_suites</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>ssl</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-elastic_agent.html#plugins-inputs-elastic_agent-ssl_enabled" title="ssl_enabled"><code class="literal">ssl_enabled</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>ssl_peer_metadata</p></td>
+<td align="left" valign="top"><p><code class="literal">ssl_peer_metadata</code> option of <a class="xref" href="plugins-inputs-elastic_agent.html#plugins-inputs-elastic_agent-enrich" title="enrich"><code class="literal">enrich</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>ssl_verify_mode</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-elastic_agent.html#plugins-inputs-elastic_agent-ssl_client_authentication" title="ssl_client_authentication"><code class="literal">ssl_client_authentication</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>tls_min_version</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-elastic_agent.html#plugins-inputs-elastic_agent-ssl_supported_protocols" title="ssl_supported_protocols"><code class="literal">ssl_supported_protocols</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>tls_max_version</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-elastic_agent.html#plugins-inputs-elastic_agent-ssl_supported_protocols" title="ssl_supported_protocols"><code class="literal">ssl_supported_protocols</code></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</details>
+<details id="input-elasticsearch-ssl-9.0">
+<summary class="title"><code class="literal">logstash-input-elasticsearch</code></summary>
+<div class="content">
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">Setting</th>
+<th align="left" valign="top">Replaced by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p>ca_file</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-elasticsearch.html#plugins-inputs-elasticsearch-ssl_certificate_authorities" title="ssl_certificate_authorities"><code class="literal">ssl_certificate_authorities</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>ssl</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-elasticsearch.html#plugins-inputs-elasticsearch-ssl_enabled" title="ssl_enabled"><code class="literal">ssl_enabled</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>ssl_certificate_verification</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-elasticsearch.html#plugins-inputs-elasticsearch-ssl_verification_mode" title="ssl_verification_mode"><code class="literal">ssl_verification_mode</code></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</details>
+<details id="input-elastic_serverless_forwarder-ssl-9.0">
+<summary class="title"><code class="literal">logstash-input-elastic_serverless_forwarder</code></summary>
+<div class="content">
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">Setting</th>
+<th align="left" valign="top">Replaced by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p>ssl</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-elastic_serverless_forwarder.html#plugins-inputs-elastic_serverless_forwarder-ssl_enabled" title="ssl_enabled"><code class="literal">ssl_enabled</code></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</details>
+<details id="input-http-ssl-9.0">
+<summary class="title"><code class="literal">logstash-input-http</code></summary>
+<div class="content">
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">Setting</th>
+<th align="left" valign="top">Replaced by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p>cipher_suites</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-http.html#plugins-inputs-http-ssl_cipher_suites" title="ssl_cipher_suites"><code class="literal">ssl_cipher_suites</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>keystore</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-http.html#plugins-inputs-http-ssl_keystore_path" title="ssl_keystore_path"><code class="literal">ssl_keystore_path</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>keystore_password</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-http.html#plugins-inputs-http-ssl_keystore_password" title="ssl_keystore_password"><code class="literal">ssl_keystore_password</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>ssl</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-http.html#plugins-inputs-http-ssl_enabled" title="ssl_enabled"><code class="literal">ssl_enabled</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>ssl_verify_mode</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-http.html#plugins-inputs-http-ssl_client_authentication" title="ssl_client_authentication"><code class="literal">ssl_client_authentication</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>tls_max_version</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-http.html#plugins-inputs-http-ssl_supported_protocols" title="ssl_supported_protocols"><code class="literal">ssl_supported_protocols</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>tls_min_version</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-http.html#plugins-inputs-http-ssl_supported_protocols" title="ssl_supported_protocols"><code class="literal">ssl_supported_protocols</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>verify_mode</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-http.html#plugins-inputs-http-ssl_client_authentication" title="ssl_client_authentication"><code class="literal">ssl_client_authentication</code></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</details>
+<details id="input-http_poller-ssl-9.0">
+<summary class="title"><code class="literal">logstash-input-http_poller</code></summary>
+<div class="content">
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">Setting</th>
+<th align="left" valign="top">Replaced by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p>cacert</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-http_poller.html#plugins-inputs-http_poller-ssl_certificate_authorities" title="ssl_certificate_authorities"><code class="literal">ssl_certificate_authorities</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>client_cert</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-http_poller.html#plugins-inputs-http_poller-ssl_certificate" title="ssl_certificate"><code class="literal">ssl_certificate</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>client_key</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-http_poller.html#plugins-inputs-http_poller-ssl_key" title="ssl_key"><code class="literal">ssl_key</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>keystore</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-http_poller.html#plugins-inputs-http_poller-ssl_keystore_path" title="ssl_keystore_path"><code class="literal">ssl_keystore_path</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>keystore_password</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-http_poller.html#plugins-inputs-http_poller-ssl_keystore_password" title="ssl_keystore_password"><code class="literal">ssl_keystore_password</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>keystore_type</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-http_poller.html#plugins-inputs-http_poller-ssl_keystore_password" title="ssl_keystore_password"><code class="literal">ssl_keystore_password</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>truststore</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-http_poller.html#plugins-inputs-http_poller-ssl_truststore_path" title="ssl_truststore_path"><code class="literal">ssl_truststore_path</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>truststore_password</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-http_poller.html#plugins-inputs-http_poller-ssl_truststore_password" title="ssl_truststore_password"><code class="literal">ssl_truststore_password</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>truststore_type</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-http_poller.html#plugins-inputs-http_poller-ssl_truststore_type" title="ssl_truststore_type"><code class="literal">ssl_truststore_type</code></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</details>
+<details id="input-tcp-ssl-9.0">
+<summary class="title"><code class="literal">logstash-input-tcp</code></summary>
+<div class="content">
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">Setting</th>
+<th align="left" valign="top">Replaced by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p>ssl_cert</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-tcp.html#plugins-inputs-tcp-ssl_certificate" title="ssl_certificate"><code class="literal">ssl_certificate</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>ssl_enable</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-tcp.html#plugins-inputs-tcp-ssl_enabled" title="ssl_enabled"><code class="literal">ssl_enabled</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>ssl_verify</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-inputs-tcp.html#plugins-inputs-tcp-ssl_client_authentication" title="ssl_client_authentication"><code class="literal">ssl_client_authentication</code></a> in <code class="literal">server</code> mode and <a class="xref" href="plugins-inputs-tcp.html#plugins-inputs-tcp-ssl_verification_mode" title="ssl_verification_mode"><code class="literal">ssl_verification_mode</code></a> in <code class="literal">client</code> mode</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</details>
+<details id="filter-elasticsearch-ssl-9.0">
+<summary class="title"><code class="literal">logstash-filter-elasticsearch</code></summary>
+<div class="content">
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">Setting</th>
+<th align="left" valign="top">Replaced by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p>ca_file</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-filters-elasticsearch.html#plugins-filters-elasticsearch-ssl_certificate_authorities" title="ssl_certificate_authorities"><code class="literal">ssl_certificate_authorities</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>keystore</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-filters-elasticsearch.html#plugins-filters-elasticsearch-ssl_keystore_path" title="ssl_keystore_path"><code class="literal">ssl_keystore_path</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>keystore_password</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-filters-elasticsearch.html#plugins-filters-elasticsearch-ssl_keystore_password" title="ssl_keystore_password"><code class="literal">ssl_keystore_password</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>ssl</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-filters-elasticsearch.html#plugins-filters-elasticsearch-ssl_enabled" title="ssl_enabled"><code class="literal">ssl_enabled</code></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</details>
+<details id="filter-http-ssl-9.0">
+<summary class="title"><code class="literal">logstash-filter-http</code></summary>
+<div class="content">
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">Setting</th>
+<th align="left" valign="top">Replaced by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p>cacert</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-filters-http.html#plugins-filters-http-ssl_certificate_authorities" title="ssl_certificate_authorities"><code class="literal">ssl_certificate_authorities</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>client_cert</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-filters-http.html#plugins-filters-http-ssl_certificate" title="ssl_certificate"><code class="literal">ssl_certificate</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>client_key</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-filters-http.html#plugins-filters-http-ssl_key" title="ssl_key"><code class="literal">ssl_key</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>keystore</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-filters-http.html#plugins-filters-http-ssl_keystore_path" title="ssl_keystore_path"><code class="literal">ssl_keystore_path</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>keystore_password</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-filters-http.html#plugins-filters-http-ssl_keystore_password" title="ssl_keystore_password"><code class="literal">ssl_keystore_password</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>keystore_type</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-filters-http.html#plugins-filters-http-ssl_keystore_type" title="ssl_keystore_type"><code class="literal">ssl_keystore_type</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>truststore</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-filters-http.html#plugins-filters-http-ssl_truststore_path" title="ssl_truststore_path"><code class="literal">ssl_truststore_path</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>truststore_password</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-filters-http.html#plugins-filters-http-ssl_truststore_password" title="ssl_truststore_password"><code class="literal">ssl_truststore_password</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>truststore_type</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-filters-http.html#plugins-filters-http-ssl_truststore_type" title="ssl_truststore_type"><code class="literal">ssl_truststore_type</code></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</details>
+<details id="output-elasticsearch-ssl-9.0">
+<summary class="title"><code class="literal">logstash-output-elasticsearch</code></summary>
+<div class="content">
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">Setting</th>
+<th align="left" valign="top">Replaced by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p>cacert</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-outputs-elasticsearch.html#plugins-outputs-elasticsearch-ssl_certificate_authorities" title="ssl_certificate_authorities"><code class="literal">ssl_certificate_authorities</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>keystore</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-outputs-elasticsearch.html#plugins-outputs-elasticsearch-ssl_keystore_path" title="ssl_keystore_path"><code class="literal">ssl_keystore_path</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>keystore_password</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-outputs-elasticsearch.html#plugins-outputs-elasticsearch-ssl_keystore_password" title="ssl_keystore_password"><code class="literal">ssl_keystore_password</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>ssl</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-outputs-elasticsearch.html#plugins-outputs-elasticsearch-ssl_enabled" title="ssl_enabled"><code class="literal">ssl_enabled</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>ssl_certificate_verification</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-outputs-elasticsearch.html#plugins-outputs-elasticsearch-ssl_verification_mode" title="ssl_verification_mode"><code class="literal">ssl_verification_mode</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>truststore</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-outputs-elasticsearch.html#plugins-outputs-elasticsearch-ssl_truststore_path" title="ssl_truststore_path"><code class="literal">ssl_truststore_path</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>truststore_password</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-outputs-elasticsearch.html#plugins-outputs-elasticsearch-ssl_truststore_password" title="ssl_truststore_password"><code class="literal">ssl_truststore_password</code></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</details>
+<details id="output-http-ssl-9.0">
+<summary class="title"><code class="literal">logstash-output-http</code></summary>
+<div class="content">
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">Setting</th>
+<th align="left" valign="top">Replaced by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p>cacert</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-outputs-http.html#plugins-outputs-http-ssl_certificate_authorities" title="ssl_certificate_authorities"><code class="literal">ssl_certificate_authorities</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>client_cert</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-outputs-http.html#plugins-outputs-http-ssl_certificate" title="ssl_certificate"><code class="literal">ssl_certificate</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>client_key</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-outputs-http.html#plugins-outputs-http-ssl_key" title="ssl_key"><code class="literal">ssl_key</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>keystore</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-outputs-http.html#plugins-outputs-http-ssl_keystore_path" title="ssl_keystore_path"><code class="literal">ssl_keystore_path</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>keystore_password</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-outputs-http.html#plugins-outputs-http-ssl_keystore_password" title="ssl_keystore_password"><code class="literal">ssl_keystore_password</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>keystore_type</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-outputs-http.html#plugins-outputs-http-ssl_keystore_password" title="ssl_keystore_password"><code class="literal">ssl_keystore_password</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>truststore</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-outputs-http.html#plugins-outputs-http-ssl_truststore_path" title="ssl_truststore_path"><code class="literal">ssl_truststore_path</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>truststore_password</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-outputs-http.html#plugins-outputs-http-ssl_truststore_password" title="ssl_truststore_password"><code class="literal">ssl_truststore_password</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>truststore_type</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-outputs-http.html#plugins-outputs-http-ssl_truststore_type" title="ssl_truststore_type"><code class="literal">ssl_truststore_type</code></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</details>
+<details id="output-tcp-ssl-9.0">
+<summary class="title"><code class="literal">logstash-output-tcp</code></summary>
+<div class="content">
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">Setting</th>
+<th align="left" valign="top">Replaced by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p>ssl_cacert</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-outputs-tcp.html#plugins-outputs-tcp-ssl_certificate_authorities" title="ssl_certificate_authorities"><code class="literal">ssl_certificate_authorities</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>ssl_cert</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-outputs-tcp.html#plugins-outputs-tcp-ssl_certificate" title="ssl_certificate"><code class="literal">ssl_certificate</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>ssl_enable</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-outputs-tcp.html#plugins-outputs-tcp-ssl_enabled" title="ssl_enabled"><code class="literal">ssl_enabled</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>ssl_verify</p></td>
+<td align="left" valign="top"><p><a class="xref" href="plugins-outputs-tcp.html#plugins-outputs-tcp-ssl_client_authentication" title="ssl_client_authentication"><code class="literal">ssl_client_authentication</code></a> in <code class="literal">server</code> mode and <a class="xref" href="plugins-outputs-tcp.html#plugins-outputs-tcp-ssl_verification_mode" title="ssl_verification_mode"><code class="literal">ssl_verification_mode</code></a> in <code class="literal">client</code> mode</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</details>
+<div class="position-relative"><h5><a id="enterprise_search-deprecated-9.0"></a>Enterprise_search integration plugin is deprecated</h5></div>
+<p>We&#8217;ve deprecated the Logstash Enterprise_search integration plugin, and its component App Search and Workplace Search plugins.
+These plugins will receive only security updates and critical fixes moving forward.</p>
+<p>We recommend using our native Elasticsearch tools for your Search use cases.
+For more details, please visit <a href="/guide/en/search-ui/current/tutorials-elasticsearch.html" class="ulink" target="_top">Search UI with Elasticsearch</a>.</p>
+<div class="position-relative"><h3><a id="_breaking_changes_in_earlier_releases"></a>Breaking changes in earlier releases</h3></div>
+<p>See these topics for breaking changes in earlier releases:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a class="xref" href="breaking-8.0.html" title="Breaking changes in 8.0 series">Breaking changes in 8.0 series</a>
+</li>
+<li class="listitem">
+<a class="xref" href="breaking-7.0.html" title="Breaking changes in 7.0 series">Breaking changes in 7.0 series</a>
+</li>
+<li class="listitem">
+<a class="xref" href="breaking-6.0.html" title="Breaking changes in 6.0 series">Breaking changes in 6.0 series</a>
+</li>
+</ul>
+</div>
+
+
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="java-output-plugin.html">« How to write a Java output plugin</a>
+</span>
+<span class="next">
+<a href="breaking-8.0.html">Breaking changes in 8.0 series »</a>
+</span>
+</div>
+</body>
+</html>

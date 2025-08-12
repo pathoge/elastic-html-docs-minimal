@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Uninstalling ECK | Elastic Cloud on Kubernetes [1.0-beta] | Elastic</title>
+<meta class="elastic" name="content" content="Uninstalling ECK | Elastic Cloud on Kubernetes [1.0-beta]">
+
+<link rel="home" href="index.html" title="Elastic Cloud on Kubernetes [1.0-beta]"/>
+<link rel="up" href="index.html" title="Elastic Cloud on Kubernetes [1.0-beta]"/>
+<link rel="prev" href="k8s-upgrading-eck.html" title="Upgrading ECK"/>
+<link rel="next" href="k8s-glossary.html" title="Glossary"/>
+<meta class="elastic" name="product_version" content="1.0-beta"/>
+<meta class="elastic" name="product_name" content="ECK"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Kubernetes/Reference/1.0-beta"/>
+<meta name="DC.subject" content="ECK"/>
+<meta name="DC.identifier" content="1.0-beta"/>
+</head>
+<body>
+<div class="page_header">
+You are looking at the documentation for a beta release.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="k8s-upgrading-eck.html">« Upgrading ECK</a>
+</span>
+<span class="next">
+<a href="k8s-glossary.html">Glossary »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Cloud on Kubernetes [1.0-beta]</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Uninstalling ECK</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/cloud-on-k8s/edit/1.0-beta/docs/uninstalling-eck.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/uninstall/uninstall-elastic-cloud-on-kubernetes">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="k8s-uninstalling-eck"></a>Uninstalling ECK</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/cloud-on-k8s/edit/1.0-beta/docs/uninstalling-eck.asciidoc">edit</a></div>
+</div></div></div>
+<p>Before uninstalling the operator, remove all Elastic resources in all namespaces:</p>
+<div class="pre_wrapper lang-shell">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-shell">kubectl get namespaces --no-headers -o custom-columns=:metadata.name \
+  | xargs -n1 kubectl delete elastic --all -n</pre>
+</div>
+<p>This deletes all underlying Elasticsearch, Kibana, and APM Server resources (pods, secrets, services, etc.).</p>
+<p>Then, you can uninstall the operator:</p>
+<div class="pre_wrapper lang-shell">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-shell">kubectl delete -f https://download.elastic.co/downloads/eck/1.0.0-beta1/all-in-one.yaml</pre>
+</div>
+<p>And remove the webhook configuration:</p>
+<div class="pre_wrapper lang-shell">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-shell">kubectl delete validatingwebhookconfigurations validating-webhook-configuration</pre>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="k8s-upgrading-eck.html">« Upgrading ECK</a>
+</span>
+<span class="next">
+<a href="k8s-glossary.html">Glossary »</a>
+</span>
+</div>
+</body>
+</html>

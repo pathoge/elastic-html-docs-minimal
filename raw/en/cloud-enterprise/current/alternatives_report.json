@@ -1,0 +1,3 @@
+[
+{"source_location":{"file":"../shared/ec-ce-securing-clusters-saml.asciidoc","line":183},"digest":"c705ad1614d4c4fbb57fc5d74ef83e7a","lang":"console","found":[],"source":"GET /_security/saml/metadata/realm_name <1>"},
+{"source_location":{"file":"../shared/ec-ce-securing-clusters-saml.asciidoc","line":194},"digest":"304abf5df05a4c6709d4c9a7b5108dc3","lang":"console","found":[],"source":"curl -X GET -H \"Content-Type: application/json\" -u user_name:password https://<elasticsearch_endpoint>:443/_security/saml/metadata/saml1 <1>\n|jq -r '.[]' > metadata.xml"}]

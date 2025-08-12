@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Performance Tuning | APM Real User Monitoring JavaScript Agent Reference [5.x] | Elastic</title>
+<meta class="elastic" name="content" content="Performance Tuning | APM Real User Monitoring JavaScript Agent Reference [5.x]">
+
+<link rel="home" href="index.html" title="APM Real User Monitoring JavaScript Agent Reference [5.x]"/>
+<link rel="up" href="index.html" title="APM Real User Monitoring JavaScript Agent Reference [5.x]"/>
+<link rel="prev" href="custom-transactions.html" title="Custom Transactions"/>
+<link rel="next" href="troubleshooting.html" title="Troubleshooting"/>
+<meta class="elastic" name="product_version" content="5.x"/>
+<meta class="elastic" name="product_name" content="APM"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/APM Real User Monitoring JavaScript Agent/Reference/5.x"/>
+<meta name="DC.subject" content="APM"/>
+<meta name="DC.identifier" content="5.x"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="custom-transactions.html">« Custom Transactions</a>
+</span>
+<span class="next">
+<a href="troubleshooting.html">Troubleshooting »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link">
+  <div id="related-products" class="dropdown">
+  <div class="related-products-title">APM:</div>
+  <div class="dropdown-anchor" tabindex="0">Real User Monitoring JavaScript Agent Reference<span class="dropdown-icon"></span></div>
+  <div class="dropdown-content">
+  <ul>
+  <li class="dropdown-category">APM</li>
+  <ul>
+  <li><a href="/guide/en/observability/current/apm.html">Observability › APM</a></li>
+  </ul>
+  <li class="dropdown-category">APM agents</li>
+  <ul>
+  <li><a href="/guide/en/apm/agent/android/current/intro.html">Android Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/go/current/introduction.html">Go Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/swift/current/intro.html">iOS Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/java/current/intro.html">Java Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/dotnet/current/intro.html">.NET Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/nodejs/current/intro.html">Node.js Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/php/current/intro.html">PHP Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/python/current/getting-started.html">Python Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/ruby/current/introduction.html">Ruby Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/rum-js/current/intro.html">Real User Monitoring JavaScript Agent Reference</a></li>
+  </ul>
+  <li class="dropdown-category">APM extensions</li>
+  <ul>
+  <li><a href="/guide/en/apm/lambda/current/aws-lambda-arch.html">AWS Lambda extension</a></li>
+  <li><a href="/guide/en/apm/attacher/current/apm-attacher.html">Attacher</a></li>
+  </ul>
+  </ul>
+  </div>
+  </div>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Performance Tuning</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-rum-js/edit/do-not-delete_legacy-docs/docs/performance-tuning.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/apm/agents/rum-js/performance-tuning">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="performance-tuning"></a>Performance Tuning</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-rum-js/edit/do-not-delete_legacy-docs/docs/performance-tuning.asciidoc">edit</a></div>
+</div></div></div>
+<p>There are different ways to optimize/tune the performance of the RUM agent.
+Which options to adjust depends on whether you are optimizing for speed, memory
+usage, bandwidth or storage.</p>
+<div class="position-relative"><h3><a id="performance-sampling"></a>Sampling</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-rum-js/edit/do-not-delete_legacy-docs/docs/performance-tuning.asciidoc">edit</a></div>
+<p>The first knob to reach for when tuning the performance of the agent is <a class="xref" href="configuration.html#transaction-sample-rate" title="transactionSampleRate"><code class="literal">transactionSampleRate</code></a>.
+Adjusting the sampling rate controls what ratio of requests are traced.
+By default, the sample rate is set at <code class="literal">1.0</code>, meaning <em>all</em> requests are traced
+and sent to the APM server.</p>
+<p>The sample rate will impact all four performance categories,
+so simply turning down the sample rate is an easy way to improve performance.</p>
+<p>Here&#8217;s an example of setting the sample rate to 20%:</p>
+<div class="pre_wrapper lang-js">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-js">import { apm } from "@elastic/apm-rum"
+
+apm.init({
+  transactionSampleRate: 0.2
+})</pre>
+</div>
+<p>The Agent will still record the overall duration and result of unsampled
+transactions, but will discard associated spans, context information or labels
+before sending to the APM server.</p>
+<div class="position-relative"><h3><a id="performance-breakdown-metrics"></a>Breakdown Metrics</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-rum-js/edit/do-not-delete_legacy-docs/docs/performance-tuning.asciidoc">edit</a></div>
+<p>Breakdown metrics help visualize where your application is spending the majority of
+its time. The <a class="xref" href="configuration.html#breakdown-metrics" title="breakdownMetrics"><code class="literal">breakdownMetrics</code></a> config controls whether metrics
+should be calculated for each transaction based on its corresponding type.</p>
+<p>Setting this to <code class="literal">true</code> will increase the payload/bandwidth usage data to
+the APM server.</p>
+<div class="position-relative"><h3><a id="performance-central-config"></a>APM Agent Configuration</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-rum-js/edit/do-not-delete_legacy-docs/docs/performance-tuning.asciidoc">edit</a></div>
+<p>Activate agent configuration via Kibana to start fetching new configuration
+changes from the APM server during the agent initialization phase.</p>
+<p>Setting the config option <a class="xref" href="configuration.html#central-config" title="centralConfig"><code class="literal">centralConfig</code></a> to <code class="literal">true</code>
+incurs the cost of one additional HTTP request when the agent is
+initialized and generates more load to the APM server. As a result,
+central configuration is disabled by default in RUM agent.</p>
+<p>It is recommended to disable this configuration when the instrumented
+application is under heavy load.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="custom-transactions.html">« Custom Transactions</a>
+</span>
+<span class="next">
+<a href="troubleshooting.html">Troubleshooting »</a>
+</span>
+</div>
+</body>
+</html>

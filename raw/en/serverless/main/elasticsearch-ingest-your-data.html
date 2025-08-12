@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Ingest your data | Serverless | Elastic</title>
+<meta class="elastic" name="content" content="Ingest your data | Serverless">
+
+<link rel="home" href="index.html" title="Serverless"/>
+<link rel="up" href="what-is-elasticsearch-serverless.html" title="Elasticsearch Serverless"/>
+<link rel="prev" href="elasticsearch-dev-tools.html" title="Developer tools"/>
+<link rel="next" href="elasticsearch-ingest-data-through-api.html" title="Ingest data through API"/>
+<meta class="elastic" name="product_version" content="main"/>
+<meta class="elastic" name="product_name" content="Serverless"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Serverless/Guide"/>
+<meta name="DC.subject" content="Serverless"/>
+<meta name="DC.identifier" content="main"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="elasticsearch-dev-tools.html">« Developer tools</a>
+</span>
+<span class="next">
+<a href="elasticsearch-ingest-data-through-api.html">Ingest data through API »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Serverless</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="what-is-elasticsearch-serverless.html">Elasticsearch Serverless</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Ingest your data</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/docs-content/edit/do-not-delete_legacy-docs/serverless/pages/ingest-your-data.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/manage-data/ingest">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="elasticsearch-ingest-your-data"></a>Ingest your data</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/docs-content/edit/do-not-delete_legacy-docs/serverless/pages/ingest-your-data.asciidoc">edit</a></div>
+</div></div></div>
+<p>The best ingest option(s) for your use case depends on whether you are indexing general content or time series (timestamped) data.</p>
+<div class="position-relative"><h4><a id="es-ingestion-overview-apis"></a>Ingest data using APIs</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/docs-content/edit/do-not-delete_legacy-docs/serverless/pages/ingest-your-data.asciidoc">edit</a></div>
+<p>You can use the <a class="xref" href="elasticsearch-http-apis.html" title="REST APIs">Elasticsearch REST APIs</a> to add data to your Elasticsearch indices, using any HTTP client, including the <a class="xref" href="elasticsearch-clients.html" title="Client libraries">Elasticsearch client libraries</a>.</p>
+<p>While the Elasticsearch APIs can be used for any data type, Elastic provides specialized tools that optimize ingestion for specific use cases.</p>
+<div class="position-relative"><h4><a id="es-ingestion-overview-general-content"></a>Ingest general content</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/docs-content/edit/do-not-delete_legacy-docs/serverless/pages/ingest-your-data.asciidoc">edit</a></div>
+<p>General content is typically text-heavy data that does not have a timestamp.
+This could be data like knowledge bases, website content, product catalogs, and more.</p>
+<p>You can use these specialized tools to add general content to Elasticsearch indices:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a class="xref" href="elasticsearch-ingest-data-through-integrations-connector-client.html" title="Connector clients">Connector clients</a>
+</li>
+<li class="listitem">
+<a href="https://github.com/elastic/crawler" class="ulink" target="_top">Elastic Open Web Crawler</a>
+</li>
+<li class="listitem">
+<a class="xref" href="elasticsearch-ingest-data-file-upload.html" title="Upload a file">File Uploader</a>
+</li>
+</ul>
+</div>
+<div class="position-relative"><h4><a id="elasticsearch-ingest-time-series-data"></a>Ingest time series data</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/docs-content/edit/do-not-delete_legacy-docs/serverless/pages/ingest-your-data.asciidoc">edit</a></div>
+<p>Time series, or timestamped data, describes data that changes frequently and "flows" over time, such as stock quotes, system metrics, and network traffic data.</p>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>Time series data refers to any document in standard indices or data streams that includes the <code class="literal">@timestamp</code> field.</p>
+</div>
+</div>
+<p>You can use these specialized tools to add timestamped data to Elasticsearch data streams:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a class="xref" href="elasticsearch-ingest-data-through-beats.html" title="Beats">Beats</a>
+</li>
+<li class="listitem">
+<a class="xref" href="elasticsearch-ingest-data-through-logstash.html" title="Logstash">Logstash</a>
+</li>
+</ul>
+</div>
+
+
+
+
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="elasticsearch-dev-tools.html">« Developer tools</a>
+</span>
+<span class="next">
+<a href="elasticsearch-ingest-data-through-api.html">Ingest data through API »</a>
+</span>
+</div>
+</body>
+</html>

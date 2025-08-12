@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Simple Input | X-Pack for the Elastic Stack [6.2] | Elastic</title>
+<meta class="elastic" name="content" content="Simple Input | X-Pack for the Elastic Stack [6.2]">
+
+<link rel="home" href="index.html" title="X-Pack for the Elastic Stack [6.2]"/>
+<link rel="up" href="input.html" title="Inputs"/>
+<link rel="prev" href="input.html" title="Inputs"/>
+<link rel="next" href="input-search.html" title="Search Input"/>
+<meta class="elastic" name="product_version" content="6.2"/>
+<meta class="elastic" name="product_name" content="X-Pack"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/XPack/Reference/6.2"/>
+<meta name="DC.subject" content="X-Pack"/>
+<meta name="DC.identifier" content="6.2"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 6.2 of the Elastic Stack has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+<a href="https://www.elastic.co/guide/index.html">current release documentation</a>.
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="input.html">« Inputs</a>
+</span>
+<span class="next">
+<a href="input-search.html">Search Input »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">X-Pack for the Elastic Stack [6.2]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="xpack-alerting.html">Alerting on Cluster and Index Events</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="input.html">Inputs</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Simple Input</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/watcher/input/simple.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="input-simple"></a>Simple Input</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/watcher/input/simple.asciidoc">edit</a></div>
+</div></div></div>
+<p>Use the <code class="literal">simple</code> input to load static data into the execution
+context when the watch is triggered. This enables you to store the data
+centrally and reference it with templates.</p>
+<p>You can define the static data as a string (<code class="literal">str</code>), numeric value (<code class="literal">num</code>), or
+an object (<code class="literal">obj</code>):</p>
+<div class="pre_wrapper lang-js">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-js">"input" : {
+  "simple" : {
+    "str" : "val1",
+    "num" : 23,
+    "obj" : {
+      "str" : "val2"
+    }
+  }
+}</pre>
+</div>
+<p>For example, the following watch uses the <code class="literal">simple</code> input to set the recipient
+name for a daily reminder email:</p>
+<div class="pre_wrapper lang-js">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-js">{
+  "trigger" : {
+    "schedule" : {
+      "daily" : { "at" : "noon" }
+    }
+  },
+  "input" : {
+    "simple" : {
+      "name" : "John"
+    }
+  },
+  "actions" : {
+    "reminder_email" : {
+      "email" : {
+        "to" : "to@host.domain",
+        "subject" : "Reminder",
+        "body" : "Dear {{ctx.payload.name}}, by the time you read these lines, I'll be gone"
+      }
+    }
+  }
+}</pre>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="input.html">« Inputs</a>
+</span>
+<span class="next">
+<a href="input-search.html">Search Input »</a>
+</span>
+</div>
+</body>
+</html>

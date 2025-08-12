@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    
+<meta charset="UTF-8">
+<title>Breaking changes | Elasticsearch Node.js client [5.x] | Elastic</title>
+<meta class="elastic" name="content" content="Breaking changes | Elasticsearch Node.js client [5.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch Node.js client [5.x]"/>
+<link rel="up" href="breaking-changes.html" title="Breaking changes coming from the old client"/>
+<link rel="prev" href="_dont_panic.html" title="Don’t panic!"/>
+<link rel="next" href="_talk_is_cheap_show_me_the_code.html" title="Talk is cheap. Show me the code."/>
+<meta class="elastic" name="product_version" content="5.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/JavaScript/5.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="5.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://cdn.optimizely.com/js/18132920325.js"></script>
+    <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="/android-chrome-192x192.png" sizes="192x192">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="apple-mobile-web-app-title" content="Elastic">
+    <meta name="application-name" content="Elastic">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/mstile-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="naver-site-verification" content="936882c1853b701b3cef3721758d80535413dbfd" />
+    <meta name="yandex-verification" content="d8a47e95d0972434" />
+    <meta name="localized" content="true" />
+    <meta name="st:robots" content="follow,index" />
+    <meta property="og:image" content="https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/blt280217a63b82a734/6202d3378b1f312528798412/elastic-logo.svg" />
+    <meta property="og:image:width" content="500" />
+    <meta property="og:image:height" content="172" />
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon-precomposed" sizes="64x64" href="/favicon_64x64_16bit.png">
+    <link rel="apple-touch-icon-precomposed" sizes="32x32" href="/favicon_32x32.png">
+    <link rel="apple-touch-icon-precomposed" sizes="16x16" href="/favicon_16x16.png">
+    <!-- Give IE8 a fighting chance -->
+    <!--[if lt IE 9]>
+    <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+    <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+    <link rel="stylesheet" type="text/css" href="/guide/static/styles-v1.css" />
+  </head>
+
+  <!--© 2015-2025 Elasticsearch B.V. -->
+  <!-- All Elastic documentation is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License. -->
+  <!-- http://creativecommons.org/licenses/by-nc-nd/4.0/ -->
+
+  <body>
+    <!-- Google Tag Manager -->
+    <script>dataLayer = [];</script><noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-58RLH5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src= '//www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f); })(window,document,'script','dataLayer','GTM-58RLH5');</script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-12395217-16"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'UA-12395217-16');
+    </script>
+
+    <!-- Google Tag Manager for GA4 -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KNJMG2M');</script>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KNJMG2M" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager for GA4-->
+
+    <div id='elastic-nav' style="display:none;"></div>
+    <script src='https://www.elastic.co/elastic-nav.js'></script>
+
+    <div class="main-container">
+      <section id="content" >
+        <div class="content-wrapper">
+
+          <section id="guide" lang="en">
+            <div class="container-fluid">
+              <div class="row pb-3">
+                <div class="col-12 order-2 col-md-4 order-md-1 col-lg-3 h-almost-full-md sticky-top-md" id="left_col">
+                  <!-- The TOC is appended here -->
+                </div>
+
+                <div class="col-12 order-1 col-md-8 order-md-2 col-lg-7 order-lg-2 guide-section" id="middle_col">
+                  <!-- start body -->
+                  
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 5.x has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="_dont_panic.html">« Don’t panic!</a>
+</span>
+<span class="next">
+<a href="_talk_is_cheap_show_me_the_code.html">Talk is cheap. Show me the code. »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch Node.js client [5.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="breaking-changes.html">Breaking changes coming from the old client</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Breaking changes</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-js/edit/5.x/docs/breaking-changes.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="_breaking_changes"></a>Breaking changes</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-js/edit/5.x/docs/breaking-changes.asciidoc">edit</a></div>
+</div></div></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Minimum supported version of Node.js is <code class="literal">v8</code>.
+</li>
+<li class="listitem">
+Everything has been rewritten using ES6 classes to help users extend the defaults more easily.
+</li>
+<li class="listitem">
+There is no longer an integrated logger. The client now is an event emitter that emits the following events: <code class="literal">request</code>, <code class="literal">response</code>, and <code class="literal">error</code>.
+</li>
+<li class="listitem">
+The code is no longer shipped with all the versions of the API, but only that of the package’s major version, This means that if you are using Elasticsearch <code class="literal">v6</code>, you will be required to install <code class="literal">@elastic/elasticsearch@6</code>, and so on.
+</li>
+<li class="listitem">
+The internals are completely different, so if you used to tweak them a lot, you will need to refactor your code. The public API should be almost the same.
+</li>
+<li class="listitem">
+No more browser support, for that will be distributed via another module, <code class="literal">@elastic/elasticsearch-browser</code>. This module is intended for Node.js only.
+</li>
+<li class="listitem">
+The returned value of an API call will no longer be the <code class="literal">body</code>, <code class="literal">statusCode</code>, and <code class="literal">headers</code> for callbacks and just the <code class="literal">body</code> for promises. The new returned value will be a unique object containing the <code class="literal">body</code>, <code class="literal">statusCode</code>, <code class="literal">headers</code>, <code class="literal">warnings</code>, and <code class="literal">meta</code>, for both callback and promises.
+</li>
+</ul>
+</div>
+<div class="pre_wrapper lang-js">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-js">// before
+const body = await client.search({
+  index: 'my-index',
+  body: { foo: 'bar' }
+})
+
+client.search({
+  index: 'my-index',
+  body: { foo: 'bar' }
+}, (err, body, statusCode, headers) =&gt; {
+  if (err) console.log(err)
+})
+
+// after
+const { body, statusCode, headers, warnings } = await client.search({
+  index: 'my-index',
+  body: { foo: 'bar' }
+})
+
+client.search({
+  index: 'my-index',
+  body: { foo: 'bar' }
+}, (err, { body, statusCode, headers, warnings }) =&gt; {
+  if (err) console.log(err)
+})</pre>
+</div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Errors: there is no longer a custom error class for every HTTP status code (such as <code class="literal">BadRequest</code> or <code class="literal">NotFound</code>). There is instead a single <code class="literal">ResponseError</code>. Each error class has been renamed, and now each is suffixed with <code class="literal">Error</code> at the end.
+</li>
+<li class="listitem">
+Errors that have been removed: <code class="literal">RequestTypeError</code>, <code class="literal">Generic</code>, and all the status code specific errors (such as <code class="literal">BadRequest</code> or <code class="literal">NotFound</code>).
+</li>
+<li class="listitem">
+Errors that have been added: <code class="literal">ConfigurationError</code> (in case of bad configurations) and <code class="literal">ResponseError</code>, which contains all the data you may need to handle the specific error, such as <code class="literal">statusCode</code>, <code class="literal">headers</code>, <code class="literal">body</code>, and <code class="literal">message</code>.
+</li>
+<li class="listitem">
+<p>Errors that has been renamed:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<code class="literal">RequestTimeout</code> (408 statusCode) &#8658; <code class="literal">TimeoutError</code>
+</li>
+<li class="listitem">
+<code class="literal">ConnectionFault</code> &#8658; <code class="literal">ConnectionError</code>
+</li>
+<li class="listitem">
+<code class="literal">NoConnections</code> &#8658; <code class="literal">NoLivingConnectionsError</code>
+</li>
+<li class="listitem">
+<code class="literal">Serialization</code> &#8658; <code class="literal">SerializationError</code>
+</li>
+<li class="listitem">
+<code class="literal">Serialization</code> &#8658; <code class="literal">DeserializationError</code>
+</li>
+</ul>
+</div>
+</li>
+<li class="listitem">
+You must specify the port number in the configuration. In the previous version you can specify the host and port in a variety of ways, with the new client there is only one via the <code class="literal">node</code> parameter.
+</li>
+<li class="listitem">
+The <code class="literal">plugins</code> option has been removed, if you want to extend the client now you should use the <code class="literal">client.extend</code> API.
+</li>
+</ul>
+</div>
+<div class="pre_wrapper lang-js">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-js">// before
+const { Client } = require('elasticsearch')
+const client = new Client({ plugins: [...] })
+
+// after
+const { Client } = require('@elastic/elasticsearch')
+const client = new Client({ ... })
+client.extend(...)</pre>
+</div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+There is a clear distinction between the API related parameters and the client related configurations, the parameters <code class="literal">ignore</code>, <code class="literal">headers</code>, <code class="literal">requestTimeout</code> and <code class="literal">maxRetries</code> are no longer part of the API object, and you should specify them in a second option object.
+</li>
+</ul>
+</div>
+<div class="pre_wrapper lang-js">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-js">// before
+const body = await client.search({
+  index: 'my-index',
+  body: { foo: 'bar' },
+  ignore: [404]
+})
+
+client.search({
+  index: 'my-index',
+  body: { foo: 'bar' },
+  ignore: [404]
+}, (err, body, statusCode, headers) =&gt; {
+  if (err) console.log(err)
+})
+
+// after
+const { body, statusCode, headers, warnings } = await client.search({
+  index: 'my-index',
+  body: { foo: 'bar' }
+}, {
+  ignore: [404]
+})
+
+client.search({
+  index: 'my-index',
+  body: { foo: 'bar' }
+}, {
+  ignore: [404]
+}, (err, { body, statusCode, headers, warnings }) =&gt; {
+  if (err) console.log(err)
+})</pre>
+</div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+The <code class="literal">transport.request</code> method will no longer accept the <code class="literal">query</code> key, but the <code class="literal">querystring</code> key instead (which can be a string or an object), furthermore, you need to send a bulk-like request, instead of the <code class="literal">body</code> key, you should use the <code class="literal">bulkBody</code> key. Also in this method, the client specific parameters should be passed as a second object.
+</li>
+</ul>
+</div>
+<div class="pre_wrapper lang-js">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-js">// before
+const body = await client.transport.request({
+  method: 'GET',
+  path: '/my-index/_search',
+  body: { foo: 'bar' },
+  query: { bar: 'baz' }
+  ignore: [404]
+})
+
+client.transport.request({
+  method: 'GET',
+  path: '/my-index/_search',
+  body: { foo: 'bar' },
+  query: { bar: 'baz' }
+  ignore: [404]
+}, (err, body, statusCode, headers) =&gt; {
+  if (err) console.log(err)
+})
+
+// after
+const { body, statusCode, headers, warnings } = await client.transport.request({
+  method: 'GET',
+  path: '/my-index/_search',
+  body: { foo: 'bar' },
+  querystring: { bar: 'baz' }
+}, {
+  ignore: [404]
+})
+
+client.transport.request({
+  method: 'GET',
+  path: '/my-index/_search',
+  body: { foo: 'bar' },
+  querystring: { bar: 'baz' }
+}, {
+  ignore: [404]
+}, (err, { body, statusCode, headers, warnings }) =&gt; {
+  if (err) console.log(err)
+})</pre>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="_dont_panic.html">« Don’t panic!</a>
+</span>
+<span class="next">
+<a href="_talk_is_cheap_show_me_the_code.html">Talk is cheap. Show me the code. »</a>
+</span>
+</div>
+
+                  <!-- end body -->
+                </div>
+
+                <div class="col-12 order-3 col-lg-2 order-lg-3 h-almost-full-lg sticky-top-lg" id="right_col">
+                  <div id="sticky_content">
+                    <!-- The OTP is appended here -->
+                    <div class="row">
+                      <div class="col-0 col-md-4 col-lg-0" id="bottom_left_col"></div>
+                      <div class="col-12 col-md-8 col-lg-12">
+                        <div id="rtpcontainer">
+                          <div class="mktg-promo" id="most-popular">
+                            <p class="aside-heading">Most Popular</p>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/getting-started-elasticsearch?page=docs&placement=top-video">
+                                <p class="mb-0">Get Started with Elasticsearch</p>
+                              </a>
+                            </div>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/getting-started-kibana?page=docs&placement=top-video">
+                                <p class="mb-0">Intro to Kibana</p>
+                              </a>
+                            </div>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/introduction-elk-stack?page=docs&placement=top-video">
+                                <p class="mb-0">ELK for Logs & Metrics</p>
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Feedback widget -->
+                        <div id="feedbackWidgetContainer"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+
+        <div id='elastic-footer'></div>
+        <script src='https://www.elastic.co/elastic-footer.js'></script>
+        <!-- Footer Section end-->
+
+      </section>
+    </div>
+
+    <!-- Feedback modal -->
+    <div id="feedbackModalContainer"></div>
+
+    <script src="/guide/static/jquery.js"></script>
+    <script type="text/javascript" src="/guide/static/docs-v1.js"></script>
+    <script type="text/javascript">
+  window.initial_state = {}</script>
+  </body>
+</html>

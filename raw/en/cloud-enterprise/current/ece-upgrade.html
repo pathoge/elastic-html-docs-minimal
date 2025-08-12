@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Upgrade your installation | Elastic Cloud Enterprise Reference [3.8] | Elastic</title>
+<meta class="elastic" name="content" content="Upgrade your installation | Elastic Cloud Enterprise Reference [3.8]">
+
+<link rel="home" href="index.html" title="Elastic Cloud Enterprise Reference [3.8]"/>
+<link rel="up" href="ece-administering-ece.html" title="Administering your installation"/>
+<link rel="prev" href="ece-system-deployment-versions.html" title="Default system deployment versions"/>
+<link rel="next" href="ece_re_running_the_ece_upgrade.html" title="Re-running the ECE upgrade"/>
+<meta class="elastic" name="product_version" content="3.8"/>
+<meta class="elastic" name="product_name" content="ECE"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/CloudEnterprise/Reference/3.8"/>
+<meta name="DC.subject" content="ECE"/>
+<meta name="DC.identifier" content="3.8"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ece-system-deployment-versions.html">« Default system deployment versions</a>
+</span>
+<span class="next">
+<a href="ece_re_running_the_ece_upgrade.html">Re-running the ECE upgrade »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Cloud Enterprise Reference [3.8]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ece-administering-ece.html">Administering your installation</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Upgrade your installation</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-upgrading-ece.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/upgrade/orchestrator/upgrade-cloud-enterprise">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ece-upgrade"></a>Upgrade your installation</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-upgrading-ece.asciidoc">edit</a></div>
+</div></div></div>
+<p>Periodically, you might need to upgrade an Elastic Cloud Enterprise installation as new versions with additional features become available. The upgrade process updates all hosts that are part of an Elastic Cloud Enterprise installation to the latest version of ECE, with little or no downtime for managed deployments.</p>
+<p>Before initiating the ECE upgrade process, review the <a href="/support/matrix" class="ulink" target="_top">Support matrix</a> to ensure the operating system (OS), Docker, or Podman versions you&#8217;re running are compatible with the ECE version you’re upgrading to. We recommend that Docker, Podman, and the operating system are at the target version before starting the ECE upgrade.</p>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>During the upgrade window, there might be a short period of time during which you run a combination of versions that is not explicitly supported. For example, if you are on ECE 3.5 with Docker version 18.09 on SLES 12, and plan to upgrade to ECE 3.8 on same OS, you will need to upgrade Docker to version 24.0 or 25.0 first. In this case, and only during your upgrade window, we support the mixed OS and container engine versions. In general, this won&#8217;t be a problem. However, should anything become a blocker for the upgrade, <a class="xref" href="ece-getting-help.html" title="Ask for help">reach out to support for help</a>.</p>
+</div>
+</div>
+<div class="position-relative"><h3><a id="ece-upgrade-version-matrix"></a>The upgrade version matrix</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-upgrading-ece.asciidoc">edit</a></div>
+<p>The following table shows the recommended upgrade paths from older Elastic Cloud Enterprise versions to 3.8.1.</p>
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">Upgrade from</th>
+<th align="left" valign="top">Recommended upgrade path to 3.8.1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p>Any 3.x version (3.0.0 to 3.7.x)</p></td>
+<td align="left" valign="top"><p>Upgrade directly to 3.8.1</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>2.13.x</p></td>
+<td align="left" valign="top">
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Upgrade to ECE 3.7.3
+</li>
+<li class="listitem">
+Upgrade to 3.8.1
+</li>
+</ol>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In case you have to upgrade from ECE versions older than 2.13, follow the upgrade instructions of the relevant release before upgrading to 3.8.1:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a href="/guide/en/cloud-enterprise/2.13/ece-upgrade.html" class="ulink" target="_top">ECE 2.13 Upgrade</a>
+</li>
+</ul>
+</div>
+<div class="position-relative"><h3><a id="ece-upgrade-overview"></a>The upgrade process</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-upgrading-ece.asciidoc">edit</a></div>
+<p>Upgrading Elastic Cloud Enterprise works by replacing the <a href="/guide/en/elastic-stack-glossary/current/terms.html#glossary-container" class="ulink" target="_top">containers</a> that ECE itself requires to run on each host.
+Upgrading ECE does not touch any of the containers that run Elasticsearch clusters and Kibana instances. Each container that needs to be upgraded is renamed and stopped, followed by the creation of a new container with an upgraded instance of the ECE software and its dependencies. When the upgrade process has completed successfully, it cleans up after itself and removes the old containers.</p>
+<p>The upgrade process creates a <code class="literal">frc-upgraders-monitor</code> container on the host where you initiate the process that performs the following actions:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Back up the ZooKeeper transaction log to <code class="literal">HOST_STORAGE_PATH/RUNNER_ID/services/zookeeper/data/backup</code>, where <code class="literal">HOST_STORAGE_PATH</code> and <code class="literal">RUNNER_ID</code> are specific to an ECE installation.
+</li>
+<li class="listitem">
+Configure Elastic Cloud Enterprise to perform the individual container upgrades by creating a <code class="literal">frc-upgraders-upgrader</code> container on each host that is part of the installation.
+</li>
+<li class="listitem">
+Monitor the upgrade process to ensure that all <code class="literal">frc-upgraders-upgrader</code> containers perform their part of the upgrade as expected and report their status.
+</li>
+<li class="listitem">
+After all hosts have been upgraded successfully, clean up temporary artifacts created during the upgrade process, and remove the old containers.
+</li>
+</ul>
+</div>
+<p>The entire process is designed to be failsafe.  Containers get upgraded sequentially and the upgrade status of each container is tracked. The upgrade process also monitors that each new container is viable and continues to run as expected. If there is an issue with any part of the upgrade, <a class="xref" href="ece-issues.html#ece-troubleshooting-upgrade" title="Upgrade failures">the entire process is rolled back</a>.</p>
+<div class="position-relative"><h3><a id="ece-upgrade-recommendations"></a>Recommendations</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-upgrading-ece.asciidoc">edit</a></div>
+<p>Before starting the upgrade process, check which of the following recommendations may apply for your setup:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Upgrading to 2.13.0 is not recommended as it can cause issues and you may lose access to the admin console. You are strongly advised to upgrade to 2.13.1 and later.
+</li>
+<li class="listitem">
+We strongly recommend that you routinely update your ECE installation to the most current version so that any bugs and security issues are fixed promptly. If you need to upgrade but are currently experiencing any issues with your platform, note that as long as ZooKeeper is running and healthy you should be able to upgrade (you can use the <a class="xref" href="get-runners.html" title="Get runners">get runners API</a> to easily verify the health of the runners on the <a class="xref" href="ece-architecture.html#ece-architecture-allocators" title="Allocators">ECE allocators</a>). That is, healthy system deployments are not required in order to perform an upgrade successfully.
+</li>
+<li class="listitem">
+Before upgrading to Elastic Cloud Enterprise 3.0, refer to the <a class="xref" href="ece-3-0-removals.html" title="Removals for ECE 3.0">lists of removals</a> to find out about features and API endpoints that are no longer supported.
+</li>
+<li class="listitem">
+<p>We strongly recommend that you do not attempt to perform certain actions during the upgrade process, such as:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Creating or changing Elasticsearch clusters and Kibana instances
+</li>
+<li class="listitem">
+Adding new hosts to an installation or removing existing hosts
+</li>
+</ul>
+</div>
+</li>
+<li class="listitem">
+As a precaution, we recommend that taking current snapshots of the Elasticsearch clusters.
+</li>
+<li class="listitem">
+We recommend that you take a backup snapshot of the <code class="literal">security</code> <a class="xref" href="ece-system-clusters-configuration.html" title="System deployments configuration">system deployment</a>. This cluster stores <a class="xref" href="ece-configure-rbac.html" title="Configure role-based access control">role-based access control configurations</a>, and a snapshot will allow you to restore those in case the upgrade fails.
+</li>
+</ul>
+</div>
+<div class="position-relative"><h3><a id="ece-upgrade-prereqs"></a>Requirements</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-upgrading-ece.asciidoc">edit</a></div>
+<p>Before starting the upgrade process, verify that your setup meets the following requirements:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<span class="strong strong"><strong>XFS with quotas enabled on all allocators.</strong></span> You must use XFS and have quotas enabled on all allocators, otherwise disk usage won&#8217;t display correctly. To enable XFS quotas, modify the entry for the XFS volume in the <code class="literal">/etc/fstab file</code> to add <code class="literal">pquota</code> and <code class="literal">prjquota</code>. The default filesystem path used by Elastic Cloud Enterprise is <code class="literal">/mnt/data</code>.
+</li>
+<li class="listitem">
+<span class="strong strong"><strong>Supported Docker / Podman version</strong></span> Make sure that you run a supported Docker or Podman version for the version of ECE that you are going to upgrade to. An overview of compatible versions can be found in the <a href="/support/matrix#matrix_os&amp;#elastic-cloud-enterprise" class="ulink" target="_top">support matrix</a> and install instructions are available under <a class="xref" href="ece-installing.html" title="Installing Elastic Cloud Enterprise">Installing Elastic Cloud Enterprise</a>.
+</li>
+<li class="listitem">
+<span class="strong strong"><strong>Required user, roles and groups</strong></span> To run the script to upgrade Elastic Cloud Enterprise, login as the user used to run Elastic Cloud Enterprise (by default called <code class="literal">elastic</code> with UID/GID 1000). Initiate the upgrade process by running the <code class="literal">elastic-cloud-enterprise.sh</code> script with the <code class="literal">upgrade</code> action on a single host. The host that the script is run on must be a host that holds the director role. You do not need to run the script on additional hosts.
+</li>
+<li class="listitem">
+<span class="strong strong"><strong>Available disk space</strong></span> Each host in the Elastic Cloud Enterprise installation must have at least 5 GB of disk space available to ensure that the upgrade process can complete successfully.
+</li>
+<li class="listitem">
+<span class="strong strong"><strong>Proxies and load balancing</strong></span> To avoid any downtime for Elastic Cloud Enterprise, the installation must include more than one proxy and must use a load balancer as recommended. If only a single proxy is configured or if the installation is not using a load balancer, some downtime is expected when the containers on the proxies are upgraded. Each container upgrade typically takes five to ten seconds, times the number of containers on a typical host.
+</li>
+<li class="listitem">
+<span class="strong strong"><strong>For <em>offline</em> or <em>air-gapped</em> installations</strong></span>: Additional steps are required to upgrade Elastic Cloud Enterprise. After downloading the installation script for the new version, pull and load the required container images and push them to a private container image registry. To learn more about pulling and loading container images, check <a class="xref" href="ece-install-offline.html" title="Install ECE offline">Install ECE offline</a>.
+</li>
+<li class="listitem">
+<p><span class="strong strong"><strong>Verify if you can upgrade directly to ECE 3.8.1:</strong></span></p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+ECE must be on version 3.0 or later.
+</li>
+<li class="listitem">
+All of your deployments must be at least on Elastic Stack version 7.0.0
+</li>
+</ul>
+</div>
+</li>
+<li class="listitem">
+<p><span class="strong strong"><strong>Verify if you can upgrade directly to ECE 3.0 to 3.7.x</strong></span>:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+ECE must be on 2.13.1 or later. Refer to the ECE version 2.13 <a href="/guide/en/cloud-enterprise/2.13/ece-upgrade.html" class="ulink" target="_top">upgrade instructions</a> for details.
+</li>
+<li class="listitem">
+If you are upgrading to ECE 3.6.0, you need to ensure that your system deployments are at version 7.17 because the upgrade process will attempt to upgrade the security cluster to 8.5 or higher. Starting with ECE 3.6.1, the upgrade process automatically upgrades system deployments to the minimum required version. If the Elastic Cloud Enterprise platform was upgraded successfully and yet one or more system deployments were not upgraded to a higher Elastic Stack version during the very last phase of the Elastic Cloud Enterprise upgrade, you can re-run the <code class="literal">elastic-cloud-enterprise.sh upgrade --cloud-enterprise-version &lt;your target version&gt;</code> command to retry system deployment upgrade only.
+</li>
+</ul>
+</div>
+</li>
+<li class="listitem">
+<span class="strong strong"><strong>System clusters upgrade</strong></span> Don&#8217;t manually upgrade your system deployments, as it can cause issues and you may lose access to the Cloud UI. Note that the only exception to that rule is when you&#8217;re upgrading to ECE 3.6.0 and your system deployments are at a version lower than 7.17.0.
+</li>
+<li class="listitem">
+<span class="strong strong"><strong>Check the security cluster&#8217;s zone count</strong></span> Due to internal limitations in ECE, the built-in security cluster cannot be scaled to two zones during the ECE upgrade procedure. If the zone count is set to 2 zones, scale the cluster to 3 or 1 zone(s) before upgrading ECE.
+</li>
+<li class="listitem">
+<span class="strong strong"><strong>Outdated cluster versions</strong></span> If the ECE installation has clusters using version 5.5 or earlier, upgrading to version 5.6 is mandatory before a major upgrade.
+</li>
+<li class="listitem">
+<span class="strong strong"><strong>Supported Elastic Stack versions</strong></span>: 3.8.1 only supports Elastic Stack version 7.0 and above. If you have deployments running older stack versions (2.x, 5.x, or 6.x), you must upgrade them to at least Elastic Stack 7.0 before upgrading to ECE 3.8.1.
+</li>
+</ul>
+</div>
+<div class="position-relative"><h4><a id="ece-upgrade-certificates"></a>Certificate rotation</h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-upgrading-ece.asciidoc">edit</a></div>
+<p>If your ECE installation is still using the default, auto-generated certificates, we recommend performing one of the following steps to avoid trust errors related to the proxy server certificate after the upgrade. The proxy server certificate is used when connecting to Kibana and Elasticsearch clusters. During the upgrade, the ECE certificate authority generates a new certificate. As with any server certificate rotation, you must add an exception for the new proxy server certificate, unless the certificate authority is present in the trust store of the system or browser. You can perform either of these steps before or after the upgrade:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Recommended: <a class="xref" href="ece-manage-certificates.html" title="Manage security certificates">Add your organization&#8217;s own certificate</a> to Elastic Cloud Enterprise. The upgrade process ensures that the certificates you add do not change, which avoids the trust errors.
+</li>
+<li class="listitem">
+Add the default CA certificate to the trust store of your system or of your browser. Only the server certificate changes during upgrade, but the CA certificate remains the same. Adding the CA certificate to your trust store alone is sufficient to avoid the trust errors.
+</li>
+<li class="listitem">
+<p>Apply valid license. It is required to have an <code class="literal">Enterprise resource unit</code>-compatible license applied before upgrading to ECE 2.7+. The most reliable way to check if your license is compatible is to use the Elastic Cloud Enterprise API and check the value of the license version field:</p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">curl -X GET -u admin:PASSWORD -k https://COORDINATOR_HOST:12443/api/v1/platform/license
+{
+  "license": {
+    "version": 4,
+    // other fields
+  }
+}</pre>
+</div>
+<p>If the version is not 4 or higher, you must request an updated license from <a class="xref" href="ece-getting-help.html" title="Ask for help">Elastic Support</a>. Once you receive your new license, make sure Elastic Cloud Enterprise is upgraded to at least version 2.5.0, and then upload the new license in the <span class="strong strong"><strong>Settings</strong></span> page under the <span class="strong strong"><strong>Platform</strong></span> menu.</p>
+</li>
+</ul>
+</div>
+<div class="position-relative"><h3><a id="ece-upgrade-steps"></a>Perform the upgrade</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-upgrading-ece.asciidoc">edit</a></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Starting in ECE 3.8.0, <code class="literal">upgrade</code> requires <code class="literal">--user</code> and <code class="literal">--pass</code> arguments, or a path to the <code class="literal">bootstrap-secrets.json</code> file, if the file does not exist already at the expected default path. Please see <a class="xref" href="ece-installation-script-upgrade.html" title="elastic-cloud-enterprise.sh upgrade"><code class="literal">elastic-cloud-enterprise.sh upgrade</code></a> for details.
+</li>
+</ul>
+</div>
+<p>To upgrade an Elastic Cloud Enterprise installation, download the latest installation script. Login as the user used to run Elastic Cloud Enterprise (by default called <code class="literal">elastic</code> with UID/GID 1000), and run the script with the <code class="literal">upgrade</code> action on a single host that holds the director role:</p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">bash &lt;(curl -fsSL https://download.elastic.co/cloud/elastic-cloud-enterprise.sh) upgrade --user admin --pass $PASSWORD</pre>
+</div>
+<p>You can follow along while each container for Elastic Cloud Enterprise is upgraded on the hosts that are part of the installation.</p>
+<p>By default, ECE updates to the most current available version. If you want to upgrade to a specific ECE version, use the <code class="literal">--cloud-enterprise-version</code> option:</p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">bash &lt;(curl -fsSL https://download.elastic.co/cloud/elastic-cloud-enterprise.sh) upgrade --user admin --pass $PASSWORD --cloud-enterprise-version 3.0.0</pre>
+</div>
+
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ece-system-deployment-versions.html">« Default system deployment versions</a>
+</span>
+<span class="next">
+<a href="ece_re_running_the_ece_upgrade.html">Re-running the ECE upgrade »</a>
+</span>
+</div>
+</body>
+</html>

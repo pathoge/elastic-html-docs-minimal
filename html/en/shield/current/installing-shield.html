@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    
+<meta charset="UTF-8">
+<title>Installing Shield | Shield [2.4] | Elastic</title>
+<meta class="elastic" name="content" content="Installing Shield | Shield [2.4]">
+
+<link rel="home" href="index.html" title="Shield [2.4]"/>
+<link rel="up" href="index.html" title="Shield [2.4]"/>
+<link rel="prev" href="moving-on.html" title="Moving On"/>
+<link rel="next" href="how-shield-works.html" title="How Shield Works"/>
+<meta class="elastic" name="product_version" content="2.4"/>
+<meta class="elastic" name="product_name" content="Shield"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/Shield/Reference/2.4"/>
+<meta name="DC.subject" content="Shield"/>
+<meta name="DC.identifier" content="2.4"/>
+<meta name="robots" content="noindex,nofollow"/>
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://cdn.optimizely.com/js/18132920325.js"></script>
+    <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="/android-chrome-192x192.png" sizes="192x192">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="apple-mobile-web-app-title" content="Elastic">
+    <meta name="application-name" content="Elastic">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/mstile-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="naver-site-verification" content="936882c1853b701b3cef3721758d80535413dbfd" />
+    <meta name="yandex-verification" content="d8a47e95d0972434" />
+    <meta name="localized" content="true" />
+    <meta name="st:robots" content="follow,index" />
+    <meta property="og:image" content="https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/blt280217a63b82a734/6202d3378b1f312528798412/elastic-logo.svg" />
+    <meta property="og:image:width" content="500" />
+    <meta property="og:image:height" content="172" />
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon-precomposed" sizes="64x64" href="/favicon_64x64_16bit.png">
+    <link rel="apple-touch-icon-precomposed" sizes="32x32" href="/favicon_32x32.png">
+    <link rel="apple-touch-icon-precomposed" sizes="16x16" href="/favicon_16x16.png">
+    <!-- Give IE8 a fighting chance -->
+    <!--[if lt IE 9]>
+    <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+    <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+    <link rel="stylesheet" type="text/css" href="/guide/static/styles-v1.css" />
+  </head>
+
+  <!--© 2015-2025 Elasticsearch B.V. -->
+  <!-- All Elastic documentation is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License. -->
+  <!-- http://creativecommons.org/licenses/by-nc-nd/4.0/ -->
+
+  <body>
+    <!-- Google Tag Manager -->
+    <script>dataLayer = [];</script><noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-58RLH5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src= '//www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f); })(window,document,'script','dataLayer','GTM-58RLH5');</script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-12395217-16"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'UA-12395217-16');
+    </script>
+
+    <!-- Google Tag Manager for GA4 -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KNJMG2M');</script>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KNJMG2M" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager for GA4-->
+
+    <div id='elastic-nav' style="display:none;"></div>
+    <script src='https://www.elastic.co/elastic-nav.js'></script>
+
+    <div class="main-container">
+      <section id="content" >
+        <div class="content-wrapper">
+
+          <section id="guide" lang="en">
+            <div class="container-fluid">
+              <div class="row pb-3">
+                <div class="col-12 order-2 col-md-4 order-md-1 col-lg-3 h-almost-full-md sticky-top-md" id="left_col">
+                  <!-- The TOC is appended here -->
+                </div>
+
+                <div class="col-12 order-1 col-md-8 order-md-2 col-lg-7 order-lg-2 guide-section" id="middle_col">
+                  <!-- start body -->
+                  
+<div class="page_header">
+From version 5.0 onward, Shield is part of X-Pack. For more information, see
+<a href=https://www.elastic.co/guide/en/elastic-stack-overview/current/elasticsearch-security.html>
+    Securing the Elastic Stack</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="moving-on.html">« Moving On</a>
+</span>
+<span class="next">
+<a href="how-shield-works.html">How Shield Works »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Shield [2.4]</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Installing Shield</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/shield/installing-shield.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="installing-shield"></a>Installing Shield</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/shield/installing-shield.asciidoc">edit</a></div>
+</div></div></div>
+<p>The <a class="xref" href="getting-started.html" title="Getting Started with Shield">Getting Started Guide</a> steps through a basic Shield installation. This section provides some additional information about the installation prerequisites, deployment options, and the installation process for RPM/DEB package installations.</p>
+<div class="important admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>The Shield plugin must be installed on every node in the cluster and every
+node must be restarted after installation. Plan for a complete cluster restart before beginning the installation process.</p>
+</div>
+</div>
+<div class="position-relative"><h3><a id="_shield_installation_prerequisites"></a>Shield Installation Prerequisites</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/shield/installing-shield.asciidoc">edit</a></div>
+<p>To install Shield 2.4.6, you need:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Java 7 or later
+</li>
+<li class="listitem">
+Elasticsearch 2.4.6
+</li>
+<li class="listitem">
+Elasticsearch License 2.4.6 plugin
+</li>
+</ul>
+</div>
+<p>For information about installing the latest Oracle JDK, see <a href="http://www.oracle.com/technetwork/java/javase/downloads/index-jsp-138363.html" class="ulink" target="_top">Java SE Downloads</a>. For information about installing Elasticsearch, see <a href="http://www.elastic.co/guide/en/elasticsearch/reference/2.4/_installation.html" class="ulink" target="_top">Installation</a> in the Elasticsearch Reference.</p>
+<div class="important admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>You must run the version of Shield that matches the version of Elasticsearch you are running.</p>
+</div>
+</div>
+<div class="position-relative"><h3><a id="deb-rpm-install"></a>Installing Shield on a DEB/RPM Package Installation</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/shield/installing-shield.asciidoc">edit</a></div>
+<p>If you use the DEB/RPM packages to install Elasticsearch, by default Elasticsearch is installed in
+<code class="literal">/usr/share/elasticsearch</code> and the configuration files are stored in <code class="literal">/etc/elasticsearch</code>. (For the
+complete list of default paths, see <a href="http://www.elastic.co/guide/en/elasticsearch/reference/2.4/setup-dir-layout.html#_deb_and_rpm" class="ulink" target="_top">Directory Layout</a> in
+the Elasticsearch Reference.)</p>
+<p>To install the Shield and License plugins on a DEB/RPM package installation, you need to run
+<code class="literal">bin/plugin install</code> from the <code class="literal">/usr/share/elasticsearch</code> directory with superuser permissions. For example:</p>
+<div class="pre_wrapper lang-shell">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-shell">cd /usr/share/elasticsearch
+sudo bin/plugin install license
+sudo bin/plugin install shield</pre>
+</div>
+<div class="position-relative"><h3><a id="offline-install"></a>Installing Shield on Offline Machines</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/shield/installing-shield.asciidoc">edit</a></div>
+<p>Elasticsearch’s <code class="literal">bin/plugin</code> script requires direct Internet access to download and install the
+License and Shield plugins. If your server doesn’t have Internet access, you can manually
+download and install the plugins.</p>
+<p>To install Shield on a machine that doesn&#8217;t have Internet access:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+<p>Manually download the appropriate License and Shield binaries:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a href="https://download.elastic.co/elasticsearch/release/org/elasticsearch/plugin/license/2.4.6/license-2.4.6.zip" class="ulink" target="_top">
+https://download.elastic.co/elasticsearch/release/org/elasticsearch/plugin/license/2.4.6/license-2.4.6.zip</a>
+(<a href="https://download.elastic.co/elasticsearch/release/org/elasticsearch/plugin/license/2.4.6/license-2.4.6.zip.sha1" class="ulink" target="_top">sha1</a>)
+</li>
+<li class="listitem">
+<a href="https://download.elastic.co/elasticsearch/release/org/elasticsearch/plugin/shield/2.4.6/shield-2.4.6.zip" class="ulink" target="_top">
+https://download.elastic.co/elasticsearch/release/org/elasticsearch/plugin/shield/2.4.6/shield-2.4.6.zip</a>
+(<a href="https://download.elastic.co/elasticsearch/release/org/elasticsearch/plugin/shield/2.4.6/shield-2.4.6.zip.sha1" class="ulink" target="_top">sha1</a>)
+</li>
+</ul>
+</div>
+</li>
+<li class="listitem">
+Transfer the zip files to a temporary directory on the offline machine. (Do NOT
+put the zip files in the Elasticsearch plugins directory.)
+</li>
+<li class="listitem">
+<p>Run <code class="literal">bin/plugin install</code> to install the plugins using the zip files. For example:</p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">bin/plugin install file:///path/to/file/license-2.4.6.zip
+bin/plugin install file:///path/to/file/shield-2.4.6.zip</pre>
+</div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>You must specify an absolute path to the zip file after the <code class="literal">file://</code> protocol.</p>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<div class="position-relative"><h3><a id="tribe-node"></a>Installing Shield on Tribe Nodes</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/shield/installing-shield.asciidoc">edit</a></div>
+<p>Shield supports <a href="http://www.elastic.co/guide/en/elasticsearch/reference/2.4/modules-tribe.html" class="ulink" target="_top">tribe nodes</a> that act as a federated client across multiple clusters. When using tribe nodes with Shield, all clusters must run Shield and share the same Shield configuration (users, roles, user-role mappings, SSL/TLS CA). The tribe node itself also must be configured to grant access to actions and indices on all of the connected clusters, as security checking is primarily done on the tribe node.</p>
+<p>To use a tribe node with Shield:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Install Shield on the tribe node and every node in each connected cluster.
+</li>
+<li class="listitem">
+<p>Enable <a class="xref" href="enable-message-authentication.html" title="Enable Message Authentication">message authentication</a> globally. Generate a system key on one node and copy it to the tribe node and every other node in each connected cluster.</p>
+<div class="important admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>For message authentication to work properly across multiple clusters, the tribe node and all of the connected clusters must share the same system key. By default, Shield reads the system key from <code class="literal">CONFIG_DIR/shield/system_key</code>. If you store the
+key in a different location, you must configure the <code class="literal">shield.system_key.file</code> setting in <code class="literal">elasticsearch.yml</code>.</p>
+</div>
+</div>
+</li>
+<li class="listitem">
+<p>Enable encryption globally. To encrypt communications, you must <a class="xref" href="ssl-tls.html" title="Setting Up SSL/TLS on a Cluster">enable SSL/TLS</a> on every node.</p>
+<div class="tip admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>To simplify SSL/TLS configuration, use the same certificate authority to generate certificates for all connected clusters.</p>
+</div>
+</div>
+</li>
+<li class="listitem">
+<p>Configure the tribe in the tribe node&#8217;s <code class="literal">elasticsearch.yml</code> file. You must specify each cluster that&#8217;s a part of the tribe and configure discovery and encryption settings per cluster. For example, the following configuration adds two clusters to the tribe:</p>
+<div class="pre_wrapper lang-shell">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-shell">tribe:
+  on_conflict: prefer_cluster1 <a id="CO1-1"></a><i class="conum" data-value="1"></i>
+  c1: <a id="CO1-2"></a><i class="conum" data-value="2"></i>
+    cluster.name: cluster1
+    discovery.zen.ping.unicast.hosts: [ "cluster1-node1:9300", "cluster1-node2:9300"]
+    shield.ssl.keystore.path: /path-to-keystore/es-tribe-01.jks
+    shield.ssl.keystore.password: secretpassword
+    shield.ssl.keystore.key_password: secretpassword
+    shield.transport.ssl: true
+    shield.http.ssl: true
+  c2:
+    cluster.name: cluster2
+    discovery.zen.ping.unicast.hosts: [ "cluster2-node1:9300", "cluster2-node2:9300"]
+    shield.ssl.keystore.path: /path-to-keystore/es-tribe-01.jks
+    shield.ssl.keystore.password: secretpassword
+    shield.ssl.keystore.key_password: secretpassword
+    shield.transport.ssl: true
+    shield.http.ssl: true</pre>
+</div>
+<div class="calloutlist">
+<table border="0" summary="Callout list">
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO1-1"><i class="conum" data-value="1"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>Results are returned from the preferred cluster if the named index exists in multiple clusters. A preference is <span class="strong strong"><strong>required</strong></span> when using
+shield on a tribe node.</p>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO1-2"><i class="conum" data-value="2"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>An arbitrary name that represents the connection to the cluster.</p>
+</td>
+</tr>
+</table>
+</div>
+</li>
+<li class="listitem">
+<p>Configure the same index privileges for your users on all nodes, including the tribe node. The nodes in each cluster must grant access to indices in other connected clusters as well as their own.</p>
+<p>For example, let&#8217;s assume <code class="literal">cluster1</code> and <code class="literal">cluster2</code> each have a single index, <code class="literal">index1</code> and <code class="literal">index2</code>. To
+enable a user to submit a request through the tribe node to search both clusters:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+<p>On the tribe node and both clusters, <a class="xref" href="defining-roles.html" title="Managing Roles">define a <code class="literal">tribe_user</code> role</a> that has read access to <code class="literal">index1</code> and <code class="literal">index2</code>:</p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">tribe_user:
+  indices:
+    'index*': search</pre>
+</div>
+</li>
+<li class="listitem">
+<p>Assign the <code class="literal">tribe_user</code> role to a user on the tribe node and both clusters. For example, run the following
+command on each node to create <code class="literal">my_tribe_user</code> and assign the <code class="literal">tribe_user</code> role:</p>
+<div class="pre_wrapper lang-shell">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-shell">./bin/shield/esusers useradd my_tribe_user -p password -r tribe_user</pre>
+</div>
+</li>
+</ol>
+</div>
+</li>
+<li class="listitem">
+<p>Grant selected users permission to retrieve merged cluster state information for the tribe from
+the tribe node. To do that, grant them the <a class="xref" href="shield-privileges.html#privileges-list-cluster" title="Cluster Privileges">monitor privilege</a> on the tribe node.
+For example, you could create a <code class="literal">tribe_monitor</code> role that assigns the <code class="literal">monitor</code> privilege:</p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">tribe_monitor:
+  cluster: monitor</pre>
+</div>
+<div class="tip admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>Each cluster can have it&#8217;s own users with admin privileges.
+In fact, you cannot perform administration tasks such as create index through the tribe node,
+you must send the request directly to the appropriate cluster.</p>
+</div>
+</div>
+</li>
+<li class="listitem">
+Start the tribe node. If you&#8217;ve made configuration changes to the nodes in the connected clusters, they
+also need to to be restarted.
+</li>
+</ol>
+</div>
+<div class="position-relative"><h3><a id="upgrade-instructions"></a>Upgrading Shield</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/shield/installing-shield.asciidoc">edit</a></div>
+<p>To upgrade Shield, uninstall the current Shield plugin and install the new version of Shield. Your configuration
+will be preserved and you do this with a rolling upgrade of Elasticsearch when upgrading to a new minor version; a full
+cluster restart is required when upgrading from Elasticsearch 1.x. On each node, after you have stopped it run:</p>
+<div class="pre_wrapper lang-shell">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-shell">bin/plugin remove shield
+bin/plugin install shield</pre>
+</div>
+<p>Then start the node. Larger sites should follow the steps in the <a href="http://www.elastic.co/guide/en/elasticsearch/reference/2.4/rolling-upgrades.html" class="ulink" target="_top">rolling upgrade section</a>
+to ensure recovery is as quick as possible.</p>
+<p>On upgrade, your current configuration files will remain untouched. The configuration files provided by the new version
+of Shield will be added with a <code class="literal">.new</code> extension.</p>
+<div class="important admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>The default role definitions in the <code class="literal">roles.yml</code> file might need to be changed to ensure proper
+interoperation with other applications such as Marvel and Kibana. Any role changes are stored in in <code class="literal">roles.yml.new</code>
+when you upgrade. For more information see <a class="xref" href="release-notes.html#update-roles" title="Updated Role Definitions">Updated Role Definitions</a>.</p>
+</div>
+</div>
+<div class="position-relative"><h3><a id="uninstalling-shield"></a>Uninstalling Shield</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/shield/installing-shield.asciidoc">edit</a></div>
+<div class="important admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>Uninstalling Shield requires a <a href="http://www.elastic.co/guide/en/elasticsearch/reference/2.4/restart-upgrade.html" class="ulink" target="_top">full cluster restart</a>.</p>
+</div>
+</div>
+<p>To uninstall Shield:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Shut down Elasticsearch.
+</li>
+<li class="listitem">
+<p>Remove the Shield plugin from Elasticsearch:</p>
+<div class="pre_wrapper lang-shell">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-shell">bin/plugin remove shield</pre>
+</div>
+</li>
+<li class="listitem">
+Restart Elasticsearch.
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="moving-on.html">« Moving On</a>
+</span>
+<span class="next">
+<a href="how-shield-works.html">How Shield Works »</a>
+</span>
+</div>
+
+                  <!-- end body -->
+                </div>
+
+                <div class="col-12 order-3 col-lg-2 order-lg-3 h-almost-full-lg sticky-top-lg" id="right_col">
+                  <div id="sticky_content">
+                    <!-- The OTP is appended here -->
+                    <div class="row">
+                      <div class="col-0 col-md-4 col-lg-0" id="bottom_left_col"></div>
+                      <div class="col-12 col-md-8 col-lg-12">
+                        <div id="rtpcontainer">
+                          <div class="mktg-promo" id="most-popular">
+                            <p class="aside-heading">Most Popular</p>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/getting-started-elasticsearch?page=docs&placement=top-video">
+                                <p class="mb-0">Get Started with Elasticsearch</p>
+                              </a>
+                            </div>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/getting-started-kibana?page=docs&placement=top-video">
+                                <p class="mb-0">Intro to Kibana</p>
+                              </a>
+                            </div>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/introduction-elk-stack?page=docs&placement=top-video">
+                                <p class="mb-0">ELK for Logs & Metrics</p>
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Feedback widget -->
+                        <div id="feedbackWidgetContainer"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+
+        <div id='elastic-footer'></div>
+        <script src='https://www.elastic.co/elastic-footer.js'></script>
+        <!-- Footer Section end-->
+
+      </section>
+    </div>
+
+    <!-- Feedback modal -->
+    <div id="feedbackModalContainer"></div>
+
+    <script src="/guide/static/jquery.js"></script>
+    <script type="text/javascript" src="/guide/static/docs-v1.js"></script>
+    <script type="text/javascript">
+  window.initial_state = {}</script>
+  </body>
+</html>

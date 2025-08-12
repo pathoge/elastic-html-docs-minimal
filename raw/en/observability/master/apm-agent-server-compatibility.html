@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>APM agent compatibility | Elastic Observability [master] | Elastic</title>
+<meta class="elastic" name="content" content="APM agent compatibility | Elastic Observability [master]">
+
+<link rel="home" href="index.html" title="Elastic Observability [master]"/>
+<link rel="up" href="apm-upgrade.html" title="Upgrade"/>
+<link rel="prev" href="apm-upgrade.html" title="Upgrade"/>
+<link rel="next" href="apm-breaking.html" title="Breaking Changes"/>
+<meta class="elastic" name="product_version" content="master"/>
+<meta class="elastic" name="product_name" content="Observability"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Observability/Guide/master"/>
+<meta name="DC.subject" content="Observability"/>
+<meta name="DC.identifier" content="master"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+This documentation contains work-in-progress information for future Elastic Stack and Cloud releases. Use the version selector to view supported release docs. It also contains some Elastic Cloud serverless information. Check out our <a href="https://www.elastic.co/docs/current/serverless">serverless docs</a> for more details.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="apm-upgrade.html">« Upgrade</a>
+</span>
+<span class="next">
+<a href="apm-breaking.html">Breaking Changes »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Observability [master]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="application-and-service-monitoring.html">Application and service monitoring</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="apm.html">Application performance monitoring (APM)</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="apm-upgrade.html">Upgrade</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>APM agent compatibility</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/observability-docs/edit/main/docs/en/observability/apm/agent-server-compatibility.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h4 class="title"><a id="apm-agent-server-compatibility"></a>APM agent compatibility</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/observability-docs/edit/main/docs/en/observability/apm/agent-server-compatibility.asciidoc">edit</a></div>
+</div></div></div>
+<p>The chart below outlines the compatibility between different versions of Elastic APM agents and extensions with the APM integration.</p>
+<div class="position-relative"><h6><a id="_apm_aws_lambda_extension"></a>APM AWS Lambda extension</h6><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/observability-docs/edit/main/docs/en/observability/apm/agent-server-compatibility.asciidoc">edit</a></div>
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">APM agent version</th>
+<th align="left" valign="top">APM integration version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p><code class="literal">1.x</code></p></td>
+<td align="left" valign="top"><p>≥ <code class="literal">8.2</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="position-relative"><h6><a id="_android_agent"></a>Android agent</h6><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/observability-docs/edit/main/docs/en/observability/apm/agent-server-compatibility.asciidoc">edit</a></div>
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">APM agent version</th>
+<th align="left" valign="top">APM integration version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p><code class="literal">0.x</code></p></td>
+<td align="left" valign="top"><p>≥ <code class="literal">8.12</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="position-relative"><h6><a id="_go_agent"></a>Go agent</h6><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/observability-docs/edit/main/docs/en/observability/apm/agent-server-compatibility.asciidoc">edit</a></div>
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">APM agent version</th>
+<th align="left" valign="top">APM integration version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p><code class="literal">1.x</code></p></td>
+<td align="left" valign="top"><p>≥ <code class="literal">6.5</code></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><code class="literal">2.x</code></p></td>
+<td align="left" valign="top"><p>≥ <code class="literal">6.5</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="position-relative"><h6><a id="_ios_agent"></a>iOS agent</h6><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/observability-docs/edit/main/docs/en/observability/apm/agent-server-compatibility.asciidoc">edit</a></div>
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">APM agent version</th>
+<th align="left" valign="top">APM integration version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p><code class="literal">1.x</code></p></td>
+<td align="left" valign="top"><p>≥ <code class="literal">8.12</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="position-relative"><h6><a id="_java_agent"></a>Java agent</h6><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/observability-docs/edit/main/docs/en/observability/apm/agent-server-compatibility.asciidoc">edit</a></div>
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">APM agent version</th>
+<th align="left" valign="top">APM integration version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p><code class="literal">1.x</code></p></td>
+<td align="left" valign="top"><p>≥ <code class="literal">6.5</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>Java agent &lt; 1.43.0 not fully compatible with APM Server &gt;= 8.11.0. Read more in <a class="xref" href="apm-known-issues.html#apm-empty-metricset-values" title="Upgrading APM Server to 8.11+ might break event intake from older APM Java agents">Known issues</a>.</p>
+</div>
+</div>
+<div class="position-relative"><h6><a id="_net_agent"></a>.NET agent</h6><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/observability-docs/edit/main/docs/en/observability/apm/agent-server-compatibility.asciidoc">edit</a></div>
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">APM agent version</th>
+<th align="left" valign="top">APM integration version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p><code class="literal">1.x</code></p></td>
+<td align="left" valign="top"><p>≥ <code class="literal">6.5</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="position-relative"><h6><a id="_node_js_agent"></a>Node.js agent</h6><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/observability-docs/edit/main/docs/en/observability/apm/agent-server-compatibility.asciidoc">edit</a></div>
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">APM agent version</th>
+<th align="left" valign="top">APM integration version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p><code class="literal">3.x</code></p></td>
+<td align="left" valign="top"><p>≥ <code class="literal">6.6</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="position-relative"><h6><a id="_php_agent"></a>PHP agent</h6><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/observability-docs/edit/main/docs/en/observability/apm/agent-server-compatibility.asciidoc">edit</a></div>
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">APM agent version</th>
+<th align="left" valign="top">APM integration version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p><code class="literal">1.x</code></p></td>
+<td align="left" valign="top"><p>≥ <code class="literal">7.0</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="position-relative"><h6><a id="_python_agent"></a>Python agent</h6><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/observability-docs/edit/main/docs/en/observability/apm/agent-server-compatibility.asciidoc">edit</a></div>
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">APM agent version</th>
+<th align="left" valign="top">APM integration version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p><code class="literal">6.x</code></p></td>
+<td align="left" valign="top"><p>≥ <code class="literal">6.6</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="position-relative"><h6><a id="_ruby_agent"></a>Ruby agent</h6><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/observability-docs/edit/main/docs/en/observability/apm/agent-server-compatibility.asciidoc">edit</a></div>
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">APM agent version</th>
+<th align="left" valign="top">APM integration version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p><code class="literal">3.x</code></p></td>
+<td align="left" valign="top"><p>≥ <code class="literal">6.5</code></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><code class="literal">4.x</code></p></td>
+<td align="left" valign="top"><p>≥ <code class="literal">6.5</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="position-relative"><h6><a id="_javascript_rum_agent"></a>JavaScript RUM agent</h6><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/observability-docs/edit/main/docs/en/observability/apm/agent-server-compatibility.asciidoc">edit</a></div>
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">APM agent version</th>
+<th align="left" valign="top">APM integration version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p><code class="literal">4.x</code></p></td>
+<td align="left" valign="top"><p>≥ <code class="literal">6.5</code></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><code class="literal">5.x</code></p></td>
+<td align="left" valign="top"><p>≥ <code class="literal">7.0</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="apm-upgrade.html">« Upgrade</a>
+</span>
+<span class="next">
+<a href="apm-breaking.html">Breaking Changes »</a>
+</span>
+</div>
+</body>
+</html>

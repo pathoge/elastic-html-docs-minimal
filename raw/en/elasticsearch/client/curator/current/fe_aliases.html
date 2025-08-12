@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>aliases | Curator Reference [8.0] | Elastic</title>
+<meta class="elastic" name="content" content="aliases | Curator Reference [8.0]">
+
+<link rel="home" href="index.html" title="Curator Reference [8.0]"/>
+<link rel="up" href="filter_elements.html" title="Filter Elements"/>
+<link rel="prev" href="filter_elements.html" title="Filter Elements"/>
+<link rel="next" href="fe_allocation_type.html" title="allocation_type"/>
+<meta class="elastic" name="product_version" content="8.0"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/Curator/8.0"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="8.0"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="filter_elements.html">« Filter Elements</a>
+</span>
+<span class="next">
+<a href="fe_allocation_type.html">allocation_type »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Curator Reference [8.0]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="filter_elements.html">Filter Elements</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>aliases</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/curator/edit/8.0/docs/asciidoc/filter_elements.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/elasticsearch/curator/fe_aliases">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="fe_aliases"></a>aliases</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/curator/edit/8.0/docs/asciidoc/filter_elements.asciidoc">edit</a></div>
+</div></div></div>
+<div class="important admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p class="admon_title">Matching Indices and Aliases</p>
+<p><a href="/guide/en/elasticsearch/reference/5.5/breaking-changes-5.5.html#breaking_55_rest_changes" class="ulink" target="_top">Indices must be in all aliases to match</a>.</p>
+<p>If a list of <a class="xref" href="fe_aliases.html" title="aliases">aliases</a> is provided (instead of only one), indices must appear in <em>all</em>
+listed <a class="xref" href="fe_aliases.html" title="aliases">aliases</a> or a 404 error will result, leading to no indices being matched.
+In older versions, if the index was associated with even one of the aliases in
+<a class="xref" href="fe_aliases.html" title="aliases">aliases</a>, it would result in a match.</p>
+</div>
+</div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>This setting is used only when using the <a class="xref" href="filtertype_alias.html" title="alias">alias</a>
+    filter.</p>
+</div>
+</div>
+<p>The value of this setting must be a single alias name, or a list of alias names.
+This can be done in any of the ways YAML allows for lists or arrays.  Here are
+a few examples.</p>
+<p><span class="strong strong"><strong>Single</strong></span></p>
+<div class="pre_wrapper lang-txt">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-txt">filters:
+- filtertype: alias
+  aliases: my_alias
+  exclude: False</pre>
+</div>
+<p><span class="strong strong"><strong>List</strong></span></p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<p>Flow style:</p>
+<div class="pre_wrapper lang-txt">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-txt">filters:
+- filtertype: alias
+  aliases: [ my_alias, another_alias ]
+  exclude: False</pre>
+</div>
+</li>
+<li class="listitem">
+<p>Block style:</p>
+<div class="pre_wrapper lang-txt">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-txt">filters:
+- filtertype: alias
+  aliases:
+    - my_alias
+    - another_alias
+  exclude: False</pre>
+</div>
+</li>
+</ul>
+</div>
+<p>There is no default value. This setting must be set by the user or an
+exception will be raised, and execution will halt.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="filter_elements.html">« Filter Elements</a>
+</span>
+<span class="next">
+<a href="fe_allocation_type.html">allocation_type »</a>
+</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    
+<meta charset="UTF-8">
+<title>How Shield Works | Shield [2.4] | Elastic</title>
+<meta class="elastic" name="content" content="How Shield Works | Shield [2.4]">
+
+<link rel="home" href="index.html" title="Shield [2.4]"/>
+<link rel="up" href="index.html" title="Shield [2.4]"/>
+<link rel="prev" href="installing-shield.html" title="Installing Shield"/>
+<link rel="next" href="setting-up-authentication.html" title="User Authentication"/>
+<meta class="elastic" name="product_version" content="2.4"/>
+<meta class="elastic" name="product_name" content="Shield"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/Shield/Reference/2.4"/>
+<meta name="DC.subject" content="Shield"/>
+<meta name="DC.identifier" content="2.4"/>
+<meta name="robots" content="noindex,nofollow"/>
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://cdn.optimizely.com/js/18132920325.js"></script>
+    <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="/android-chrome-192x192.png" sizes="192x192">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="apple-mobile-web-app-title" content="Elastic">
+    <meta name="application-name" content="Elastic">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/mstile-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="naver-site-verification" content="936882c1853b701b3cef3721758d80535413dbfd" />
+    <meta name="yandex-verification" content="d8a47e95d0972434" />
+    <meta name="localized" content="true" />
+    <meta name="st:robots" content="follow,index" />
+    <meta property="og:image" content="https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/blt280217a63b82a734/6202d3378b1f312528798412/elastic-logo.svg" />
+    <meta property="og:image:width" content="500" />
+    <meta property="og:image:height" content="172" />
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon-precomposed" sizes="64x64" href="/favicon_64x64_16bit.png">
+    <link rel="apple-touch-icon-precomposed" sizes="32x32" href="/favicon_32x32.png">
+    <link rel="apple-touch-icon-precomposed" sizes="16x16" href="/favicon_16x16.png">
+    <!-- Give IE8 a fighting chance -->
+    <!--[if lt IE 9]>
+    <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+    <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+    <link rel="stylesheet" type="text/css" href="/guide/static/styles-v1.css" />
+  </head>
+
+  <!--© 2015-2025 Elasticsearch B.V. -->
+  <!-- All Elastic documentation is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License. -->
+  <!-- http://creativecommons.org/licenses/by-nc-nd/4.0/ -->
+
+  <body>
+    <!-- Google Tag Manager -->
+    <script>dataLayer = [];</script><noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-58RLH5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src= '//www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f); })(window,document,'script','dataLayer','GTM-58RLH5');</script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-12395217-16"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'UA-12395217-16');
+    </script>
+
+    <!-- Google Tag Manager for GA4 -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KNJMG2M');</script>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KNJMG2M" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager for GA4-->
+
+    <div id='elastic-nav' style="display:none;"></div>
+    <script src='https://www.elastic.co/elastic-nav.js'></script>
+
+    <div class="main-container">
+      <section id="content" >
+        <div class="content-wrapper">
+
+          <section id="guide" lang="en">
+            <div class="container-fluid">
+              <div class="row pb-3">
+                <div class="col-12 order-2 col-md-4 order-md-1 col-lg-3 h-almost-full-md sticky-top-md" id="left_col">
+                  <!-- The TOC is appended here -->
+                </div>
+
+                <div class="col-12 order-1 col-md-8 order-md-2 col-lg-7 order-lg-2 guide-section" id="middle_col">
+                  <!-- start body -->
+                  
+<div class="page_header">
+From version 5.0 onward, Shield is part of X-Pack. For more information, see
+<a href=https://www.elastic.co/guide/en/elastic-stack-overview/current/elasticsearch-security.html>
+    Securing the Elastic Stack</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="installing-shield.html">« Installing Shield</a>
+</span>
+<span class="next">
+<a href="setting-up-authentication.html">User Authentication »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Shield [2.4]</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>How Shield Works</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/shield/how-shield-works.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="how-shield-works"></a>How Shield Works</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/shield/how-shield-works.asciidoc">edit</a></div>
+</div></div></div>
+<p>Shield installs as a plugin into Elasticsearch. Once installed, the plugin intercepts inbound API calls in order to
+enforce authentication and authorization. The plugin can also provide encryption using Secure Sockets Layer/Transport
+Layer Security (SSL/TLS) for the network traffic to and from the Elasticsearch node. The plugin also uses the API
+interception layer that enables authentication and authorization to provide audit logging capability.</p>
+<div class="position-relative"><h3><a id="_user_authentication"></a>User Authentication</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/shield/how-shield-works.asciidoc">edit</a></div>
+<p>Shield defines a known set of users in order to authenticate users that make requests. These sets of users are defined
+with an abstraction called a <em>realm</em>. A realm is a user database configured for the use of the Shield plugin. The
+supported realms are <em>native</em>, <em>file</em>, <em>LDAP</em>, <em>Active Directory</em>, <em>PKI</em>.</p>
+<p>In the <em>native</em> realm, users are stored and distributed with the Elasticsearch cluster. With the <em>native</em> realm, the
+administrator manages users with the <a class="xref" href="shield-rest.html#shield-users-rest" title="Users API">API for user management</a>, and all the user operations occur within
+the Elasticsearch cluster. Users authenticate with a username and password pair.</p>
+<p>In the <em>file</em> realm, users exist in files stored on each node of the Elasticsearch cluster. With the <em>file</em> realm, the
+administrator manages users with <a class="xref" href="file-realm.html#managing-file-users" title="Managing Users in a File-based Realm">tools provided by Elasticsearch</a>, and all the user operations occur within
+the Elasticsearch cluster. Users authenticate with a username and password pair.</p>
+<p>In the <em>LDAP</em> realm, the administrator manages users with the tools provided by the LDAP vendor. Elasticsearch
+authenticates users by accessing the configured LDAP server. Users authenticate with a username and password pair. Shield
+also enables mapping LDAP groups to roles in Shield (more on roles below).</p>
+<p>In the <em>Active Directory</em> realm, the administrator manages users within Active Directory. Elasticsearch
+authenticates users using the LDAP protocol to Active Directory. Users authenticate with a username and password pair. Shield
+also enables mapping Active Directory security groups to roles in Shield.</p>
+<p>In the <em>PKI</em> realm, the administrator manages users with tools for X.509 certificate management. Elasticsearch
+authenticates users by validating that their X.509 certificate has been signed by a trusted authority. Users authenticate by presenting
+their PKI certificate during TLS communication and Shield maps the subject to the appropriate roles.</p>
+<p>Your application can be a user in a Shield realm. Elasticsearch Clients authenticate to the cluster by providing a
+username and password pair (a.k.a <em>Authentication Token</em>) with each request. To learn more on how different clients
+can authenticate, see <a class="xref" href="configuring-clients-integrations.html" title="Configuring Clients and Integrations">Configuring Clients and Integrations</a>.</p>
+<div class="position-relative"><h3><a id="_authorization"></a>Authorization</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/shield/how-shield-works.asciidoc">edit</a></div>
+<p>Shield&#8217;s data model for action authorization consists of these elements:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<em>Secured Resource</em>,   a resource against which security privileges are defined, including the cluster, an index/alias,
+or a set of indices/aliases in the cluster
+</li>
+<li class="listitem">
+<em>Privilege</em>,          one or more actions that a user may execute against a secured resource. This includes named groups of
+actions (e.g. <em>read</em>), or a set specific actions (e.g. indices:/data/read/percolate)
+</li>
+<li class="listitem">
+<em>Permissions</em>,        one or more privileges against a secured resource (e.g. <em>read on the "products" index</em>)
+</li>
+<li class="listitem">
+<em>Role</em>,               named sets of privileges
+</li>
+<li class="listitem">
+<em>Users</em>,              entities which may be assigned zero or more roles, authorizing them to perform the actions on the secure
+resources described in the union of their roles
+</li>
+</ul>
+</div>
+<p>A secure Elasticsearch cluster manages the privileges of users through <a class="xref" href="configuring-rbac.html#roles" title="Roles and Privileges"><em>roles</em></a>. A role has a unique name and identifies
+a set of permissions that translate to privileges on resources. A user can have an arbitrary number of roles. There are
+two types of permissions: <em>cluster</em> and <em>index</em>. The total set of permissions that a user has is defined by union of the
+permissions in all its roles.</p>
+<p>Depending on the realm used, Shield provides the appropriate means to assign roles to users.</p>
+<div class="position-relative"><h3><a id="_node_authentication_and_channel_encryption"></a>Node Authentication and Channel Encryption</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/shield/how-shield-works.asciidoc">edit</a></div>
+<p>Nodes communicate to other nodes over port 9300. With Shield, you can use SSL/TLS to wrap this communication. When
+SSL/TLS is enabled, the nodes validate each other&#8217;s certificates, establishing trust between the nodes. This validation
+prevents unauthenticated nodes from joining the cluster. Communications between nodes in the cluster are also encrypted
+when SSL/TLS is in use.</p>
+<p>Users are responsible for generating and installing their own certificates.</p>
+<p>You can choose a variety of ciphers for encryption. See the <a class="xref" href="ciphers.html" title="Enabling Cipher Suites for Stronger Encryption"><em>Adding Ciphers to Java for Stronger Encryption</em></a>
+section for details.</p>
+<p>For more information on how to secure nodes see <a class="xref" href="securing-communications.html" title="Securing Communications with Encryption and IP Filtering">Securing Communications with Encryption and IP Filtering</a>.</p>
+<div class="position-relative"><h3><a id="_ip_filtering"></a>IP Filtering</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/shield/how-shield-works.asciidoc">edit</a></div>
+<p>Shield provides IP-based access control for Elasticsearch nodes. This access control allows you to restrict which
+other servers, via their IP address, can connect to your Elasticsearch nodes and make requests. For example, you can
+configure Shield to allow access to the cluster only from your application servers. The configuration provides for
+whitelisting and blacklisting of subnets, specific IP addresses, and DNS domains. To read more about IP filtering see
+<a class="xref" href="ip-filtering.html" title="Using IP Filtering">IP filtering</a>.</p>
+<div class="position-relative"><h3><a id="_auditing"></a>Auditing</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/2.4/docs/public/shield/how-shield-works.asciidoc">edit</a></div>
+<p>The <a class="xref" href="configuring-auditing.html" title="Auditing Security Events">audit functionality</a> in a secure Elasticsearch cluster logs particular events and activity on that
+cluster. The events logged include authentication attempts, including granted and denied access.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="installing-shield.html">« Installing Shield</a>
+</span>
+<span class="next">
+<a href="setting-up-authentication.html">User Authentication »</a>
+</span>
+</div>
+
+                  <!-- end body -->
+                </div>
+
+                <div class="col-12 order-3 col-lg-2 order-lg-3 h-almost-full-lg sticky-top-lg" id="right_col">
+                  <div id="sticky_content">
+                    <!-- The OTP is appended here -->
+                    <div class="row">
+                      <div class="col-0 col-md-4 col-lg-0" id="bottom_left_col"></div>
+                      <div class="col-12 col-md-8 col-lg-12">
+                        <div id="rtpcontainer">
+                          <div class="mktg-promo" id="most-popular">
+                            <p class="aside-heading">Most Popular</p>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/getting-started-elasticsearch?page=docs&placement=top-video">
+                                <p class="mb-0">Get Started with Elasticsearch</p>
+                              </a>
+                            </div>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/getting-started-kibana?page=docs&placement=top-video">
+                                <p class="mb-0">Intro to Kibana</p>
+                              </a>
+                            </div>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/introduction-elk-stack?page=docs&placement=top-video">
+                                <p class="mb-0">ELK for Logs & Metrics</p>
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Feedback widget -->
+                        <div id="feedbackWidgetContainer"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+
+        <div id='elastic-footer'></div>
+        <script src='https://www.elastic.co/elastic-footer.js'></script>
+        <!-- Footer Section end-->
+
+      </section>
+    </div>
+
+    <!-- Feedback modal -->
+    <div id="feedbackModalContainer"></div>
+
+    <script src="/guide/static/jquery.js"></script>
+    <script type="text/javascript" src="/guide/static/docs-v1.js"></script>
+    <script type="text/javascript">
+  window.initial_state = {}</script>
+  </body>
+</html>

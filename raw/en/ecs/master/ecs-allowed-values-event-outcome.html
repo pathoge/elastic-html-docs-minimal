@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ECS Categorization Field: event.outcome | Elastic Common Schema (ECS) Reference [master] | Elastic</title>
+<meta class="elastic" name="content" content="ECS Categorization Field: event.outcome | Elastic Common Schema (ECS) Reference [master]">
+
+<link rel="home" href="index.html" title="Elastic Common Schema (ECS) Reference [master]"/>
+<link rel="up" href="ecs-category-field-values-reference.html" title="ECS Categorization Fields"/>
+<link rel="prev" href="ecs-allowed-values-event-type.html" title="ECS Categorization Field: event.type"/>
+<link rel="next" href="ecs-using-the-categorization-fields.html" title="Using the Categorization Fields"/>
+<meta class="elastic" name="product_version" content="master"/>
+<meta class="elastic" name="product_name" content="Elastic Common Schema (ECS)"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Elastic Common Schema (ECS)/Reference/master"/>
+<meta name="DC.subject" content="Elastic Common Schema (ECS)"/>
+<meta name="DC.identifier" content="master"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+This documentation contains work-in-progress information for future Elastic Stack and Cloud releases. Use the version selector to view supported release docs. It also contains some Elastic Cloud serverless information. Check out our <a href="https://www.elastic.co/docs/current/serverless">serverless docs</a> for more details.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="ecs-allowed-values-event-type.html">« ECS Categorization Field: event.type</a>
+</span>
+<span class="next">
+<a href="ecs-using-the-categorization-fields.html">Using the Categorization Fields »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Common Schema (ECS) Reference [master]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ecs-category-field-values-reference.html">ECS Categorization Fields</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>ECS Categorization Field: event.outcome</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/ecs/edit/main/docs/fields/field-values.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ecs-allowed-values-event-outcome"></a>ECS Categorization Field: event.outcome</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/ecs/edit/main/docs/fields/field-values.asciidoc">edit</a></div>
+</div></div></div>
+<p>This is one of four ECS Categorization Fields, and indicates the lowest level in the ECS category hierarchy.</p>
+<p><code class="literal">event.outcome</code> simply denotes whether the event represents a success or a failure from the perspective of the entity that produced the event.</p>
+<p>Note that when a single transaction is described in multiple events, each event may populate different values of <code class="literal">event.outcome</code>, according to their perspective.</p>
+<p>Also note that in the case of a compound event (a single event that contains multiple logical events), this field should be populated with the value that best captures the overall success or failure from the perspective of the event producer.</p>
+<p>Further note that not all events will have an associated outcome. For example, this field is generally not populated for metric events, events with <code class="literal">event.type:info</code>, or any events for which an outcome does not make logical sense.</p>
+<p><span class="strong strong"><strong>Allowed Values</strong></span></p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a class="xref" href="ecs-allowed-values-event-outcome.html#ecs-event-outcome-failure" title="failure">failure</a>
+</li>
+<li class="listitem">
+<a class="xref" href="ecs-allowed-values-event-outcome.html#ecs-event-outcome-success" title="success">success</a>
+</li>
+<li class="listitem">
+<a class="xref" href="ecs-allowed-values-event-outcome.html#ecs-event-outcome-unknown" title="unknown">unknown</a>
+</li>
+</ul>
+</div>
+<div class="position-relative"><h4><a id="ecs-event-outcome-failure"></a>failure</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/ecs/edit/main/docs/fields/field-values.asciidoc">edit</a></div>
+<p>Indicates that this event describes a failed result. A common example is <code class="literal">event.category:file AND event.type:access AND event.outcome:failure</code> to indicate that a file access was attempted, but was not successful.</p>
+<div class="position-relative"><h4><a id="ecs-event-outcome-success"></a>success</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/ecs/edit/main/docs/fields/field-values.asciidoc">edit</a></div>
+<p>Indicates that this event describes a successful result. A common example is <code class="literal">event.category:file AND event.type:create AND event.outcome:success</code> to indicate that a file was successfully created.</p>
+<div class="position-relative"><h4><a id="ecs-event-outcome-unknown"></a>unknown</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/ecs/edit/main/docs/fields/field-values.asciidoc">edit</a></div>
+<p>Indicates that this event describes only an attempt for which the result is unknown from the perspective of the event producer. For example, if the event contains information only about the request side of a transaction that results in a response, populating <code class="literal">event.outcome:unknown</code> in the request event is appropriate. The unknown value should not be used when an outcome doesn&#8217;t make logical sense for the event. In such cases <code class="literal">event.outcome</code> should not be populated.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ecs-allowed-values-event-type.html">« ECS Categorization Field: event.type</a>
+</span>
+<span class="next">
+<a href="ecs-using-the-categorization-fields.html">Using the Categorization Fields »</a>
+</span>
+</div>
+</body>
+</html>

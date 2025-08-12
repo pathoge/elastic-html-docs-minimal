@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Fleet architecture | Fleet Developer Guide | Elastic</title>
+<link rel="home" href="index.html" title="Fleet Developer Guide"/>
+<link rel="up" href="index.html" title="Fleet Developer Guide"/>
+<link rel="prev" href="index.html" title="Fleet Developer Guide"/>
+<link rel="next" href="fleet-ports.html" title="Fleet ports"/>
+<meta name="DC.type" content="Learn/Docs/Fleet/Developer"/>
+<meta name="DC.subject" content="Fleet"/>
+<meta name="DC.identifier" content="master"/>
+</head>
+<body>
+<div id="content">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="index.html">Fleet Developer Guide</a></span>
+»
+<span class="breadcrumb-node">Fleet architecture</span>
+</div>
+<div class="navheader">
+<span class="prev">
+</span>
+<span class="next">
+<a href="fleet-ports.html">Fleet ports »</a>
+</span>
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<h1 class="title"><a id="fleet-architecture"></a>Fleet architecture<a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/observability-docs/edit/master/docs/en/fleet-developer/fleet-architecture.asciidoc">edit</a></h1>
+</div></div></div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>Coming in a future update.</p>
+</div>
+</div>
+<h3><a id="fleet-communication-layer"></a>Elasticsearch as the communication layer<a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/observability-docs/edit/master/docs/en/fleet-developer/fleet-architecture.asciidoc">edit</a></h3>
+<p>All communication between the Fleet UI and Fleet Server happens through Elasticsearch. Fleet writes policies, actions, and any changes to the <code class="literal">fleet-*</code> indices in Elasticsearch. Each Fleet Server monitors the indices, picks up changes, and ships it to the Elastic Agents. To communicate to Fleet about the status of the Elastic Agents and the policy rollout, the Fleet Servers write updates to the <code class="literal">fleet-*</code> indices.</p>
+</div>
+<div class="navfooter">
+<span class="prev">
+</span>
+<span class="next">
+<a href="fleet-ports.html">Fleet ports »</a>
+</span>
+</div>
+</div>
+</body>
+</html>

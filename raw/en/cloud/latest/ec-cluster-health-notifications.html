@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Configure Stack monitoring alerts | Elasticsearch Service Documentation | Elastic</title>
+<meta class="elastic" name="content" content="Configure Stack monitoring alerts | Elasticsearch Service Documentation">
+
+<link rel="home" href="index.html" title="Elasticsearch Service Documentation"/>
+<link rel="up" href="ec-monitoring.html" title="Monitoring your deployment"/>
+<link rel="prev" href="ec-autoops-faq.html" title="AutoOps FAQ"/>
+<link rel="next" href="ec-saas-metrics-accessing.html" title="Access performance metrics"/>
+<meta class="elastic" name="product_version" content="latest"/>
+<meta class="elastic" name="product_name" content="Elastic Cloud"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Cloud/Reference"/>
+<meta name="DC.subject" content="Elastic Cloud"/>
+<meta name="DC.identifier" content="latest"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ec-autoops-faq.html">« AutoOps FAQ</a>
+</span>
+<span class="next">
+<a href="ec-saas-metrics-accessing.html">Access performance metrics »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch Service Documentation</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ec-monitoring.html">Monitoring your deployment</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Configure Stack monitoring alerts</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-monitoring-notifications.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/monitor/monitoring-data/configure-stack-monitoring-alerts">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ec-cluster-health-notifications"></a>Configure Stack monitoring alerts</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-monitoring-notifications.asciidoc">edit</a></div>
+</div></div></div>
+<p>You can configure Stack monitoring alerts to be sent to you by email when health related events occur in your deployments. To set up email notifications:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+<a class="xref" href="ec-enable-logging-and-monitoring.html" title="Enable logging and monitoring">Enable logging and monitoring</a> on deployments for which you want to receive notifications. You need to enable only metrics data being shipped for the notifications to work.
+</li>
+<li class="listitem">
+In Kibana, configure the email connector to <a href="/guide/en/kibana/8.19/email-action-type.html#elasticcloud" class="ulink" target="_top">send email from Elastic Cloud</a>. If you want to use the preconfigured <code class="literal">Elastic-Cloud-SMTP</code> connector in Elastic Cloud, then you can skip this step.
+</li>
+<li class="listitem">
+From the Kibana main menu, go to <span class="strong strong"><strong>Stack Monitoring</strong></span>. On this page you can find a summary of monitoring metrics for your deployment as well as any alerts.
+</li>
+<li class="listitem">
+Select <span class="strong strong"><strong>Enter setup mode</strong></span>.
+</li>
+<li class="listitem">
+<p>On any card showing available alerts, select the <span class="strong strong"><strong>alerts</strong></span> indicator. Use the menu to select the type of alert for which you&#8217;d like to be notified. There are many alert types, including:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+CPU usage threshold
+</li>
+<li class="listitem">
+Disk usage threshold
+</li>
+<li class="listitem">
+JVM memory threshold
+</li>
+<li class="listitem">
+Missing monitoring data
+</li>
+<li class="listitem">
+Thread pool rejections (search/write)
+</li>
+<li class="listitem">
+CCR read exceptions
+</li>
+<li class="listitem">
+Large shard size
+</li>
+<li class="listitem">
+<p>Cluster alerting, including:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Elasticsearch cluster health status
+</li>
+<li class="listitem">
+Elasticsearch, Kibana, or Logstash version mismatches
+</li>
+<li class="listitem">
+Elasticsearch nodes changed
+</li>
+</ul>
+</div>
+<p>All of these alerts are described in detail in <a href="/guide/en/kibana/8.19/kibana-alerts.html" class="ulink" target="_top">Kibana alerts</a>. Check the documentation matching your Kibana version to find which alerts are available in that release.</p>
+</li>
+</ul>
+</div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>For the <code class="literal">Elasticsearch nodes changed</code> alert, if you have only one master node in your cluster, during the master node vacate no notification will be sent. Kibana needs to communicate with the master node in order to send a notification. One way to avoid this is by shipping your deployment metrics to a dedicated monitoring cluster, which you can configure when you enable logging and monitoring in Step 2.</p>
+</div>
+</div>
+</li>
+<li class="listitem">
+In the <span class="strong strong"><strong>Edit rule</strong></span> pane, set how often to check for the condition and how often to send notifications.
+</li>
+<li class="listitem">
+In the <span class="strong strong"><strong>Actions</strong></span> section, select <span class="strong strong"><strong>Email</strong></span> as a connector type and select the email connector that you configured in Step 3 (or the preconfigured <code class="literal">Elastic-Cloud-SMTP</code> connector).
+</li>
+<li class="listitem">
+Configure the email contents and select <span class="strong strong"><strong>Save</strong></span>. Make sure that the email address you specify is the one that you allowed in Step 1.
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ec-autoops-faq.html">« AutoOps FAQ</a>
+</span>
+<span class="next">
+<a href="ec-saas-metrics-accessing.html">Access performance metrics »</a>
+</span>
+</div>
+</body>
+</html>

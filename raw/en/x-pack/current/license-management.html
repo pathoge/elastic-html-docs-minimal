@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>License Management | X-Pack for the Elastic Stack [6.2] | Elastic</title>
+<meta class="elastic" name="content" content="License Management | X-Pack for the Elastic Stack [6.2]">
+
+<link rel="home" href="index.html" title="X-Pack for the Elastic Stack [6.2]"/>
+<link rel="up" href="index.html" title="X-Pack for the Elastic Stack [6.2]"/>
+<link rel="prev" href="ml-limitations.html" title="Machine Learning Limitations"/>
+<link rel="next" href="license-expiration.html" title="License Expiration"/>
+<meta class="elastic" name="product_version" content="6.2"/>
+<meta class="elastic" name="product_name" content="X-Pack"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/XPack/Reference/6.2"/>
+<meta name="DC.subject" content="X-Pack"/>
+<meta name="DC.identifier" content="6.2"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 6.2 of the Elastic Stack has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+<a href="https://www.elastic.co/guide/index.html">current release documentation</a>.
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="ml-limitations.html">« Machine Learning Limitations</a>
+</span>
+<span class="next">
+<a href="license-expiration.html">License Expiration »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">X-Pack for the Elastic Stack [6.2]</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>License Management</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/6.2/docs/en/xpack-license.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="part">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="license-management"></a>License Management</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/6.2/docs/en/xpack-license.asciidoc">edit</a></div>
+</div></div></div>
+<div class="openblock partintro">
+<div class="content">
+<p>If a license is not already registered for the cluster, when you install X-Pack
+and start the cluster, it generates a basic license.</p>
+<p>If you want to try all of the X-Pack features, you can start a 30-day
+trial. At the end of the trial period, you can
+<a href="/subscriptions/" class="ulink" target="_top">purchase a subscription</a>
+to keep using the full functionality of the X-Pack components.</p>
+<div class="important admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>When your license expires, X-Pack operates in a degraded mode. For
+more information, see  <a class="xref" href="license-expiration.html" title="License Expiration">License Expiration</a>.</p>
+</div>
+</div>
+<div class="position-relative"><h2><a id="generated-license"></a>Generating a Trial License</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/6.2/docs/en/xpack-license.asciidoc">edit</a></div>
+<p>You can initiate a trial license only if your cluster has not already activated
+a trial license for the current major X-Pack version. For example, if you have
+already activated a trial for v6.0, you cannot start a new trial until v7.0. To
+check whether you can initiate a trial in your cluster, use the <a href="/guide/en/elasticsearch/reference/6.2/get-trial-status.html" class="ulink" target="_top">get trial status API</a>.</p>
+<p>To start a trial, use the <a href="/guide/en/elasticsearch/reference/6.2/start-trial.html" class="ulink" target="_top">start trial API</a>.</p>
+<p>For more information, see
+<a href="/guide/en/elasticsearch/reference/6.2/license-settings.html" class="ulink" target="_top">X-Pack License Settings</a>.</p>
+<div class="position-relative"><h2><a id="installing-license"></a>Updating Your License</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/6.2/docs/en/xpack-license.asciidoc">edit</a></div>
+<p>You can update your license at runtime without shutting down your nodes. License
+updates take effect immediately. The license is provided as a <em>JSON</em> file that
+you install with the <a href="/guide/en/elasticsearch/reference/6.2/update-license.html" class="ulink" target="_top">update license API</a>.</p>
+<div class="position-relative"><h2><a id="listing-licenses"></a>Viewing the Installed License</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/6.2/docs/en/xpack-license.asciidoc">edit</a></div>
+<p>You can use the <a href="/guide/en/elasticsearch/reference/6.2/get-license.html" class="ulink" target="_top">get license API</a> to retrieve the
+currently installed license.</p>
+</div>
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ml-limitations.html">« Machine Learning Limitations</a>
+</span>
+<span class="next">
+<a href="license-expiration.html">License Expiration »</a>
+</span>
+</div>
+</body>
+</html>

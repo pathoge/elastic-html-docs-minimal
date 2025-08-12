@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Upgrading ECK | Elastic Cloud on Kubernetes [1.0-beta] | Elastic</title>
+<meta class="elastic" name="content" content="Upgrading ECK | Elastic Cloud on Kubernetes [1.0-beta]">
+
+<link rel="home" href="index.html" title="Elastic Cloud on Kubernetes [1.0-beta]"/>
+<link rel="up" href="index.html" title="Elastic Cloud on Kubernetes [1.0-beta]"/>
+<link rel="prev" href="k8s-troubleshooting.html" title="Troubleshooting"/>
+<link rel="next" href="k8s-uninstalling-eck.html" title="Uninstalling ECK"/>
+<meta class="elastic" name="product_version" content="1.0-beta"/>
+<meta class="elastic" name="product_name" content="ECK"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Kubernetes/Reference/1.0-beta"/>
+<meta name="DC.subject" content="ECK"/>
+<meta name="DC.identifier" content="1.0-beta"/>
+</head>
+<body>
+<div class="page_header">
+You are looking at the documentation for a beta release.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="k8s-troubleshooting.html">« Troubleshooting</a>
+</span>
+<span class="next">
+<a href="k8s-uninstalling-eck.html">Uninstalling ECK »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Cloud on Kubernetes [1.0-beta]</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Upgrading ECK</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/cloud-on-k8s/edit/1.0-beta/docs/upgrading-eck.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/upgrade/orchestrator/upgrade-cloud-on-k8s">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="k8s-upgrading-eck"></a>Upgrading ECK</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/cloud-on-k8s/edit/1.0-beta/docs/upgrading-eck.asciidoc">edit</a></div>
+</div></div></div>
+<div class="position-relative"><h3><a id="k8s-upgrade-to-v1beta1"></a>Upgrading to ECK 1.0.0-beta1 from previous versions</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/cloud-on-k8s/edit/1.0-beta/docs/upgrading-eck.asciidoc">edit</a></div>
+<p>ECK 1.0.0-beta1 includes changes that are incompatible with previous versions of the operator. Notable changes include:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Custom resource version has changed from <code class="literal">v1alpha1</code> to <code class="literal">v1beta1</code>.
+</li>
+<li class="listitem">
+Some CRD fields have been removed and some others have been renamed to clarify their purpose.
+</li>
+<li class="listitem">
+Elasticsearch cluster orchestration is now managed through <a href="https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/" class="ulink" target="_top">StatefulSet</a> resources.
+</li>
+</ul>
+</div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>See the <a class="xref" href="release-notes-1.0.0-beta1.html" title="Elastic Cloud on Kubernetes version 1.0.0-beta1"><em>Elastic Cloud on Kubernetes version 1.0.0-beta1</em></a> for more information about all the features included in this release.</p>
+</div>
+</div>
+<p>It is recommended to install ECK 1.0.0-beta1 in a fresh Kubernetes cluster and migrate data over from existing clusters if possible. If you wish to install ECK into an existing Kubernetes cluster that has a previous version of the operator installed, it is important to consider the following:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+The old operator will be replaced by the new operator during the installation process.
+</li>
+<li class="listitem">
+Existing Elasticsearch, Kibana and APM Server resources created by an old version of the operator will continue to work but they will not be managed by the new operator. This means that the orchestration benefits provided by the operator such as rolling upgrades will no longer be available to those resources.
+</li>
+<li class="listitem">
+If the old operator is replaced without removing old resources first, you will have to manually disable finalizers to delete them later.
+</li>
+<li class="listitem">
+Existing Kubernetes manifests should be converted to the new format in order to work with the new operator.
+</li>
+</ul>
+</div>
+<p>If some downtime is acceptable, upgrading in place can be performed as follows:</p>
+<div class="caution admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>These instructions are general guidelines only. You should have a thoroughly tested upgrade plan for your environment before attempting to modify any production deployments.</p>
+</div>
+</div>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+<a class="xref" href="k8s-upgrading-eck.html#k8s-convert-manifests" title="Convert Manifests">Convert existing manifests to the new format</a>.
+</li>
+<li class="listitem">
+<a href="/guide/en/cloud-on-k8s/0.9/k8s-snapshot.html" class="ulink" target="_top">Create snapshots of your existing Elasticsearch clusters</a>.
+</li>
+<li class="listitem">
+<a href="/guide/en/cloud-on-k8s/0.9/k8s-uninstall.html" class="ulink" target="_top">Uninstall ECK</a>.
+</li>
+<li class="listitem">
+<a href="/guide/en/cloud-on-k8s/current/k8s-quickstart.html" class="ulink" target="_top">Install new version of ECK</a>.
+</li>
+<li class="listitem">
+Re-create the resources by applying the manifests converted in the first step.
+</li>
+<li class="listitem">
+Restore data from the snapshots.
+</li>
+</ol>
+</div>
+<div class="position-relative"><h4><a id="k8s-convert-manifests"></a>Convert Manifests</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/cloud-on-k8s/edit/1.0-beta/docs/upgrading-eck.asciidoc">edit</a></div>
+<div class="ulist itemizedlist">
+<p class="title"><strong>Elasticsearch</strong></p>
+<ul class="itemizedlist">
+<li class="listitem">
+Replace <code class="literal">v1alpha1</code> in the <code class="literal">apiVersion</code> field with <code class="literal">v1beta1</code>
+</li>
+<li class="listitem">
+Rename <code class="literal">nodes</code> to <code class="literal">nodeSets</code>
+</li>
+<li class="listitem">
+Ensure that every <code class="literal">nodeSets</code> entry has a <code class="literal">name</code> and rename <code class="literal">nodeCount</code> to <code class="literal">count</code>
+</li>
+<li class="listitem">
+Remove <code class="literal">setVmMaxMapCount</code>. See: <a class="xref" href="k8s-virtual-memory.html" title="Virtual memory">Virtual memory</a>.
+</li>
+<li class="listitem">
+Remove <code class="literal">groups</code> from <code class="literal">updateStrategy</code>. See: <a class="xref" href="k8s-update-strategy.html" title="Update strategy">Update strategy</a>.
+</li>
+<li class="listitem">
+Remove <code class="literal">featureFlags</code>
+</li>
+<li class="listitem">
+If you specified <code class="literal">secureSettings</code>, convert <code class="literal">secretName</code> into an array item by prefixing it with <code class="literal">-</code>
+</li>
+</ul>
+</div>
+<div class="pre_wrapper lang-patch">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-patch">-apiVersion: elasticsearch.k8s.elastic.co/v1alpha1
++apiVersion: elasticsearch.k8s.elastic.co/v1beta1
+ kind: Elasticsearch
+ metadata:
+   name: elasticsearch-sample
+ spec:
+   version: 8.19.1
+-  setVmMaxMapCount: true
+-  featureFlags: {}
+   updateStrategy:
+     changeBudget:
+       maxUnavailable: 1
+-    groups: []
+   secureSettings:
+-    secretName: "gcs-credentials"
++  - secretName: "gcs-credentials"
+-  nodes:
+-  - nodeCount: 3
++  nodeSets:
++  - count: 3
++    name: master-nodes</pre>
+</div>
+<div class="ulist itemizedlist">
+<p class="title"><strong>Kibana</strong></p>
+<ul class="itemizedlist">
+<li class="listitem">
+Replace <code class="literal">v1alpha</code> in the <code class="literal">apiVersion</code> field with <code class="literal">v1beta1</code>
+</li>
+<li class="listitem">
+Rename <code class="literal">nodeCount</code> to <code class="literal">count</code>
+</li>
+<li class="listitem">
+If you specified <code class="literal">secureSettings</code>, convert <code class="literal">secretName</code> into an array item by prefixing it with <code class="literal">-</code>
+</li>
+</ul>
+</div>
+<div class="pre_wrapper lang-patch">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-patch">-apiVersion: kibana.k8s.elastic.co/v1alpha1
++apiVersion: kibana.k8s.elastic.co/v1beta1
+ kind: Kibana
+ metadata:
+   name: kibana-sample
+ spec:
+   version: 8.19.1
+-  nodeCount: 1
++  count: 1
+   elasticsearchRef:
+     name: "elasticsearch-sample"
+   secureSettings:
+-    secretName: "gcs-credentials"
++  - secretName: "gcs-credentials"</pre>
+</div>
+<div class="ulist itemizedlist">
+<p class="title"><strong>APM Server</strong></p>
+<ul class="itemizedlist">
+<li class="listitem">
+Replace <code class="literal">v1alpha</code> in the <code class="literal">apiVersion</code> field with <code class="literal">v1beta1</code>
+</li>
+<li class="listitem">
+Rename <code class="literal">nodeCount</code> to <code class="literal">count</code>
+</li>
+<li class="listitem">
+If you specified <code class="literal">secureSettings</code>, convert <code class="literal">secretName</code> into an array item by prefixing it with <code class="literal">-</code>
+</li>
+</ul>
+</div>
+<div class="pre_wrapper lang-patch">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-patch">-apiVersion: apm.k8s.elastic.co/v1alpha1
++apiVersion: apm.k8s.elastic.co/v1beta1
+ kind: ApmServer
+ metadata:
+   name: apm-server-sample
+ spec:
+   version: 8.19.1
+-  nodeCount: 1
++  count: 1
+   elasticsearchRef:
+     name: "elasticsearch-sample"
+   secureSettings:
+-    secretName: "gcs-credentials"
++  - secretName: "gcs-credentials"</pre>
+</div>
+<div class="position-relative"><h4><a id="k8s-1.0.0-beta1-backwards-compatibility"></a>Backwards compatibility</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/cloud-on-k8s/edit/1.0-beta/docs/upgrading-eck.asciidoc">edit</a></div>
+<p>The 1.0.0-beta version of the operator does not delete resources created by older versions of the operator, but it also does not manage them. Attempting to delete resources created with a 0.9.0 version will hang if ECK 1.0.0-beta1 is running. To unblock the deletion, remove any registered finalizer from the resource (substituting the correct name for <code class="literal">quickstart</code>):</p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">kubectl patch elasticsearch quickstart --patch '{"metadata": {"finalizers": []}}' --type=merge
+kubectl patch kibana quickstart --patch '{"metadata": {"finalizers": []}}' --type=merge
+kubectl patch apmserver quickstart --patch '{"metadata": {"finalizers": []}}' --type=merge</pre>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="k8s-troubleshooting.html">« Troubleshooting</a>
+</span>
+<span class="next">
+<a href="k8s-uninstalling-eck.html">Uninstalling ECK »</a>
+</span>
+</div>
+</body>
+</html>

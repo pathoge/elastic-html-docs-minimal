@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    
+<meta charset="UTF-8">
+<title>Configuration | APM Android Agent Reference [1.x] | Elastic</title>
+<meta class="elastic" name="content" content="Configuration | APM Android Agent Reference [1.x]">
+
+<link rel="home" href="index.html" title="APM Android Agent Reference [1.x]"/>
+<link rel="up" href="index.html" title="APM Android Agent Reference [1.x]"/>
+<link rel="prev" href="setup.html" title="Getting started"/>
+<link rel="next" href="manual-instrumentation.html" title="Manual instrumentation"/>
+<meta class="elastic" name="product_version" content="1.x"/>
+<meta class="elastic" name="product_name" content="APM"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/APM Android Agent/Reference/1.x"/>
+<meta name="DC.subject" content="APM"/>
+<meta name="DC.identifier" content="1.x"/>
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://cdn.optimizely.com/js/18132920325.js"></script>
+    <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="/android-chrome-192x192.png" sizes="192x192">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="apple-mobile-web-app-title" content="Elastic">
+    <meta name="application-name" content="Elastic">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/mstile-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="naver-site-verification" content="936882c1853b701b3cef3721758d80535413dbfd" />
+    <meta name="yandex-verification" content="d8a47e95d0972434" />
+    <meta name="localized" content="true" />
+    <meta name="st:robots" content="follow,index" />
+    <meta property="og:image" content="https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/blt280217a63b82a734/6202d3378b1f312528798412/elastic-logo.svg" />
+    <meta property="og:image:width" content="500" />
+    <meta property="og:image:height" content="172" />
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon-precomposed" sizes="64x64" href="/favicon_64x64_16bit.png">
+    <link rel="apple-touch-icon-precomposed" sizes="32x32" href="/favicon_32x32.png">
+    <link rel="apple-touch-icon-precomposed" sizes="16x16" href="/favicon_16x16.png">
+    <!-- Give IE8 a fighting chance -->
+    <!--[if lt IE 9]>
+    <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+    <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+    <link rel="stylesheet" type="text/css" href="/guide/static/styles-v1.css" />
+  </head>
+
+  <!--© 2015-2025 Elasticsearch B.V. -->
+  <!-- All Elastic documentation is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License. -->
+  <!-- http://creativecommons.org/licenses/by-nc-nd/4.0/ -->
+
+  <body>
+    <!-- Google Tag Manager -->
+    <script>dataLayer = [];</script><noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-58RLH5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src= '//www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f); })(window,document,'script','dataLayer','GTM-58RLH5');</script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-12395217-16"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'UA-12395217-16');
+    </script>
+
+    <!-- Google Tag Manager for GA4 -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KNJMG2M');</script>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KNJMG2M" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager for GA4-->
+
+    <div id='elastic-nav' style="display:none;"></div>
+    <script src='https://www.elastic.co/elastic-nav.js'></script>
+
+    <div class="main-container">
+      <section id="content" >
+        <div class="content-wrapper">
+
+          <section id="guide" lang="en">
+            <div class="container-fluid">
+              <div class="row pb-3">
+                <div class="col-12 order-2 col-md-4 order-md-1 col-lg-3 h-almost-full-md sticky-top-md" id="left_col">
+                  <!-- The TOC is appended here -->
+                </div>
+
+                <div class="col-12 order-1 col-md-8 order-md-2 col-lg-7 order-lg-2 guide-section" id="middle_col">
+                  <!-- start body -->
+                  
+<div class="navheader">
+<span class="prev">
+<a href="setup.html">« Getting started</a>
+</span>
+<span class="next">
+<a href="manual-instrumentation.html">Manual instrumentation »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link">
+  <div id="related-products" class="dropdown">
+  <div class="related-products-title">APM:</div>
+  <div class="dropdown-anchor" tabindex="0">Android Agent Reference<span class="dropdown-icon"></span></div>
+  <div class="dropdown-content">
+  <ul>
+  <li class="dropdown-category">APM</li>
+  <ul>
+  <li><a href="/guide/en/observability/current/apm.html">Observability › APM</a></li>
+  </ul>
+  <li class="dropdown-category">APM agents</li>
+  <ul>
+  <li><a href="/guide/en/apm/agent/android/current/intro.html">Android Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/go/current/introduction.html">Go Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/swift/current/intro.html">iOS Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/java/current/intro.html">Java Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/dotnet/current/intro.html">.NET Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/nodejs/current/intro.html">Node.js Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/php/current/intro.html">PHP Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/python/current/getting-started.html">Python Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/ruby/current/introduction.html">Ruby Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/rum-js/current/intro.html">Real User Monitoring JavaScript Agent Reference</a></li>
+  </ul>
+  <li class="dropdown-category">APM extensions</li>
+  <ul>
+  <li><a href="/guide/en/apm/lambda/current/aws-lambda-arch.html">AWS Lambda extension</a></li>
+  <li><a href="/guide/en/apm/attacher/current/apm-attacher.html">Attacher</a></li>
+  </ul>
+  </ul>
+  </div>
+  </div>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Configuration</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-android/edit/do-not-delete_legacy-docs/docs/configuration.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/apm/agents/android/configuration">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="configuration"></a>Configuration</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-android/edit/do-not-delete_legacy-docs/docs/configuration.asciidoc">edit</a></div>
+</div></div></div>
+<p>This page includes a comprehensive list of all the configurable
+parameters available for the agent, including those you can set during
+initialization and those you can adjust dynamically afterward.</p>
+<p><span class="strong strong"><strong>Just getting started?</strong></span> Start with <a class="xref" href="setup.html" title="Getting started">Getting started</a>.</p>
+<div class="position-relative"><h3><a id="_initialization_configuration"></a>Initialization configuration</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-android/edit/do-not-delete_legacy-docs/docs/configuration.asciidoc">edit</a></div>
+<p>Available from the Elastic agent builder shown in
+<a class="xref" href="setup.html#agent-setup" title="Agent setup">Agent setup</a>, the following are its
+available parameters.</p>
+<div class="position-relative"><h4><a id="_application_info"></a>Application info</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-android/edit/do-not-delete_legacy-docs/docs/configuration.asciidoc">edit</a></div>
+<p>Providing your application name, version, and environment:</p>
+<div class="pre_wrapper lang-kotlin">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-kotlin">class MyApp : android.app.Application {
+
+    override fun onCreate() {
+        super.onCreate()
+        val agent = ElasticApmAgent.builder(this)
+            .setServiceName("My app name") <a id="CO1-8"></a><i class="conum" data-value="1"></i>
+            .setServiceVersion("1.0.0") <a id="CO1-9"></a><i class="conum" data-value="2"></i>
+            .setDeploymentEnvironment("prod") <a id="CO1-10"></a><i class="conum" data-value="3"></i>
+            // ...
+            .build()
+    }
+}</pre>
+</div>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+This will be the name used by Kibana when listing your application on
+the
+<a href="/guide/en/observability/current/apm-services.html" class="ulink" target="_top">Services</a>
+page. Defaults to <code class="literal">unknown</code>. See
+<a class="xref" href="faq.html#why-does-my-app-have-to-be-referred-to-as-service" title="Why does my app have to be referred to as "service"?">why your app is referred to as a "service"</a>.
+</li>
+<li class="listitem">
+Your app&#8217;s version name. Defaults to the version provided
+<a href="https://developer.android.com/reference/android/content/pm/PackageInfo#versionName" class="ulink" target="_top">here</a>.
+</li>
+<li class="listitem">
+Typically your app&#8217;s build type, flavor, backend environment, or maybe
+a combination of these. Any helpful distinction for you to better
+analyze your app&#8217;s data later in Kibana.
+</li>
+</ol>
+</div>
+<div class="position-relative"><h4><a id="export-connectivity"></a>Export connectivity</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-android/edit/do-not-delete_legacy-docs/docs/configuration.asciidoc">edit</a></div>
+<p>Configuring where your app&#8217;s telemetry will be exported.</p>
+<div class="pre_wrapper lang-kotlin">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-kotlin">class MyApp : android.app.Application {
+
+    override fun onCreate() {
+        super.onCreate()
+        val agent = ElasticApmAgent.builder(this)
+            // ...
+            .setExportUrl("https://my-elastic-apm-collector.endpoint") <a id="CO1-11"></a><i class="conum" data-value="1"></i>
+            .setExportAuthentication(Authentication.ApiKey("my-api-key")) <a id="CO1-12"></a><i class="conum" data-value="2"></i>
+            .setExportProtocol(ExportProtocol.HTTP) <a id="CO1-13"></a><i class="conum" data-value="3"></i>
+            .build()
+    }
+}</pre>
+</div>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Your endpoint URL. If you don&#8217;t have one yet, check out
+<a class="xref" href="how-tos.html#how-to-get-my-elastic-stack-export-endpoint" title="How to get my Elastic Stack export endpoint">how to find it</a>.
+</li>
+<li class="listitem">
+Your authentication method. You can use either an
+<a href="/guide/en/observability/current/apm-api-key.html" class="ulink" target="_top">API
+Key</a>, a
+<a href="/guide/en/observability/current/apm-secret-token.html" class="ulink" target="_top">Secret
+token</a>, or none; defaults to <code class="literal">None</code>. API Keys are the recommended
+method, if you don&#8217;t have one yet, check out
+<a class="xref" href="how-tos.html#how-to-create-an-api-key" title="How to create an API Key">how to create one</a>.
+</li>
+<li class="listitem">
+The protocol used to communicate with your endpoint. It can be either
+<code class="literal">HTTP</code> or <code class="literal">gRPC</code>. Defaults to <code class="literal">HTTP</code>.
+</li>
+</ol>
+</div>
+<div class="tip admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>If you&#8217;d like to provide these values from outside of your code, using
+an environment variable or a properties file for example, refer to
+<a class="xref" href="how-tos.html#how-to-provide-config-values-from-outside-of-my-code" title="How to provide config values from outside of my code?">Provide config values outside of your code</a>.</p>
+</div>
+</div>
+<div class="position-relative"><h4><a id="_intercepting_export_request_headers"></a>Intercepting export request headers</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-android/edit/do-not-delete_legacy-docs/docs/configuration.asciidoc">edit</a></div>
+<p>You can provide an interceptor for the signals' export request headers,
+where you can read/modify them if needed.</p>
+<div class="pre_wrapper lang-kotlin">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-kotlin">class MyApp : android.app.Application {
+
+    override fun onCreate() {
+        super.onCreate()
+        val agent = ElasticApmAgent.builder(this)
+            // ...
+            .setExportHeadersInterceptor(interceptor)
+            .build()
+    }
+}</pre>
+</div>
+<div class="position-relative"><h4><a id="intercepting-attributes"></a>Intercepting attributes</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-android/edit/do-not-delete_legacy-docs/docs/configuration.asciidoc">edit</a></div>
+<p>You can provide global interceptors for all spans and logs
+<a href="https://opentelemetry.io/docs/specs/otel/common/#attribute" class="ulink" target="_top">attributes</a>,
+which will be executed on every span or log creation, where you can
+read/modify them if needed.</p>
+<p>This is useful for setting dynamic global attributes. If you&#8217;d like to
+set static global attributes (which are also applied to metrics) take a
+look at <a class="xref" href="configuration.html#intercepting-resources" title="Intercepting resources">intercepting resources</a>.</p>
+<div class="pre_wrapper lang-kotlin">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-kotlin">class MyApp : android.app.Application {
+
+    override fun onCreate() {
+        super.onCreate()
+        val agent = ElasticApmAgent.builder(this)
+            // ...
+            .addSpanAttributesInterceptor(interceptor)
+            .addLogRecordAttributesInterceptor(interceptor)
+            .build()
+    }
+}</pre>
+</div>
+<div class="position-relative"><h4><a id="intercepting-resources"></a>Intercepting resources</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-android/edit/do-not-delete_legacy-docs/docs/configuration.asciidoc">edit</a></div>
+<p>The agent creates a
+<a href="https://opentelemetry.io/docs/specs/otel/overview/#resources" class="ulink" target="_top">resource</a>
+for your signals, which is essentially a set of static global
+attributes. These attributes help Kibana properly display your
+application&#8217;s data.</p>
+<p>You can intercept these resources and read/modify them as shown below.</p>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>The resource interceptor is only applied during initialization, as this
+is the only time where resource attributes can be modified. If you&#8217;d
+like to set <em>dynamic</em> global attributes instead, take a look at
+<a class="xref" href="configuration.html#intercepting-attributes" title="Intercepting attributes">intercepting attributes</a>.</p>
+</div>
+</div>
+<div class="pre_wrapper lang-kotlin">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-kotlin">class MyApp : android.app.Application {
+
+    override fun onCreate() {
+        super.onCreate()
+        val agent = ElasticApmAgent.builder(this)
+            // ...
+            .setResourceInterceptor(interceptor)
+            .build()
+    }
+}</pre>
+</div>
+<div class="position-relative"><h4><a id="_intercepting_exporters"></a>Intercepting exporters</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-android/edit/do-not-delete_legacy-docs/docs/configuration.asciidoc">edit</a></div>
+<p>The agent configures exporters for each signal
+(<a href="https://opentelemetry.io/docs/languages/java/sdk/#spanexporter" class="ulink" target="_top">spans</a>,
+<a href="https://opentelemetry.io/docs/languages/java/sdk/#logrecordexporter" class="ulink" target="_top">logs</a>,
+and
+<a href="https://opentelemetry.io/docs/languages/java/sdk/#metricexporter" class="ulink" target="_top">metrics</a>),
+to manage features like <a class="xref" href="intro.html#disk-buffering" title="Disk buffering">disk buffering</a> and
+also to establish a connection with the Elastic export endpoint based on
+the provided <a class="xref" href="configuration.html#export-connectivity" title="Export connectivity">export connectivity</a> values. You
+can intercept these to add your own logic on top, such as logging each
+signal that gets exported, or filtering some items that don&#8217;t make sense
+for you to export.</p>
+<div class="pre_wrapper lang-kotlin">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-kotlin">class MyApp : android.app.Application {
+
+    override fun onCreate() {
+        super.onCreate()
+        val agent = ElasticApmAgent.builder(this)
+            // ...
+            .addSpanExporterInterceptor(interceptor)
+            .addLogRecordExporterInterceptor(interceptor)
+            .addMetricExporterInterceptor(interceptor)
+            .build()
+    }
+}</pre>
+</div>
+<div class="position-relative"><h4><a id="_intercepting_http_spans"></a>Intercepting HTTP spans</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-android/edit/do-not-delete_legacy-docs/docs/configuration.asciidoc">edit</a></div>
+<p>This is a convenience tool to intercept HTTP-related spans. By default,
+the agent enhances HTTP span names to include domain:port when only an
+HTTP verb is set, which is
+<a href="https://opentelemetry.io/docs/specs/semconv/http/http-spans/#name" class="ulink" target="_top">often
+the case</a> for HTTP client span names.</p>
+<p>You can override this behavior by setting your own interceptor (or you
+can choose to set it to <code class="literal">null</code> to just disable it all).</p>
+<div class="pre_wrapper lang-kotlin">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-kotlin">class MyApp : android.app.Application {
+
+    override fun onCreate() {
+        super.onCreate()
+        val agent = ElasticApmAgent.builder(this)
+            // ...
+            .setHttpSpanInterceptor(interceptor)
+            .build()
+    }
+}</pre>
+</div>
+<div class="position-relative"><h4><a id="_providing_processors"></a>Providing processors</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-android/edit/do-not-delete_legacy-docs/docs/configuration.asciidoc">edit</a></div>
+<p>Part of the work that the agent does when configuring the
+<a href="https://github.com/open-telemetry/opentelemetry-java" class="ulink" target="_top">OpenTelemetry SDK</a>
+on your behalf, is to provide processors, which are needed to delegate
+data to the exporters. For spans, the agent provides a
+<a href="https://www.javadoc.io/doc/io.opentelemetry/opentelemetry-sdk-trace/latest/io/opentelemetry/sdk/trace/export/BatchSpanProcessor.html" class="ulink" target="_top">BatchSpanProcessor</a>;
+for logs, a
+<a href="https://www.javadoc.io/doc/io.opentelemetry/opentelemetry-sdk-logs/latest/io/opentelemetry/sdk/logs/export/BatchLogRecordProcessor.html" class="ulink" target="_top">BatchLogRecordProcessor</a>;
+whereas for metrics, it&#8217;s a
+<a href="https://www.javadoc.io/doc/io.opentelemetry/opentelemetry-sdk-metrics/latest/io/opentelemetry/sdk/metrics/export/PeriodicMetricReader.html" class="ulink" target="_top">PeriodicMetricReader</a>
+(which is analogous to a processor, despite not having that word
+included on its name).</p>
+<p>In case you wanted to provide your own ones, you can do so by setting a
+custom
+<a href="https://github.com/elastic/apm-agent-android/blob/main/agent-sdk/src/main/java/co/elastic/otel/android/processors/ProcessorFactory.kt" class="ulink" target="_top">ProcessorFactory</a>,
+as shown below. The factory will be called once during initialization
+and will need to provide a processor per signal. Each
+processor-provider-method within the factory will contain the
+pre-configured exporter for that signal as an argument so that it&#8217;s
+included into the processor as its delegate exporter.</p>
+<div class="pre_wrapper lang-kotlin">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-kotlin">class MyApp : android.app.Application {
+
+   override fun onCreate() {
+      super.onCreate()
+      val agent = ElasticApmAgent.builder(this)
+         // ...
+         .setProcessorFactory(factory)
+         .build()
+   }
+}</pre>
+</div>
+<div class="position-relative"><h4><a id="internal-logging-policy"></a>Internal logging policy</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-android/edit/do-not-delete_legacy-docs/docs/configuration.asciidoc">edit</a></div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>Not to be confused with OpenTelemetry&#8217;s
+<a href="https://opentelemetry.io/docs/concepts/signals/logs/" class="ulink" target="_top">log signals</a>. The
+internal logging policy is about the agent&#8217;s internal logs that you
+should see in <a href="https://developer.android.com/studio/debug/logcat" class="ulink" target="_top">logcat</a>
+only.</p>
+</div>
+</div>
+<p>The agent creates logs, by using
+<a href="https://developer.android.com/reference/android/util/Log" class="ulink" target="_top">Android&#8217;s Log</a>
+type, to notify about its internal events so that you can check them out
+in <a href="https://developer.android.com/studio/debug/logcat" class="ulink" target="_top">logcat</a> for
+debugging purposes. By default, all of the logs are printed for a
+debuggable app build, however, in the case of non-debuggable builds,
+only logs at the INFO level and above are printed.</p>
+<p>If you would like to show some specific logs from the agent, or even
+disable them altogether, you can do so by providing your own
+<code class="literal">LoggingPolicy</code> configuration. The following example shows how to allow
+all logs of level WARN and higher to be printed, whereas those below
+WARN will be ignored.</p>
+<div class="pre_wrapper lang-kotlin">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-kotlin">class MyApp : android.app.Application {
+
+    override fun onCreate() {
+        super.onCreate()
+        val agent = ElasticApmAgent.builder(this)
+            // ...
+            .setInternalLoggingPolicy(LoggingPolicy.enabled(LogLevel.WARN))
+            .build()
+    }
+}</pre>
+</div>
+<div class="position-relative"><h3><a id="_dynamic_configuration_2"></a>Dynamic configuration</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-android/edit/do-not-delete_legacy-docs/docs/configuration.asciidoc">edit</a></div>
+<p>These are available from an already built
+<a href="https://github.com/elastic/apm-agent-android/blob/main/agent-sdk/src/main/java/co/elastic/otel/android/ElasticApmAgent.kt" class="ulink" target="_top">agent</a>.</p>
+<div class="position-relative"><h4><a id="_update_export_connectivity"></a>Update export connectivity</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-android/edit/do-not-delete_legacy-docs/docs/configuration.asciidoc">edit</a></div>
+<p>You can change any of the configuration values provided as part of the
+<a class="xref" href="configuration.html#export-connectivity" title="Export connectivity">export connectivity</a> setters, at any time, by
+setting a new
+<a href="https://github.com/elastic/apm-agent-android/blob/main/agent-sdk/src/main/java/co/elastic/otel/android/connectivity/ExportEndpointConfiguration.kt" class="ulink" target="_top">ExportEndpointConfiguration</a>
+object, which will override them all.</p>
+<div class="pre_wrapper lang-kotlin">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-kotlin">class MyApp : android.app.Application {
+
+    override fun onCreate() {
+        super.onCreate()
+        val agent = ElasticApmAgent.builder(this)
+            // ...
+            .build()
+        agent.setExportEndpointConfiguration(configuration)
+    }
+}</pre>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="setup.html">« Getting started</a>
+</span>
+<span class="next">
+<a href="manual-instrumentation.html">Manual instrumentation »</a>
+</span>
+</div>
+
+                  <!-- end body -->
+                </div>
+
+                <div class="col-12 order-3 col-lg-2 order-lg-3 h-almost-full-lg sticky-top-lg" id="right_col">
+                  <div id="sticky_content">
+                    <!-- The OTP is appended here -->
+                    <div class="row">
+                      <div class="col-0 col-md-4 col-lg-0" id="bottom_left_col"></div>
+                      <div class="col-12 col-md-8 col-lg-12">
+                        <div id="rtpcontainer">
+                          <div class="mktg-promo" id="most-popular">
+                            <p class="aside-heading">Most Popular</p>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/getting-started-elasticsearch?page=docs&placement=top-video">
+                                <p class="mb-0">Get Started with Elasticsearch</p>
+                              </a>
+                            </div>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/getting-started-kibana?page=docs&placement=top-video">
+                                <p class="mb-0">Intro to Kibana</p>
+                              </a>
+                            </div>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/introduction-elk-stack?page=docs&placement=top-video">
+                                <p class="mb-0">ELK for Logs & Metrics</p>
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Feedback widget -->
+                        <div id="feedbackWidgetContainer"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+
+        <div id='elastic-footer'></div>
+        <script src='https://www.elastic.co/elastic-footer.js'></script>
+        <!-- Footer Section end-->
+
+      </section>
+    </div>
+
+    <!-- Feedback modal -->
+    <div id="feedbackModalContainer"></div>
+
+    <script src="/guide/static/jquery.js"></script>
+    <script type="text/javascript" src="/guide/static/docs-v1.js"></script>
+    <script type="text/javascript">
+  window.initial_state = {}</script>
+  </body>
+</html>

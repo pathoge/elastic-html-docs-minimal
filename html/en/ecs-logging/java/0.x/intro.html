@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    
+<meta charset="UTF-8">
+<title>Introduction | ECS Logging Java Reference [0.x] | Elastic</title>
+<meta class="elastic" name="content" content="Introduction | ECS Logging Java Reference [0.x]">
+
+<link rel="home" href="index.html" title="ECS Logging Java Reference [0.x]"/>
+<link rel="up" href="index.html" title="ECS Logging Java Reference [0.x]"/>
+<link rel="prev" href="index.html" title="ECS Logging Java Reference [0.x]"/>
+<link rel="next" href="setup.html" title="Get Started"/>
+<meta class="elastic" name="product_version" content="0.x"/>
+<meta class="elastic" name="product_name" content="ECS Logging Java Reference"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/ECS-logging/java/Guide/0.x"/>
+<meta name="DC.subject" content="ECS Logging Java Reference"/>
+<meta name="DC.identifier" content="0.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://cdn.optimizely.com/js/18132920325.js"></script>
+    <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="/android-chrome-192x192.png" sizes="192x192">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="apple-mobile-web-app-title" content="Elastic">
+    <meta name="application-name" content="Elastic">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/mstile-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="naver-site-verification" content="936882c1853b701b3cef3721758d80535413dbfd" />
+    <meta name="yandex-verification" content="d8a47e95d0972434" />
+    <meta name="localized" content="true" />
+    <meta name="st:robots" content="follow,index" />
+    <meta property="og:image" content="https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/blt280217a63b82a734/6202d3378b1f312528798412/elastic-logo.svg" />
+    <meta property="og:image:width" content="500" />
+    <meta property="og:image:height" content="172" />
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon-precomposed" sizes="64x64" href="/favicon_64x64_16bit.png">
+    <link rel="apple-touch-icon-precomposed" sizes="32x32" href="/favicon_32x32.png">
+    <link rel="apple-touch-icon-precomposed" sizes="16x16" href="/favicon_16x16.png">
+    <!-- Give IE8 a fighting chance -->
+    <!--[if lt IE 9]>
+    <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+    <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+    <link rel="stylesheet" type="text/css" href="/guide/static/styles-v1.css" />
+  </head>
+
+  <!--© 2015-2025 Elasticsearch B.V. -->
+  <!-- All Elastic documentation is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License. -->
+  <!-- http://creativecommons.org/licenses/by-nc-nd/4.0/ -->
+
+  <body>
+    <!-- Google Tag Manager -->
+    <script>dataLayer = [];</script><noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-58RLH5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src= '//www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f); })(window,document,'script','dataLayer','GTM-58RLH5');</script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-12395217-16"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'UA-12395217-16');
+    </script>
+
+    <!-- Google Tag Manager for GA4 -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KNJMG2M');</script>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KNJMG2M" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager for GA4-->
+
+    <div id='elastic-nav' style="display:none;"></div>
+    <script src='https://www.elastic.co/elastic-nav.js'></script>
+
+    <div class="main-container">
+      <section id="content" >
+        <div class="content-wrapper">
+
+          <section id="guide" lang="en">
+            <div class="container-fluid">
+              <div class="row pb-3">
+                <div class="col-12 order-2 col-md-4 order-md-1 col-lg-3 h-almost-full-md sticky-top-md" id="left_col">
+                  <!-- The TOC is appended here -->
+                </div>
+
+                <div class="col-12 order-1 col-md-8 order-md-2 col-lg-7 order-lg-2 guide-section" id="middle_col">
+                  <!-- start body -->
+                  
+<div class="page_header">
+<strong>IMPORTANT</strong>: No additional bug fixes or documentation updates
+will be released for this version. For the latest information, see the
+<a href="../current/index.html">current release documentation</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+</span>
+<span class="next">
+<a href="setup.html">Get Started »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link">
+  <div id="related-products" class="dropdown">
+    <div class="related-products-title">ECS Logging:</div>
+    <div class="dropdown-anchor" tabindex="0">Java Reference<span class="dropdown-icon"></span></div>
+    <div class="dropdown-content">
+      <ul>
+        <li><a href="/guide/en/ecs-logging/overview/current/intro.html">Reference</a></li>
+        <li><a href="/guide/en/ecs-logging/go-logrus/current/intro.html">Go (Logrus) Reference</a></li>
+        <li><a href="/guide/en/ecs-logging/go-zap/current/intro.html">Go (zap) Reference</a></li>
+        <li><a href="/guide/en/ecs-logging/go-zerolog/current/intro.html">Go (zerolog) Reference</a></li>
+        <li><a href="/guide/en/ecs-logging/java/current/intro.html">Java Reference</a></li>
+        <li><a href="/guide/en/ecs-logging/dotnet/current/intro.html">.NET Reference</a></li>
+        <li><a href="/guide/en/ecs-logging/nodejs/current/intro.html">Node.js Reference</a></li>
+        <li><a href="/guide/en/ecs-logging/ruby/current/intro.html">Ruby Reference</a></li>
+        <li><a href="/guide/en/ecs-logging/php/current/intro.html">PHP Reference</a></li>
+        <li><a href="/guide/en/ecs-logging/python/current/intro.html">Python Reference</a></li>
+      </ul>
+    </div>
+  </div>
+</span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Introduction</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/ecs-logging-java/edit/0.x/docs/intro.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/ecs/logging/java">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="intro"></a>Introduction</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/ecs-logging-java/edit/0.x/docs/intro.asciidoc">edit</a></div>
+</div></div></div>
+<p>Centralized logging for Java applications with the Elastic stack made easy.</p>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>This library is in <span class="strong strong"><strong>beta</strong></span>. Backward-incompatible changes might be introduced in future releases while the major version is zero (0.x.x).</p>
+</div>
+</div>
+<p class="screenshot"><span class="image"><img src="https://user-images.githubusercontent.com/2163464/62682932-9cac3600-b9bd-11e9-9cc3-39e907280f8e.png" alt="62682932 9cac3600 b9bd 11e9 9cc3 39e907280f8e"></span></p>
+<div class="position-relative"><h3><a id="_what_is_ecs"></a>What is ECS?</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/ecs-logging-java/edit/0.x/docs/intro.asciidoc">edit</a></div>
+<p>Elastic Common Schema (ECS) defines a common set of fields for ingesting data into Elasticsearch.
+For more information about ECS, visit the <a href="/guide/en/ecs/8.17/ecs-reference.html" class="ulink" target="_top">ECS Reference Documentation</a>.</p>
+<div class="position-relative"><h3><a id="_what_is_ecs_logging"></a>What is ECS logging?</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/ecs-logging-java/edit/0.x/docs/intro.asciidoc">edit</a></div>
+<p>ECS loggers are formatter/encoder plugins for your favorite logging library.
+They make it easy to format your logs into ECS-compatible JSON. For example:</p>
+<div class="pre_wrapper lang-json">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-json">{"@timestamp":"2019-08-06T12:09:12.375Z", "log.level": "INFO", "message":"Tomcat started on port(s): 8080 (http) with context path ''", "service.name":"spring-petclinic","process.thread.name":"restartedMain","log.logger":"org.springframework.boot.web.embedded.tomcat.TomcatWebServer"}
+{"@timestamp":"2019-08-06T12:09:12.379Z", "log.level": "INFO", "message":"Started PetClinicApplication in 7.095 seconds (JVM running for 9.082)", "service.name":"spring-petclinic","process.thread.name":"restartedMain","log.logger":"org.springframework.samples.petclinic.PetClinicApplication"}
+{"@timestamp":"2019-08-06T14:08:40.199Z", "log.level":"DEBUG", "message":"init find form", "service.name":"spring-petclinic","process.thread.name":"http-nio-8080-exec-8","log.logger":"org.springframework.samples.petclinic.owner.OwnerController","transaction.id":"28b7fb8d5aba51f1","trace.id":"2869b25b5469590610fea49ac04af7da"}
+{"@timestamp":"2019-09-17T13:16:48.038Z", "log.level":"ERROR", "message":"Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed; nested exception is java.lang.RuntimeException: Expected: controller used to showcase what happens when an exception is thrown] with root cause", "process.thread.name":"http-nio-8080-exec-1","log.logger":"org.apache.catalina.core.ContainerBase.[Tomcat].[localhost].[/].[dispatcherServlet]","log.origin":{"file.name":"DirectJDKLog.java","function":"log","file.line":175},"error.type":"java.lang.RuntimeException","error.message":"Expected: controller used to showcase what happens when an exception is thrown","error.stack_trace":[
+	"java.lang.RuntimeException: Expected: controller used to showcase what happens when an exception is thrown",
+	"\tat org.springframework.samples.petclinic.system.CrashController.triggerException(CrashController.java:33)",
+	"\tat sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)",
+	"\tat sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)",
+	"\tat sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)",
+	"\tat java.lang.reflect.Method.invoke(Method.java:498)",
+	"\tat org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61)",
+	"\tat java.lang.Thread.run(Thread.java:748)"]}</pre>
+</div>
+<div class="position-relative"><h3><a id="_why_ecs_logging"></a>Why ECS logging?</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/ecs-logging-java/edit/0.x/docs/intro.asciidoc">edit</a></div>
+<div class="variablelist">
+<dl class="variablelist">
+<dt>
+<span class="term">
+<span class="strong strong"><strong>No parsing of the log file required</strong></span>
+</span>
+</dt>
+<dd>
+<p>ECS-compatible JSON doesn&#8217;t require the use of Logstash or grok parsing via an ingest node pipeline.</p>
+</dd>
+<dt>
+<span class="term">
+<span class="strong strong"><strong>No external dependencies</strong></span>
+</span>
+</dt>
+<dd>
+<p>By not using any external dependencies such as JSON serializers,
+the library is incredibly lightweight.</p>
+</dd>
+<dt>
+<span class="term">
+<span class="strong strong"><strong>Highly efficient</strong></span>
+</span>
+</dt>
+<dd>
+<p>The log4j2 <code class="literal">EcsLayout</code> does not allocate any memory (unless the log event contains an <code class="literal">Exception</code>) which reduces GC pressure.
+This is achieved by manually serializing JSON so that no intermediate JSON or map representation of a log event is needed.</p>
+</dd>
+<dt>
+<span class="term">
+<span class="strong strong"><strong>Decently human-readable JSON structure</strong></span>
+</span>
+</dt>
+<dd>
+<p>The first three fields are always <code class="literal">@timestamp</code>, <code class="literal">log.level</code> and <code class="literal">message</code>.
+It&#8217;s also possible to format stack traces so that each element is rendered in a new line.</p>
+</dd>
+<dt>
+<span class="term">
+<span class="strong strong"><strong>Enjoy the benefits of a common schema</strong></span>
+</span>
+</dt>
+<dd>
+<p>Use the Kibana <a href="/guide/en/observability/8.19/monitor-logs.html" class="ulink" target="_top">Logs app</a> without additional configuration.</p>
+<p>Using a common schema across different services and teams makes it possible create reusable dashboards and avoids <a href="/guide/en/elasticsearch/reference/8.19/mapping.html#mapping-limit-settings" class="ulink" target="_top">mapping explosions</a>.</p>
+</dd>
+<dt>
+<span class="term">
+<span class="strong strong"><strong>APM Log correlation</strong></span>
+</span>
+</dt>
+<dd>
+<p>If you&#8217;re using the Elastic APM Java agent,
+log correlation is enabled by default starting in version 1.30.0.
+In previous versions, log correlation is off by default, but can be enabled by setting
+the <code class="literal">enable_log_correlation</code> config to <code class="literal">true</code>.
+This lets you jump from the <a href="/guide/en/kibana/8.19/spans.html" class="ulink" target="_top">Span timeline in the APM UI</a> to the <a href="/guide/en/observability/8.19/monitor-logs.html" class="ulink" target="_top">Logs app</a>,
+showing only the logs which belong to the corresponding request.
+Vice versa, you can also jump from a log line in the Logs UI to the Span Timeline of the APM UI.</p>
+</dd>
+</dl>
+</div>
+<div class="position-relative"><h4><a id="_additional_advantages_when_using_in_combination_with_filebeat"></a>Additional advantages when using in combination with Filebeat</h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/ecs-logging-java/edit/0.x/docs/intro.asciidoc">edit</a></div>
+<p>We recommend using this library to log into a JSON log file and using Filebeat to send the logs to Elasticsearch. Here are a few benefits to this approach.</p>
+<div class="variablelist">
+<dl class="variablelist">
+<dt>
+<span class="term">
+<span class="strong strong"><strong>Resilient in case of outages</strong></span>
+</span>
+</dt>
+<dd>
+<p><a href="/guide/en/beats/filebeat/8.19/how-filebeat-works.html#at-least-once-delivery" class="ulink" target="_top">Guaranteed at-least-once delivery</a>
+without buffering within the application, thus no risk of <code class="literal">OutOfMemoryError</code> s or lost events.
+There&#8217;s also the option to use either the JSON logs or plain-text logs as a fallback.</p>
+</dd>
+<dt>
+<span class="term">
+<span class="strong strong"><strong>Loose coupling</strong></span>
+</span>
+</dt>
+<dd>
+<p>The application does not need to know the details of the logging backend (URI, credentials, etc.).
+You can also leverage alternative <a href="/guide/en/beats/filebeat/8.19/configuring-output.html" class="ulink" target="_top">Filebeat outputs</a>,
+like Logstash, Kafka or Redis.</p>
+</dd>
+<dt>
+<span class="term">
+<span class="strong strong"><strong>Index Lifecycle management</strong></span>
+</span>
+</dt>
+<dd>
+<p>Leverage Filebeat&#8217;s default <a href="/guide/en/beats/filebeat/8.19/ilm.html" class="ulink" target="_top">index lifecycle management settings</a>.
+This is much more efficient than using daily indices.</p>
+</dd>
+<dt>
+<span class="term">
+<span class="strong strong"><strong>Efficient Elasticsearch mappings</strong></span>
+</span>
+</dt>
+<dd>
+<p>Leverage Filebeat&#8217;s default ECS-compatible <a href="/guide/en/beats/filebeat/8.19/configuration-template.html" class="ulink" target="_top">index template</a></p>
+</dd>
+</dl>
+</div>
+<div class="position-relative"><h3><a id="_mapping"></a>Mapping</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/ecs-logging-java/edit/0.x/docs/intro.asciidoc">edit</a></div>
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+</colgroup>
+<tbody>
+<tr>
+<td align="left" valign="top"><p>ECS field</p></td>
+<td align="left" valign="top"><p>Log4j2 API</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><a href="/guide/en/ecs/8.17/ecs-base.html" class="ulink" target="_top"><code class="literal">@timestamp</code></a></p></td>
+<td align="left" valign="top"><p><a href="https://logging.apache.org/log4j/log4j-2.3/log4j-core/apidocs/org/apache/logging/log4j/core/LogEvent.html#getTimeMillis()" class="ulink" target="_top"><code class="literal">LogEvent#getTimeMillis()</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><a href="/guide/en/ecs/8.17/ecs-log.html" class="ulink" target="_top"><code class="literal">log.level</code></a></p></td>
+<td align="left" valign="top"><p><a href="https://logging.apache.org/log4j/log4j-2.3/log4j-core/apidocs/org/apache/logging/log4j/core/LogEvent.html#getLevel()" class="ulink" target="_top"><code class="literal">LogEvent#getLevel()</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><a href="/guide/en/ecs/8.17/ecs-log.html" class="ulink" target="_top"><code class="literal">log.logger</code></a></p></td>
+<td align="left" valign="top"><p><a href="https://logging.apache.org/log4j/log4j-2.3/log4j-core/apidocs/org/apache/logging/log4j/core/LogEvent.html#getLoggerName()" class="ulink" target="_top"><code class="literal">LogEvent#getLoggerName()</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><a href="/guide/en/ecs/8.17/ecs-log.html" class="ulink" target="_top"><code class="literal">log.origin.file.name</code></a></p></td>
+<td align="left" valign="top"><p><a href="https://docs.oracle.com/javase/6/docs/api/java/lang/StackTraceElement.html#getFileName()" class="ulink" target="_top"><code class="literal">StackTraceElement#getFileName()</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><a href="/guide/en/ecs/8.17/ecs-log.html" class="ulink" target="_top"><code class="literal">log.origin.file.line</code></a></p></td>
+<td align="left" valign="top"><p><a href="https://docs.oracle.com/javase/6/docs/api/java/lang/StackTraceElement.html#getLineNumber()" class="ulink" target="_top"><code class="literal">StackTraceElement#getLineNumber()</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><a href="/guide/en/ecs/8.17/ecs-log.html" class="ulink" target="_top"><code class="literal">log.origin.function</code></a></p></td>
+<td align="left" valign="top"><p><a href="https://docs.oracle.com/javase/6/docs/api/java/lang/StackTraceElement.html#getMethodName()" class="ulink" target="_top"><code class="literal">StackTraceElement#getMethodName()</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><a href="/guide/en/ecs/8.17/ecs-base.html" class="ulink" target="_top"><code class="literal">message</code></a></p></td>
+<td align="left" valign="top"><p><a href="https://logging.apache.org/log4j/log4j-2.3/log4j-core/apidocs/org/apache/logging/log4j/core/LogEvent.html#getMessage()" class="ulink" target="_top"><code class="literal">LogEvent#getMessage()</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><a href="/guide/en/ecs/8.17/ecs-error.html" class="ulink" target="_top"><code class="literal">error.type</code></a></p></td>
+<td align="left" valign="top"><p><a href="https://docs.oracle.com/javase/7/docs/api/java/lang/Object.html#getClass()" class="ulink" target="_top"><code class="literal">Throwable#getClass()</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><a href="/guide/en/ecs/8.17/ecs-error.html" class="ulink" target="_top"><code class="literal">error.message</code></a></p></td>
+<td align="left" valign="top"><p><a href="https://docs.oracle.com/javase/7/docs/api/java/lang/Throwable.html#getMessage()" class="ulink" target="_top"><code class="literal">Throwable#getMessage()</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><a href="/guide/en/ecs/8.17/ecs-error.html" class="ulink" target="_top"><code class="literal">error.stack_trace</code></a></p></td>
+<td align="left" valign="top"><p><a href="https://docs.oracle.com/javase/7/docs/api/java/lang/Throwable.html#getStackTrace()" class="ulink" target="_top"><code class="literal">Throwable#getStackTrace()</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><a href="/guide/en/ecs/8.17/ecs-process.html" class="ulink" target="_top"><code class="literal">process.thread.name</code></a></p></td>
+<td align="left" valign="top"><p><a href="https://logging.apache.org/log4j/log4j-2.3/log4j-core/apidocs/org/apache/logging/log4j/core/LogEvent.html#getThreadName()" class="ulink" target="_top"><code class="literal">LogEvent#getThreadName()</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Each MDC entry is a top-level field <sup class="footnote">[<a id="_footnoteref_1" class="footnote" href="#_footnotedef_1" title="View footnote.">1</a>]</sup></p></td>
+<td align="left" valign="top"><p><a href="https://logging.apache.org/log4j/log4j-2.3/log4j-core/apidocs/org/apache/logging/log4j/core/LogEvent.html#getContextMap()" class="ulink" target="_top"><code class="literal">LogEvent#getContextMap()</code></a></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><a href="/guide/en/ecs/8.17/ecs-base.html" class="ulink" target="_top"><code class="literal">tags</code></a></p></td>
+<td align="left" valign="top"><p><a href="https://logging.apache.org/log4j/log4j-2.3/log4j-core/apidocs/org/apache/logging/log4j/core/LogEvent.html#getContextStack()" class="ulink" target="_top"><code class="literal">LogEvent#getContextStack()</code></a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="footnotes">
+<div class="footnote" id="_footnotedef_1">
+<sup>[<a href="#_footnoteref_1">1</a>]</sup> We recommend using existing <a href="/guide/en/ecs/8.17/ecs-field-reference.html" class="ulink" target="_top">ECS fields</a> for MDC values. If there is no appropriate ECS field, consider prefixing your fields with <code class="literal">labels.</code>, as in <code class="literal">labels.foo</code>, for simple key/value pairs. For nested structures, consider prefixing with <code class="literal">custom.</code>. This approach protects against conflicts in case ECS later adds the same fields but with a different mapping.
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+</span>
+<span class="next">
+<a href="setup.html">Get Started »</a>
+</span>
+</div>
+
+                  <!-- end body -->
+                </div>
+
+                <div class="col-12 order-3 col-lg-2 order-lg-3 h-almost-full-lg sticky-top-lg" id="right_col">
+                  <div id="sticky_content">
+                    <!-- The OTP is appended here -->
+                    <div class="row">
+                      <div class="col-0 col-md-4 col-lg-0" id="bottom_left_col"></div>
+                      <div class="col-12 col-md-8 col-lg-12">
+                        <div id="rtpcontainer">
+                          <div class="mktg-promo" id="most-popular">
+                            <p class="aside-heading">Most Popular</p>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/getting-started-elasticsearch?page=docs&placement=top-video">
+                                <p class="mb-0">Get Started with Elasticsearch</p>
+                              </a>
+                            </div>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/getting-started-kibana?page=docs&placement=top-video">
+                                <p class="mb-0">Intro to Kibana</p>
+                              </a>
+                            </div>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/introduction-elk-stack?page=docs&placement=top-video">
+                                <p class="mb-0">ELK for Logs & Metrics</p>
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Feedback widget -->
+                        <div id="feedbackWidgetContainer"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+
+        <div id='elastic-footer'></div>
+        <script src='https://www.elastic.co/elastic-footer.js'></script>
+        <!-- Footer Section end-->
+
+      </section>
+    </div>
+
+    <!-- Feedback modal -->
+    <div id="feedbackModalContainer"></div>
+
+    <script src="/guide/static/jquery.js"></script>
+    <script type="text/javascript" src="/guide/static/docs-v1.js"></script>
+    <script type="text/javascript">
+  window.initial_state = {}</script>
+  </body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Optional settings | Elastic Cloud Enterprise Reference [3.8] | Elastic</title>
+<meta class="elastic" name="content" content="Optional settings | Elastic Cloud Enterprise Reference [3.8]">
+
+<link rel="home" href="index.html" title="Elastic Cloud Enterprise Reference [3.8]"/>
+<link rel="up" href="ece-sign-outgoing-saml-message.html" title="Sign outgoing SAML messages"/>
+<link rel="prev" href="ece-sign-outgoing-saml-message.html" title="Sign outgoing SAML messages"/>
+<link rel="next" href="ece-secure-clusters-oidc.html" title="Secure your clusters with OpenID Connect"/>
+<meta class="elastic" name="product_version" content="3.8"/>
+<meta class="elastic" name="product_name" content="ECE"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/CloudEnterprise/Reference/3.8"/>
+<meta name="DC.subject" content="ECE"/>
+<meta name="DC.identifier" content="3.8"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ece-sign-outgoing-saml-message.html">« Sign outgoing SAML messages</a>
+</span>
+<span class="next">
+<a href="ece-secure-clusters-oidc.html">Secure your clusters with OpenID Connect »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Cloud Enterprise Reference [3.8]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ece-administering-deployments.html">Administering deployments</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ece-securing-clusters.html">Secure your clusters</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ece-sign-outgoing-saml-message.html">Sign outgoing SAML messages</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Optional settings</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/shared/ec-ce-securing-clusters-saml-message.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/users-roles/cluster-or-deployment-auth/saml">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="ece_optional_settings"></a>Optional settings</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/shared/ec-ce-securing-clusters-saml-message.asciidoc">edit</a></div>
+</div></div></div>
+<p>The following optional realm settings are supported:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<code class="literal">force_authn</code> Specifies whether to set the <code class="literal">ForceAuthn</code> attribute when
+requesting that the IdP authenticate the current user. If set to <code class="literal">true</code>, the
+IdP is required to verify the user&#8217;s identity, irrespective of any existing
+sessions they might have. Defaults to <code class="literal">false</code>.
+</li>
+<li class="listitem">
+<code class="literal">idp.use_single_logout</code> Indicates whether to utilise the Identity Provider&#8217;s
+<code class="literal">&lt;SingleLogoutService&gt;</code> (if one exists in the IdP metadata file). Defaults to
+<code class="literal">true</code>.
+</li>
+</ul>
+</div>
+<p>After completing these steps, you can log in to Kibana by authenticating against your SAML IdP. If you encounter any issues with the configuration, refer to the <a href="/guide/en/elasticsearch/reference/8.19/trb-security-saml.html" class="ulink" target="_top">SAML troubleshooting page</a> which contains information about common issues and suggestions for their resolution.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ece-sign-outgoing-saml-message.html">« Sign outgoing SAML messages</a>
+</span>
+<span class="next">
+<a href="ece-secure-clusters-oidc.html">Secure your clusters with OpenID Connect »</a>
+</span>
+</div>
+</body>
+</html>

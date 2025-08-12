@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Security Files | X-Pack for the Elastic Stack [6.2] | Elastic</title>
+<meta class="elastic" name="content" content="Security Files | X-Pack for the Elastic Stack [6.2]">
+
+<link rel="home" href="index.html" title="X-Pack for the Elastic Stack [6.2]"/>
+<link rel="up" href="security-reference.html" title="Reference"/>
+<link rel="prev" href="security-privileges.html" title="Security Privileges"/>
+<link rel="next" href="xpack-monitoring.html" title="Monitoring the Elastic Stack"/>
+<meta class="elastic" name="product_version" content="6.2"/>
+<meta class="elastic" name="product_name" content="X-Pack"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/XPack/Reference/6.2"/>
+<meta name="DC.subject" content="X-Pack"/>
+<meta name="DC.identifier" content="6.2"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 6.2 of the Elastic Stack has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+<a href="https://www.elastic.co/guide/index.html">current release documentation</a>.
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="security-privileges.html">« Security Privileges</a>
+</span>
+<span class="next">
+<a href="xpack-monitoring.html">Monitoring the Elastic Stack »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">X-Pack for the Elastic Stack [6.2]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="elasticsearch-security.html">Securing the Elastic Stack</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="security-reference.html">Reference</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Security Files</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/security/reference/files.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="security-files"></a>Security Files</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/security/reference/files.asciidoc">edit</a></div>
+</div></div></div>
+<p>The X-Pack security uses the following files:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<code class="literal">ES_PATH_CONF/x-pack/roles.yml</code> defines the roles in use on the cluster
+(read more <a class="xref" href="defining-roles.html#roles-management-file" title="File-based Role Management">here</a>).
+</li>
+<li class="listitem">
+<code class="literal">ES_PATH_CONF/x-pack/users</code> defines the users and their hashed passwords for
+the <a class="xref" href="file-realm.html" title="File-based User Authentication"><code class="literal">file</code> realm</a>.
+</li>
+<li class="listitem">
+<code class="literal">ES_PATH_CONF/x-pack/users_roles</code> defines the user roles assignment for the
+the <a class="xref" href="file-realm.html" title="File-based User Authentication"><code class="literal">file</code> realm</a>.
+</li>
+<li class="listitem">
+<code class="literal">ES_PATH_CONF/x-pack/role_mapping.yml</code> defines the role assignments for a
+Distinguished Name (DN) to a role. This allows for LDAP and Active Directory
+groups and users and PKI users to be mapped to roles (read more
+<a class="xref" href="mapping-roles.html" title="Mapping Users and Groups to Roles">here</a>).
+</li>
+<li class="listitem">
+<code class="literal">ES_PATH_CONF/x-pack/log4j2.properties</code> contains audit information (read more
+<a class="xref" href="auditing.html#logging-file">here</a>).
+</li>
+</ul>
+</div>
+<div class="important admon">
+<div class="icon"></div>
+<div class="admon_content">
+<a id="security-files-location"></a>
+<p>Any files that X-Pack security uses must be stored in the Elasticsearch
+            configuration directory. Elasticsearch runs with restricted permissions
+            and is only permitted to read from the locations configured in the
+            directory layout for enhanced security.</p>
+</div>
+</div>
+<p>Several of these files are in the YAML format. When you edit these files, be
+aware that YAML is indentation-level sensitive and indentation errors can lead
+to configuration errors. Avoid the tab character to set indentation levels, or
+use an editor that automatically expands tabs to spaces.</p>
+<p>Be careful to properly escape YAML constructs such as <code class="literal">:</code> or leading exclamation
+points within quoted strings. Using the <code class="literal">|</code> or <code class="literal">&gt;</code> characters to define block
+literals instead of escaping the problematic characters can help avoid problems.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="security-privileges.html">« Security Privileges</a>
+</span>
+<span class="next">
+<a href="xpack-monitoring.html">Monitoring the Elastic Stack »</a>
+</span>
+</div>
+</body>
+</html>

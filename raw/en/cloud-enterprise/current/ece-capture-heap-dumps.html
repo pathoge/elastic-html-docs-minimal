@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Deployment heap dumps | Elastic Cloud Enterprise Reference [3.8] | Elastic</title>
+<meta class="elastic" name="content" content="Deployment heap dumps | Elastic Cloud Enterprise Reference [3.8]">
+
+<link rel="home" href="index.html" title="Elastic Cloud Enterprise Reference [3.8]"/>
+<link rel="up" href="ece-administering-deployments.html" title="Administering deployments"/>
+<link rel="prev" href="ece-securing-clusters-JWT.html" title="Secure your clusters with JWT"/>
+<link rel="next" href="ece-capture-thread-dumps.html" title="Deployment thread dumps"/>
+<meta class="elastic" name="product_version" content="3.8"/>
+<meta class="elastic" name="product_name" content="ECE"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/CloudEnterprise/Reference/3.8"/>
+<meta name="DC.subject" content="ECE"/>
+<meta name="DC.identifier" content="3.8"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ece-securing-clusters-JWT.html">« Secure your clusters with JWT</a>
+</span>
+<span class="next">
+<a href="ece-capture-thread-dumps.html">Deployment thread dumps »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Cloud Enterprise Reference [3.8]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ece-administering-deployments.html">Administering deployments</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Deployment heap dumps</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-heap-dumps.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/troubleshoot/deployments/cloud-enterprise/heap-dumps">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ece-capture-heap-dumps"></a>Deployment heap dumps</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-heap-dumps.asciidoc">edit</a></div>
+</div></div></div>
+<p>From the Elastic Cloud Enterprise console you can capture JVM heap dumps from deployment instances. This can aid in debugging memory-related issues. Elastic Cloud Enterprise supports two kinds of heap dumps: out-of-memory and on-demand. Out-of-memory heap dumps are captured when the instance JVM runs out of memory and crashes. On-demand heap dumps can be captured from a running instance at any time.</p>
+<div class="position-relative"><h3><a id="ece-view-heap-dumps"></a>Viewing and downloading heap dumps</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-heap-dumps.asciidoc">edit</a></div>
+<p>You can view and download captured heap dumps for a given deployment.</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+<a class="xref" href="ece-login.html" title="Log into the Cloud UI">Log into the Cloud UI</a>.
+</li>
+<li class="listitem">
+<p>On the deployments page, select your deployment.</p>
+<p>Narrow the list by name, ID, or choose from several other filters. To further define the list, use a combination of filters.</p>
+</li>
+<li class="listitem">
+From your deployment menu go to the <span class="strong strong"><strong>Heap dumps</strong></span> page.
+</li>
+</ol>
+</div>
+<p>From this page, you can view all heap dumps that have been captured on your deployment and download a heap dump for analysis.</p>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>Only one heap dump is retained per instance.</p>
+</div>
+</div>
+<div class="warning admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>Heap dumps contain the unsanitized contents of the instance&#8217;s heap. There are typically secrets and other sensitive data contained in heap dumps, and great care should be taken when handling and sharing them.</p>
+</div>
+</div>
+<div class="position-relative"><h3><a id="ece-capture-on-demand-heap-dump"></a>Capturing a new on-demand heap dump</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-heap-dumps.asciidoc">edit</a></div>
+<p>You can capture an on-demand heap dump from the deployment overview page.</p>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>The JVM will be paused while the heap dump is being captured, so there may be a temporary performance or availability impact. Only one heap dump can be captured from a given instance at a time.</p>
+</div>
+</div>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+<a class="xref" href="ece-login.html" title="Log into the Cloud UI">Log into the Cloud UI</a>.
+</li>
+<li class="listitem">
+<p>On the deployments page, select your deployment.</p>
+<p>Narrow the list by name, ID, or choose from several other filters. To further define the list, use a combination of filters.</p>
+</li>
+<li class="listitem">
+From the deployment overview, find the instance you want to capture a heap dump from, select the instance context menu, and choose <span class="strong strong"><strong>Capture heap dump</strong></span>
+</li>
+</ol>
+</div>
+<p>Alternatively, you can capture an on-demand heap dump directly from the <span class="strong strong"><strong>Heap dumps</strong></span> page.</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+<a class="xref" href="ece-login.html" title="Log into the Cloud UI">Log into the Cloud UI</a>.
+</li>
+<li class="listitem">
+<p>On the deployments page, select your deployment.</p>
+<p>Narrow the list by name, ID, or choose from several other filters. To further define the list, use a combination of filters.</p>
+</li>
+<li class="listitem">
+From your deployment menu, go to the <span class="strong strong"><strong>Heap dumps</strong></span> page.
+</li>
+<li class="listitem">
+From the dropdown, choose the instance you want to capture a heap dump from, and select <span class="strong strong"><strong>Start capture</strong></span>
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ece-securing-clusters-JWT.html">« Secure your clusters with JWT</a>
+</span>
+<span class="next">
+<a href="ece-capture-thread-dumps.html">Deployment thread dumps »</a>
+</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Installing Sense | Sense Documentation | Elastic</title>
+<meta class="elastic" name="content" content="Installing Sense | Sense Documentation">
+
+<link rel="home" href="index.html" title="Sense Documentation"/>
+<link rel="up" href="index.html" title="Sense Documentation"/>
+<link rel="prev" href="introduction.html" title="Introduction"/>
+<link rel="next" href="sense-ui.html" title="The Sense UI"/>
+<meta class="elastic" name="product_version" content="master"/>
+<meta class="elastic" name="product_name" content="Sense"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/Elasticsearch/Sense-Editor"/>
+<meta name="DC.subject" content="Sense"/>
+<meta name="DC.identifier" content="master"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="introduction.html">« Introduction</a>
+</span>
+<span class="next">
+<a href="sense-ui.html">The Sense UI »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Sense Documentation</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Installing Sense</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/sense/edit/master/docs/installing_sense.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="installing"></a>Installing Sense</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/sense/edit/master/docs/installing_sense.asciidoc">edit</a></div>
+</div></div></div>
+<p>Sense is a Kibana app. To get up and running you will first need to download Kibana and install as instructed <a href="/downloads/kibana" class="ulink" target="_top">here</a>.
+You will need Kibana 4.2 or higher.
+Once Kibana is installed, you can install Sense running the following command from your Kibana folder:</p>
+<div class="pre_wrapper lang-bash">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-bash">$./bin/kibana plugin --install elastic/sense</pre>
+</div>
+<p>This will download and install the latest available version of Sense.</p>
+<p>You will now need to start Kibana:</p>
+<div class="pre_wrapper lang-bash">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-bash">$./bin/kibana</pre>
+</div>
+<p>You should now be able to access Sense with a web browser on <a href="http://localhost:5601/app/sense" class="ulink" target="_top">http://localhost:5601/app/sense</a> (replace host and port
+if you configured them differently in Kibana).</p>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>By default, Kibana 4.2 requires an active Elasticsearch instance of version 2.0 or higher.
+If you want to use Sense without this requirement
+see instructions <a class="xref" href="installing.html#disable_discover" title="Running against Elasticsearch 1.x / disabling Kibana&#8217;s Discover, Visualize &amp; Dashboard apps">here</a>.</p>
+</div>
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="min_req"></a>Minimum Requirements</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/sense/edit/master/docs/installing_sense.asciidoc">edit</a></div>
+</div></div></div>
+<p>To run Sense you will need:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Kibana of version 4.2 or later.
+</li>
+<li class="listitem">
+A <a href="/support/matrix#matrix_browsers" class="ulink" target="_top">modern browser</a>
+</li>
+</ul>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="disable_discover"></a>Running against Elasticsearch 1.x / disabling Kibana&#8217;s Discover, Visualize &amp; Dashboard apps</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/sense/edit/master/docs/installing_sense.asciidoc">edit</a></div>
+</div></div></div>
+<p>Kibana ships by default with 3 handy apps called Discover, Visualize and Dashboard. These applications
+require an active Elasticsearch cluster of version 2.0 or higher.</p>
+<p>In order to use Sense with Elasticsearch 1.x, or if you don&#8217;t want the overhead of the extra
+apps, add the following lines to your <code class="literal">config/kibana.yml</code> file:</p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">kibana.enabled: false        # disable the standard kibana discovery, visualize &amp; dashboard plugins
+elasticsearch.enabled: false # do not require a running Elasticsearch 2.0 instance</pre>
+</div>
+<p>After this change you will need to restart Kibana.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="securing_sense"></a>Securing Sense</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/sense/edit/master/docs/installing_sense.asciidoc">edit</a></div>
+</div></div></div>
+<p>Sense is meant to be used as a local development tool. As such, it will send requests to any host &amp; port combination,
+just as a local curl command would. To overcome the CORS limitations enforced by browsers, Sense&#8217;s Node.js backend
+serves as a proxy to send requests on behalf of the browser. However, if put on a server and exposed to the internet
+this can become a security risk. In those cases, we highly recommend you lock down the proxy by setting the
+<code class="literal">sense.proxyFilter</code> setting. The setting accepts a list of regular expressions that are evaluated against each URL
+ the proxy is requested to retrieve. If none of the regular expressions match the proxy will reject the request.</p>
+<p>Here is an example configuration the only allows Sense to connect to localhost:</p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">sense.proxyFilter:
+  - ^https?://(localhost|127\.0\.0\.1|\[::0\]).*</pre>
+</div>
+<p>You will need to restart Kibana for these changes to take effect.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="configuration"></a>Configuration</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/sense/edit/master/docs/installing_sense.asciidoc">edit</a></div>
+</div></div></div>
+<p>You can add the following options in the <code class="literal">config/kibana.yml</code> file:</p>
+<div class="variablelist">
+<dl class="variablelist">
+<dt>
+<span class="term">
+<code class="literal">sense.defaultServerUrl</code>
+</span>
+</dt>
+<dd>
+The default value of the Server text box, where Sense sends all its requests to.
+Note that Sense remember the last server you used. This setting only has effect when Sense first loaded.
+Defaults to <code class="literal">localhost:9200</code>
+</dd>
+<dt>
+<span class="term">
+<code class="literal">sense.proxyFilter</code>
+</span>
+</dt>
+<dd>
+A list of regular expressions that are used to validate any outgoing request from Sense. If none
+of these match, the request will be rejected. Defaults to <code class="literal">.*</code> . See <a class="xref" href="installing.html#securing_sense" title="Securing Sense">Securing Sense</a> for more details.
+</dd>
+<dt>
+<span class="term">
+<code class="literal">sense.proxyConfig</code>
+</span>
+</dt>
+<dd>
+<p>
+A list of configuration options that are based on the proxy target. Use this to set custom timeouts or SSL settings for specific hosts. This is done by defining a set of <code class="literal">match</code> criteria using wildcards/globs which will be checked against each request. The configuration from all matching rules will then be merged together to configure the proxy used for that request.
+</p>
+<p>The valid match keys are <code class="literal">match.protocol</code>, <code class="literal">match.host</code>, <code class="literal">match.port</code>, and <code class="literal">match.path</code>. All of these keys default to <code class="literal">*</code>, which means they will match any value.</p>
+<p>Example:</p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">sense.proxyConfig:
+  - match:
+      host: "*.internal.org" # allow any host that ends in .internal.org
+      port: "{9200..9299}" # allow any port from 9200-9299
+
+    ssl:
+      ca: "/opt/certs/internal.ca"
+      # "key" and "cert" are also valid options here
+
+  - match:
+      protocol: "https"
+
+    ssl:
+      verify: false # allows any certificate to be used, even self-signed certs
+
+  # since this rule has no "match" section it matches everything
+  - timeout: 180000 # 3 minutes</pre>
+</div>
+</dd>
+</dl>
+</div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>Kibana needs to be restarted after each change to the configuration for them to be applied.</p>
+</div>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="manual_download"></a>Manual Download</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/sense/edit/master/docs/installing_sense.asciidoc">edit</a></div>
+</div></div></div>
+<p>Kibana’s <code class="literal">bin/plugin</code> script requires direct internet access for downloading and installing Sense.
+If your server doesn’t have internet access, you can download the Sense tar file from the following link:
+<a href="https://download.elasticsearch.org/elastic/sense/sense-latest.tar.gz" class="ulink" target="_top">https://download.elasticsearch.org/elastic/sense/sense-latest.tar.gz</a></p>
+<p>Once downloaded you can install Sense using the following command:</p>
+<div class="pre_wrapper lang-bash">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-bash">$ bin/kibana plugin -i sense -u file:///PATH_TO_SENSE_TAR_FILE</pre>
+</div>
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="introduction.html">« Introduction</a>
+</span>
+<span class="next">
+<a href="sense-ui.html">The Sense UI »</a>
+</span>
+</div>
+</body>
+</html>

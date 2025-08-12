@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Scale out your installation | Elastic Cloud Enterprise Reference [3.8] | Elastic</title>
+<meta class="elastic" name="content" content="Scale out your installation | Elastic Cloud Enterprise Reference [3.8]">
+
+<link rel="home" href="index.html" title="Elastic Cloud Enterprise Reference [3.8]"/>
+<link rel="up" href="ece-administering-ece.html" title="Administering your installation"/>
+<link rel="prev" href="ece-administering-ece.html" title="Administering your installation"/>
+<link rel="next" href="ece-change-roles.html" title="Assign roles to hosts"/>
+<meta class="elastic" name="product_version" content="3.8"/>
+<meta class="elastic" name="product_name" content="ECE"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/CloudEnterprise/Reference/3.8"/>
+<meta name="DC.subject" content="ECE"/>
+<meta name="DC.identifier" content="3.8"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ece-administering-ece.html">« Administering your installation</a>
+</span>
+<span class="next">
+<a href="ece-change-roles.html">Assign roles to hosts »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Cloud Enterprise Reference [3.8]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ece-administering-ece.html">Administering your installation</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Scale out your installation</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-administering-ece.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/maintenance/ece/scale-out-installation">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ece-add-capacity"></a>Scale out your installation</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-administering-ece.asciidoc">edit</a></div>
+</div></div></div>
+<p>Elastic Cloud Enterprise scales to whatever capacity you need. If you need more processing capacity because your allocators are close to being maxed out or because you want to enable high availability and need an additional availability zone, simply add more capacity and change your deployment configuration to make use of it.</p>
+<p>Check the available capacity:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+<a class="xref" href="ece-login.html" title="Log into the Cloud UI">Log into the Cloud UI</a>.
+</li>
+<li class="listitem">
+<p>From the <span class="strong strong"><strong>Platform</strong></span> menu, select <span class="strong strong"><strong>Allocators</strong></span> to view the available capacity.</p>
+<p>Narrow the list by name, ID, or choose from several other filters. To further define the list, use a combination of filters.</p>
+<p>In this case 3 GB and 6 GB on two different allocators:</p>
+<div class="imageblock">
+<div class="content">
+<img src="images/ece-available-capacity.png" alt="The available capacity in an installation">
+</div>
+</div>
+</li>
+</ol>
+</div>
+<p>If this is not sufficient, add more capacity to your installation:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a class="xref" href="ece-installing-additional.html" title="Install ECE on additional hosts">Install Elastic Cloud Enterprise on additional hosts</a> to create additional capacity.
+</li>
+<li class="listitem">
+<a class="xref" href="set-allocator-settings.html" title="Set allocator settings">Add capacity</a> to existing allocators by updating the allocator settings when adding memory to the host.
+</li>
+<li class="listitem">
+<a class="xref" href="ece-change-roles.html" title="Assign roles to hosts">Assign roles</a> to the additional hosts. If you need to handle a larger search or logging workload, assign the new hosts the allocator role.
+</li>
+<li class="listitem">
+(Optional) <a class="xref" href="ece-configuring-ece-tag-allocators.html" title="Tag your allocators">Tag allocators</a> to the new host to indicate what kind of hardware you have available.
+</li>
+<li class="listitem">
+<a class="xref" href="ece-resize-deployment.html" title="Resize your deployment">Resize your deployment</a> to handle a larger workload.
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ece-administering-ece.html">« Administering your installation</a>
+</span>
+<span class="next">
+<a href="ece-change-roles.html">Assign roles to hosts »</a>
+</span>
+</div>
+</body>
+</html>

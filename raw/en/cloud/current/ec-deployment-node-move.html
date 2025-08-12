@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Why did my node move to a different host? | Elasticsearch Service Documentation | Elastic</title>
+<meta class="elastic" name="content" content="Why did my node move to a different host? | Elasticsearch Service Documentation">
+
+<link rel="home" href="index.html" title="Elasticsearch Service Documentation"/>
+<link rel="up" href="ec-monitoring-diagnose-resolve.html" title="Diagnose and resolve issues"/>
+<link rel="prev" href="ec-config-change-errors.html" title="How do I resolve node bootlooping?"/>
+<link rel="next" href="ec-snapshot-restore.html" title="Snapshot and restore"/>
+<meta class="elastic" name="product_version" content="latest"/>
+<meta class="elastic" name="product_name" content="Elastic Cloud"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Cloud/Reference"/>
+<meta name="DC.subject" content="Elastic Cloud"/>
+<meta name="DC.identifier" content="latest"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ec-config-change-errors.html">« How do I resolve node bootlooping?</a>
+</span>
+<span class="next">
+<a href="ec-snapshot-restore.html">Snapshot and restore »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch Service Documentation</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ec-monitoring.html">Monitoring your deployment</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ec-monitoring-diagnose-resolve.html">Diagnose and resolve issues</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Why did my node move to a different host?</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-monitoring-scenarios.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/troubleshoot/monitoring/node-moves-outages">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ec-deployment-node-move"></a>Why did my node move to a different host?</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-monitoring-scenarios.asciidoc">edit</a></div>
+</div></div></div>
+<p>To ensure that your nodes are located on healthy hosts, we vacate nodes to perform routine system maintenance or to remove a host with hardware issues from service.</p>
+<p>All major scheduled maintenance and incidents can be found on the Elastic <a href="https://status.elastic.co/" class="ulink" target="_top">status page</a>. You can subscribe to that page to be notified about updates.</p>
+<p>If events on your deployment don&#8217;t correlate to any items listed on the status page, the events are due to minor routine maintenance performed on only a subset of Elasticsearch Service deployments.</p>
+<p><span class="strong strong"><strong>What is the impact?</strong></span></p>
+<p>During the routine system maintenance, having replicas and multiple availability zones ensures minimal interruption to your service. When nodes are vacated, as long as you have high availability, all search and indexing requests are expected to work within the reduced capacity until the node is back to normal.</p>
+<p><span class="strong strong"><strong>How can I be notified when a node is changed?</strong></span></p>
+<p>To receive an email when nodes are added or removed from your deployment:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Follow the first five steps in <a class="xref" href="ec-cluster-health-notifications.html" title="Configure Stack monitoring alerts">Getting notified about deployment health issues</a>.
+</li>
+<li class="listitem">
+At Step 6, to choose the alert type for when a node is changed, select <span class="strong strong"><strong>CLUSTER HEALTH</strong></span> &#8594; <span class="strong strong"><strong>Nodes changed</strong></span> &#8594; <span class="strong strong"><strong>Edit alert</strong></span>.
+</li>
+</ol>
+</div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>If you have only one master node in your cluster, during the master node vacate no notification will be sent. Kibana needs to communicate with the master node in order to send a notification. One way to avoid this is by shipping your deployment metrics to a dedicated monitoring cluster, which you can configure in Step 2 of <a class="xref" href="ec-cluster-health-notifications.html" title="Configure Stack monitoring alerts">Getting notified about deployment health issues</a> when you enable logging and monitoring.</p>
+</div>
+</div>
+<div class="position-relative"><h4><a id="ec-node-host-outages"></a>Node host outages</h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-monitoring-scenarios.asciidoc">edit</a></div>
+<p>If a node&#8217;s host experiences an outage, the system automatically vacates the node and displays a related <code class="literal">Don't attempt to gracefully move shards</code> message on the <a class="xref" href="ec-activity-page.html" title="Keep track of deployment activity"><span class="strong strong"><strong>Activity</strong></span></a> page. Since the node is unavailable, the system skips checks that ensure the node&#8217;s shards have been moved before shutting down the node.</p>
+<p>Unless overridden or unable, the system will automatically recover the vacated node&#8217;s data from replicas or snapshots. If your cluster has high availability, all search and indexing requests should work within the reduced capacity until the node is back to normal.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ec-config-change-errors.html">« How do I resolve node bootlooping?</a>
+</span>
+<span class="next">
+<a href="ec-snapshot-restore.html">Snapshot and restore »</a>
+</span>
+</div>
+</body>
+</html>

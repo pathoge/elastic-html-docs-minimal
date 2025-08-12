@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Cef codec plugin v5.0.6 | Logstash Versioned Plugin Reference | Elastic</title>
+<meta class="elastic" name="content" content="Cef codec plugin v5.0.6 | Logstash Versioned Plugin Reference">
+
+<link rel="home" href="index.html" title="Logstash Versioned Plugin Reference"/>
+<link rel="up" href="codec-cef-index.html" title="Versioned cef codec plugin docs"/>
+<link rel="prev" href="v6.0.0-plugins-codecs-cef.html" title="Cef codec plugin v6.0.0"/>
+<link rel="next" href="v5.0.5-plugins-codecs-cef.html" title="Cef codec plugin v5.0.5"/>
+<meta class="elastic" name="product_version" content="versioned_plugin_docs"/>
+<meta class="elastic" name="product_name" content="Logstash"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Logstash/Plugin Reference"/>
+<meta name="DC.subject" content="Logstash"/>
+<meta name="DC.identifier" content="versioned_plugin_docs"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="v6.0.0-plugins-codecs-cef.html">« Cef codec plugin v6.0.0</a>
+</span>
+<span class="next">
+<a href="v5.0.5-plugins-codecs-cef.html">Cef codec plugin v5.0.5 »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Logstash Versioned Plugin Reference</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="codec-plugins.html">Codec plugins</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="codec-cef-index.html">Versioned cef codec plugin docs</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Cef codec plugin v5.0.6</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/logstash-docs/edit/versioned_plugin_docs/docs/versioned-plugins/codecs/cef-v5.0.6.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/logstash/versioned-plugins/v5-0-6-plugins-codecs-cef">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="v5.0.6-plugins-codecs-cef"></a>Cef codec plugin v5.0.6</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/logstash-docs/edit/versioned_plugin_docs/docs/versioned-plugins/codecs/cef-v5.0.6.asciidoc">edit</a></div>
+</div></div></div>
+
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Plugin version: v5.0.6
+</li>
+<li class="listitem">
+Released on: 2018-09-21
+</li>
+<li class="listitem">
+<a href="https://github.com/logstash-plugins/logstash-codec-cef/blob/v5.0.6/CHANGELOG.md" class="ulink" target="_top">Changelog</a>
+</li>
+</ul>
+</div>
+<p>For other versions, see the <a class="xref" href="codec-cef-index.html" title="Versioned cef codec plugin docs">overview list</a>.</p>
+<p>To learn more about Logstash, see the <a href="/guide/en/logstash/current/index.html" class="ulink" target="_top">Logstash Reference</a>.</p>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_getting_help_2316"></a>Getting help</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/logstash-docs/edit/versioned_plugin_docs/docs/versioned-plugins/include/6.x/plugin_header.asciidoc">edit</a></div>
+</div></div></div>
+<p>For questions about the plugin, open a topic in the <a href="http://discuss.elastic.co" class="ulink" target="_top">Discuss</a> forums. For bugs or feature requests, open an issue in <a href="https://github.com/logstash-plugins/logstash-codec-cef" class="ulink" target="_top">Github</a>.
+For the list of Elastic supported plugins, please consult the <a href="/support/matrix#matrix_logstash_plugins" class="ulink" target="_top">Elastic Support Matrix</a>.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_description_2294"></a>Description</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/logstash-docs/edit/versioned_plugin_docs/docs/versioned-plugins/codecs/cef-v5.0.6.asciidoc">edit</a></div>
+</div></div></div>
+<p>Implementation of a Logstash codec for the ArcSight Common Event Format (CEF)
+Based on Revision 20 of Implementing ArcSight CEF, dated from June 05, 2013
+<a href="https://community.saas.hpe.com/dcvta86296/attachments/dcvta86296/connector-documentation/1116/1/CommonEventFormatv23.pdf" class="ulink" target="_top">https://community.saas.hpe.com/dcvta86296/attachments/dcvta86296/connector-documentation/1116/1/CommonEventFormatv23.pdf</a></p>
+<p>If this codec receives a payload from an input that is not a valid CEF message, then it will
+produce an event with the payload as the <em>message</em> field and a <em>_cefparsefailure</em> tag.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="v5.0.6-plugins-codecs-cef-options"></a>Cef Codec Configuration Options</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/logstash-docs/edit/versioned_plugin_docs/docs/versioned-plugins/codecs/cef-v5.0.6.asciidoc">edit</a></div>
+</div></div></div>
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+<col class="col_3"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">Setting</th>
+<th align="left" valign="top">Input type</th>
+<th align="left" valign="top">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p><a class="xref" href="v5.0.6-plugins-codecs-cef.html#v5.0.6-plugins-codecs-cef-delimiter" title="delimiter"><code class="literal">delimiter</code></a></p></td>
+<td align="left" valign="top"><p><a href="/guide/en/logstash/current/configuration-file-structure.html#string" class="ulink" target="_top">string</a></p></td>
+<td align="left" valign="top"><p>No</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><a class="xref" href="v5.0.6-plugins-codecs-cef.html#v5.0.6-plugins-codecs-cef-fields" title="fields"><code class="literal">fields</code></a></p></td>
+<td align="left" valign="top"><p><a href="/guide/en/logstash/current/configuration-file-structure.html#array" class="ulink" target="_top">array</a></p></td>
+<td align="left" valign="top"><p>No</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><a class="xref" href="v5.0.6-plugins-codecs-cef.html#v5.0.6-plugins-codecs-cef-name" title="name"><code class="literal">name</code></a></p></td>
+<td align="left" valign="top"><p><a href="/guide/en/logstash/current/configuration-file-structure.html#string" class="ulink" target="_top">string</a></p></td>
+<td align="left" valign="top"><p>No</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><a class="xref" href="v5.0.6-plugins-codecs-cef.html#v5.0.6-plugins-codecs-cef-product" title="product"><code class="literal">product</code></a></p></td>
+<td align="left" valign="top"><p><a href="/guide/en/logstash/current/configuration-file-structure.html#string" class="ulink" target="_top">string</a></p></td>
+<td align="left" valign="top"><p>No</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><a class="xref" href="v5.0.6-plugins-codecs-cef.html#v5.0.6-plugins-codecs-cef-severity" title="severity"><code class="literal">severity</code></a></p></td>
+<td align="left" valign="top"><p><a href="/guide/en/logstash/current/configuration-file-structure.html#string" class="ulink" target="_top">string</a></p></td>
+<td align="left" valign="top"><p>No</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><a class="xref" href="v5.0.6-plugins-codecs-cef.html#v5.0.6-plugins-codecs-cef-signature" title="signature"><code class="literal">signature</code></a></p></td>
+<td align="left" valign="top"><p><a href="/guide/en/logstash/current/configuration-file-structure.html#string" class="ulink" target="_top">string</a></p></td>
+<td align="left" valign="top"><p>No</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><a class="xref" href="v5.0.6-plugins-codecs-cef.html#v5.0.6-plugins-codecs-cef-vendor" title="vendor"><code class="literal">vendor</code></a></p></td>
+<td align="left" valign="top"><p><a href="/guide/en/logstash/current/configuration-file-structure.html#string" class="ulink" target="_top">string</a></p></td>
+<td align="left" valign="top"><p>No</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><a class="xref" href="v5.0.6-plugins-codecs-cef.html#v5.0.6-plugins-codecs-cef-version" title="version"><code class="literal">version</code></a></p></td>
+<td align="left" valign="top"><p><a href="/guide/en/logstash/current/configuration-file-structure.html#string" class="ulink" target="_top">string</a></p></td>
+<td align="left" valign="top"><p>No</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>&nbsp;</p>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h4 class="title"><a id="v5.0.6-plugins-codecs-cef-delimiter"></a><code class="literal">delimiter</code></h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/logstash-docs/edit/versioned_plugin_docs/docs/versioned-plugins/codecs/cef-v5.0.6.asciidoc">edit</a></div>
+</div></div></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Value type is <a href="/guide/en/logstash/current/configuration-file-structure.html#string" class="ulink" target="_top">string</a>
+</li>
+<li class="listitem">
+There is no default value for this setting.
+</li>
+</ul>
+</div>
+<p>If your input puts a delimiter between each CEF event, you&#8217;ll want to set
+this to be that delimiter.</p>
+<p>For example, with the TCP input, you probably want to put this:</p>
+<pre class="literallayout">input {
+  tcp {
+    codec =&gt; cef { delimiter =&gt; "\r\n" }
+    # ...
+  }
+}</pre>
+
+<p>This setting allows the following character sequences to have special meaning:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<code class="literal">\r</code> (backslash "r") - means carriage return (ASCII 0x0D)
+</li>
+<li class="listitem">
+<code class="literal">\n</code> (backslash "n") - means newline (ASCII 0x0A)
+</li>
+</ul>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h4 class="title"><a id="v5.0.6-plugins-codecs-cef-deprecated_v1_fields"></a><code class="literal">deprecated_v1_fields</code>  (OBSOLETE)</h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/logstash-docs/edit/versioned_plugin_docs/docs/versioned-plugins/codecs/cef-v5.0.6.asciidoc">edit</a></div>
+</div></div></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+OBSOLETE WARNING: This configuration item is obsolete and will prevent the pipeline from starting if used
+</li>
+<li class="listitem">
+Value type is <a href="/guide/en/logstash/current/configuration-file-structure.html#boolean" class="ulink" target="_top">boolean</a>
+</li>
+<li class="listitem">
+There is no default value for this setting.
+</li>
+</ul>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h4 class="title"><a id="v5.0.6-plugins-codecs-cef-reverse_mapping"></a><code class="literal">reverse_mapping</code></h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/logstash-docs/edit/versioned_plugin_docs/docs/versioned-plugins/codecs/cef-v5.0.6.asciidoc">edit</a></div>
+</div></div></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Value type is &lt;<a href="/guide/en/logstash/current/configuration-file-structure.html#boolean" class="ulink" target="_top">boolean</a>
+</li>
+<li class="listitem">
+Default value is <code class="literal">false</code>
+</li>
+</ul>
+</div>
+<p>Set to true to adhere to the specifications and encode using the CEF key name (short name) for the CEF field names.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h4 class="title"><a id="v5.0.6-plugins-codecs-cef-fields"></a><code class="literal">fields</code></h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/logstash-docs/edit/versioned_plugin_docs/docs/versioned-plugins/codecs/cef-v5.0.6.asciidoc">edit</a></div>
+</div></div></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Value type is <a href="/guide/en/logstash/current/configuration-file-structure.html#array" class="ulink" target="_top">array</a>
+</li>
+<li class="listitem">
+Default value is <code class="literal">[]</code>
+</li>
+</ul>
+</div>
+<p>Fields to be included in CEV extension part as key/value pairs</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h4 class="title"><a id="v5.0.6-plugins-codecs-cef-name"></a><code class="literal">name</code></h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/logstash-docs/edit/versioned_plugin_docs/docs/versioned-plugins/codecs/cef-v5.0.6.asciidoc">edit</a></div>
+</div></div></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Value type is <a href="/guide/en/logstash/current/configuration-file-structure.html#string" class="ulink" target="_top">string</a>
+</li>
+<li class="listitem">
+Default value is <code class="literal">"Logstash"</code>
+</li>
+</ul>
+</div>
+<p>Name field in CEF header. The new value can include <code class="literal">%{foo}</code> strings
+to help you build a new value from other parts of the event.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h4 class="title"><a id="v5.0.6-plugins-codecs-cef-product"></a><code class="literal">product</code></h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/logstash-docs/edit/versioned_plugin_docs/docs/versioned-plugins/codecs/cef-v5.0.6.asciidoc">edit</a></div>
+</div></div></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Value type is <a href="/guide/en/logstash/current/configuration-file-structure.html#string" class="ulink" target="_top">string</a>
+</li>
+<li class="listitem">
+Default value is <code class="literal">"Logstash"</code>
+</li>
+</ul>
+</div>
+<p>Device product field in CEF header. The new value can include <code class="literal">%{foo}</code> strings
+to help you build a new value from other parts of the event.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h4 class="title"><a id="v5.0.6-plugins-codecs-cef-sev"></a><code class="literal">sev</code>  (OBSOLETE)</h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/logstash-docs/edit/versioned_plugin_docs/docs/versioned-plugins/codecs/cef-v5.0.6.asciidoc">edit</a></div>
+</div></div></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+OBSOLETE WARNING: This configuration item is obsolete and will prevent the pipeline from starting.
+</li>
+<li class="listitem">
+Value type is <a href="/guide/en/logstash/current/configuration-file-structure.html#string" class="ulink" target="_top">string</a>
+</li>
+<li class="listitem">
+There is no default value for this setting.
+</li>
+</ul>
+</div>
+<p>Obsolete severity field for CEF header use :severity instead.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h4 class="title"><a id="v5.0.6-plugins-codecs-cef-severity"></a><code class="literal">severity</code></h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/logstash-docs/edit/versioned_plugin_docs/docs/versioned-plugins/codecs/cef-v5.0.6.asciidoc">edit</a></div>
+</div></div></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Value type is <a href="/guide/en/logstash/current/configuration-file-structure.html#string" class="ulink" target="_top">string</a>
+</li>
+<li class="listitem">
+Default value is <code class="literal">"6"</code>
+</li>
+</ul>
+</div>
+<p>Severity field in CEF header. The new value can include <code class="literal">%{foo}</code> strings
+to help you build a new value from other parts of the event.</p>
+<p>Defined as field of type string to allow sprintf. The value will be validated
+to be an integer in the range from 0 to 10 (including).
+All invalid values will be mapped to the default of 6.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h4 class="title"><a id="v5.0.6-plugins-codecs-cef-signature"></a><code class="literal">signature</code></h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/logstash-docs/edit/versioned_plugin_docs/docs/versioned-plugins/codecs/cef-v5.0.6.asciidoc">edit</a></div>
+</div></div></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Value type is <a href="/guide/en/logstash/current/configuration-file-structure.html#string" class="ulink" target="_top">string</a>
+</li>
+<li class="listitem">
+Default value is <code class="literal">"Logstash"</code>
+</li>
+</ul>
+</div>
+<p>Signature ID field in CEF header. The new value can include <code class="literal">%{foo}</code> strings
+to help you build a new value from other parts of the event.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h4 class="title"><a id="v5.0.6-plugins-codecs-cef-vendor"></a><code class="literal">vendor</code></h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/logstash-docs/edit/versioned_plugin_docs/docs/versioned-plugins/codecs/cef-v5.0.6.asciidoc">edit</a></div>
+</div></div></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Value type is <a href="/guide/en/logstash/current/configuration-file-structure.html#string" class="ulink" target="_top">string</a>
+</li>
+<li class="listitem">
+Default value is <code class="literal">"Elasticsearch"</code>
+</li>
+</ul>
+</div>
+<p>Device vendor field in CEF header. The new value can include <code class="literal">%{foo}</code> strings
+to help you build a new value from other parts of the event.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h4 class="title"><a id="v5.0.6-plugins-codecs-cef-version"></a><code class="literal">version</code></h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/logstash-docs/edit/versioned_plugin_docs/docs/versioned-plugins/codecs/cef-v5.0.6.asciidoc">edit</a></div>
+</div></div></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Value type is <a href="/guide/en/logstash/current/configuration-file-structure.html#string" class="ulink" target="_top">string</a>
+</li>
+<li class="listitem">
+Default value is <code class="literal">"1.0"</code>
+</li>
+</ul>
+</div>
+<p>Device version field in CEF header. The new value can include <code class="literal">%{foo}</code> strings
+to help you build a new value from other parts of the event.</p>
+</div>
+
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="v6.0.0-plugins-codecs-cef.html">« Cef codec plugin v6.0.0</a>
+</span>
+<span class="next">
+<a href="v5.0.5-plugins-codecs-cef.html">Cef codec plugin v5.0.5 »</a>
+</span>
+</div>
+</body>
+</html>

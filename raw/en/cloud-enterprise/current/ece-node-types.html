@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Changes to index allocation and API | Elastic Cloud Enterprise Reference [3.8] | Elastic</title>
+<meta class="elastic" name="content" content="Changes to index allocation and API | Elastic Cloud Enterprise Reference [3.8]">
+
+<link rel="home" href="index.html" title="Elastic Cloud Enterprise Reference [3.8]"/>
+<link rel="up" href="ece-restful-api.html" title="RESTful API"/>
+<link rel="prev" href="ece-api-reference.html" title="API reference"/>
+<link rel="next" href="ece-script-reference.html" title="Script reference"/>
+<meta class="elastic" name="product_version" content="3.8"/>
+<meta class="elastic" name="product_name" content="ECE"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/CloudEnterprise/Reference/3.8"/>
+<meta name="DC.subject" content="ECE"/>
+<meta name="DC.identifier" content="3.8"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ece-api-reference.html">« API reference</a>
+</span>
+<span class="next">
+<a href="ece-script-reference.html">Script reference »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Cloud Enterprise Reference [3.8]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ece-restful-api.html">RESTful API</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Changes to index allocation and API</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/shared/ec-ce-node-types.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/cloud/cloud-enterprise/changes-to-index-allocation-api">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ece-node-types"></a>Changes to index allocation and API</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/shared/ec-ce-node-types.asciidoc">edit</a></div>
+</div></div></div>
+<p>Starting in Elasticsearch version 7.10, a <code class="literal">node_roles</code> field was added to each Elasticsearch element in a deployment plan. The <code class="literal">node_roles</code> field is used in place of the original <code class="literal">node_types</code> field when you enable a new feature such as autoscaling, or when you add a new warm and cold data tier.</p>
+<div class="important admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>This change might affect your index allocation and you need to take certain actions to ensure your index allocation and index lifecycle policies will continue to work as expected. Check <a href="/guide/en/elasticsearch/reference/8.19/migrate-index-allocation-filters.html" class="ulink" target="_top">Migrate index allocation filters to node roles</a> for instructions.</p>
+</div>
+</div>
+<p><span class="strong strong"><strong>If you use the Deployment API to manage your deployment</strong></span>, you need to update your integration to support the new node_roles field. There are a few important things to note:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+When migrating from <code class="literal">node_type</code> to <code class="literal">node_roles</code>, it is not possible to go back to using <code class="literal">node_type</code>.
+</li>
+<li class="listitem">
+The Elasticsearch topology elements must either all use <code class="literal">node_type</code> or all use <code class="literal">node_roles</code>.
+</li>
+<li class="listitem">
+The <code class="literal">node_roles</code> field is supported only on Elasticsearch version 7.10 and above.
+</li>
+<li class="listitem">
+The deployment templates have been updated to also include other elements (for example, <code class="literal">id</code>, <code class="literal">node_attributes</code>, <code class="literal">topology_element_controller</code>). These elements should also be sent when updating the deployment through the API.
+</li>
+</ul>
+</div>
+<p><span class="strong strong"><strong>If you manage your deployment through the UI</strong></span>, the deployment will automatically update to use the new <code class="literal">node_roles</code> field when you enable autoscaling or add a warm or cold data tier.</p>
+<p><span class="strong strong"><strong>If you use custom deployment templates</strong></span>, the templates need to be <a class="xref" href="ce-add-support-for-node-roles-and-autoscaling.html" title="Updating custom templates to support node_roles and autoscaling">updated to support <em>node_roles</em> and autoscaling</a>. Once that support has been added, deployments created using the custom template are enabled to use the autoscaling feature as well as hot, warm, cold, and frozen data tiers.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ece-api-reference.html">« API reference</a>
+</span>
+<span class="next">
+<a href="ece-script-reference.html">Script reference »</a>
+</span>
+</div>
+</body>
+</html>

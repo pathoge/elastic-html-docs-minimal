@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Secure your clusters | Elastic Cloud Enterprise Reference [3.8] | Elastic</title>
+<meta class="elastic" name="content" content="Secure your clusters | Elastic Cloud Enterprise Reference [3.8]">
+
+<link rel="home" href="index.html" title="Elastic Cloud Enterprise Reference [3.8]"/>
+<link rel="up" href="ece-administering-deployments.html" title="Administering deployments"/>
+<link rel="prev" href="ece-activity-page.html" title="Keep track of deployment activity"/>
+<link rel="next" href="ece-password-reset-elastic.html" title="Reset the password for the elastic user"/>
+<meta class="elastic" name="product_version" content="3.8"/>
+<meta class="elastic" name="product_name" content="ECE"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/CloudEnterprise/Reference/3.8"/>
+<meta name="DC.subject" content="ECE"/>
+<meta name="DC.identifier" content="3.8"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ece-activity-page.html">« Keep track of deployment activity</a>
+</span>
+<span class="next">
+<a href="ece-password-reset-elastic.html">Reset the password for the <code class="literal">elastic</code> user »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Cloud Enterprise Reference [3.8]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ece-administering-deployments.html">Administering deployments</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Secure your clusters</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-securing-clusters.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/users-roles/cluster-or-deployment-auth">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ece-securing-clusters"></a>Secure your clusters</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-securing-clusters.asciidoc">edit</a></div>
+</div></div></div>
+<p>Elastic Cloud Enterprise supports most of the security features that are part of the Elastic Stack. These features are designed to:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<p>Prevent unauthorized access with password protection and role-based access control:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Reset the <a class="xref" href="ece-password-reset-elastic.html" title="Reset the password for the elastic user"><code class="literal">elastic</code> user password</a>.
+</li>
+<li class="listitem">
+Use third-party authentication providers like <a class="xref" href="ece-securing-clusters-SAML.html" title="Secure your clusters with SAML">SAML</a>, <a class="xref" href="ece-securing-clusters-ldap.html" title="Secure your clusters with LDAP">LDAP</a>,
+<a class="xref" href="ece-securing-clusters-ad.html" title="Secure your clusters with Active Directory">Active Directory</a>, <a class="xref" href="ece-secure-clusters-oidc.html" title="Secure your clusters with OpenID Connect">OpenID Connect</a>, or <a class="xref" href="ece-secure-clusters-kerberos.html" title="Secure your clusters with Kerberos">Kerberos</a> to provide dynamic <a href="/guide/en/elasticsearch/reference/8.19/mapping-roles.html" class="ulink" target="_top">role mappings</a> for role based or attribute based access control.
+</li>
+<li class="listitem">
+Use Kibana Spaces and roles to <a href="/guide/en/kibana/8.19/tutorial-secure-access-to-kibana.html" class="ulink" target="_top">secure access to Kibana</a>.
+</li>
+<li class="listitem">
+Authorize and authenticate service accounts for Beats by <a href="/guide/en/beats/filebeat/8.19/beats-api-keys.html" class="ulink" target="_top">granting access using API keys</a>.
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Block unwanted traffic with <a class="xref" href="ece-traffic-filtering-deployment-configuration.html" title="Traffic Filtering">traffic filter</a>.
+</li>
+<li class="listitem">
+Secure your settings with the Elasticsearch <a class="xref" href="ece-configuring-keystore.html" title="Secure your settings">keystore</a>.
+</li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ece-activity-page.html">« Keep track of deployment activity</a>
+</span>
+<span class="next">
+<a href="ece-password-reset-elastic.html">Reset the password for the <code class="literal">elastic</code> user »</a>
+</span>
+</div>
+</body>
+</html>

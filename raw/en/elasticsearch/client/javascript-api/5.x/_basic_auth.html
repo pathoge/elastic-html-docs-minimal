@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Basic Auth | Elasticsearch Node.js client [5.x] | Elastic</title>
+<meta class="elastic" name="content" content="Basic Auth | Elasticsearch Node.js client [5.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch Node.js client [5.x]"/>
+<link rel="up" href="auth-reference.html" title="Authentication"/>
+<link rel="prev" href="auth-reference.html" title="Authentication"/>
+<link rel="next" href="_ssl_configuration.html" title="SSL configuration"/>
+<meta class="elastic" name="product_version" content="5.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/JavaScript/5.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="5.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 5.x has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="auth-reference.html">« Authentication</a>
+</span>
+<span class="next">
+<a href="_ssl_configuration.html">SSL configuration »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch Node.js client [5.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="auth-reference.html">Authentication</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Basic Auth</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-js/edit/5.x/docs/authentication.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="_basic_auth"></a>Basic Auth</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-js/edit/5.x/docs/authentication.asciidoc">edit</a></div>
+</div></div></div>
+<p>You can provide your credentials in the node(s) URL.</p>
+<div class="pre_wrapper lang-js">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-js">const { Client } = require('@elastic/elasticsearch')
+const client = new Client({
+  node: 'https://username:password@localhost:9200'
+})</pre>
+</div>
+<p>Or you can use the full node declaration.</p>
+<div class="pre_wrapper lang-js">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-js">const { URL } = require('url')
+const { Client } = require('@elastic/elasticsearch')
+const client = new Client({
+  node: {
+    url: new URL('https://username:password@localhost:9200'),
+    id: 'node-1',
+    ...
+  }
+})</pre>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="auth-reference.html">« Authentication</a>
+</span>
+<span class="next">
+<a href="_ssl_configuration.html">SSL configuration »</a>
+</span>
+</div>
+</body>
+</html>

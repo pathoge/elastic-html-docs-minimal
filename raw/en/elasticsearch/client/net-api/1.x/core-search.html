@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Search | Elasticsearch.Net and NEST: the .NET clients [1.x] | Elastic</title>
+<meta class="elastic" name="content" content="Search | Elasticsearch.Net and NEST: the .NET clients [1.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [1.x]"/>
+<link rel="up" href="core.html" title="Core"/>
+<link rel="prev" href="update.html" title="Update"/>
+<link rel="next" href="multi-search.html" title="Multi Search"/>
+<meta class="elastic" name="product_version" content="1.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/.Net/1.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="1.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 5.x has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="update.html">« Update</a>
+</span>
+<span class="next">
+<a href="multi-search.html">Multi Search »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch.Net and NEST:    the .NET clients [1.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="core.html">Core</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Search</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/search.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="core-search"></a>Search</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/search.asciidoc">edit</a></div>
+</div></div></div>
+<p>Search is <em>the</em> call you&#8217;ll probably use the most, as it exposes Elasticsearch&#8217;s key functionality: <span class="strong strong"><strong>search!</strong></span></p>
+<div class="position-relative"><h3><a id="_fluent_dsl_2"></a>Fluent DSL</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/search.asciidoc">edit</a></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var result = client.Search&lt;ElasticsearchProject&gt;(s =&gt; s
+    .From(0)
+    .Size(50)
+    .Query(q =&gt; ....)
+    .Filter(f =&gt; ....)
+);</pre>
+</div>
+<div class="position-relative"><h3><a id="_object_initializer_syntax_4"></a>Object Initializer Syntax</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/search.asciidoc">edit</a></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var searchRequest = new SearchRequest
+{
+    From = 0,
+    Size = 50,
+    Query = ...
+    Filter = ...
+};
+
+var result = client.Search&lt;ElasticsearchProject&gt;(searchRequest);</pre>
+</div>
+<div class="position-relative"><h3><a id="_handling_the_search_response"></a>Handling the Search response</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/search.asciidoc">edit</a></div>
+<p><code class="literal">.Search&lt;T&gt;</code> returns an <code class="literal">ISearchResponse&lt;T&gt;</code> which has a <code class="literal">Hits</code> property.</p>
+<p><code class="literal">Hits</code> is an <code class="literal">IEnumerable&lt;IHit&lt;T&gt;&gt;</code>.  <code class="literal">IHit&lt;T&gt;</code> contains a <code class="literal">Source</code> property which
+holds the original document <code class="literal">T</code>), along with other meta deta from Elasticsearch such
+as <code class="literal">Id</code>, <code class="literal">Score</code>, <code class="literal">Version</code>, <code class="literal">Index</code>, <code class="literal">Type</code>, <code class="literal">Sorts</code>, <code class="literal">Highlights</code> and <code class="literal">Explanation</code>.</p>
+<p>See <a class="xref" href="nest-basics.html" title="Search">Search Basics</a> section for more information.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="update.html">« Update</a>
+</span>
+<span class="next">
+<a href="multi-search.html">Multi Search »</a>
+</span>
+</div>
+</body>
+</html>

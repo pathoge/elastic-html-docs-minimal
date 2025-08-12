@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Examples | elasticsearch.js | Elastic</title>
+<meta class="elastic" name="content" content="Examples | elasticsearch.js">
+
+<link rel="home" href="index.html" title="elasticsearch.js"/>
+<link rel="up" href="host-reference.html" title="Host"/>
+<link rel="prev" href="_constructorparams.html" title="Constructor(params)"/>
+<link rel="next" href="transport-reference.html" title="Transport"/>
+<meta class="elastic" name="product_version" content="16.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/Clients/Elasticsearch-js"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="16.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>IMPORTANT:</strong> elasticsearch.js has been replaced by the new <a href="https://www.elastic.co/guide/en/elasticsearch/client/javascript-api/current/index.html">Elasticsearch JavaScript client</a>. We strongly advise you to migrate to the new client. To learn more, see the <a href="https://www.elastic.co/guide/en/elasticsearch/client/javascript-api/current/breaking-changes.html">migration guide</a>.
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="_constructorparams.html">« Constructor(params)</a>
+</span>
+<span class="next">
+<a href="transport-reference.html">Transport »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">elasticsearch.js</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="host-reference.html">Host</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Examples</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-js-legacy/edit/16.x/docs/host.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="_examples_2"></a>Examples</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-js-legacy/edit/16.x/docs/host.asciidoc">edit</a></div>
+</div></div></div>
+<p><strong>Using your application to proxy/filter elasticsearch requests can sometimes be a good idea. Use this configuration to always send requests to <code class="literal">https://my-site.com/elasticsearch/{{request url}}</code> rather than directly to elasticsearch.</strong></p>
+<div class="pre_wrapper lang-js">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-js">var client = new elasticsearch.Client({
+  host: {
+    protocol: 'https',
+    host: 'my-site.com',
+    port: 80,
+    path: '/elasticsearch/'
+  }
+})</pre>
+</div>
+<p><strong>Use custom keys/vals to add special properties to the hosts, that are used by the selector.</strong></p>
+<div class="pre_wrapper lang-js">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-js">var client = new elasticsearch.Client({
+  hosts: [
+    {
+      protocol: 'https',
+      host: 'box1.server.org',
+      port: 56394,
+      // these custom values are used below by the selector
+      country: 'EU',
+      weight: 10
+    },
+    {
+      protocol: 'https',
+      host: 'box2.server.org',
+      port: 56394,
+      // these custom values are used below by the selector
+      country: 'US',
+      weight: 50
+    }
+  ],
+  selector: function (nodes) {
+    var myCountry = process.env.COUNTRY;
+    // first try to find a node that is in the same country
+    var selection = _.find(nodes, function (node) {
+      return node.host.country === myCountry;
+    });
+
+    if (!selection) {
+      // choose the node with the lightest weight.
+      selection = _(nodes).sortBy(function (node) {
+        return node.host.weight;
+      }).first();
+    }
+
+    return selection;
+  }
+});</pre>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="_constructorparams.html">« Constructor(params)</a>
+</span>
+<span class="next">
+<a href="transport-reference.html">Transport »</a>
+</span>
+</div>
+</body>
+</html>

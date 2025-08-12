@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ecctl platform enrollment-token | Elastic Cloud Control Documentation [1.14] | Elastic</title>
+<meta class="elastic" name="content" content="ecctl platform enrollment-token | Elastic Cloud Control Documentation [1.14]">
+
+<link rel="home" href="index.html" title="Elastic Cloud Control Documentation [1.14]"/>
+<link rel="up" href="ecctl-command-reference.html" title="Command reference"/>
+<link rel="prev" href="ecctl_platform_constructor_show.html" title="ecctl platform constructor show"/>
+<link rel="next" href="ecctl_platform_enrollment-token_create.html" title="ecctl platform enrollment-token create"/>
+<meta class="elastic" name="product_version" content="1.14"/>
+<meta class="elastic" name="product_name" content="ECCTL"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/CloudControl/Reference/1.14"/>
+<meta name="DC.subject" content="ECCTL"/>
+<meta name="DC.identifier" content="1.14"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ecctl_platform_constructor_show.html">« ecctl platform constructor show</a>
+</span>
+<span class="next">
+<a href="ecctl_platform_enrollment-token_create.html">ecctl platform enrollment-token create »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Cloud Control Documentation [1.14]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ecctl-command-reference.html">Command reference</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>ecctl platform enrollment-token</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/ecctl/edit/1.14/docs/ecctl_platform_enrollment-token.adoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/ecctl/ecctl_platform_enrollment-token">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ecctl_platform_enrollment-token"></a>ecctl platform enrollment-token</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/ecctl/edit/1.14/docs/ecctl_platform_enrollment-token.adoc">edit</a></div>
+</div></div></div>
+<p>Manages tokens <span class="image"><a class="image" href="https://cloud.elastic.co/registration?page=docs&amp;placement=docs-body"><img src="https://doc-icons.s3.us-east-2.amazonaws.com/logo_cloud_ece.svg" alt="logo cloud ece" title="Supported on Elastic Cloud Enterprise"></a></span> (Available for ECE only)</p>
+<pre class="screen">ecctl platform enrollment-token [flags]</pre>
+<div class="position-relative"><h4><a id="_options_80"></a>Options</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/ecctl/edit/1.14/docs/ecctl_platform_enrollment-token.adoc">edit</a></div>
+<pre class="screen">  -h, --help   help for enrollment-token</pre>
+<div class="position-relative"><h4><a id="_options_inherited_from_parent_commands_79"></a>Options inherited from parent commands</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/ecctl/edit/1.14/docs/ecctl_platform_enrollment-token.adoc">edit</a></div>
+<pre class="screen">      --api-key string        API key to use to authenticate (If empty will look for EC_API_KEY environment variable)
+      --config string         Config name, used to have multiple configs in $HOME/.ecctl/&lt;env&gt; (default "config")
+      --force                 Do not ask for confirmation
+      --format string         Formats the output using a Go template
+      --host string           Base URL to use
+      --insecure              Skips all TLS validation
+      --message string        A message to set on cluster operation
+      --output string         Output format [text|json] (default "text")
+      --pass string           Password to use to authenticate (If empty will look for EC_PASS environment variable)
+      --pprof                 Enables pprofing and saves the profile to pprof-20060102150405
+  -q, --quiet                 Suppresses the configuration file used for the run, if any
+      --region string         Elasticsearch Service region
+      --timeout duration      Timeout to use on all HTTP calls (default 30s)
+      --trace                 Enables tracing saves the trace to trace-20060102150405
+      --user string           Username to use to authenticate (If empty will look for EC_USER environment variable)
+      --verbose               Enable verbose mode
+      --verbose-credentials   When set, Authorization headers on the request/response trail will be displayed as plain text
+      --verbose-file string   When set, the verbose request/response trail will be written to the defined file</pre>
+<div class="position-relative"><h4><a id="_see_also_80"></a>SEE ALSO</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/ecctl/edit/1.14/docs/ecctl_platform_enrollment-token.adoc">edit</a></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a class="xref" href="ecctl_platform.html" title="ecctl platform">ecctl platform</a>	 - Manages the platform <span class="image"><a class="image" href="https://cloud.elastic.co/registration?page=docs&amp;placement=docs-body"><img src="https://doc-icons.s3.us-east-2.amazonaws.com/logo_cloud_ece.svg" alt="logo cloud ece" title="Supported on Elastic Cloud Enterprise"></a></span> (Available for ECE only)
+</li>
+<li class="listitem">
+<a class="xref" href="ecctl_platform_enrollment-token_create.html" title="ecctl platform enrollment-token create">ecctl platform enrollment-token create</a>	 - Creates an enrollment token for role(s)
+</li>
+<li class="listitem">
+<a class="xref" href="ecctl_platform_enrollment-token_delete.html" title="ecctl platform enrollment-token delete">ecctl platform enrollment-token delete</a>	 - Deletes an enrollment token <span class="image"><a class="image" href="https://cloud.elastic.co/registration?page=docs&amp;placement=docs-body"><img src="https://doc-icons.s3.us-east-2.amazonaws.com/logo_cloud_ece.svg" alt="logo cloud ece" title="Supported on Elastic Cloud Enterprise"></a></span> (Available for ECE only)
+</li>
+<li class="listitem">
+<a class="xref" href="ecctl_platform_enrollment-token_list.html" title="ecctl platform enrollment-token list">ecctl platform enrollment-token list</a>	 - Retrieves a list of persistent enrollment tokens <span class="image"><a class="image" href="https://cloud.elastic.co/registration?page=docs&amp;placement=docs-body"><img src="https://doc-icons.s3.us-east-2.amazonaws.com/logo_cloud_ece.svg" alt="logo cloud ece" title="Supported on Elastic Cloud Enterprise"></a></span> (Available for ECE only)
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ecctl_platform_constructor_show.html">« ecctl platform constructor show</a>
+</span>
+<span class="next">
+<a href="ecctl_platform_enrollment-token_create.html">ecctl platform enrollment-token create »</a>
+</span>
+</div>
+</body>
+</html>

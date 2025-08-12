@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Forcing nodes | Elasticsearch.Net and NEST: the .NET clients [2.x] | Elastic</title>
+<meta class="elastic" name="content" content="Forcing nodes | Elasticsearch.Net and NEST: the .NET clients [2.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [2.x]"/>
+<link rel="up" href="request-overrides.html" title="Request overrides"/>
+<link rel="prev" href="allowed-status-codes.html" title="Allowed status codes"/>
+<link rel="next" href="elasticsearch-net.html" title="Elasticsearch.Net - Low level client"/>
+<meta class="elastic" name="product_version" content="2.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/.Net/2.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="2.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 5.x has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="allowed-status-codes.html">« Allowed status codes</a>
+</span>
+<span class="next">
+<a href="elasticsearch-net.html">Elasticsearch.Net - Low level client »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch.Net and NEST:  the .NET clients [2.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="api-conventions.html">API Conventions</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="request-overrides.html">Request overrides</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Forcing nodes</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/client-concepts/connection-pooling/request-overrides/respects-force-node.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="forcing-nodes"></a>Forcing nodes</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/client-concepts/connection-pooling/request-overrides/respects-force-node.asciidoc">edit</a></div>
+</div></div></div>
+<p>Sometimes you might want to fire a single request to a specific node. You can do so using the <code class="literal">ForceNode</code>
+request configuration. This will ignore the pool and not retry.</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var audit = new Auditor(() =&gt; Framework.Cluster
+    .Nodes(10)
+    .ClientCalls(r =&gt; r.SucceedAlways())
+    .ClientCalls(r =&gt; r.OnPort(9208).FailAlways())
+    .StaticConnectionPool()
+    .Settings(s =&gt; s.DisablePing())
+);
+
+audit = await audit.TraceCall(
+    new ClientCall(r =&gt; r.ForceNode(new Uri("http://localhost:9208"))) {
+        { BadResponse, 9208 }
+    }
+);</pre>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="allowed-status-codes.html">« Allowed status codes</a>
+</span>
+<span class="next">
+<a href="elasticsearch-net.html">Elasticsearch.Net - Low level client »</a>
+</span>
+</div>
+</body>
+</html>

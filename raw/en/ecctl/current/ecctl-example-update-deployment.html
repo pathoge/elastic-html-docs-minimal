@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Update a deployment | Elastic Cloud Control Documentation [1.14] | Elastic</title>
+<meta class="elastic" name="content" content="Update a deployment | Elastic Cloud Control Documentation [1.14]">
+
+<link rel="home" href="index.html" title="Elastic Cloud Control Documentation [1.14]"/>
+<link rel="up" href="ecctl-examples.html" title="Usage examples"/>
+<link rel="prev" href="ecctl-example-create-deployment.html" title="Create a deployment"/>
+<link rel="next" href="ecctl-example-delete-deployment.html" title="Delete a deployment"/>
+<meta class="elastic" name="product_version" content="1.14"/>
+<meta class="elastic" name="product_name" content="ECCTL"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/CloudControl/Reference/1.14"/>
+<meta name="DC.subject" content="ECCTL"/>
+<meta name="DC.identifier" content="1.14"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ecctl-example-create-deployment.html">« Create a deployment</a>
+</span>
+<span class="next">
+<a href="ecctl-example-delete-deployment.html">Delete a deployment »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Cloud Control Documentation [1.14]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ecctl-examples.html">Usage examples</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Update a deployment</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/ecctl/edit/1.14/docs/ecctl-getting-started.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/ecctl/ecctl-example-update-deployment">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ecctl-example-update-deployment"></a>Update a deployment</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/ecctl/edit/1.14/docs/ecctl-getting-started.asciidoc">edit</a></div>
+</div></div></div>
+<p>Now that you have used ecctl to create a deployment, you can scale it up, by increasing the size of the Elasticsearch data nodes from 1024 to 4096 MB.</p>
+<p>Copy the following JSON payload and save it as file <code class="literal">update-deployment.json</code>.</p>
+<div class="pre_wrapper lang-json">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-json">{
+  "prune_orphans": false,
+  "resources": {
+    "elasticsearch": [
+      {
+        "region": "gcp-us-central1",
+        "ref_id": "main-elasticsearch",
+        "plan": {
+          "cluster_topology": [
+            {
+              "node_type": {
+                "master": true,
+                "data": true,
+                "ingest": true,
+                "ml": false
+              },
+              "instance_configuration_id": "gcp.data.highio.1",
+              "zone_count": 2,
+              "size": {
+                "resource": "memory",
+                "value": 4096
+              }
+            }
+          ],
+          "elasticsearch": {
+            "version": "7.6.0"
+          },
+          "deployment_template": {
+            "id": "gcp-io-optimized"
+          }
+        }
+      }
+    ]
+  }
+}</pre>
+</div>
+<p>The JSON body is similar to what we used to create the deployment, with the following differences:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+The name of the deployment can be modified or it will stay the same if not specified.
+</li>
+<li class="listitem">
+<p>A <code class="literal">prune_orphans</code> parameter is added. This important parameter specifies how resources not included in the JSON should be handled:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+if <code class="literal">true</code>, those resources not included are removed
+</li>
+<li class="listitem">
+if <code class="literal">false</code>, those resources not included are kept intact
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<p>In this example, prune_orphans is set to <code class="literal">false</code>, so the Kibana and APM instances are not changed or removed, while the Elasticsearch resource is modified according to the configuration specified in the JSON file.</p>
+<p>To monitor the progress, use the <code class="literal">--track</code> flag.</p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">ecctl deployment update [--track] $DEPLOYMENT_ID -f update-deployment.json</pre>
+</div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<code class="literal">$DEPLOYMENT_ID</code> is the ID for the deployment that was created in the previous <a class="xref" href="ecctl-example-create-deployment.html" title="Create a deployment">create a deployment</a> example.
+</li>
+</ul>
+</div>
+<div class="pre_wrapper lang-json">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-json">{
+  "id": "20e174f6800c55261e4dfcc278b6a004",
+  "name": "My second ecctl deployment",
+  "resources": [
+    {
+      "cloud_id": "My_second_ecctl_deployment:dXMtY2VudHJhbDEuZ2NwLmZvdW5kaXQubm8kYjc0OWU2ZWExN2Y4NDg5Yzg4Y2UyOTVjZTA4ZDVjNWUkNTliZWJiYjE3ZmFkNDk2MWEwMmNkMDRmNzYyOWYxMTk=",
+      "id": "b749e6ea17f8489c88ce295ce08d5c5e",
+      "kind": "elasticsearch",
+      "ref_id": "main-elasticsearch",
+      "region": "gcp-us-central1"
+    },
+    {
+      "elasticsearch_cluster_ref_id": "main-elasticsearch",
+      "id": "59bebbb17fad4961a02cd04f7629f119",
+      "kind": "kibana",
+      "ref_id": "main-kibana",
+      "region": "gcp-us-central1"
+    },
+    {
+      "elasticsearch_cluster_ref_id": "main-elasticsearch",
+      "id": "1ec19461253c4175a2cea6b3ccc399a8",
+      "kind": "apm",
+      "ref_id": "main-apm",
+      "region": "gcp-us-central1"
+    }
+  ]
+}</pre>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ecctl-example-create-deployment.html">« Create a deployment</a>
+</span>
+<span class="next">
+<a href="ecctl-example-delete-deployment.html">Delete a deployment »</a>
+</span>
+</div>
+</body>
+</html>

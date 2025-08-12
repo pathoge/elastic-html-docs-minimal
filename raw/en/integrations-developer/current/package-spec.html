@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Package specification | Integrations Developer Guide | Elastic</title>
+<meta class="elastic" name="content" content="Package specification | Integrations Developer Guide">
+
+<link rel="home" href="index.html" title="Integrations Developer Guide"/>
+<link rel="up" href="index.html" title="Integrations Developer Guide"/>
+<link rel="prev" href="elastic-package.html" title="elastic-package reference"/>
+<link rel="next" href="dev-spec.html" title="_dev"/>
+<meta class="elastic" name="product_version" content="master"/>
+<meta class="elastic" name="product_name" content="Integrations"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Integrations/Developer"/>
+<meta name="DC.subject" content="Integrations"/>
+<meta name="DC.identifier" content="master"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="elastic-package.html">« <code class="literal">elastic-package</code> reference</a>
+</span>
+<span class="next">
+<a href="dev-spec.html"><code class="literal">_dev</code> »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Integrations Developer Guide</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Package specification</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/observability-docs/edit/do-not-delete_legacy-docs/docs/en/integrations/package-spec.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/extend/integrations/package-spec">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="package-spec"></a>Package specification</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/observability-docs/edit/do-not-delete_legacy-docs/docs/en/integrations/package-spec.asciidoc">edit</a></div>
+</div></div></div>
+<p>Integrations are a type of package and therefore must adhere to the Elastic package specification.
+The package specification describes:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+The folder structure of a package and the expected files within these folders
+</li>
+<li class="listitem">
+The structure of expected files' contents
+</li>
+</ul>
+</div>
+<div class="position-relative"><h3><a id="asset-organization"></a>Asset organization</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/observability-docs/edit/do-not-delete_legacy-docs/docs/en/integrations/package-spec.asciidoc">edit</a></div>
+<p>In general, assets within a package are organized by <code class="literal">&lt;elastic-stack-component&gt;/&lt;asset-type&gt;</code>.
+For example, ingest pipelines are stored in the <code class="literal">elasticsearch/ingest-pipeline</code> folder.
+This logic applies to all Elasticsearch, Kibana, and Agent assets.</p>
+<p>Top-level assets are picked up as JSON documents and pushed to the corresponding Elasticsearch and Kibana APIs.</p>
+<div class="position-relative"><h4><a id="data-streams"></a>Data streams</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/observability-docs/edit/do-not-delete_legacy-docs/docs/en/integrations/package-spec.asciidoc">edit</a></div>
+<p>There is a specific folder called <code class="literal">data_stream</code>.
+Each data stream should have its folder of assets within this folder,
+and the names of these data streams must follow the data stream naming scheme.</p>
+<p>The contents of these folders follow the <code class="literal">&lt;elastic-stack-component&gt;/&lt;asset-type&gt;</code> structure.
+During installation, Fleet enforces data stream naming rules.
+All assets in this folder belong directly or indirectly to data streams.</p>
+<p>In most scenarios, only data stream assets are needed. However, there are exceptions where global assets are required to get more flexibility. For example, an ILM policy that applies to all data streams.</p>
+<div class="position-relative"><h3><a id="supported-assets"></a>Supported assets</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/observability-docs/edit/do-not-delete_legacy-docs/docs/en/integrations/package-spec.asciidoc">edit</a></div>
+<p>The following assets are typically found in an Elastic package:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<p>Elasticsearch</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Ingest Pipeline
+</li>
+<li class="listitem">
+Index Template
+</li>
+<li class="listitem">
+Transform
+</li>
+<li class="listitem">
+Index template settings
+</li>
+</ul>
+</div>
+</li>
+<li class="listitem">
+<p>Kibana</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Dashboards
+</li>
+<li class="listitem">
+Visualization
+</li>
+<li class="listitem">
+Data views
+</li>
+<li class="listitem">
+ML Modules
+</li>
+<li class="listitem">
+Map
+</li>
+<li class="listitem">
+Search
+</li>
+<li class="listitem">
+Security rules
+</li>
+</ul>
+</div>
+</li>
+<li class="listitem">
+<p>Other</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+fields.yml
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="position-relative"><h3><a id="directory-structure"></a>Directory structure</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/observability-docs/edit/do-not-delete_legacy-docs/docs/en/integrations/package-spec.asciidoc">edit</a></div>
+<div class="pre_wrapper lang-text">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-text">apache
+│   changelog.yml
+│   manifest.yml
+└───_dev
+└───data_stream
+└───docs
+└───img
+└───kibana</pre>
+</div>
+<div class="position-relative"><h3><a id="directory-spec"></a>Spec</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/observability-docs/edit/do-not-delete_legacy-docs/docs/en/integrations/package-spec.asciidoc">edit</a></div>
+<p>Included from the package-spec repository. This will update when the spec is updated.</p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">##
+## Entrypoint of "integration packages" specification.
+##
+## Describes the folders and files that make up a package.
+##
+spec:
+  additionalContents: true
+  totalContentsLimit: 65535
+  totalSizeLimit: 250MB
+  sizeLimit: 150MB
+  configurationSizeLimit: 5MB
+  relativePathSizeLimit: 3MB
+  fieldsPerDataStreamLimit: 2048
+  contents:
+  - description: The main package manifest file
+    type: file
+    contentMediaType: "application/x-yaml"
+    sizeLimit: 5MB
+    name: "manifest.yml"
+    required: true
+    $ref: "./manifest.spec.yml"
+  - description: The package's CHANGELOG file
+    type: file
+    contentMediaType: "application/x-yaml"
+    name: "changelog.yml"
+    required: true
+    $ref: "./changelog.spec.yml"
+  - description: The package's NOTICE file
+    type: file
+    contentMediaType: "text/plain"
+    name: "NOTICE.txt"
+    required: false
+  - description: The package's license file
+    type: file
+    contentMediaType: "text/plain"
+    name: "LICENSE.txt"
+    required: false
+  - description: Folder containing data stream definitions
+    type: folder
+    name: data_stream
+    required: false
+    $ref: "./data_stream/spec.yml"
+  - description: Folder containing documentation for the package
+    type: folder
+    name: docs
+    required: true
+    $ref: "./docs/spec.yml"
+  - description: Folder containing agent-related definitions
+    type: folder
+    name: agent
+    required: false
+    $ref: "./agent/spec.yml"
+  - description: Folder containing Kibana assets used by the package
+    type: folder
+    name: kibana
+    required: false
+    $ref: "./kibana/spec.yml"
+  - description: Folder containing development resources
+    type: folder
+    name: _dev
+    required: false
+    visibility: private
+    $ref: "./_dev/spec.yml"
+  - description: Folder containing Elasticsearch assets used by the package
+    type: folder
+    name: elasticsearch
+    required: false
+    $ref: "./elasticsearch/spec.yml"
+  - description: Configuration file to process the results returned from the package validation. This file is just for package validation and it should be ignored when installing or using the package.
+    type: file
+    contentMediaType: "application/x-yaml"
+    name: "validation.yml"
+    required: false
+    $ref: "./validation.spec.yml"
+  - description: Folder containing images for the package
+    type: folder
+    name: img
+    required: false
+    $ref: "./img/spec.yml"
+
+versions:
+  - before: 3.2.2
+    patch:
+      - op: remove
+        path: "/contents/11" # Definition for img folder.</pre>
+</div>
+
+
+
+
+
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="elastic-package.html">« <code class="literal">elastic-package</code> reference</a>
+</span>
+<span class="next">
+<a href="dev-spec.html"><code class="literal">_dev</code> »</a>
+</span>
+</div>
+</body>
+</html>

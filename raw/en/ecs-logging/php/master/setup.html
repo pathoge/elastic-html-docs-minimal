@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Get started | ECS Logging PHP Reference | Elastic</title>
+<meta class="elastic" name="content" content="Get started | ECS Logging PHP Reference">
+
+<link rel="home" href="index.html" title="ECS Logging PHP Reference"/>
+<link rel="up" href="index.html" title="ECS Logging PHP Reference"/>
+<link rel="prev" href="intro.html" title="Introduction"/>
+<meta class="elastic" name="product_version" content="master"/>
+<meta class="elastic" name="product_name" content="ECS Logging PHP Reference"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/ECS-logging/php/Guide"/>
+<meta name="DC.subject" content="ECS Logging PHP Reference"/>
+<meta name="DC.identifier" content="master"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="intro.html">« Introduction</a>
+</span>
+<span class="next">
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link">
+  <div id="related-products" class="dropdown">
+    <div class="related-products-title">ECS Logging:</div>
+    <div class="dropdown-anchor" tabindex="0">PHP Reference<span class="dropdown-icon"></span></div>
+    <div class="dropdown-content">
+      <ul>
+        <li><a href="/guide/en/ecs-logging/overview/current/intro.html">Reference</a></li>
+        <li><a href="/guide/en/ecs-logging/go-logrus/current/intro.html">Go (Logrus) Reference</a></li>
+        <li><a href="/guide/en/ecs-logging/go-zap/current/intro.html">Go (zap) Reference</a></li>
+        <li><a href="/guide/en/ecs-logging/go-zerolog/current/intro.html">Go (zerolog) Reference</a></li>
+        <li><a href="/guide/en/ecs-logging/java/current/intro.html">Java Reference</a></li>
+        <li><a href="/guide/en/ecs-logging/dotnet/current/intro.html">.NET Reference</a></li>
+        <li><a href="/guide/en/ecs-logging/nodejs/current/intro.html">Node.js Reference</a></li>
+        <li><a href="/guide/en/ecs-logging/ruby/current/intro.html">Ruby Reference</a></li>
+        <li><a href="/guide/en/ecs-logging/php/current/intro.html">PHP Reference</a></li>
+        <li><a href="/guide/en/ecs-logging/python/current/intro.html">Python Reference</a></li>
+      </ul>
+    </div>
+  </div>
+</span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Get started</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/ecs-logging-php/edit/do-not-delete_legacy-docs/docs/setup.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/ecs/logging/php/setup">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="setup"></a>Get started</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/ecs-logging-php/edit/do-not-delete_legacy-docs/docs/setup.asciidoc">edit</a></div>
+</div></div></div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>ECS logging for PHP is currently only available for Monolog v2.*.</p>
+</div>
+</div>
+<div class="position-relative"><h3><a id="setup-step-1"></a>Step 1: Set up application logging</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/ecs-logging-php/edit/do-not-delete_legacy-docs/docs/setup.asciidoc">edit</a></div>
+<div class="position-relative"><h4><a id="_add_the_dependency"></a>Add the dependency</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/ecs-logging-php/edit/do-not-delete_legacy-docs/docs/setup.asciidoc">edit</a></div>
+<div class="pre_wrapper lang-cmd">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-cmd">composer require elastic/ecs-logging</pre>
+</div>
+<div class="position-relative"><h4><a id="_configure_monolog_logger"></a>Configure Monolog logger</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/ecs-logging-php/edit/do-not-delete_legacy-docs/docs/setup.asciidoc">edit</a></div>
+<p><code class="literal">Elastic\Monolog\v2\Formatter\ElasticCommonSchemaFormatter</code> implements Monolog&#8217;s <a href="https://github.com/Seldaek/monolog/blob/2.0.0/src/Monolog/Formatter/FormatterInterface.php" class="ulink" target="_top"><code class="literal">FormatterInterface</code></a>
+and thus it can be used when setting up Monolog logger.</p>
+<p>For example:</p>
+<div class="pre_wrapper lang-php">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-php">use Monolog\Logger;
+use Monolog\Handler\StreamHandler;
+use Elastic\Monolog\Formatter\ElasticCommonSchemaFormatter;
+
+$log = new Logger('MyLogger');
+$handler = new StreamHandler('php://stdout', Logger::DEBUG);
+$handler-&gt;setFormatter(new ElasticCommonSchemaFormatter());
+$log-&gt;pushHandler($handler);
+
+$log-&gt;warning('Be aware that...');</pre>
+</div>
+<p>Logs the following JSON to standard output:</p>
+<div class="pre_wrapper lang-json">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-json">{"@timestamp":"2021-02-07T18:08:07.229676Z","log.level":"WARNING","message":"Be aware that...","ecs.version":"1.2.0","log":{"logger":"MyLogger"}}</pre>
+</div>
+<p>Additionally, it allows for adding additional keys to messages.</p>
+<p>For example:</p>
+<div class="pre_wrapper lang-php">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-php">$log-&gt;info('My message', ['labels' =&gt; ['my_label_key' =&gt; 'my_label_value'], 'trace.id' =&gt; 'abc-xyz']);</pre>
+</div>
+<p>Logs the following (multi-line formatted for better readability):</p>
+<div class="pre_wrapper lang-json">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-json">{
+    "@timestamp": "2021-02-08T06:36:38.913824Z",
+    "log.level": "INFO",
+    "message": "My message",
+    "ecs.version": "1.2.0",
+    "log": {
+        "logger": "MyLogger"
+    },
+    "labels": {
+        "my_label_key": "my_label_value"
+    },
+    "trace.id": "abc-xyz"
+}</pre>
+</div>
+<div class="position-relative"><h3><a id="setup-step-2"></a>Step 2: Configure Filebeat</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/ecs-logging-php/edit/do-not-delete_legacy-docs/docs/setup.asciidoc">edit</a></div>
+<div class="tabs" data-tab-group="fb">
+  <div role="tablist" aria-label="filebeat">
+    <button role="tab"
+            aria-selected="true"
+            aria-controls="logs-tab-install"
+            id="logs-install">
+      Log file
+    </button>
+    <button role="tab"
+            aria-selected="false"
+            aria-controls="kubernetes-tab-install"
+            id="kubernetes-install">
+      Kubernetes
+    </button>
+    <button role="tab"
+            aria-selected="false"
+            aria-controls="docker-tab-install"
+            id="docker-install">
+      Docker
+    </button>
+  </div>
+  <div tabindex="0"
+       role="tabpanel"
+       id="logs-tab-install"
+       aria-labelledby="logs-install">
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Follow the <a href="/guide/en/beats/filebeat/8.19/filebeat-installation-configuration.html" class="ulink" target="_top">Filebeat quick start</a>
+</li>
+<li class="listitem">
+Add the following configuration to your <code class="literal">filebeat.yaml</code> file.
+</li>
+</ol>
+</div>
+<p>For Filebeat 7.16+</p>
+<p><strong>filebeat.yaml.</strong></p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">filebeat.inputs:
+- type: filestream <a id="CO1-1"></a><i class="conum" data-value="1"></i>
+  paths: /path/to/logs.json
+  parsers:
+    - ndjson:
+      overwrite_keys: true <a id="CO1-2"></a><i class="conum" data-value="2"></i>
+      add_error_key: true <a id="CO1-3"></a><i class="conum" data-value="3"></i>
+      expand_keys: true <a id="CO1-4"></a><i class="conum" data-value="4"></i>
+
+processors: <a id="CO1-5"></a><i class="conum" data-value="5"></i>
+  - add_host_metadata: ~
+  - add_cloud_metadata: ~
+  - add_docker_metadata: ~
+  - add_kubernetes_metadata: ~</pre>
+</div>
+<div class="calloutlist">
+<table border="0" summary="Callout list">
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO1-1"><i class="conum" data-value="1"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>Use the filestream input to read lines from active log files.</p>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO1-2"><i class="conum" data-value="2"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>Values from the decoded JSON object overwrite the fields that Filebeat normally adds (type, source, offset, etc.) in case of conflicts.</p>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO1-3"><i class="conum" data-value="3"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>Filebeat adds an "error.message" and "error.type: json" key in case of JSON unmarshalling errors.</p>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO1-4"><i class="conum" data-value="4"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>Filebeat will recursively de-dot keys in the decoded JSON, and expand them into a hierarchical object structure.</p>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO1-5"><i class="conum" data-value="5"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>Processors enhance your data. See <a href="/guide/en/beats/filebeat/8.19/filtering-and-enhancing-data.html" class="ulink" target="_top">processors</a> to learn more.</p>
+</td>
+</tr>
+</table>
+</div>
+<p>For Filebeat &lt; 7.16</p>
+<p><strong>filebeat.yaml.</strong></p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">filebeat.inputs:
+- type: log
+  paths: /path/to/logs.json
+  json.keys_under_root: true
+  json.overwrite_keys: true
+  json.add_error_key: true
+  json.expand_keys: true
+
+processors:
+- add_host_metadata: ~
+- add_cloud_metadata: ~
+- add_docker_metadata: ~
+- add_kubernetes_metadata: ~</pre>
+</div>
+  </div>
+  <div tabindex="0"
+       role="tabpanel"
+       id="kubernetes-tab-install"
+       aria-labelledby="kubernetes-install"
+       hidden="">
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Make sure your application logs to stdout/stderr.
+</li>
+<li class="listitem">
+Follow the <a href="/guide/en/beats/filebeat/8.19/running-on-kubernetes.html" class="ulink" target="_top">Run Filebeat on Kubernetes</a> guide.
+</li>
+<li class="listitem">
+Enable <a href="/guide/en/beats/filebeat/current/configuration-autodiscover-hints.html" class="ulink" target="_top">hints-based autodiscover</a> (uncomment the corresponding section in <code class="literal">filebeat-kubernetes.yaml</code>).
+</li>
+<li class="listitem">
+Add these annotations to your pods that log using ECS loggers.
+This will make sure the logs are parsed appropriately.
+</li>
+</ol>
+</div>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">annotations:
+  co.elastic.logs/json.overwrite_keys: true <a id="CO2-1"></a><i class="conum" data-value="1"></i>
+  co.elastic.logs/json.add_error_key: true <a id="CO2-2"></a><i class="conum" data-value="2"></i>
+  co.elastic.logs/json.expand_keys: true <a id="CO2-3"></a><i class="conum" data-value="3"></i></pre>
+</div>
+<div class="calloutlist">
+<table border="0" summary="Callout list">
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO2-1"><i class="conum" data-value="1"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>Values from the decoded JSON object overwrite the fields that Filebeat normally adds (type, source, offset, etc.) in case of conflicts.</p>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO2-2"><i class="conum" data-value="2"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>Filebeat adds an "error.message" and "error.type: json" key in case of JSON unmarshalling errors.</p>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO2-3"><i class="conum" data-value="3"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>Filebeat will recursively de-dot keys in the decoded JSON, and expand them into a hierarchical object structure.</p>
+</td>
+</tr>
+</table>
+</div>
+  </div>
+  <div tabindex="0"
+       role="tabpanel"
+       id="docker-tab-install"
+       aria-labelledby="docker-install"
+       hidden="">
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Make sure your application logs to stdout/stderr.
+</li>
+<li class="listitem">
+Follow the <a href="/guide/en/beats/filebeat/8.19/running-on-docker.html" class="ulink" target="_top">Run Filebeat on Docker</a> guide.
+</li>
+<li class="listitem">
+Enable <a href="/guide/en/beats/filebeat/current/configuration-autodiscover-hints.html" class="ulink" target="_top">hints-based autodiscover</a>.
+</li>
+<li class="listitem">
+Add these labels to your containers that log using ECS loggers.
+This will make sure the logs are parsed appropriately.
+</li>
+</ol>
+</div>
+<p><strong>docker-compose.yml.</strong></p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">labels:
+  co.elastic.logs/json.overwrite_keys: true <a id="CO3-1"></a><i class="conum" data-value="1"></i>
+  co.elastic.logs/json.add_error_key: true <a id="CO3-2"></a><i class="conum" data-value="2"></i>
+  co.elastic.logs/json.expand_keys: true <a id="CO3-3"></a><i class="conum" data-value="3"></i></pre>
+</div>
+<div class="calloutlist">
+<table border="0" summary="Callout list">
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO3-1"><i class="conum" data-value="1"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>Values from the decoded JSON object overwrite the fields that Filebeat normally adds (type, source, offset, etc.) in case of conflicts.</p>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO3-2"><i class="conum" data-value="2"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>Filebeat adds an "error.message" and "error.type: json" key in case of JSON unmarshalling errors.</p>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO3-3"><i class="conum" data-value="3"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>Filebeat will recursively de-dot keys in the decoded JSON, and expand them into a hierarchical object structure.</p>
+</td>
+</tr>
+</table>
+</div>
+  </div>
+</div>
+<p>For more information, see the <a href="/guide/en/beats/filebeat/8.19/configuring-howto-filebeat.html" class="ulink" target="_top">Filebeat reference</a>.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="intro.html">« Introduction</a>
+</span>
+<span class="next">
+</span>
+</div>
+</body>
+</html>

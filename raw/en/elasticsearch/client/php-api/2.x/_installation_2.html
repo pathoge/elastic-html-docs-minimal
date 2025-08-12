@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Installation | Elasticsearch-PHP [2.x] | Elastic</title>
+<meta class="elastic" name="content" content="Installation | Elasticsearch-PHP [2.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch-PHP [2.x]"/>
+<link rel="up" href="index.html" title="Elasticsearch-PHP [2.x]"/>
+<link rel="prev" href="_wrap_up.html" title="Wrap up"/>
+<link rel="next" href="_version_matrix.html" title="Version Matrix"/>
+<meta class="elastic" name="product_version" content="2.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/PHP/2.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="2.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<strong>IMPORTANT</strong>: No additional bug fixes or documentation updates
+will be released for this version. For the latest information, see the
+<a href="../current/index.html">current release documentation</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="_wrap_up.html">« Wrap up</a>
+</span>
+<span class="next">
+<a href="_version_matrix.html">Version Matrix »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch-PHP [2.x]</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Installation</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-php/edit/2.x/docs/installation.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="_installation_2"></a>Installation</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-php/edit/2.x/docs/installation.asciidoc">edit</a></div>
+</div></div></div>
+<p>Elasticsearch-php only has a three requirements that you need to worry about:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+PHP 5.4.0 or higher
+</li>
+<li class="listitem">
+<a href="http://getcomposer.org" class="ulink" target="_top">Composer</a>
+</li>
+<li class="listitem">
+<a href="http://php.net/manual/en/book.curl.php" class="ulink" target="_top">ext-curl</a>: the Libcurl extension for PHP (see note below)
+</li>
+</ul>
+</div>
+<p>The rest of the dependencies will automatically be downloaded and installed by Composer.  Composer is a package and dependency manager for PHP.  Installing elasticsearch-php with Composer is very easy</p>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p class="admon_title">Libcurl can be replaced</p>
+<p>The default HTTP handlers that ship with Elasticsearch-php require the PHP libcurl extension, but it is not technically
+required for the client to operate.  If you have a host that does not have libcurl installed, you can use an
+alternate HTTP handler based on PHP streams.  Performance <em>will</em> suffer, as the libcurl extension is much faster</p>
+</div>
+</div>
+
+
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="_wrap_up.html">« Wrap up</a>
+</span>
+<span class="next">
+<a href="_version_matrix.html">Version Matrix »</a>
+</span>
+</div>
+</body>
+</html>

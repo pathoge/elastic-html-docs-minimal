@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Inspect log events | Logs Monitoring Guide [7.9] | Elastic</title>
+<meta class="elastic" name="content" content="Inspect log events | Logs Monitoring Guide [7.9]">
+
+<link rel="home" href="index.html" title="Logs Monitoring Guide [7.9]"/>
+<link rel="up" href="logs-app-overview.html" title="Logs app"/>
+<link rel="prev" href="stream-logs.html" title="Stream or pause logs"/>
+<link rel="next" href="logs-integrations.html" title="Integrate with Uptime and APM"/>
+<meta class="elastic" name="product_version" content="7.9"/>
+<meta class="elastic" name="product_name" content="Logs"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Logs/Guide/7.9"/>
+<meta name="DC.subject" content="Logs"/>
+<meta name="DC.identifier" content="7.9"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+A newer version is available. For the latest information, see the
+<a href="https://www.elastic.co/guide/en/observability/current/monitor-logs.html">current release documentation</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="stream-logs.html">« Stream or pause logs</a>
+</span>
+<span class="next">
+<a href="logs-integrations.html">Integrate with Uptime and APM »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Logs Monitoring Guide [7.9]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="logs-app-overview.html">Logs app</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Inspect log events</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/observability-docs/edit/7.9/docs/en/logs/using.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="inspect-log-events"></a>Inspect log events</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/observability-docs/edit/7.9/docs/en/logs/using.asciidoc">edit</a></div>
+</div></div></div>
+<p>To inspect a log event, hover over it, then click the <span class="strong strong"><strong>View actions for line</strong></span> icon <span class="image"><img src="images/logs-action-menu.png" alt="View actions for line icon"></span>. On the menu that opens, select <span class="strong strong"><strong>View details</strong></span>. This opens the <span class="strong strong"><strong>Log event document details</strong></span> fly-out that shows the fields associated with the log event.</p>
+<p>To filter the logs stream by one of the field values, in the log event details, click the <span class="strong strong"><strong>View event with filter</strong></span> icon <span class="image"><img src="images/logs-view-event-with-filter.png" alt="View event icon"></span> beside the field.
+A search filter is automatically added to the logs stream to enable you to filter the entries by this field and value.</p>
+<div class="position-relative"><h3><a id="log-view-in-context"></a>View log line in context</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/observability-docs/edit/7.9/docs/en/logs/using.asciidoc">edit</a></div>
+<p>To view a certain line in its context (for example, with other log lines from the same file, or the same cloud container), hover over it, then click the <span class="strong strong"><strong>View actions for line</strong></span> <span class="image"><img src="images/logs-action-menu.png" alt="View actions for line icon"></span>. On the menu that opens, select <span class="strong strong"><strong>View in context</strong></span>. This opens the <span class="strong strong"><strong>View log in context</strong></span> modal, that shows the log line in its context.</p>
+<div class="imageblock screenshot">
+<div class="content">
+<img src="images/logs-view-in-context.png" alt="View a log line in context">
+</div>
+</div>
+<div class="position-relative"><h3><a id="view-log-anomalies"></a>View log anomalies</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/observability-docs/edit/7.9/docs/en/logs/using.asciidoc">edit</a></div>
+<p>When the machine learning anomaly detection features are enabled, click <span class="strong strong"><strong>Log rate</strong></span>, which allows you to
+<a class="xref" href="detect-log-anomalies.html" title="Detect and inspect log anomalies">use machine learning to detect and inspect anomalies</a> in your log data.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="stream-logs.html">« Stream or pause logs</a>
+</span>
+<span class="next">
+<a href="logs-integrations.html">Integrate with Uptime and APM »</a>
+</span>
+</div>
+</body>
+</html>

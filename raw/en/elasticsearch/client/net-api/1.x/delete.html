@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Delete API | Elasticsearch.Net and NEST: the .NET clients [1.x] | Elastic</title>
+<meta class="elastic" name="content" content="Delete API | Elasticsearch.Net and NEST: the .NET clients [1.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [1.x]"/>
+<link rel="up" href="core.html" title="Core"/>
+<link rel="prev" href="indexing.html" title="Indexing"/>
+<link rel="next" href="delete-by-query.html" title="Delete by Query"/>
+<meta class="elastic" name="product_version" content="1.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/.Net/1.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="1.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 5.x has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="indexing.html">« Indexing</a>
+</span>
+<span class="next">
+<a href="delete-by-query.html">Delete by Query »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch.Net and NEST:    the .NET clients [1.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="core.html">Core</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Delete API</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/delete.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="delete"></a>Delete API</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/delete.asciidoc">edit</a></div>
+</div></div></div>
+<p>The delete API allows to delete a typed JSON document from a specific index based on its id.
+See also <a class="xref" href="delete-by-query.html" title="Delete by Query">deleting by query</a> for other ways to delete data.</p>
+<div class="position-relative"><h3><a id="_by_id"></a>By Id</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/delete.asciidoc">edit</a></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">client.Delete&lt;ElasticSearchProject&gt;(1);
+client.DeleteAsync&lt;ElasticSearchProject&gt;(1);</pre>
+</div>
+<div class="position-relative"><h3><a id="_delete_with_custom_parameters"></a>Delete with custom parameters</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/delete.asciidoc">edit</a></div>
+<div class="position-relative"><h4><a id="_fluent_syntax"></a>Fluent Syntax</h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/delete.asciidoc">edit</a></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">client.Delete(1, d =&gt; d
+    .Type("users")
+    .Index("myindex")
+);</pre>
+</div>
+<div class="position-relative"><h4><a id="_object_initializer_syntax"></a>Object Initializer Syntax</h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/delete.asciidoc">edit</a></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">// Be explicit with type and index
+client.Delete(new DeleteRequest("myindex", "users", "1"));
+
+// Infer type and index from CLR type
+client.Delete(new DeleteRequest&lt;ElasticsearchProject&gt;("1"));</pre>
+</div>
+<div class="position-relative"><h3><a id="_by_object"></a>By object</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/delete.asciidoc">edit</a></div>
+<p>Id property is inferred (can be any value type (int, string, float &#8230;&#8203;))</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">client.Delete(searchProject);
+client.DeleteAsync(searchProject);</pre>
+</div>
+<div class="position-relative"><h3><a id="_by_ienumerablet"></a>By IEnumerable&lt;T&gt;</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/delete.asciidoc">edit</a></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">client.DeleteMany(searchProjects);
+client.DeleteManyAsync(searchProjects);</pre>
+</div>
+<div class="position-relative"><h3><a id="_by_query"></a>By Query</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/delete.asciidoc">edit</a></div>
+<p>See <a class="xref" href="delete-by-query.html" title="Delete by Query">deleting by query</a></p>
+<div class="position-relative"><h3><a id="_indices_and_mappings"></a>Indices and Mappings</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/delete.asciidoc">edit</a></div>
+<p>See <a class="xref" href="delete-mapping.html" title="Delete Mapping">Delete Mapping</a> and <a class="xref" href="delete-indices.html" title="Delete Index">Delete Index</a></p>
+<div class="position-relative"><h3><a id="_bulk_delete"></a>Bulk delete</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/delete.asciidoc">edit</a></div>
+<p>See <a class="xref" href="bulk.html" title="Bulk">Bulk API</a></p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="indexing.html">« Indexing</a>
+</span>
+<span class="next">
+<a href="delete-by-query.html">Delete by Query »</a>
+</span>
+</div>
+</body>
+</html>

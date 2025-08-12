@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Property name inference | Elasticsearch.Net and NEST: the .NET clients [5.x] | Elastic</title>
+<meta class="elastic" name="content" content="Property name inference | Elasticsearch.Net and NEST: the .NET clients [5.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [5.x]"/>
+<link rel="up" href="nest-conventions.html" title="Conventions"/>
+<link rel="prev" href="field-inference.html" title="Field inference"/>
+<link rel="next" href="document-paths.html" title="Document paths"/>
+<meta class="elastic" name="product_version" content="5.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/.Net/5.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="5.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 5.x has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="field-inference.html">« Field inference</a>
+</span>
+<span class="next">
+<a href="document-paths.html">Document paths »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch.Net and NEST:  the .NET clients [5.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="nest.html">NEST - High level client</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="nest-conventions.html">Conventions</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Property name inference</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/client-concepts/high-level/inference/property-inference.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="property-inference"></a>Property name inference</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/client-concepts/high-level/inference/property-inference.asciidoc">edit</a></div>
+</div></div></div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_appending_suffixes_to_a_lambda_expression_body"></a>Appending suffixes to a lambda expression body</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/client-concepts/high-level/inference/property-inference.asciidoc">edit</a></div>
+</div></div></div>
+<p>Suffixes can be appended to the body of a lambda expression, which is useful in cases where
+you have a POCO property mapped as a <a class="xref" href="multi-fields.html" title="Multi fields">multi-field</a>
+and want to use strongly typed access with a lambda expression, yet append a suffix to the
+generated field name, in order to access a particular sub field of the multi-field.</p>
+<p>The <code class="literal">.Suffix()</code> extension method can be used for this purpose and when serializing expressions suffixed
+in this way, the serialized property name resolves to the last token</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">Expression&lt;Func&lt;Project, object&gt;&gt; expression = p =&gt; p.Name.Suffix("raw");
+Expect("raw").WhenSerializing&lt;PropertyName&gt;(expression);</pre>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_appending_suffixes_to_a_lambda_expression"></a>Appending suffixes to a Lambda expression</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/client-concepts/high-level/inference/property-inference.asciidoc">edit</a></div>
+</div></div></div>
+<p>Alternatively, suffixes can be applied to a lambda expression directly using
+the <code class="literal">.ApplySuffix()</code> extension method. Again, the serialized field name
+resolves to the last token</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">Expression&lt;Func&lt;Project, object&gt;&gt; expression = p =&gt; p.Name;
+expression = expression.AppendSuffix("raw");
+Expect("raw").WhenSerializing&lt;PropertyName&gt;(expression);</pre>
+</div>
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="field-inference.html">« Field inference</a>
+</span>
+<span class="next">
+<a href="document-paths.html">Document paths »</a>
+</span>
+</div>
+</body>
+</html>

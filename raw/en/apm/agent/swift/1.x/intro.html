@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Introduction | APM iOS Agent Reference [1.x] | Elastic</title>
+<meta class="elastic" name="content" content="Introduction | APM iOS Agent Reference [1.x]">
+
+<link rel="home" href="index.html" title="APM iOS Agent Reference [1.x]"/>
+<link rel="up" href="index.html" title="APM iOS Agent Reference [1.x]"/>
+<link rel="prev" href="index.html" title="APM iOS Agent Reference [1.x]"/>
+<link rel="next" href="supported-technologies.html" title="Supported technologies"/>
+<meta class="elastic" name="product_version" content="1.x"/>
+<meta class="elastic" name="product_name" content="APM"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/APM iOS Agent/Reference/1.x"/>
+<meta name="DC.subject" content="APM"/>
+<meta name="DC.identifier" content="1.x"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+</span>
+<span class="next">
+<a href="supported-technologies.html">Supported technologies »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link">
+  <div id="related-products" class="dropdown">
+  <div class="related-products-title">APM:</div>
+  <div class="dropdown-anchor" tabindex="0">iOS Agent Reference<span class="dropdown-icon"></span></div>
+  <div class="dropdown-content">
+  <ul>
+  <li class="dropdown-category">APM</li>
+  <ul>
+  <li><a href="/guide/en/observability/current/apm.html">Observability › APM</a></li>
+  </ul>
+  <li class="dropdown-category">APM agents</li>
+  <ul>
+  <li><a href="/guide/en/apm/agent/android/current/intro.html">Android Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/go/current/introduction.html">Go Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/swift/current/intro.html">iOS Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/java/current/intro.html">Java Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/dotnet/current/intro.html">.NET Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/nodejs/current/intro.html">Node.js Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/php/current/intro.html">PHP Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/python/current/getting-started.html">Python Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/ruby/current/introduction.html">Ruby Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/rum-js/current/intro.html">Real User Monitoring JavaScript Agent Reference</a></li>
+  </ul>
+  <li class="dropdown-category">APM extensions</li>
+  <ul>
+  <li><a href="/guide/en/apm/lambda/current/aws-lambda-arch.html">AWS Lambda extension</a></li>
+  <li><a href="/guide/en/apm/attacher/current/apm-attacher.html">Attacher</a></li>
+  </ul>
+  </ul>
+  </div>
+  </div>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Introduction</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-ios/edit/do-not-delete_legacy-docs/docs/intro.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/apm/agents/ios">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="intro"></a>Introduction</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-ios/edit/do-not-delete_legacy-docs/docs/intro.asciidoc">edit</a></div>
+</div></div></div>
+<p>The Elastic APM iOS Agent measures the performance of your mobile applications in real-time.</p>
+<div class="position-relative"><h3><a id="how-it-works"></a>How does the agent work?</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-ios/edit/do-not-delete_legacy-docs/docs/intro.asciidoc">edit</a></div>
+<p>The Elastic APM iOS Agent uses the <a href="https://github.com/open-telemetry/opentelemetry-swift" class="ulink" target="_top">OpenTelemetry-Swift SDK</a>.
+The agent automatically traces URLSessions and provides distributed traces annotated with device information along
+with your back-end services instrumented with Open-Telemetry.</p>
+<p>The agent also captures any custom open-telemetry traces or measurements created using the OpenTelemetry-Swift API.</p>
+<div class="position-relative"><h3><a id="manual-instrumentation"></a>How to add instrumentation</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-ios/edit/do-not-delete_legacy-docs/docs/intro.asciidoc">edit</a></div>
+<p>This agent will configure the OpenTelementry-Swift <code class="literal">TracerProvider</code> and <code class="literal">MetricProvider</code>, and set them as the global OpenTelemetry providers. They can be accessed through the OpenTelemetry SDK as follows:</p>
+<div class="pre_wrapper lang-swift">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-swift">let tracerProvider = OpenTelemetry.instance.tracerProvider
+let meterProvider = OpenTelemetry.instance.meterProvider</pre>
+</div>
+<p>These objects can be used to acquire new tracers and meters that will send their captured data to the Elastic APM Server. More details on how to use OpenTelemetry to instrument your app can be found in the <a href="https://opentelemetry.io/docs/instrumentation/swift/manual" class="ulink" target="_top">OpenTelemetry.io Swift manual instrumentation docs</a>.</p>
+<p>Examples can be found in <a href="https://github.com/open-telemetry/opentelemetry-swift/tree/main/Examples" class="ulink" target="_top">opentelemetry-swift/examples</a>.</p>
+<div class="position-relative"><h3><a id="additional-components"></a>Additional components</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-ios/edit/do-not-delete_legacy-docs/docs/intro.asciidoc">edit</a></div>
+<p>APM Agents work in conjunction with the <a href="/guide/en/apm/guide/8.19/index.html" class="ulink" target="_top">APM Server</a>, <a href="/guide/en/elasticsearch/reference/8.19/index.html" class="ulink" target="_top">Elasticsearch</a>, and <a href="/guide/en/kibana/8.19/index.html" class="ulink" target="_top">Kibana</a>.
+The <a href="/guide/en/apm/guide/8.19/index.html" class="ulink" target="_top">APM Guide</a> provides details on how these components work together,
+and provides a matrix outlining <a href="/guide/en/apm/guide/8.19/agent-server-compatibility.html" class="ulink" target="_top">Agent and Server compatibility</a>.</p>
+<div class="position-relative"><h3><a id="_open_telemetry_components"></a>Open Telemetry Components</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-ios/edit/do-not-delete_legacy-docs/docs/intro.asciidoc">edit</a></div>
+<p>The iOS Agent utilizes several OpenTelemetry-Swift libraries to provide automatic instrumentation of your applications and services. Details about these instrumentation libraries can be found in the official <a href="https://opentelemetry.io/docs/instrumentation/swift/libraries/" class="ulink" target="_top">opentelementry.io Swift Libraries documentation</a>.</p>
+<p>For network instrumentation, the agent uses <code class="literal">NSURLSessionInstrumentation</code>. This provides network instrumentation in the form of spans and enables distributed tracing for all instrumented downstream services.</p>
+<p>Detailed information on the device, operating system, and application is provided by <code class="literal">SDKResourceExtension</code>. More information on which data points are captured can be found in the  <a href="https://opentelemetry.io/docs/instrumentation/swift/manual/#SDKResourceExtension" class="ulink" target="_top">opentelementry.io SDKResourceExtension documentation</a>.</p>
+<p>Elastic maps OpenTelemetry attributes to Elastic-specific fields. Details of these mappings can be found in the <a href="https://github.com/elastic/apm/tree/main/specs/agents/mobile" class="ulink" target="_top">Elastic Mobile Agent Spec</a>.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+</span>
+<span class="next">
+<a href="supported-technologies.html">Supported technologies »</a>
+</span>
+</div>
+</body>
+</html>

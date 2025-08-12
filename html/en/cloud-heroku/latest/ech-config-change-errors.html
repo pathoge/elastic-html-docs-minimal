@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    
+<meta charset="UTF-8">
+<title>How do I resolve node bootlooping? | Elasticsearch Add-On for Heroku Documentation | Elastic</title>
+<meta class="elastic" name="content" content="How do I resolve node bootlooping? | Elasticsearch Add-On for Heroku Documentation">
+
+<link rel="home" href="index.html" title="Elasticsearch Add-On for Heroku Documentation"/>
+<link rel="up" href="ech-monitoring.html" title="Monitoring your deployment"/>
+<link rel="prev" href="ech-deployment-no-op.html" title="How do I resolve deployment health warnings?"/>
+<link rel="next" href="ech-snapshot-restore.html" title="Snapshot and restore"/>
+<meta class="elastic" name="product_version" content="latest"/>
+<meta class="elastic" name="product_name" content="Elasticsearch Add-On for Heroku"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Cloud-Heroku/Reference"/>
+<meta name="DC.subject" content="Elasticsearch Add-On for Heroku"/>
+<meta name="DC.identifier" content="latest"/>
+<meta name="robots" content="noindex,nofollow"/>
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://cdn.optimizely.com/js/18132920325.js"></script>
+    <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="/android-chrome-192x192.png" sizes="192x192">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="apple-mobile-web-app-title" content="Elastic">
+    <meta name="application-name" content="Elastic">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/mstile-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="naver-site-verification" content="936882c1853b701b3cef3721758d80535413dbfd" />
+    <meta name="yandex-verification" content="d8a47e95d0972434" />
+    <meta name="localized" content="true" />
+    <meta name="st:robots" content="follow,index" />
+    <meta property="og:image" content="https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/blt280217a63b82a734/6202d3378b1f312528798412/elastic-logo.svg" />
+    <meta property="og:image:width" content="500" />
+    <meta property="og:image:height" content="172" />
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon-precomposed" sizes="64x64" href="/favicon_64x64_16bit.png">
+    <link rel="apple-touch-icon-precomposed" sizes="32x32" href="/favicon_32x32.png">
+    <link rel="apple-touch-icon-precomposed" sizes="16x16" href="/favicon_16x16.png">
+    <!-- Give IE8 a fighting chance -->
+    <!--[if lt IE 9]>
+    <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+    <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+    <link rel="stylesheet" type="text/css" href="/guide/static/styles-v1.css" />
+  </head>
+
+  <!--© 2015-2025 Elasticsearch B.V. -->
+  <!-- All Elastic documentation is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License. -->
+  <!-- http://creativecommons.org/licenses/by-nc-nd/4.0/ -->
+
+  <body>
+    <!-- Google Tag Manager -->
+    <script>dataLayer = [];</script><noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-58RLH5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src= '//www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f); })(window,document,'script','dataLayer','GTM-58RLH5');</script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-12395217-16"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'UA-12395217-16');
+    </script>
+
+    <!-- Google Tag Manager for GA4 -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KNJMG2M');</script>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KNJMG2M" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager for GA4-->
+
+    <div id='elastic-nav' style="display:none;"></div>
+    <script src='https://www.elastic.co/elastic-nav.js'></script>
+
+    <div class="main-container">
+      <section id="content" >
+        <div class="content-wrapper">
+
+          <section id="guide" lang="en">
+            <div class="container-fluid">
+              <div class="row pb-3">
+                <div class="col-12 order-2 col-md-4 order-md-1 col-lg-3 h-almost-full-md sticky-top-md" id="left_col">
+                  <!-- The TOC is appended here -->
+                </div>
+
+                <div class="col-12 order-1 col-md-8 order-md-2 col-lg-7 order-lg-2 guide-section" id="middle_col">
+                  <!-- start body -->
+                  
+<div class="navheader">
+<span class="prev">
+<a href="ech-deployment-no-op.html">« How do I resolve deployment health warnings?</a>
+</span>
+<span class="next">
+<a href="ech-snapshot-restore.html">Snapshot and restore »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch Add-On for Heroku Documentation</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ech-monitoring.html">Monitoring your deployment</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>How do I resolve node bootlooping?</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-monitoring-scenarios.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/troubleshoot/monitoring/node-bootlooping">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ech-config-change-errors"></a>How do I resolve node bootlooping?</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-monitoring-scenarios.asciidoc">edit</a></div>
+</div></div></div>
+<p>When you attempt to apply a configuration change to a deployment, the attempt may fail with an error indicating that the change could not be applied, and deployment resources may be unable to restart. In some cases, bootlooping may result, where the deployment resources cycle through a continual reboot process.</p>
+<div class="imageblock">
+<div class="content">
+<img src="images/ec-ce-configuration-change-failure.png" alt="A screen capture of the deployment page showing an error: Latest change to Elasticsearch configuration failed.">
+</div>
+</div>
+<p>To help diagnose these and any other types of issues in your deployments, we recommend <a class="xref" href="ech-monitoring-setup.html" title="How to set up monitoring">setting up monitoring</a>. Then, you can easily view your deployment health and access log files to troubleshoot this configuration failure.</p>
+<p>To confirm if your Elasticsearch cluster is bootlooping, you can check the most recent plan under your <a class="xref" href="ech-activity-page.html" title="Keep track of deployment activity">Deployment Activity page</a> for the error:</p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">Plan change failed: Some instances were unable to start properly.</pre>
+</div>
+<p>If this occurs, correlating Elasticsearch logs should report:</p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">fatal exception while booting Elasticsearch</pre>
+</div>
+<p>Following are some frequent causes of a failed configuration change:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+<a class="xref" href="ech-config-change-errors.html#ech-config-change-errors-secure-settings" title="Secure settings">Secure settings</a>
+</li>
+<li class="listitem">
+<a class="xref" href="ech-config-change-errors.html#ech-config-change-errors-expired-bundle-extension" title="Expired custom plugins or bundles">Expired custom plugins or bundles</a>
+</li>
+<li class="listitem">
+<a class="xref" href="ech-config-change-errors.html#ech-config-change-errors-oom-errors" title="OOM errors">OOM errors</a>
+</li>
+<li class="listitem">
+<a class="xref" href="ech-config-change-errors.html#ech-config-change-errors-existing-index" title="Existing index">Existing index</a>
+</li>
+<li class="listitem">
+<a class="xref" href="ech-config-change-errors.html#ech-config-change-errors-insufficient-storage" title="Insufficient Storage">Insufficient Storage</a>
+</li>
+</ol>
+</div>
+<p>If you&#8217;re unable to remediate the failing plan&#8217;s root cause, you can attempt to reset the deployment to the latest successful Elasticsearch configuration by performing a <a class="xref" href="ech-deployment-no-op.html" title="How do I resolve deployment health warnings?">no-op plan</a>. For an example, see this <a href="https://www.youtube.com/watch?v=8MnXZ9egBbQ" class="ulink" target="_top">video walkthrough</a>.</p>
+<div class="position-relative"><h3><a id="ech-config-change-errors-secure-settings"></a>Secure settings</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-monitoring-scenarios.asciidoc">edit</a></div>
+<p>The most frequent cause of a failed deployment configuration change is due to invalid or mislocated <a class="xref" href="ech-configuring-keystore.html" title="Secure your settings">secure settings</a>. This can frequently be discovered by searching Elasticsearch logs for one of the following error messages:</p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">IllegalStateException: security initialization failed
+java.lang.IllegalArgumentException: unknown secure setting</pre>
+</div>
+<p>These are settings typically added to the keystore for the purpose of:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Setting up third-party authentication, for example <a class="xref" href="ech-securing-clusters-SAML.html" title="Secure your clusters with SAML">SAML</a>, <a class="xref" href="ech-secure-clusters-oidc.html" title="Secure your clusters with OpenID Connect">OpenID Connect</a>, or <a class="xref" href="ech-secure-clusters-kerberos.html" title="Secure your clusters with Kerberos">Kerberos</a>.
+</li>
+<li class="listitem">
+Setting up a <a class="xref" href="ech-custom-repository.html" title="Snapshot and restore with custom repositories">custom repository</a>.
+</li>
+</ol>
+</div>
+<p>The keystore allows you to safely store sensitive settings, such as passwords, as a key/value pair. You can then access a secret value from a settings file by referencing its key. Importantly, not all settings can be stored in the keystore, and the keystore does not validate the settings that you add. Adding unsupported settings can cause Elasticsearch or other components to fail to restart. To check whether a setting is supported in the keystore, look for a "Secure" qualifier in the <a href="/guide/en/elasticsearch/reference/8.19/secure-settings.html" class="ulink" target="_top">lists of reloadable settings</a>.</p>
+<p>The following sections detail some secure settings problems that can result in a configuration change error that can prevent a deployment from restarting. You might diagnose these plan failures via the logs or via their <a href="/guide/en/elasticsearch/reference/8.19/stopping-elasticsearch.html#fatal-errors" class="ulink" target="_top">related exit codes</a> <code class="literal">1</code>, <code class="literal">3</code>, and <code class="literal">78</code>.</p>
+<div class="position-relative"><h4><a id="ech-config-change-errors-old-values"></a>Invalid or outdated values</h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-monitoring-scenarios.asciidoc">edit</a></div>
+<p>The keystore does not validate any settings that you add, so invalid or outdated values are a common source of errors when you apply a configuration change to a deployment.</p>
+<p>To check the current set of stored settings:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Open the deployment <span class="strong strong"><strong>Security</strong></span> page.
+</li>
+<li class="listitem">
+In the <span class="strong strong"><strong>Elasticsearch keystore</strong></span> section, check the <span class="strong strong"><strong>Security keys</strong></span> list. The list is shown only if you currently have settings configured in the keystore.
+</li>
+</ol>
+</div>
+<p>One frequent cause of errors is when settings in the keystore are no longer valid, such as when SAML settings are added for a test environment, but the settings are either not carried over or no longer valid in a production environment.</p>
+<div class="position-relative"><h4><a id="ech-config-change-errors-snapshot-repos"></a>Snapshot repositories</h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-monitoring-scenarios.asciidoc">edit</a></div>
+<p>Sometimes, settings added to the keystore to connect to a snapshot repository may not be valid. When this happens, you may get an error such as <code class="literal">SettingsException[Neither a secret key nor a shared access token was set.]</code></p>
+<p>For example, when adding an <a href="/guide/en/elasticsearch/reference/8.19/repository-azure.html#repository-azure-usage" class="ulink" target="_top">Azure repository storage setting</a> such as <code class="literal">azure.client.default.account</code> to the keystore, the associated setting <code class="literal">azure.client.default.key</code> must also be added for the configuration to be valid.</p>
+<div class="position-relative"><h4><a id="ech-config-change-errors-third-party-auth"></a>Third-party authentication</h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-monitoring-scenarios.asciidoc">edit</a></div>
+<p>When you configure third-party authentication, it&#8217;s important that all required configuration elements that are stored in the keystore are included in the Elasticsearch user settings file. For example, when you <a href="/guide/en/elasticsearch/reference/8.19/saml-guide-stack.html#saml-create-realm" class="ulink" target="_top">create a SAML realm</a>, omitting a field such as <code class="literal">idp.entity_id</code> when that setting is present in the keystore results in a failed configuration change.</p>
+<div class="position-relative"><h4><a id="ech-config-change-errors-wrong-location"></a>Wrong location</h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-monitoring-scenarios.asciidoc">edit</a></div>
+<p>In some cases, settings may accidentally be added to the keystore that should have been added to the <a class="xref" href="ech-add-user-settings.html" title="Edit Elasticsearch user settings">Elasticsearch user settings file</a>. It&#8217;s always a good idea to check the <a href="/guide/en/elasticsearch/reference/8.19/secure-settings.html" class="ulink" target="_top">lists of reloadable settings</a> to determine if a setting can be stored in the keystore. Settings that can safely be added to the keystore are flagged as <code class="literal">Secure</code>.</p>
+<div class="position-relative"><h3><a id="ech-config-change-errors-expired-bundle-extension"></a>Expired custom plugins or bundles</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-monitoring-scenarios.asciidoc">edit</a></div>
+<p>During the process of applying a configuration change, Elasticsearch Add-On for Heroku checks to determine if any <a class="xref" href="ech-custom-bundles.html" title="Upload custom plugins and bundles">uploaded custom plugins or bundles</a> are expired.</p>
+<p>Problematic plugins produce oscillating Elasticsearch start-up logs like the following:</p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">Booting at Sun Sep 4 03:06:43 UTC 2022
+Installing user plugins.
+Installing elasticsearch-analysis-izumo-master-7.10.2-20210618-28f8a97...
+/app/elasticsearch.sh: line 169: [: too many arguments
+Booting at Sun Sep 4 03:06:58 UTC 2022
+Installing user plugins.
+Installing elasticsearch-analysis-izumo-master-7.10.2-20210618-28f8a97...
+/app/elasticsearch.sh: line 169: [: too many arguments</pre>
+</div>
+<p>Problematic bundles produce similar oscillations but their install log would appear like</p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">2024-11-17 15:18:02   https://found-user-plugins.s3.amazonaws.com/XXXXX/XXXXX.zip?response-content-disposition=attachment%3Bfilename%XXXXX%2F4007535947.zip&amp;x-elastic-extension-version=1574194077471&amp;X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Date=20241016T133214Z&amp;X-Amz-SignedHeaders=host&amp;X-Amz-Expires=86400&amp;XAmz-Credential=XXXXX%2F20201016%2Fus-east-1%2Fs3%2Faws4_request&amp;X-AmzSignature=XXXXX</pre>
+</div>
+<p>Noting in example that the bundle&#8217;s expiration <code class="literal">X-Amz-Date=20241016T133214Z</code> is before than the log timestamp <code class="literal">2024-11-17 15:18:02</code> so this bundle is considered expired.</p>
+<p>To view any added plugins or bundles:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Go to the <span class="strong strong"><strong>Features</strong></span> page and open the <span class="strong strong"><strong>Extensions</strong></span> tab.
+</li>
+<li class="listitem">
+Select any extension and then choose <span class="strong strong"><strong>Update extension</strong></span> to renew it. No other changes are needed, and any associated configuration change failures should now be able to succeed.
+</li>
+</ol>
+</div>
+<div class="position-relative"><h3><a id="ech-config-change-errors-oom-errors"></a>OOM errors</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-monitoring-scenarios.asciidoc">edit</a></div>
+<p>Configuration change errors can occur when there is insufficient RAM configured for a data tier. In this case, the cluster typically also shows OOM (out of memory) errors. To resolve these, you need to increase the amount of heap memory, which is half of the amount of memory allocated to a cluster. You might also detect OOM in plan changes via their <a href="/guide/en/elasticsearch/reference/8.19/stopping-elasticsearch.html#fatal-errors" class="ulink" target="_top">related exit codes</a> <code class="literal">127</code>, <code class="literal">137</code>, and <code class="literal">158</code>.</p>
+<p>Check the <a class="xref" href="ech-customize-deployment-components.html#ech-cluster-size" title="Elasticsearch">Elasticsearch cluster size</a> and the <a class="xref" href="ech-memory-pressure.html" title="JVM memory pressure indicator">JVM memory pressure indicator</a> documentation to learn more.</p>
+<p>As well, you can read our detailed blog <a href="/blog/managing-and-troubleshooting-elasticsearch-memory" class="ulink" target="_top">Managing and troubleshooting Elasticsearch memory</a>.</p>
+<div class="position-relative"><h3><a id="ech-config-change-errors-existing-index"></a>Existing index</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-monitoring-scenarios.asciidoc">edit</a></div>
+<p>In rare cases, when you attempt to upgrade the version of a deployment and the upgrade fails on the first attempt, subsequent attempts to upgrade may fail due to already existing resources. The problem may be due to the system preventing itself from overwriting existing indices, resulting in an error such as this: <code class="literal">Another Kibana instance appears to be migrating the index. Waiting for that migration to complete. If no other Kibana instance is attempting migrations, you can get past this message by deleting index .kibana_2 and restarting Kibana</code>.</p>
+<p>To resolve this:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Check that you don&#8217;t need the content.
+</li>
+<li class="listitem">
+<p>Run an Elasticsearch <a href="/guide/en/elasticsearch/reference/8.19/indices-delete-index.html" class="ulink" target="_top">Delete index request</a> to remove the existing index.</p>
+<p>In this example, the <code class="literal">.kibana_2</code> index is the rollover of saved objects (such as Kibana visualizations or dashboards) from the original <code class="literal">.kibana_1</code> index. Since <code class="literal">.kibana_2</code> was created as part of the failed upgrade process, this index does not yet contain any pertinent data and it can safely be deleted.</p>
+</li>
+<li class="listitem">
+Retry the deployment configuration change.
+</li>
+</ol>
+</div>
+<div class="position-relative"><h3><a id="ech-config-change-errors-insufficient-storage"></a>Insufficient Storage</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-monitoring-scenarios.asciidoc">edit</a></div>
+<p>Configuration change errors can occur when there is insufficient disk space for a data tier. To resolve this, you need to increase the size of that tier to ensure it provides enough storage to accommodate the data in your cluster tier considering the <a href="/guide/en/elasticsearch/reference/8.19/modules-cluster.html#disk-based-shard-allocation" class="ulink" target="_top">high watermark</a>. For troubleshooting walkthrough, see <a href="/guide/en/elasticsearch/reference/8.19/fix-watermark-errors.html" class="ulink" target="_top">Fix watermark errors</a>.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ech-deployment-no-op.html">« How do I resolve deployment health warnings?</a>
+</span>
+<span class="next">
+<a href="ech-snapshot-restore.html">Snapshot and restore »</a>
+</span>
+</div>
+
+                  <!-- end body -->
+                </div>
+
+                <div class="col-12 order-3 col-lg-2 order-lg-3 h-almost-full-lg sticky-top-lg" id="right_col">
+                  <div id="sticky_content">
+                    <!-- The OTP is appended here -->
+                    <div class="row">
+                      <div class="col-0 col-md-4 col-lg-0" id="bottom_left_col"></div>
+                      <div class="col-12 col-md-8 col-lg-12">
+                        <div id="rtpcontainer">
+                          <div class="mktg-promo" id="most-popular">
+                            <p class="aside-heading">Most Popular</p>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/getting-started-elasticsearch?page=docs&placement=top-video">
+                                <p class="mb-0">Get Started with Elasticsearch</p>
+                              </a>
+                            </div>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/getting-started-kibana?page=docs&placement=top-video">
+                                <p class="mb-0">Intro to Kibana</p>
+                              </a>
+                            </div>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/introduction-elk-stack?page=docs&placement=top-video">
+                                <p class="mb-0">ELK for Logs & Metrics</p>
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Feedback widget -->
+                        <div id="feedbackWidgetContainer"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+
+        <div id='elastic-footer'></div>
+        <script src='https://www.elastic.co/elastic-footer.js'></script>
+        <!-- Footer Section end-->
+
+      </section>
+    </div>
+
+    <!-- Feedback modal -->
+    <div id="feedbackModalContainer"></div>
+
+    <script src="/guide/static/jquery.js"></script>
+    <script type="text/javascript" src="/guide/static/docs-v1.js"></script>
+    <script type="text/javascript">
+  window.initial_state = {}</script>
+  </body>
+</html>

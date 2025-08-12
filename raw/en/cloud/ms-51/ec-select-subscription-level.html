@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Choose a subscription level | Elasticsearch Service Documentation | Elastic</title>
+<link rel="home" href="index.html" title="Elasticsearch Service Documentation"/>
+<link rel="up" href="ec-billing.html" title="Your account and billing"/>
+<link rel="prev" href="ec-billing-details.html" title="Add your billing details"/>
+<link rel="next" href="ec-billing-history.html" title="See your billing history"/>
+<meta name="DC.type" content="Learn/Docs/Cloud/Reference"/>
+<meta name="DC.subject" content="Elastic Cloud"/>
+<meta name="DC.identifier" content="ms-51"/>
+</head>
+<body>
+<div id="content">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="index.html">Elasticsearch Service Documentation</a></span>
+»
+<span class="breadcrumb-link"><a href="ec-billing.html">Your account and billing</a></span>
+»
+<span class="breadcrumb-node">Choose a subscription level</span>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="ec-billing-details.html">« Add your billing details</a>
+</span>
+<span class="next">
+<a href="ec-billing-history.html">See your billing history »</a>
+</span>
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<h2 class="title"><a id="ec-select-subscription-level"></a>Choose a subscription level<a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-51/docs/saas/ec-billing-tasks.asciidoc">edit</a></h2>
+</div></div></div>
+<p>When you decide to add your credit card and become a paying customer, you can choose a subscription level that includes the features you are going to use. On our <a href="/cloud/elasticsearch-service/pricing" class="ulink" target="_top">pricing page</a>, you can see a complete list of features by subscription level.</p>
+<p>If, at any time during your monthly subscription with Elastic Cloud, you decide you need features on a higher subscription level, you can easily make changes. You can both upgrade to a higher subscription level, or downgrade to a lower one.</p>
+<p>To change your subscription level:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Log in to the <a href="https://cloud.elastic.co?baymax=docs-body&amp;elektra=docs" class="ulink" target="_top">Elasticsearch Service Console</a>.
+</li>
+<li class="listitem">
+Select your deployment on the home page in the Elasticsearch Service card or go to the deployments page.
+</li>
+<li class="listitem">
+Go to <span class="strong strong"><strong>Account</strong></span> and then <span class="strong strong"><strong>Billing</strong></span>.
+</li>
+<li class="listitem">
+Click <span class="strong strong"><strong>Change my subscription</strong></span>.
+</li>
+<li class="listitem">
+Choose a new subscription level.
+</li>
+<li class="listitem">
+Save your changes.
+</li>
+</ol>
+</div>
+<div class="important admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>Changing to a higher subscription level takes place immediately, while moving to a lower subscription level takes effect in the next billing cycle. This means that you pay the current rate for the rest of the month.
+This rule does not apply to customers that are in their first billing cycle: they can change immediately to a lower subscription level.</p>
+</div>
+</div>
+<h3><a id="ec_feature_usage_notifications"></a>Feature usage notifications<a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-51/docs/saas/ec-billing-tasks.asciidoc">edit</a></h3>
+<p>If you try to change your subscription to a lower level, but you have features from a higher level enabled, you need to make some changes before you can proceed, as described in <span class="strong strong"><strong>review required feature changes</strong></span> link.</p>
+<p>This overview shows you:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Any features in use that belong to a higher subscription level, grouped by deployment
+</li>
+<li class="listitem">
+Which subscription level you should change to in order to keep those features
+</li>
+</ul>
+</div>
+<p>You can &lt;&lt;ec-select-subscription-level,change your subscription level&gt; to the recommended level, or stop using the features that belong to a higher level. Below you can find the list with the features we are tracking and the relevant instructions to remove them from your deployments:</p>
+<div class="variablelist">
+<dl class="variablelist">
+<dt>
+<span class="term">
+<code class="literal">Machine learning</code>
+</span>
+</dt>
+<dd>
+Edit your deployment to disable <a href="/guide/en/machine-learning/7.11/ml-overview.html" class="ulink" target="_top">machine learning</a>.
+</dd>
+</dl>
+</div>
+<div class="variablelist">
+<dl class="variablelist">
+<dt>
+<span class="term">
+<code class="literal">JDBC/ODBC clients</code>
+</span>
+</dt>
+<dd>
+Make sure that there are no applications that use the SQL <a href="/guide/en/elasticsearch/reference/7.11/sql-jdbc.html" class="ulink" target="_top">JDBC</a> or <a href="/guide/en/elasticsearch/reference/7.11/sql-odbc.html" class="ulink" target="_top">ODBC</a> clients.
+</dd>
+</dl>
+</div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>After you have made your changes to the deployment, it can take up to one hour to clear the notification banner.</p>
+</div>
+</div>
+</div>
+<div class="navfooter">
+<span class="prev">
+<a href="ec-billing-details.html">« Add your billing details</a>
+</span>
+<span class="next">
+<a href="ec-billing-history.html">See your billing history »</a>
+</span>
+</div>
+</div>
+</body>
+</html>

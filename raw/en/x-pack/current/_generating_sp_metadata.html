@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Generating SP metadata | X-Pack for the Elastic Stack [6.2] | Elastic</title>
+<meta class="elastic" name="content" content="Generating SP metadata | X-Pack for the Elastic Stack [6.2]">
+
+<link rel="home" href="index.html" title="X-Pack for the Elastic Stack [6.2]"/>
+<link rel="up" href="saml-guide.html" title="Configuring SAML Single-Sign-On on the Elastic Stack"/>
+<link rel="prev" href="_configure_elasticsearch_for_saml_authentication.html" title="Configure Elasticsearch for SAML Authentication"/>
+<link rel="next" href="saml-role-mapping.html" title="Configuring Role Mappings"/>
+<meta class="elastic" name="product_version" content="6.2"/>
+<meta class="elastic" name="product_name" content="X-Pack"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/XPack/Reference/6.2"/>
+<meta name="DC.subject" content="X-Pack"/>
+<meta name="DC.identifier" content="6.2"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 6.2 of the Elastic Stack has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+<a href="https://www.elastic.co/guide/index.html">current release documentation</a>.
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="_configure_elasticsearch_for_saml_authentication.html">« Configure Elasticsearch for SAML Authentication</a>
+</span>
+<span class="next">
+<a href="saml-role-mapping.html">Configuring Role Mappings »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">X-Pack for the Elastic Stack [6.2]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="elasticsearch-security.html">Securing the Elastic Stack</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="saml-guide.html">Configuring SAML Single-Sign-On on the Elastic Stack</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Generating SP metadata</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/security/authentication/saml-guide.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="_generating_sp_metadata"></a>Generating SP metadata</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/security/authentication/saml-guide.asciidoc">edit</a></div>
+</div></div></div>
+<p>Some Identity Providers support importing a metadata file from the Service
+Provider. This will automatically configure many of the integration options
+between the IdP and the SP.</p>
+<p>The Elastic Stack supports generating such a metadata file using the
+<code class="literal">bin/x-pack/saml-metadata</code> command in your Elasticsearch directory.</p>
+<p>The <a href="/guide/en/elasticsearch/reference/6.2/saml-metadata.html" class="ulink" target="_top">documentation for the saml-metadata utility</a>
+describes how to run it, and the available command line options.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="_configure_elasticsearch_for_saml_authentication.html">« Configure Elasticsearch for SAML Authentication</a>
+</span>
+<span class="next">
+<a href="saml-role-mapping.html">Configuring Role Mappings »</a>
+</span>
+</div>
+</body>
+</html>

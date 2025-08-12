@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Elastic Observability Serverless billing dimensions | Serverless | Elastic</title>
+<meta class="elastic" name="content" content="Elastic Observability Serverless billing dimensions | Serverless">
+
+<link rel="home" href="index.html" title="Serverless"/>
+<link rel="up" href="observability-get-started.html" title="Get started with Elastic Observability Serverless"/>
+<link rel="prev" href="observability-serverless-observability-overview.html" title="Observability overview"/>
+<link rel="next" href="observability-create-an-observability-project.html" title="Create an Elastic Observability Serverless project"/>
+<meta class="elastic" name="product_version" content="main"/>
+<meta class="elastic" name="product_name" content="Serverless"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Serverless/Guide"/>
+<meta name="DC.subject" content="Serverless"/>
+<meta name="DC.identifier" content="main"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="observability-serverless-observability-overview.html">« Observability overview</a>
+</span>
+<span class="next">
+<a href="observability-create-an-observability-project.html">Create an Elastic Observability Serverless project »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Serverless</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="what-is-observability-serverless.html">Elastic Observability Serverless</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="observability-get-started.html">Get started with Elastic Observability Serverless</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Elastic Observability Serverless billing dimensions</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/observability-docs/edit/do-not-delete_legacy-docs/docs/en/serverless/projects/billing.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/cloud-organization/billing/elastic-observability-billing-dimensions">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="observability-billing"></a>Elastic Observability Serverless billing dimensions</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/observability-docs/edit/do-not-delete_legacy-docs/docs/en/serverless/projects/billing.asciidoc">edit</a></div>
+</div></div></div>
+<p>Elastic Observability Serverless projects provide you with all the capabilities of Elastic Observability to monitor critical applications.
+Projects are provided using a Software as a Service (SaaS) model, and pricing is entirely consumption-based.</p>
+<p>Your monthly bill is based on the capabilities you use.
+When you use Elastic Observability Serverless, your bill is calculated based on data volume, which has these components:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<span class="strong strong"><strong>Ingest</strong></span> — Measured by the number of GB of log/event/info data that you send to your Observability project over the course of a month.
+</li>
+<li class="listitem">
+<span class="strong strong"><strong>Retention</strong></span> — Measured by the total amount of ingested data stored in your Observability project.
+</li>
+</ul>
+</div>
+<p>Ingest and retention metering is based on the uncompressed, normalized, fully enriched data volume you ingest into your Serverless project. This allows you flexibility and consistency when choosing your preferred ingest architecture for enrichment, whether through Elastic Agent, Logstash, OpenTelemetry, or collectors—without the need to consider possible impacts on the cost.</p>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>One consequence of this metering method is that the absolute volume of data reported in your usage statement can be much larger than the "raw" data size or the compressed data size "on the wire." Your monthly bill will transparently display exactly how much data has been ingested, including valuable metadata added by your data shipper, and contextual enrichment performed by your ingest processing. Please note that we took the cost of metadata and enrichment into consideration while determining our Serverless per GB prices to help make Elastic Observability Serverless a cost-effective service.</p>
+</div>
+</div>
+<div class="position-relative"><h5><a id="synthetics-billing"></a>Synthetics</h5><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/observability-docs/edit/do-not-delete_legacy-docs/docs/en/serverless/projects/billing.asciidoc">edit</a></div>
+<p><a class="xref" href="observability-monitor-synthetics.html" title="Synthetic monitoring">Synthetic monitoring</a> is an optional add-on to Observability Serverless projects that allows you to periodically check the status of your services and applications. In addition to the core ingest and retention dimensions, there is a charge to execute synthetic monitors on our testing infrastructure. Browser (journey) based tests are charged per-test-run, and ping (lightweight) tests have an all-you-can-use model per location used.</p>
+<p>Refer to <a class="xref" href="general-serverless-billing.html" title="Serverless billing dimensions">Serverless billing dimensions</a> and the <a href="https://cloud.elastic.co/cloud-pricing-table?productType=serverless&amp;project=observability" class="ulink" target="_top">Elastic Cloud pricing table</a> for more details about Elastic Observability Serverless billing dimensions and rates.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="observability-serverless-observability-overview.html">« Observability overview</a>
+</span>
+<span class="next">
+<a href="observability-create-an-observability-project.html">Create an Elastic Observability Serverless project »</a>
+</span>
+</div>
+</body>
+</html>

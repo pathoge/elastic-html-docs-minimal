@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Creating custom images | Elastic Cloud on Kubernetes [1.0-beta] | Elastic</title>
+<meta class="elastic" name="content" content="Creating custom images | Elastic Cloud on Kubernetes [1.0-beta]">
+
+<link rel="home" href="index.html" title="Elastic Cloud on Kubernetes [1.0-beta]"/>
+<link rel="up" href="index.html" title="Elastic Cloud on Kubernetes [1.0-beta]"/>
+<link rel="prev" href="k8s-apm-server.html" title="Running APM Server on ECK"/>
+<link rel="next" href="k8s-operator-config.html" title="Configuring ECK"/>
+<meta class="elastic" name="product_version" content="1.0-beta"/>
+<meta class="elastic" name="product_name" content="ECK"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Kubernetes/Reference/1.0-beta"/>
+<meta name="DC.subject" content="ECK"/>
+<meta name="DC.identifier" content="1.0-beta"/>
+</head>
+<body>
+<div class="page_header">
+You are looking at the documentation for a beta release.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="k8s-apm-server.html">« Running APM Server on ECK</a>
+</span>
+<span class="next">
+<a href="k8s-operator-config.html">Configuring ECK »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Cloud on Kubernetes [1.0-beta]</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Creating custom images</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/cloud-on-k8s/edit/1.0-beta/docs/custom-images.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/deploy/cloud-on-k8s/create-custom-images">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="k8s-custom-images"></a>Creating custom images</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/cloud-on-k8s/edit/1.0-beta/docs/custom-images.asciidoc">edit</a></div>
+</div></div></div>
+<p>You can create your own custom Elasticsearch or Kibana image instead of using the base image provided by Elastic. You might want to do this to preload plugins in the image rather than having to <a href="k8s-init-containers-plugin-downloads.html" class="ulink" target="_top">install them via init container</a> each time a pod starts. To do this, you must use the official image as the base for it to function properly. For example, if you want to create an Elasticsearch 7.3.2 image with the <a href="/guide/en/elasticsearch/plugins/7.17/repository-gcs.html" class="ulink" target="_top">Google Cloud Storage Repository Plugin</a>, you can do the following:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+<p>Create a <code class="literal">Dockerfile</code> containing:</p>
+<pre class="screen">FROM docker.elastic.co/elasticsearch/elasticsearch:7.3.2
+RUN bin/elasticsearch-plugin install --batch repository-gcs</pre>
+</li>
+<li class="listitem">
+<p>Build the image with:</p>
+<pre class="screen">docker build --tag elasticsearch-gcs:7.3.2</pre>
+</li>
+</ol>
+</div>
+<p>There are various hosting options for your images. If you use Google Kubernetes Engine, it is automatically configured to use the Google Container Registry (see <a href="https://cloud.google.com/container-registry/docs/using-with-google-cloud-platform#google-kubernetes-engine" class="ulink" target="_top">here</a> for more information). To use the image, you can then <a href="https://cloud.google.com/container-registry/docs/pushing-and-pulling#pushing_an_image_to_a_registry" class="ulink" target="_top">push to the registry</a> with:</p>
+<pre class="screen">docker tag elasticsearch-gcs:7.3.2 gcr.io/$PROJECT-ID/elasticsearch-gcs:7.3.2
+docker push gcr.io/$PROJECT-ID/elasticsearch-gcs:7.3.2</pre>
+<p>Configure your Elasticsearch specification to use the newly pushed image, for example:</p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">spec:
+  image: gcr.io/$PROJECT-ID/elasticsearch-gcs:7.3.2</pre>
+</div>
+<p>The steps are similar for <a href="https://docs.microsoft.com/en-us/azure/aks/tutorial-kubernetes-prepare-acr" class="ulink" target="_top">Azure Kubernetes Service</a> and <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/docker-basics.html#use-ecr" class="ulink" target="_top">AWS Elastic Container Registry</a>.</p>
+<p>For more information, you can check the following references:</p>
+<div class="position-relative"><h3><a id="k8s-references"></a>References</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/cloud-on-k8s/edit/1.0-beta/docs/custom-images.asciidoc">edit</a></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a href="/guide/en/elasticsearch/reference/current/docker.html#_c_customized_image" class="ulink" target="_top">Elasticsearch doc on creating custom images</a>
+</li>
+<li class="listitem">
+<a href="https://cloud.google.com/container-registry/docs/how-to" class="ulink" target="_top">Google Container Registry docs</a>
+</li>
+<li class="listitem">
+<a href="https://docs.microsoft.com/en-us/azure/container-registry/" class="ulink" target="_top">Azure Container Registry docs</a>
+</li>
+<li class="listitem">
+<a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html" class="ulink" target="_top">Amazon Elastic Container Registry docs</a>
+</li>
+<li class="listitem">
+<a href="https://docs.openshift.com/container-platform/4.1/registry/architecture-component-imageregistry.html" class="ulink" target="_top">OpenShift Container Platform registry docs</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="k8s-apm-server.html">« Running APM Server on ECK</a>
+</span>
+<span class="next">
+<a href="k8s-operator-config.html">Configuring ECK »</a>
+</span>
+</div>
+</body>
+</html>

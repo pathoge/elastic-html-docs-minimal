@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Put Mapping | Elasticsearch.Net and NEST: the .NET clients [1.x] | Elastic</title>
+<meta class="elastic" name="content" content="Put Mapping | Elasticsearch.Net and NEST: the .NET clients [1.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [1.x]"/>
+<link rel="up" href="indices.html" title="Indices"/>
+<link rel="prev" href="get-mapping.html" title="Get mapping"/>
+<link rel="next" href="delete-mapping.html" title="Delete Mapping"/>
+<meta class="elastic" name="product_version" content="1.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/.Net/1.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="1.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 5.x has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="get-mapping.html">« Get mapping</a>
+</span>
+<span class="next">
+<a href="delete-mapping.html">Delete Mapping »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch.Net and NEST:    the .NET clients [1.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="indices.html">Indices</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Put Mapping</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/indices/put-mapping.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="put-mapping"></a>Put Mapping</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/indices/put-mapping.asciidoc">edit</a></div>
+</div></div></div>
+<p>The put mapping API allows to register specific mapping definition for a specific type.</p>
+<div class="position-relative"><h3><a id="_attribute_based_mapping"></a>Attribute based mapping</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/indices/put-mapping.asciidoc">edit</a></div>
+<p>You can decorate your classes with <code class="literal">ElasticProperty</code> and <code class="literal">ElasticType</code> attributes to describe how they should be mapped in Elasticsearch.</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">[ElasticType(
+    Name = "elasticsearchprojects2",
+    DateDetection = true,
+    NumericDetection = true,
+    SearchAnalyzer = "standard",
+    IndexAnalyzer = "standard",
+    DynamicDateFormats = new[] { "dateOptionalTime", "yyyy/MM/dd HH:mm:ss Z||yyyy/MM/dd Z" }
+)]
+public class ElasticSearchProject
+{
+    public int Id { get; set;  }
+    public string Name { get; set; }
+    [ElasticProperty(OmitNorms = true, Index = FieldIndexOption.not_analyzed)]
+    public string Country { get; set; }
+    public string Content { get; set; }
+    [ElasticProperty(Name="loc")]
+    public int LOC { get; set; }
+    public List&lt;Person&gt; Followers { get; set; }
+
+    [ElasticProperty(Type=FieldType.geo_point)]
+    public GeoLocation Origin { get; set; }
+    public DateTime StartedOn { get; set; }
+
+
+    //excuse the lame properties i needed some numerics !
+    public long LongValue { get; set; }
+    public float FloatValue { get; set; }
+    public double DoubleValue { get; set; }
+
+    [ElasticProperty(NumericType=NumericType.Long)]
+    public int StupidIntIWantAsLong { get; set; }
+}</pre>
+</div>
+<p>You can persist this mapping by simpling calling</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var response = this.ConnectedClient.Map&lt;ElasticSearchProject&gt;();</pre>
+</div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>Whenever the client needs to infer the typename for <code class="literal">ElasticSearchProject</code> it will resolve nicely
+to <code class="literal">"elasticsearchprojects2"</code> now too. This gives you great control over naming without having to
+specify the typename on each call.</p>
+</div>
+</div>
+<p><code class="literal">Map&lt;T&gt;()</code> will also explicitly map string properties as strings with elasticsearch even if they do
+not have an attribute on them. It does this for all the value types (string, int, float, double, DateTime).</p>
+<div class="position-relative"><h3><a id="_code_based_mapping"></a>Code based mapping</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/indices/put-mapping.asciidoc">edit</a></div>
+<p>You can also create mappings on the fly:</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var indexDefinition = new RootObjectMapping
+{
+    Properties = new Dictionary&lt;PropertyNameMarker, IElasticType&gt;(),
+    Name = indexName
+};
+
+var property = new StringMapping
+{
+    Index = "not_analyzed"
+};
+
+var analyzedField = new StringMapping
+{
+    Index = "analyzed"
+};
+
+property.Fields.Add("name_analyzed", analyzedField);
+indexDefinition.Properties.Add("name", property);
+this.ConnectedClient.Map&lt;object&gt;(x =&gt; x.InitializeUsing(indexDefinition));</pre>
+</div>
+<div class="position-relative"><h3><a id="_multi_field_mapping"></a>Multi field Mapping</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/indices/put-mapping.asciidoc">edit</a></div>
+<p>To create multifield type you can use following example.</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var result = this._client.Map&lt;ElasticsearchProject&gt;(m =&gt; m
+    .Properties(props =&gt; props
+    .String(s =&gt; s
+    .Name(p =&gt; p.Name)
+    .Path(MultiFieldMappingPath.Full)
+    .Index(FieldIndexOption.not_analyzed)
+    .Fields(pprops =&gt; pprops
+        .String(ps =&gt; ps.Name(p =&gt; p.Name.Suffix("searchable")).Index(FieldIndexOption.analyzed))
+    )
+    ))
+);</pre>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="get-mapping.html">« Get mapping</a>
+</span>
+<span class="next">
+<a href="delete-mapping.html">Delete Mapping »</a>
+</span>
+</div>
+</body>
+</html>

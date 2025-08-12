@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Securing your installation | Elastic Cloud Enterprise Reference [3.8] | Elastic</title>
+<meta class="elastic" name="content" content="Securing your installation | Elastic Cloud Enterprise Reference [3.8]">
+
+<link rel="home" href="index.html" title="Elastic Cloud Enterprise Reference [3.8]"/>
+<link rel="up" href="index.html" title="Elastic Cloud Enterprise Reference [3.8]"/>
+<link rel="prev" href="ece-migrate-to-selinux-in-enforcing-mode.html" title="Migrate ECE on Podman hosts to SELinux in enforcing mode"/>
+<link rel="next" href="ece-securing-considerations.html" title="Security considerations"/>
+<meta class="elastic" name="product_version" content="3.8"/>
+<meta class="elastic" name="product_name" content="ECE"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/CloudEnterprise/Reference/3.8"/>
+<meta name="DC.subject" content="ECE"/>
+<meta name="DC.identifier" content="3.8"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ece-migrate-to-selinux-in-enforcing-mode.html">« Migrate ECE on Podman hosts to SELinux in <code class="literal">enforcing</code> mode</a>
+</span>
+<span class="next">
+<a href="ece-securing-considerations.html">Security considerations »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Cloud Enterprise Reference [3.8]</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Securing your installation</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-securing-ece.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/security">latest documentation</a>.
+</div>
+<div class="part">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ece-securing-ece"></a>Securing your installation</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-securing-ece.asciidoc">edit</a></div>
+</div></div></div>
+<div class="openblock partintro">
+<div class="content">
+<p>Learn about security considerations and security-related tasks you should be aware of when deploying Elastic Cloud Enterprise:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a class="xref" href="ece-securing-considerations.html" title="Security considerations">Security Considerations</a> - Covers information about current limitations, access control, encryption, and possible attack vectors.
+</li>
+<li class="listitem">
+<a class="xref" href="ece-generate-roles-token.html" title="Generate roles tokens">Generate Roles Tokens</a> - For automation purposes, generate a new ephemeral or persistent token with the right role permissions, so that you can install ECE on hosts and add the right roles at the same time.
+</li>
+<li class="listitem">
+<a class="xref" href="ece-revoke-roles-token.html" title="Revoke roles tokens">Revoke Roles Tokens</a> - Roles tokens enable additional hosts to join an ECE installation. If a token is no longer needed, it should be revoked to improve security.
+</li>
+<li class="listitem">
+<a class="xref" href="ece-manage-certificates.html" title="Manage security certificates">Manage Security Certificates</a> - Provide your own certificates for ECE to avoid a security warning when connecting to the Cloud UI or when using the API over HTTPS.
+</li>
+<li class="listitem">
+<a class="xref" href="ece-traffic-filtering-deployment-configuration.html" title="Traffic Filtering">Set up traffic filters</a> to restrict traffic to your deployment to only trusted IP addresses or VPCs.
+</li>
+<li class="listitem">
+<a class="xref" href="ece-manage-system-passwords.html#ece-retrieve-passwords" title="Retrieve user passwords">Retrieve User Passwords</a> - Retrieve the credentials for the administration console users <code class="literal">admin</code> and <code class="literal">readonly</code>.
+</li>
+<li class="listitem">
+<a class="xref" href="ece-manage-system-passwords.html#ece-reset-passwords" title="Reset user passwords">Reset User Passwords</a> - Reset the passwords for the <code class="literal">admin</code> and <code class="literal">readonly</code> administration console users that you use to log into the Cloud UI.
+</li>
+<li class="listitem">
+<a class="xref" href="ece-configure-tls-version.html" title="Configuring the TLS version">Configuring the TLS version</a> - Revert back to the pre-2.4.0 behavior and allow TLS v1.0 clients to connect to Elastic Cloud Enterprise.
+</li>
+<li class="listitem">
+<a class="xref" href="ece-allow-x509-sha1.html" title="Allowing x509 Certificates Signed with SHA-1">Allowing x509 Certificates with the SHA-1 hash function</a> - Revert to the pre-3.5.0 behavior and accept x509 certificates signed with the SHA-1 hash function.
+</li>
+</ul>
+</div>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ece-migrate-to-selinux-in-enforcing-mode.html">« Migrate ECE on Podman hosts to SELinux in <code class="literal">enforcing</code> mode</a>
+</span>
+<span class="next">
+<a href="ece-securing-considerations.html">Security considerations »</a>
+</span>
+</div>
+</body>
+</html>

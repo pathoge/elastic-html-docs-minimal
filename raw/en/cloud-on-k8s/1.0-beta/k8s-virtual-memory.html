@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Virtual memory | Elastic Cloud on Kubernetes [1.0-beta] | Elastic</title>
+<meta class="elastic" name="content" content="Virtual memory | Elastic Cloud on Kubernetes [1.0-beta]">
+
+<link rel="home" href="index.html" title="Elastic Cloud on Kubernetes [1.0-beta]"/>
+<link rel="up" href="k8s-elasticsearch-specification.html" title="Running Elasticsearch on ECK"/>
+<link rel="prev" href="k8s-http-settings-tls-sans.html" title="HTTP settings &amp; TLS SANs"/>
+<link rel="next" href="k8s-custom-http-certificate.html" title="Custom HTTP certificate"/>
+<meta class="elastic" name="product_version" content="1.0-beta"/>
+<meta class="elastic" name="product_name" content="ECK"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Kubernetes/Reference/1.0-beta"/>
+<meta name="DC.subject" content="ECK"/>
+<meta name="DC.identifier" content="1.0-beta"/>
+</head>
+<body>
+<div class="page_header">
+You are looking at the documentation for a beta release.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="k8s-http-settings-tls-sans.html">« HTTP settings &amp; TLS SANs</a>
+</span>
+<span class="next">
+<a href="k8s-custom-http-certificate.html">Custom HTTP certificate »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Cloud on Kubernetes [1.0-beta]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="k8s-elasticsearch-specification.html">Running Elasticsearch on ECK</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Virtual memory</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/cloud-on-k8s/edit/1.0-beta/docs/elasticsearch-specification.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/deploy/cloud-on-k8s/virtual-memory">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="k8s-virtual-memory"></a>Virtual memory</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/cloud-on-k8s/edit/1.0-beta/docs/elasticsearch-specification.asciidoc">edit</a></div>
+</div></div></div>
+<p>By default, Elasticsearch uses memory mapping (<code class="literal">mmap</code>) to efficiently access indices.
+Usually, default values for virtual address space on Linux distributions are too low for Elasticsearch to work properly, which may result in out-of-memory exceptions. This is why <a href="k8s-quickstart.html" class="ulink" target="_top">the quickstart example</a> disables <code class="literal">mmap</code> via the <code class="literal">node.store.allow_mmap: false</code> setting. For production workloads, it is strongly recommended to increase the kernel setting <code class="literal">vm.max_map_count</code> to <code class="literal">262144</code> and leave <code class="literal">node.store.allow_mmap</code> unset.</p>
+<p>The kernel setting <code class="literal">vm.max_map_count=262144</code> can be set on the host either directly or by a dedicated init container, which must be privileged. To add an init container that changes the host kernel setting before your Elasticsearch pod starts, you can use the following example Elasticsearch spec:</p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">cat &lt;&lt;EOF | kubectl apply -f -
+apiVersion: elasticsearch.k8s.elastic.co/v1beta1
+kind: Elasticsearch
+metadata:
+  name: quickstart
+spec:
+  version: 8.19.1
+  nodeSets:
+  - name: default
+    count: 3
+    config:
+      node.master: true
+      node.data: true
+      node.ingest: true
+    podTemplate:
+      spec:
+        initContainers:
+        - name: sysctl
+          securityContext:
+            privileged: true
+          command: ['sh', '-c', 'sysctl -w vm.max_map_count=262144']
+EOF</pre>
+</div>
+<p>Note that this requires the ability to run privileged containers, which is likely not the case on many secure clusters.</p>
+<p>For more information, see the Elasticsearch documentation on
+<a href="/guide/en/elasticsearch/reference/current/vm-max-map-count.html" class="ulink" target="_top">Virtual memory</a>.</p>
+<p>Optionally, you can select a different type of file system implementation for the storage. For possible options, see the
+<a href="/guide/en/elasticsearch/reference/current/index-modules-store.html" class="ulink" target="_top">store module documentation</a>.</p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">spec:
+  nodeSets:
+  - name: default
+    count: 3
+    config:
+      index.store.type: niofs</pre>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="k8s-http-settings-tls-sans.html">« HTTP settings &amp; TLS SANs</a>
+</span>
+<span class="next">
+<a href="k8s-custom-http-certificate.html">Custom HTTP certificate »</a>
+</span>
+</div>
+</body>
+</html>

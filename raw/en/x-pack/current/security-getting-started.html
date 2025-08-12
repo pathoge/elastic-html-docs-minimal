@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Getting Started with Security | X-Pack for the Elastic Stack [6.2] | Elastic</title>
+<meta class="elastic" name="content" content="Getting Started with Security | X-Pack for the Elastic Stack [6.2]">
+
+<link rel="home" href="index.html" title="X-Pack for the Elastic Stack [6.2]"/>
+<link rel="up" href="elasticsearch-security.html" title="Securing the Elastic Stack"/>
+<link rel="prev" href="elasticsearch-security.html" title="Securing the Elastic Stack"/>
+<link rel="next" href="how-security-works.html" title="How Security Works"/>
+<meta class="elastic" name="product_version" content="6.2"/>
+<meta class="elastic" name="product_name" content="X-Pack"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/XPack/Reference/6.2"/>
+<meta name="DC.subject" content="X-Pack"/>
+<meta name="DC.identifier" content="6.2"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 6.2 of the Elastic Stack has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+<a href="https://www.elastic.co/guide/index.html">current release documentation</a>.
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="elasticsearch-security.html">« Securing the Elastic Stack</a>
+</span>
+<span class="next">
+<a href="how-security-works.html">How Security Works »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">X-Pack for the Elastic Stack [6.2]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="elasticsearch-security.html">Securing the Elastic Stack</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Getting Started with Security</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/security/getting-started.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="security-getting-started"></a>Getting Started with Security</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/security/getting-started.asciidoc">edit</a></div>
+</div></div></div>
+<p>To secure a cluster, you must install X-Pack on every node in the
+cluster. Basic authentication is enabled by default&#8212;&#8203;to communicate
+with the cluster, you must specify a username and password.
+Unless you <a href="/guide/en/x-pack/6.2/anonymous-access.html" class="ulink" target="_top">enable anonymous access</a>, all
+requests that don&#8217;t include a user name and password are rejected.</p>
+<p>X-Pack security provides a built-in <code class="literal">elastic</code> superuser you can use
+to start setting things up. This <code class="literal">elastic</code> user has full access
+to the cluster, including all indices and data, so the <code class="literal">elastic</code> user
+does not have a password set by default.</p>
+<p>To get started with X-Pack security:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+<a class="xref" href="installing-xpack.html" title="Installing X-Pack">Install X-Pack</a>.
+</li>
+<li class="listitem">
+Start Elasticsearch and Kibana.
+</li>
+<li class="listitem">
+<p>Set the passwords of the built in <code class="literal">elastic</code>, <code class="literal">kibana</code>, and <code class="literal">logstash_system</code> users.</p>
+<p>In most cases, you can simply run the <code class="literal">bin/x-pack/setup-passwords</code> tool on one of the nodes in your cluster.
+Run that command with the same user that is running your Elasticsearch process.
+In "auto" mode this tool will randomly generate passwords and print them to the console.</p>
+<div class="pre_wrapper lang-shell">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-shell">bin/x-pack/setup-passwords auto</pre>
+</div>
+<p>For more information, see <a class="xref" href="setting-up-authentication.html#set-built-in-user-passwords" title="Setting Built-in User Passwords">Setting Built-in User Passwords</a>.</p>
+</li>
+<li class="listitem">
+<p>Set up roles and users to control access to Elasticsearch and Kibana.
+For example, to grant <em>John Doe</em> full access to all indices that match
+the pattern <code class="literal">events*</code> and enable him to create visualizations and dashboards
+for those indices in Kibana, you could create an <code class="literal">events_admin</code> role and
+and assign the role to a new <code class="literal">johndoe</code> user.</p>
+<div class="pre_wrapper lang-shell">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-shell">curl -XPOST -u elastic 'localhost:9200/_xpack/security/role/events_admin' -H "Content-Type: application/json" -d '{
+  "indices" : [
+    {
+      "names" : [ "events*" ],
+      "privileges" : [ "all" ]
+    },
+    {
+      "names" : [ ".kibana*" ],
+      "privileges" : [ "manage", "read", "index" ]
+    }
+  ]
+}'
+
+curl -XPOST -u elastic 'localhost:9200/_xpack/security/user/johndoe' -H "Content-Type: application/json" -d '{
+  "password" : "userpassword",
+  "full_name" : "John Doe",
+  "email" : "john.doe@anony.mous",
+  "roles" : [ "events_admin" ]
+}'</pre>
+</div>
+</li>
+<li class="listitem">
+<p><a id="enable-auditing"></a> Enable Auditing to keep track of attempted and successful interactions with
+your Elasticsearch cluster:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+<p>Add the following setting to <code class="literal">elasticsearch.yml</code> on all nodes in your cluster:</p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">xpack.security.audit.enabled: true</pre>
+</div>
+</li>
+<li class="listitem">
+Restart Elasticsearch.
+</li>
+</ol>
+</div>
+<p>By default, events are logged to a dedicated <code class="literal">elasticsearch-access.log</code> file in
+<code class="literal">ES_HOME/logs</code>. You can also store the events in an Elasticsearch index for
+easier analysis and control what events are logged. For more information, see
+<a href="/guide/en/x-pack/6.2/auditing.html" class="ulink" target="_top">Configuring Auditing</a>.</p>
+</li>
+</ol>
+</div>
+<div class="important admon">
+<div class="icon"></div>
+<div class="admon_content">
+<a id="moving-on"></a>
+<p>Once you get these basic security measures in place, we strongly
+            recommend that you secure communications to and from nodes by
+            configuring your cluster to use <a href="/guide/en/x-pack/6.2/ssl-tls.html" class="ulink" target="_top">SSL/TLS encryption</a>.
+            Nodes that do not have encryption enabled send passwords in plain
+            text and will not be able to install a non-trial license that enables the use
+            of X-Pack security.</p>
+</div>
+</div>
+<p>Depending on your security requirements, you might also want to:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Integrate with <a href="/guide/en/x-pack/6.2/ldap-realm.html" class="ulink" target="_top">LDAP</a> or <a href="/guide/en/x-pack/6.2/active-directory-realm.html" class="ulink" target="_top">Active Directory</a>,
+or <a href="/guide/en/x-pack/6.2/pki-realm.html" class="ulink" target="_top">require certificates</a> for authentication.
+</li>
+<li class="listitem">
+Use <a href="/guide/en/x-pack/6.2/ip-filtering.html" class="ulink" target="_top">IP Filtering</a> to allow or deny requests from particular
+IP addresses or address ranges.
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="elasticsearch-security.html">« Securing the Elastic Stack</a>
+</span>
+<span class="next">
+<a href="how-security-works.html">How Security Works »</a>
+</span>
+</div>
+</body>
+</html>

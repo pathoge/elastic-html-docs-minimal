@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>How Monitoring Works | X-Pack for the Elastic Stack [6.2] | Elastic</title>
+<meta class="elastic" name="content" content="How Monitoring Works | X-Pack for the Elastic Stack [6.2]">
+
+<link rel="home" href="index.html" title="X-Pack for the Elastic Stack [6.2]"/>
+<link rel="up" href="xpack-monitoring.html" title="Monitoring the Elastic Stack"/>
+<link rel="prev" href="xpack-monitoring.html" title="Monitoring the Elastic Stack"/>
+<link rel="next" href="monitoring-production.html" title="Monitoring in a Production Environment"/>
+<meta class="elastic" name="product_version" content="6.2"/>
+<meta class="elastic" name="product_name" content="X-Pack"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/XPack/Reference/6.2"/>
+<meta name="DC.subject" content="X-Pack"/>
+<meta name="DC.identifier" content="6.2"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 6.2 of the Elastic Stack has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+<a href="https://www.elastic.co/guide/index.html">current release documentation</a>.
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="xpack-monitoring.html">« Monitoring the Elastic Stack</a>
+</span>
+<span class="next">
+<a href="monitoring-production.html">Monitoring in a Production Environment »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">X-Pack for the Elastic Stack [6.2]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="xpack-monitoring.html">Monitoring the Elastic Stack</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>How Monitoring Works</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/6.2/docs/en/monitoring/how-monitoring-works.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="how-monitoring-works"></a>How Monitoring Works</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/6.2/docs/en/monitoring/how-monitoring-works.asciidoc">edit</a></div>
+</div></div></div>
+<p>Monitoring collects data from Elasticsearch nodes, Logstash nodes, and Kibana instances.
+The Elasticsearch cluster you are monitoring controls where the monitoring metrics for
+the entire stack are stored. By default, they are stored in local indices. In
+production, we strongly recommend using a separate monitoring cluster. Using a
+separate monitoring cluster prevents production cluster outages from impacting
+your ability to access your monitoring data. It also prevents monitoring
+activities from impacting the performance of your production cluster.</p>
+<div class="important admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>In general, the monitoring cluster and the clusters being monitored
+should be running the same version of the stack. A monitoring cluster cannot
+monitor production clusters running newer versions of the stack. If necessary,
+the monitoring cluster can monitor production clusters running older versions,
+but the versions cannot differ by more than one major version.</p>
+</div>
+</div>
+<p>The following diagram illustrates a typical monitoring architecture with
+separate production and monitoring clusters:</p>
+<div class="imageblock">
+<div class="content">
+<img src="monitoring/images/architecture1.jpg" alt="A typical monitoring environment">
+</div>
+</div>
+<p>If you have at least a Gold license, you can route data from multiple production
+clusters to a single monitoring cluster:</p>
+<div class="imageblock">
+<div class="content">
+<img src="monitoring/images/architecture2.jpg" alt="A monitoring environment with multiple production clusters">
+</div>
+</div>
+<p>If Kibana is a regular part of your stack, you might want to create a dedicated
+Kibana instance for monitoring, rather than using a single Kibana instance to
+access both your production cluster and monitoring cluster:</p>
+<div class="imageblock">
+<div class="content">
+<img src="monitoring/images/architecture3.jpg" alt="A monitoring environment with separate Kibana instances">
+</div>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="xpack-monitoring.html">« Monitoring the Elastic Stack</a>
+</span>
+<span class="next">
+<a href="monitoring-production.html">Monitoring in a Production Environment »</a>
+</span>
+</div>
+</body>
+</html>

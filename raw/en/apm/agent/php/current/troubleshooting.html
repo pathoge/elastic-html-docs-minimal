@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Troubleshooting | APM PHP Agent Reference | Elastic</title>
+<meta class="elastic" name="content" content="Troubleshooting | APM PHP Agent Reference">
+
+<link rel="home" href="index.html" title="APM PHP Agent Reference"/>
+<link rel="up" href="index.html" title="APM PHP Agent Reference"/>
+<link rel="prev" href="public-api.html" title="Public API"/>
+<link rel="next" href="_agent_is_not_instrumenting_code.html" title="Agent is not instrumenting code"/>
+<meta class="elastic" name="product_version" content="1.x"/>
+<meta class="elastic" name="product_name" content="APM"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/APM PHP Agent/Reference"/>
+<meta name="DC.subject" content="APM"/>
+<meta name="DC.identifier" content="1.x"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="public-api.html">« Public API</a>
+</span>
+<span class="next">
+<a href="_agent_is_not_instrumenting_code.html">Agent is not instrumenting code »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link">
+  <div id="related-products" class="dropdown">
+  <div class="related-products-title">APM:</div>
+  <div class="dropdown-anchor" tabindex="0">PHP Agent Reference<span class="dropdown-icon"></span></div>
+  <div class="dropdown-content">
+  <ul>
+  <li class="dropdown-category">APM</li>
+  <ul>
+  <li><a href="/guide/en/observability/current/apm.html">Observability › APM</a></li>
+  </ul>
+  <li class="dropdown-category">APM agents</li>
+  <ul>
+  <li><a href="/guide/en/apm/agent/android/current/intro.html">Android Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/go/current/introduction.html">Go Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/swift/current/intro.html">iOS Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/java/current/intro.html">Java Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/dotnet/current/intro.html">.NET Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/nodejs/current/intro.html">Node.js Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/php/current/intro.html">PHP Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/python/current/getting-started.html">Python Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/ruby/current/introduction.html">Ruby Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/rum-js/current/intro.html">Real User Monitoring JavaScript Agent Reference</a></li>
+  </ul>
+  <li class="dropdown-category">APM extensions</li>
+  <ul>
+  <li><a href="/guide/en/apm/lambda/current/aws-lambda-arch.html">AWS Lambda extension</a></li>
+  <li><a href="/guide/en/apm/attacher/current/apm-attacher.html">Attacher</a></li>
+  </ul>
+  </ul>
+  </div>
+  </div>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Troubleshooting</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-php/edit/do-not-delete_legacy-docs/docs/troubleshooting.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/troubleshoot/observability/apm-agent-php/apm-php-agent">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="troubleshooting"></a>Troubleshooting</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-php/edit/do-not-delete_legacy-docs/docs/troubleshooting.asciidoc">edit</a></div>
+</div></div></div>
+<p>Is something not working as expected?
+Don&#8217;t worry if you can&#8217;t figure out what the problem is; we’re here to help!
+As a first step, ensure your app is compatible with the agent&#8217;s <a class="xref" href="supported-technologies.html" title="Supported technologies">supported technologies</a>.</p>
+<p>If you&#8217;re an existing Elastic customer with a support contract, please create a ticket in the
+<a href="https://support.elastic.co/customers/s/login/" class="ulink" target="_top">Elastic Support portal</a>.
+Other users can post in the <a href="https://discuss.elastic.co/c/apm" class="ulink" target="_top">APM discuss forum</a>.</p>
+<div class="important admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p><span class="strong strong"><strong>Please upload your complete debug logs</strong></span> to a service like <a href="https://gist.github.com" class="ulink" target="_top">GitHub Gist</a>
+so that we can analyze the problem.
+Logs should include everything from when the application starts up until the first request executes.</p>
+</div>
+</div>
+<div class="position-relative"><h3><a id="disable-agent"></a>Disable the Agent</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-php/edit/do-not-delete_legacy-docs/docs/troubleshooting.asciidoc">edit</a></div>
+<p>In the unlikely event the agent causes disruptions to a production application,
+you can disable the agent while you troubleshoot.</p>
+<p>Disable the agent by setting <a class="xref" href="configuration-reference.html#config-enabled" title="enabled"><code class="literal">enabled</code></a> to <code class="literal">false</code>.
+You&#8217;ll need to restart your application for the changes to apply.</p>
+<div class="position-relative"><h3><a id="dev-internal-config-disclaimer"></a>Disclaimer for <code class="literal">dev_internal_*</code> configuration options</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-php/edit/do-not-delete_legacy-docs/docs/troubleshooting.asciidoc">edit</a></div>
+<p>Configuration options starting with <code class="literal">dev_internal_</code> should be used only for supportability.
+It&#8217;s recommended to have these options in the configuration for the short periods of time
+while resolving an issue with the agent.
+There is no backward compatability guarantee for these options
+so any one can be changed and/or removed even in a minor or patch release.</p>
+<div class="position-relative"><h3><a id="enable-verbose-log-backend-comm"></a>Enable verbose log for backend communication</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-php/edit/do-not-delete_legacy-docs/docs/troubleshooting.asciidoc">edit</a></div>
+<p>Configuration option <code class="literal">dev_internal_backend_comm_log_verbose</code> can be used
+to enable verbose log for the agent&#8217;s communication with Elastic APM Server.</p>
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">Environment variable name</th>
+<th align="left" valign="top">Option name in <code class="literal">php.ini</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p><code class="literal">ELASTIC_APM_DEV_INTERNAL_BACKEND_COMM_LOG_VERBOSE</code></p></td>
+<td align="left" valign="top"><p><code class="literal">elastic_apm.dev_internal_backend_comm_log_verbose</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">Default</th>
+<th align="left" valign="top">Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p><code class="literal">false</code></p></td>
+<td align="left" valign="top"><p>Boolean</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The log is written under <code class="literal">INFO</code> level - see <a class="xref" href="configuration.html#configure-logging" title="Logging">Logging</a>.</p>
+<p>Also see <a class="xref" href="troubleshooting.html#dev-internal-config-disclaimer" title="Disclaimer for dev_internal_* configuration options">Disclaimer for <code class="literal">dev_internal_*</code> configuration options</a>.</p>
+
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="public-api.html">« Public API</a>
+</span>
+<span class="next">
+<a href="_agent_is_not_instrumenting_code.html">Agent is not instrumenting code »</a>
+</span>
+</div>
+</body>
+</html>

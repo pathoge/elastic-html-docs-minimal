@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Features inference | Elasticsearch.Net and NEST: the .NET clients [5.x] | Elastic</title>
+<meta class="elastic" name="content" content="Features inference | Elasticsearch.Net and NEST: the .NET clients [5.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [5.x]"/>
+<link rel="up" href="nest-conventions.html" title="Conventions"/>
+<link rel="prev" href="indices-paths.html" title="Indices paths"/>
+<link rel="next" href="common-types.html" title="Common Types"/>
+<meta class="elastic" name="product_version" content="5.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/.Net/5.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="5.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 5.x has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="indices-paths.html">« Indices paths</a>
+</span>
+<span class="next">
+<a href="common-types.html">Common Types »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch.Net and NEST:  the .NET clients [5.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="nest.html">NEST - High level client</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="nest-conventions.html">Conventions</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Features inference</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/client-concepts/high-level/inference/features-inference.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="features-inference"></a>Features inference</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/client-concepts/high-level/inference/features-inference.asciidoc">edit</a></div>
+</div></div></div>
+<p>Some URIs in Elasticsearch take a <code class="literal">Feature</code> enum.
+Within NEST, route values on the URI are represented as classes that implement an interface, <code class="literal">IUrlParameter</code>.
+Since enums <em>cannot</em> implement interfaces in C#, a route parameter that would be of type <code class="literal">Feature</code> is represented using the <code class="literal">Features</code> class that
+the <code class="literal">Feature</code> enum implicitly converts to.</p>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_constructor_2"></a>Constructor</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/client-concepts/high-level/inference/features-inference.asciidoc">edit</a></div>
+</div></div></div>
+<p>Using the <code class="literal">Features</code> constructor directly is possible but rather involved</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">Features fieldString = Feature.Mappings | Feature.Aliases;
+Expect("_mappings,_aliases")
+    .WhenSerializing(fieldString);</pre>
+</div>
+<p>Here we new an GET index elasticsearch request which takes Indices and Features.
+Notice how we can use the Feature enum directly.</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var request = new GetIndexRequest(All, Feature.Settings);</pre>
+</div>
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="indices-paths.html">« Indices paths</a>
+</span>
+<span class="next">
+<a href="common-types.html">Common Types »</a>
+</span>
+</div>
+</body>
+</html>

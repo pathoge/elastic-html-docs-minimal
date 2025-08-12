@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    
+<meta charset="UTF-8">
+<title>Suggest Usage | Elasticsearch.Net and NEST: the .NET clients [5.x] | Elastic</title>
+<meta class="elastic" name="content" content="Suggest Usage | Elasticsearch.Net and NEST: the .NET clients [5.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [5.x]"/>
+<link rel="up" href="reference-search.html" title="Search"/>
+<link rel="prev" href="source-filtering-usage.html" title="Source Filtering Usage"/>
+<link rel="next" href="query-dsl.html" title="Query DSL"/>
+<meta class="elastic" name="product_version" content="5.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/.Net/5.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="5.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://cdn.optimizely.com/js/18132920325.js"></script>
+    <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="/android-chrome-192x192.png" sizes="192x192">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="apple-mobile-web-app-title" content="Elastic">
+    <meta name="application-name" content="Elastic">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/mstile-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="naver-site-verification" content="936882c1853b701b3cef3721758d80535413dbfd" />
+    <meta name="yandex-verification" content="d8a47e95d0972434" />
+    <meta name="localized" content="true" />
+    <meta name="st:robots" content="follow,index" />
+    <meta property="og:image" content="https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/blt280217a63b82a734/6202d3378b1f312528798412/elastic-logo.svg" />
+    <meta property="og:image:width" content="500" />
+    <meta property="og:image:height" content="172" />
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon-precomposed" sizes="64x64" href="/favicon_64x64_16bit.png">
+    <link rel="apple-touch-icon-precomposed" sizes="32x32" href="/favicon_32x32.png">
+    <link rel="apple-touch-icon-precomposed" sizes="16x16" href="/favicon_16x16.png">
+    <!-- Give IE8 a fighting chance -->
+    <!--[if lt IE 9]>
+    <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+    <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+    <link rel="stylesheet" type="text/css" href="/guide/static/styles-v1.css" />
+  </head>
+
+  <!--© 2015-2025 Elasticsearch B.V. -->
+  <!-- All Elastic documentation is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License. -->
+  <!-- http://creativecommons.org/licenses/by-nc-nd/4.0/ -->
+
+  <body>
+    <!-- Google Tag Manager -->
+    <script>dataLayer = [];</script><noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-58RLH5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src= '//www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f); })(window,document,'script','dataLayer','GTM-58RLH5');</script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-12395217-16"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'UA-12395217-16');
+    </script>
+
+    <!-- Google Tag Manager for GA4 -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KNJMG2M');</script>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KNJMG2M" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager for GA4-->
+
+    <div id='elastic-nav' style="display:none;"></div>
+    <script src='https://www.elastic.co/elastic-nav.js'></script>
+
+    <div class="main-container">
+      <section id="content" >
+        <div class="content-wrapper">
+
+          <section id="guide" lang="en">
+            <div class="container-fluid">
+              <div class="row pb-3">
+                <div class="col-12 order-2 col-md-4 order-md-1 col-lg-3 h-almost-full-md sticky-top-md" id="left_col">
+                  <!-- The TOC is appended here -->
+                </div>
+
+                <div class="col-12 order-1 col-md-8 order-md-2 col-lg-7 order-lg-2 guide-section" id="middle_col">
+                  <!-- start body -->
+                  
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 5.x has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="source-filtering-usage.html">« Source Filtering Usage</a>
+</span>
+<span class="next">
+<a href="query-dsl.html">Query DSL »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch.Net and NEST:  the .NET clients [5.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="reference-search.html">Search</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Suggest Usage</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/search/request/suggest-usage.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="suggest-usage"></a>Suggest Usage</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/search/request/suggest-usage.asciidoc">edit</a></div>
+</div></div></div>
+<p>The suggest feature suggests similar looking terms based on a provided text by using a suggester.</p>
+<p>See the Elasticsearch documentation on <a href="/guide/en/elasticsearch/reference/5.6/search-suggesters.html" class="ulink" target="_top">Suggesters</a> for more detail.</p>
+<div class="position-relative"><h3><a id="_fluent_dsl_example_22"></a>Fluent DSL example</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/search/request/suggest-usage.asciidoc">edit</a></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">s =&gt; s
+.Suggest(ss =&gt; ss
+    .Term("my-term-suggest", t =&gt; t
+        .MaxEdits(1)
+        .MaxInspections(2)
+        .MaxTermFrequency(3)
+        .MinDocFrequency(4)
+        .MinWordLength(5)
+        .PrefixLength(6)
+        .SuggestMode(SuggestMode.Always)
+        .Analyzer("standard")
+        .Field(p =&gt; p.Name)
+        .ShardSize(7)
+        .Size(8)
+        .Text("hello world")
+    )
+    .Completion("my-completion-suggest", c =&gt; c
+        .Contexts(ctxs =&gt; ctxs
+            .Context("color",
+                ctx =&gt; ctx.Context(Project.First.Suggest.Contexts.Values.SelectMany(v =&gt; v).First())
+            )
+        )
+        .Fuzzy(f =&gt; f
+            .Fuzziness(Fuzziness.Auto)
+            .MinLength(1)
+            .PrefixLength(2)
+            .Transpositions()
+            .UnicodeAware(false)
+        )
+        .Analyzer("simple")
+        .Field(p =&gt; p.Suggest)
+        .Size(8)
+        .Prefix(Project.Instance.Name)
+    )
+    .Phrase("my-phrase-suggest", ph =&gt; ph
+        .Collate(c =&gt; c
+            .Query(q =&gt; q
+                .Inline("{ \"match\": { \"{{field_name}}\": \"{{suggestion}}\" }}")
+            )
+            .Params(p =&gt; p.Add("field_name", "title"))
+            .Prune()
+        )
+        .Confidence(10.1)
+        .DirectGenerator(d =&gt; d
+            .Field(p =&gt; p.Description)
+        )
+        .GramSize(1)
+        .Field(p =&gt; p.Name)
+        .Text("hello world")
+        .RealWordErrorLikelihood(0.5)
+        .TokenLimit(5)
+        .ForceUnigrams(false)
+    )
+)</pre>
+</div>
+<div class="position-relative"><h3><a id="_object_initializer_syntax_example_22"></a>Object Initializer syntax example</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/search/request/suggest-usage.asciidoc">edit</a></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">new SearchRequest&lt;Project&gt;
+{
+    Suggest = new SuggestContainer
+    {
+        {
+            "my-term-suggest", new SuggestBucket
+            {
+                Text = "hello world",
+                Term = new TermSuggester
+                {
+                    MaxEdits = 1,
+                    MaxInspections = 2,
+                    MaxTermFrequency = 3,
+                    MinDocFrequency = 4,
+                    MinWordLength = 5,
+                    PrefixLength = 6,
+                    SuggestMode = SuggestMode.Always,
+                    Analyzer = "standard",
+                    Field = Field&lt;Project&gt;(p =&gt; p.Name),
+                    ShardSize = 7,
+                    Size = 8
+                }
+            }
+        },
+        {
+            "my-completion-suggest", new SuggestBucket
+            {
+                Prefix = Project.Instance.Name,
+                Completion = new CompletionSuggester
+                {
+                    Contexts = new Dictionary&lt;string, IList&lt;ISuggestContextQuery&gt;&gt;
+                    {
+                        {
+                            "color",
+                            new List&lt;ISuggestContextQuery&gt;
+                                { new SuggestContextQuery { Context = Project.First.Suggest.Contexts.Values.SelectMany(v =&gt; v).First() } }
+                        }
+                    },
+                    Fuzzy = new FuzzySuggester
+                    {
+                        Fuzziness = Fuzziness.Auto,
+                        MinLength = 1,
+                        PrefixLength = 2,
+                        Transpositions = true,
+                        UnicodeAware = false
+                    },
+                    Analyzer = "simple",
+                    Field = Field&lt;Project&gt;(p =&gt; p.Suggest),
+                    Size = 8,
+                }
+            }
+        },
+        {
+            "my-phrase-suggest", new SuggestBucket
+            {
+                Text = "hello world",
+                Phrase = new PhraseSuggester
+                {
+                    Collate = new PhraseSuggestCollate
+                    {
+                        Query = new TemplateQuery
+                        {
+                            Inline = "{ \"match\": { \"{{field_name}}\": \"{{suggestion}}\" }}",
+                        },
+                        Params = new Dictionary&lt;string, object&gt;
+                        {
+                            { "field_name", "title" }
+                        },
+                        Prune = true
+                    },
+                    Confidence = 10.1,
+                    DirectGenerator = new List&lt;DirectGenerator&gt;
+                    {
+                        new DirectGenerator { Field = "description" }
+                    },
+                    GramSize = 1,
+                    Field = "name",
+                    RealWordErrorLikelihood = 0.5,
+                    TokenLimit = 5,
+                    ForceUnigrams = false
+                }
+            }
+        },
+    }
+}</pre>
+</div>
+<p><strong>Example json output.</strong></p>
+<div class="pre_wrapper lang-javascript">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-javascript">{
+  "suggest": {
+    "my-completion-suggest": {
+      "completion": {
+        "analyzer": "simple",
+        "contexts": {
+          "color": [
+            {
+              "context": "red"
+            }
+          ]
+        },
+        "field": "suggest",
+        "fuzzy": {
+          "fuzziness": "AUTO",
+          "min_length": 1,
+          "prefix_length": 2,
+          "transpositions": true,
+          "unicode_aware": false
+        },
+        "size": 8
+      },
+      "prefix": "Durgan LLC"
+    },
+    "my-phrase-suggest": {
+      "phrase": {
+        "collate": {
+          "query": {
+            "inline": "{ \"match\": { \"{{field_name}}\": \"{{suggestion}}\" }}"
+          },
+          "params": {
+            "field_name": "title"
+          },
+          "prune": true
+        },
+        "confidence": 10.1,
+        "direct_generator": [
+          {
+            "field": "description"
+          }
+        ],
+        "field": "name",
+        "gram_size": 1,
+        "real_word_error_likelihood": 0.5,
+        "token_limit": 5,
+        "force_unigrams": false
+      },
+      "text": "hello world"
+    },
+    "my-term-suggest": {
+      "term": {
+        "analyzer": "standard",
+        "field": "name",
+        "max_edits": 1,
+        "max_inspections": 2,
+        "max_term_freq": 3.0,
+        "min_doc_freq": 4.0,
+        "min_word_length": 5,
+        "prefix_length": 6,
+        "shard_size": 7,
+        "size": 8,
+        "suggest_mode": "always"
+      },
+      "text": "hello world"
+    }
+  }
+}</pre>
+</div>
+<div class="position-relative"><h3><a id="_handling_responses_7"></a>Handling Responses</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/search/request/suggest-usage.asciidoc">edit</a></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var myCompletionSuggest = response.Suggest["my-completion-suggest"];
+
+myCompletionSuggest.Should().NotBeNull();
+var suggest = myCompletionSuggest.First();
+suggest.Text.Should().Be(Project.Instance.Name);
+suggest.Length.Should().BeGreaterThan(0);
+var option = suggest.Options.First();
+option.Text.Should().NotBeNullOrEmpty();
+option.Index.Should().Be("project");
+option.Type.Should().Be("project");
+option.Id.Should().NotBeNull();
+option.Source.Should().NotBeNull();
+option.Source.Name.Should().NotBeNullOrWhiteSpace();
+option.Score.Should().BeGreaterThan(0);
+option.Contexts.Should().NotBeNull().And.NotBeEmpty();
+option.Contexts.Should().ContainKey("color");
+var colorContexts = option.Contexts["color"];
+colorContexts.Should().NotBeNull().And.HaveCount(1);
+colorContexts.First().Category.Should().Be(Project.First.Suggest.Contexts.Values.SelectMany(v =&gt; v).First());</pre>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="source-filtering-usage.html">« Source Filtering Usage</a>
+</span>
+<span class="next">
+<a href="query-dsl.html">Query DSL »</a>
+</span>
+</div>
+
+                  <!-- end body -->
+                </div>
+
+                <div class="col-12 order-3 col-lg-2 order-lg-3 h-almost-full-lg sticky-top-lg" id="right_col">
+                  <div id="sticky_content">
+                    <!-- The OTP is appended here -->
+                    <div class="row">
+                      <div class="col-0 col-md-4 col-lg-0" id="bottom_left_col"></div>
+                      <div class="col-12 col-md-8 col-lg-12">
+                        <div id="rtpcontainer">
+                          <div class="mktg-promo" id="most-popular">
+                            <p class="aside-heading">Most Popular</p>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/getting-started-elasticsearch?page=docs&placement=top-video">
+                                <p class="mb-0">Get Started with Elasticsearch</p>
+                              </a>
+                            </div>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/getting-started-kibana?page=docs&placement=top-video">
+                                <p class="mb-0">Intro to Kibana</p>
+                              </a>
+                            </div>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/introduction-elk-stack?page=docs&placement=top-video">
+                                <p class="mb-0">ELK for Logs & Metrics</p>
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Feedback widget -->
+                        <div id="feedbackWidgetContainer"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+
+        <div id='elastic-footer'></div>
+        <script src='https://www.elastic.co/elastic-footer.js'></script>
+        <!-- Footer Section end-->
+
+      </section>
+    </div>
+
+    <!-- Feedback modal -->
+    <div id="feedbackModalContainer"></div>
+
+    <script src="/guide/static/jquery.js"></script>
+    <script type="text/javascript" src="/guide/static/docs-v1.js"></script>
+    <script type="text/javascript">
+  window.initial_state = {}</script>
+  </body>
+</html>

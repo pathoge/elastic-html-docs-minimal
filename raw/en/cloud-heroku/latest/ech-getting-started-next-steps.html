@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Next steps | Elasticsearch Add-On for Heroku Documentation | Elastic</title>
+<meta class="elastic" name="content" content="Next steps | Elasticsearch Add-On for Heroku Documentation">
+
+<link rel="home" href="index.html" title="Elasticsearch Add-On for Heroku Documentation"/>
+<link rel="up" href="ech-getting-started.html" title="Introducing Elasticsearch Add-On for Heroku"/>
+<link rel="prev" href="ech-api-console.html" title="Access the Elasticsearch API console"/>
+<link rel="next" href="ech-migrate-data2.html" title="Migrate your Elasticsearch data"/>
+<meta class="elastic" name="product_version" content="latest"/>
+<meta class="elastic" name="product_name" content="Elasticsearch Add-On for Heroku"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Cloud-Heroku/Reference"/>
+<meta name="DC.subject" content="Elasticsearch Add-On for Heroku"/>
+<meta name="DC.identifier" content="latest"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ech-api-console.html">« Access the Elasticsearch API console</a>
+</span>
+<span class="next">
+<a href="ech-migrate-data2.html">Migrate your Elasticsearch data »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch Add-On for Heroku Documentation</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ech-getting-started.html">Introducing Elasticsearch Add-On for Heroku</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Next steps</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-getting-started-next-steps.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/deploy/elastic-cloud/heroku">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ech-getting-started-next-steps"></a>Next steps</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-getting-started-next-steps.asciidoc">edit</a></div>
+</div></div></div>
+<p>Now that you have provisioned your first deployment, you&#8217;re ready to index data into the deployment and explore the advanced capabilities of Elasticsearch Add-On for Heroku.</p>
+<div class="position-relative"><h3><a id="ech-ingest-data"></a>Index data</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-getting-started-next-steps.asciidoc">edit</a></div>
+<p>It&#8217;s why you&#8217;re here right? You&#8217;re looking to solve an issue or improve your experience with your data.</p>
+<p>There are several ways to ingest data into the deployment:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Use the sample data available from the Kibana home page in versions 6.4.0 and later, without loading your own data. There are multiple data sets available and you can add them with one click.
+</li>
+<li class="listitem">
+Got existing Elasticsearch data? Consider your <a class="xref" href="ech-migrate-data2.html" title="Migrate your Elasticsearch data">migration options</a>.
+</li>
+</ul>
+</div>
+<div class="position-relative"><h3><a id="ech-increase-security"></a>Increase security</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-getting-started-next-steps.asciidoc">edit</a></div>
+<p>You might want to add more layers of security to your deployment, such as:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Add more users to the deployment with third-party authentication providers and services like <a class="xref" href="ech-securing-clusters-SAML.html" title="Secure your clusters with SAML">SAML</a>, <a class="xref" href="ech-secure-clusters-oidc.html" title="Secure your clusters with OpenID Connect">OpenID Connect</a>, or <a class="xref" href="ech-secure-clusters-kerberos.html" title="Secure your clusters with Kerberos">Kerberos</a>.
+</li>
+<li class="listitem">
+Do not use clients that only support HTTP to connect to Elastic Cloud. If you need to do so, you should use a reverse proxy setup.
+</li>
+<li class="listitem">
+Create <a class="xref" href="ech-traffic-filtering-deployment-configuration.html" title="Traffic Filtering">traffic filters</a> and apply them to your deployments.
+</li>
+<li class="listitem">
+If needed, you can
+<a class="xref" href="ech-password-reset.html" title="Reset the elastic user password">reset</a> the <code class="literal">elastic</code> password.
+</li>
+</ul>
+</div>
+<div class="position-relative"><h3><a id="echscale_or_adjust_your_deployment"></a>Scale or adjust your deployment</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-getting-started-next-steps.asciidoc">edit</a></div>
+<p>You might find that you need a larger deployment for the workload. Or maybe you want to upgrade the Elasticsearch version for the latest features. Perhaps you&#8217;d like to add some plugins, enable APM, or machine learning. All of this can be done after provisioning by
+<a class="xref" href="ech-configure.html" title="Configuring your deployment">changing your deployment configuration</a>.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ech-api-console.html">« Access the Elasticsearch API console</a>
+</span>
+<span class="next">
+<a href="ech-migrate-data2.html">Migrate your Elasticsearch data »</a>
+</span>
+</div>
+</body>
+</html>

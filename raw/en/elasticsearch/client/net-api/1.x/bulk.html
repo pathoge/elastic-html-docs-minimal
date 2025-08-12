@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Bulk | Elasticsearch.Net and NEST: the .NET clients [1.x] | Elastic</title>
+<meta class="elastic" name="content" content="Bulk | Elasticsearch.Net and NEST: the .NET clients [1.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [1.x]"/>
+<link rel="up" href="core.html" title="Core"/>
+<link rel="prev" href="percolate.html" title="Percolation"/>
+<link rel="next" href="count.html" title="Count"/>
+<meta class="elastic" name="product_version" content="1.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/.Net/1.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="1.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 5.x has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="percolate.html">« Percolation</a>
+</span>
+<span class="next">
+<a href="count.html">Count »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch.Net and NEST:    the .NET clients [1.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="core.html">Core</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Bulk</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/bulk.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="bulk"></a>Bulk</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/bulk.asciidoc">edit</a></div>
+</div></div></div>
+<p>NEST long supported bulk index and deletes (through <code class="literal">IndexMany()</code> and <code class="literal">DeleteMany()</code>) but this
+shielded you from all that the Elasticsearch <code class="literal">_bulk</code> api enpoint has to offer. Now you can use <code class="literal">Bulk()</code>
+to create any bulk request you&#8217;d like. E.g if you want to do index/create/delete&#8217;s in a certain order.</p>
+<div class="position-relative"><h3><a id="_fluent_dsl_4"></a>Fluent DSL</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/bulk.asciidoc">edit</a></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var result = client.Bulk(b =&gt; b
+    .Index&lt;ElasticSearchProject&gt;(i =&gt; i
+        .Document(new ElasticSearchProject {Id = 2})
+    )
+    .Create&lt;ElasticSearchProject&gt;(c =&gt; c
+        .Document(new ElasticSearchProject { Id = 3 })
+    )
+    .Delete&lt;ElasticSearchProject&gt;(d =&gt; d
+        .Document(new ElasticSearchProject { Id = 4 })
+    )
+);</pre>
+</div>
+<p>Each bulk operation can also be annotated with the right behaviors</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">.Index&lt;ElasticSearchProject&gt;(i =&gt; i
+    .Routing(...)
+    .Refresh(...)
+    .Percolate(...)
+    .Parent(...)
+    .Consistency(...)
+    .Version(...)
+    .VersionType(...)
+    .Document(new ElasticSearchProject { Id = 2 })
+)</pre>
+</div>
+<p>Another approach to writing a complex bulk call:</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var descriptor = new BulkDescriptor();
+
+foreach (var i in Enumerable.Range(0, 1000))
+{
+    descriptor.Index&lt;ElasticSearchProject&gt;(op =&gt; op
+        .Document(new ElasticSearchProject {Id = i})
+    );
+}
+
+var result = client.Bulk(descriptor);</pre>
+</div>
+<div class="position-relative"><h3><a id="_object_initializer_syntax_6"></a>Object Initializer Syntax</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/core/bulk.asciidoc">edit</a></div>
+<p>Bulk calls can also be constructed using the object initializer syntax:</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var project = new ElasticsearchProject { Id = 4, Name = "new-project" };
+
+var request = new BulkRequest()
+{
+    Refresh = true,
+    Consistency = Consistency.One,
+    Operations = new List&lt;IBulkOperation&gt;
+    {
+        { new BulkIndexOperation&lt;ElasticsearchProject&gt;(project) { Id= "2"} },
+        { new BulkDeleteOperation&lt;ElasticsearchProject&gt;(6) },
+        { new BulkCreateOperation&lt;ElasticsearchProject&gt;(project) { Id = "6" } },
+        { new BulkUpdateOperation&lt;ElasticsearchProject, object&gt;(project, new { Name = "new-project2"}) { Id = "3" } },
+    }
+};
+
+var response = client.Bulk(request);</pre>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="percolate.html">« Percolation</a>
+</span>
+<span class="next">
+<a href="count.html">Count »</a>
+</span>
+</div>
+</body>
+</html>

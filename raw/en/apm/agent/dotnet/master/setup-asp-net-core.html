@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>ASP.NET Core | APM .NET Agent Reference [master] | Elastic</title>
+<meta class="elastic" name="content" content="ASP.NET Core | APM .NET Agent Reference [master]">
+
+<link rel="home" href="index.html" title="APM .NET Agent Reference [master]"/>
+<link rel="up" href="setup.html" title="Set up the Agent"/>
+<link rel="prev" href="setup-auto-instrumentation.html" title="Profiler Auto instrumentation"/>
+<link rel="next" href="setup-dotnet-net-core.html" title=".NET Core and .NET 5+"/>
+<meta class="elastic" name="product_version" content="master"/>
+<meta class="elastic" name="product_name" content="APM"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/APM .NET Agent/Reference/master"/>
+<meta name="DC.subject" content="APM"/>
+<meta name="DC.identifier" content="master"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+This documentation contains work-in-progress information for future Elastic Stack and Cloud releases. Use the version selector to view supported release docs. It also contains some Elastic Cloud serverless information. Check out our <a href="https://www.elastic.co/docs/current/serverless">serverless docs</a> for more details.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="setup-auto-instrumentation.html">« Profiler Auto instrumentation</a>
+</span>
+<span class="next">
+<a href="setup-dotnet-net-core.html">.NET Core and .NET 5+ »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link">
+  <div id="related-products" class="dropdown">
+  <div class="related-products-title">APM:</div>
+  <div class="dropdown-anchor" tabindex="0">.NET Agent Reference<span class="dropdown-icon"></span></div>
+  <div class="dropdown-content">
+  <ul>
+  <li class="dropdown-category">APM</li>
+  <ul>
+  <li><a href="/guide/en/observability/current/apm.html">Observability › APM</a></li>
+  </ul>
+  <li class="dropdown-category">APM agents</li>
+  <ul>
+  <li><a href="/guide/en/apm/agent/android/current/intro.html">Android Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/go/current/introduction.html">Go Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/swift/current/intro.html">iOS Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/java/current/intro.html">Java Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/dotnet/current/intro.html">.NET Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/nodejs/current/intro.html">Node.js Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/php/current/intro.html">PHP Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/python/current/getting-started.html">Python Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/ruby/current/introduction.html">Ruby Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/rum-js/current/intro.html">Real User Monitoring JavaScript Agent Reference</a></li>
+  </ul>
+  <li class="dropdown-category">APM extensions</li>
+  <ul>
+  <li><a href="/guide/en/apm/lambda/current/aws-lambda-arch.html">AWS Lambda extension</a></li>
+  <li><a href="/guide/en/apm/attacher/current/apm-attacher.html">Attacher</a></li>
+  </ul>
+  </ul>
+  </div>
+  </div>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="setup.html">Set up the Agent</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>ASP.NET Core</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-dotnet/edit/main/docs/setup-asp-net-core.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="setup-asp-net-core"></a>ASP.NET Core</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-dotnet/edit/main/docs/setup-asp-net-core.asciidoc">edit</a></div>
+</div></div></div>
+<div class="position-relative"><h4><a id="_quick_start_2"></a>Quick start</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-dotnet/edit/main/docs/setup-asp-net-core.asciidoc">edit</a></div>
+<p>For ASP.NET Core, once you reference the <a href="https://www.nuget.org/packages/Elastic.Apm.NetCoreAll" class="ulink" target="_top"><code class="literal">Elastic.Apm.NetCoreAll</code></a> package, you can enable auto instrumentation
+by calling the <code class="literal">AddAllElasticApm()</code> extension method on the <code class="literal">IServiceCollection</code> in the <code class="literal">Program.cs</code> file.</p>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>The following code sample assumes the instrumentation of a ASP.NET Core 8 application, using
+<a href="https://learn.microsoft.com/en-us/dotnet/csharp/tutorials/top-level-statements" class="ulink" target="_top">top-level statements</a>.</p>
+</div>
+</div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddAllElasticApm();
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+
+app.Run();</pre>
+</div>
+<p>With this you enable every agent component including ASP.NET Core tracing, monitoring of outgoing HTTP request, Entity Framework Core database tracing, etc.</p>
+<p>In case you only reference the <a href="https://www.nuget.org/packages/Elastic.Apm.AspNetCore" class="ulink" target="_top"><code class="literal">Elastic.Apm.AspNetCore</code></a> package, you won&#8217;t find the <code class="literal">AddAllElasticApm</code>. Instead you need to use
+the <code class="literal">AddElasticApmForAspNetCore()</code> method. This method turns on ASP.NET Core tracing, and gives you the opportunity to manually turn on other components. By default it
+will only trace ASP.NET Core requests - No HTTP request tracing, database call tracing or any other tracing component will be turned on.</p>
+<p>In case you would like to turn on specific tracing components you can pass those to the <code class="literal">AddElasticApm</code> method.</p>
+<p>For example:</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">builder.Services.AddElasticApm(
+	new HttpDiagnosticsSubscriber(),  /* Enable tracing of outgoing HTTP requests */
+	new EfCoreDiagnosticsSubscriber()); /* Enable tracing of database calls through EF Core*/</pre>
+</div>
+<p>In case you only want to use the <a class="xref" href="public-api.html" title="Public API"><em>Public API</em></a>, you don&#8217;t need to do any initialization, you can simply start using the API and the agent will send the data to the APM Server.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="setup-auto-instrumentation.html">« Profiler Auto instrumentation</a>
+</span>
+<span class="next">
+<a href="setup-dotnet-net-core.html">.NET Core and .NET 5+ »</a>
+</span>
+</div>
+</body>
+</html>

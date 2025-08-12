@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Errors | Elasticsearch.Net and NEST: the .NET clients [1.x] | Elastic</title>
+<meta class="elastic" name="content" content="Errors | Elasticsearch.Net and NEST: the .NET clients [1.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [1.x]"/>
+<link rel="up" href="elasticsearch-net.html" title="Elasticsearch.Net"/>
+<link rel="prev" href="handling-responses.html" title="Handling Responses"/>
+<link rel="next" href="nest.html" title="NEST"/>
+<meta class="elastic" name="product_version" content="1.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/.Net/1.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="1.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 5.x has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="handling-responses.html">« Handling Responses</a>
+</span>
+<span class="next">
+<a href="nest.html">NEST »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch.Net and NEST:    the .NET clients [1.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="elasticsearch-net.html">Elasticsearch.Net</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Errors</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/elasticsearch-net/errors.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="errors"></a>Errors</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/elasticsearch-net/errors.asciidoc">edit</a></div>
+</div></div></div>
+<p><code class="literal">Elasticsearch.Net</code> will not throw if it gets an HTTP response other than 200 from Elasticsearch,
+unless <a class="xref" href="elasticsearch-net-connecting.html#throw-on-exceptions">ThrowOnElasticsearchServerExceptions</a> is set.
+The response object&#8217;s <code class="literal">Success</code> property will be false and <code class="literal">.Error</code> will contain information on the failed response.</p>
+<p>You can throw custom exceptions if you need too by specifying a custom connectionhandler</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var settings = new ConnectionConfiguration()
+    .SetConnectionStatusHandler(r=&gt; {
+        if (r.HttpStatusCode == 403)
+           throw new MyApplicationNotLoggedInException();
+        });</pre>
+</div>
+<div class="position-relative"><h3><a id="exceptions"></a>Exceptions</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/elasticsearch-net/errors.asciidoc">edit</a></div>
+<p>If a request has been retried the maximum amount of times a <code class="literal">MaxRetryException</code> is thrown.
+Note that requests are only retried when Elasticsearch responds with a <code class="literal">503</code> or an unspecified connection exception (i.e timeout) has occured on a node.</p>
+<p><code class="literal">MaxRetryException</code> will hold the original exception as <code class="literal">.InnerException</code>.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="handling-responses.html">« Handling Responses</a>
+</span>
+<span class="next">
+<a href="nest.html">NEST »</a>
+</span>
+</div>
+</body>
+</html>

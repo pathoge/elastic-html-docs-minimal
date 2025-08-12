@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Azure Functions | APM .NET Agent Reference [1.x] | Elastic</title>
+<meta class="elastic" name="content" content="Azure Functions | APM .NET Agent Reference [1.x]">
+
+<link rel="home" href="index.html" title="APM .NET Agent Reference [1.x]"/>
+<link rel="up" href="setup.html" title="Set up the Agent"/>
+<link rel="prev" href="setup-asp-dot-net.html" title="ASP.NET"/>
+<link rel="next" href="setup-general.html" title="Other .NET applications"/>
+<meta class="elastic" name="product_version" content="1.x"/>
+<meta class="elastic" name="product_name" content="APM"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/APM .NET Agent/Reference/1.x"/>
+<meta name="DC.subject" content="APM"/>
+<meta name="DC.identifier" content="1.x"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="setup-asp-dot-net.html">« ASP.NET</a>
+</span>
+<span class="next">
+<a href="setup-general.html">Other .NET applications »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link">
+  <div id="related-products" class="dropdown">
+  <div class="related-products-title">APM:</div>
+  <div class="dropdown-anchor" tabindex="0">.NET Agent Reference<span class="dropdown-icon"></span></div>
+  <div class="dropdown-content">
+  <ul>
+  <li class="dropdown-category">APM</li>
+  <ul>
+  <li><a href="/guide/en/observability/current/apm.html">Observability › APM</a></li>
+  </ul>
+  <li class="dropdown-category">APM agents</li>
+  <ul>
+  <li><a href="/guide/en/apm/agent/android/current/intro.html">Android Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/go/current/introduction.html">Go Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/swift/current/intro.html">iOS Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/java/current/intro.html">Java Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/dotnet/current/intro.html">.NET Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/nodejs/current/intro.html">Node.js Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/php/current/intro.html">PHP Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/python/current/getting-started.html">Python Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/ruby/current/introduction.html">Ruby Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/rum-js/current/intro.html">Real User Monitoring JavaScript Agent Reference</a></li>
+  </ul>
+  <li class="dropdown-category">APM extensions</li>
+  <ul>
+  <li><a href="/guide/en/apm/lambda/current/aws-lambda-arch.html">AWS Lambda extension</a></li>
+  <li><a href="/guide/en/apm/attacher/current/apm-attacher.html">Attacher</a></li>
+  </ul>
+  </ul>
+  </div>
+  </div>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="setup.html">Set up the Agent</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Azure Functions</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-dotnet/edit/do-not-delete_legacy-docs/docs/setup-azure-functions.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/apm/agents/dotnet/setup-azure-functions">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="setup-azure-functions"></a>Azure Functions</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-dotnet/edit/do-not-delete_legacy-docs/docs/setup-azure-functions.asciidoc">edit</a></div>
+</div></div></div>
+<p>The .NET APM Agent can trace HTTP triggered function invocations in an
+<a href="https://learn.microsoft.com/en-us/azure/azure-functions" class="ulink" target="_top">Azure Functions</a> app.</p>
+<div class="position-relative"><h4><a id="_prerequisites"></a>Prerequisites</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-dotnet/edit/do-not-delete_legacy-docs/docs/setup-azure-functions.asciidoc">edit</a></div>
+<p>You need an APM Server to send APM data to. Follow the
+<a href="/guide/en/apm/guide/8.19/apm-quick-start.html" class="ulink" target="_top">APM Quick start</a> if you have not set one up
+yet. You will need your <span class="strong strong"><strong>APM server URL</strong></span> and an APM server <span class="strong strong"><strong>secret token</strong></span> (or
+<span class="strong strong"><strong>API key</strong></span>) for configuring the APM agent below.</p>
+<p>You will also need an Azure Function app to monitor. If you do not have an
+existing one, you can follow <a href="https://learn.microsoft.com/en-us/azure/azure-functions/create-first-function-cli-csharp" class="ulink" target="_top">this Azure guide</a>
+to create one.</p>
+<p>You can also take a look at and use this
+<a href="https://github.com/elastic/apm-agent-dotnet/tree/main/test/azure/applications/Elastic.AzureFunctionApp.Isolated" class="ulink" target="_top">Azure Functions example app with Elastic APM already integrated</a>.</p>
+<div class="position-relative"><h4><a id="_azure_functions_isolated_worker_model"></a>Azure Functions isolated worker model</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-dotnet/edit/do-not-delete_legacy-docs/docs/setup-azure-functions.asciidoc">edit</a></div>
+<div class="position-relative"><h5><a id="azure-functions-setup"></a>Step 1: Add the NuGet package</h5><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-dotnet/edit/do-not-delete_legacy-docs/docs/setup-azure-functions.asciidoc">edit</a></div>
+<p>Add the <code class="literal">Elastic.Apm.Azure.Functions</code> NuGet package to your Azure Functions project:</p>
+<div class="pre_wrapper lang-bash">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-bash">dotnet add package Elastic.Apm.Azure.Functions</pre>
+</div>
+<div class="position-relative"><h5><a id="_step_2_add_the_tracing_middleware"></a>Step 2: Add the tracing Middleware</h5><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-dotnet/edit/do-not-delete_legacy-docs/docs/setup-azure-functions.asciidoc">edit</a></div>
+<p>For the APM agent to trace Azure Functions invocations, the <code class="literal">Elastic.Apm.Azure.Functions.ApmMiddleware</code>
+must be used in your Azure Functions app.</p>
+<div class="pre_wrapper lang-c#">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-c#">using Elastic.Apm.Azure.Functions;
+using Microsoft.Extensions.Hosting;
+
+var host = new HostBuilder()
+  .ConfigureFunctionsWebApplication(builder =&gt;
+  {
+    builder.UseMiddleware&lt;ApmMiddleware&gt;();
+  })
+  .Build();
+
+host.Run();</pre>
+</div>
+<div class="position-relative"><h5><a id="_step_3_configure_the_apm_agent"></a>Step 3: Configure the APM agent</h5><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-dotnet/edit/do-not-delete_legacy-docs/docs/setup-azure-functions.asciidoc">edit</a></div>
+<p>The APM agent can be configured with environment variables.</p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">ELASTIC_APM_SERVER_URL: &lt;your APM server URL from the prerequisites step&gt;
+ELASTIC_APM_SECRET_TOKEN: &lt;your APM secret token from the prerequisites step&gt;
+ELASTIC_APM_ENVIRONMENT: &lt;your environment&gt;
+ELASTIC_APM_SERVICE_NAME: &lt;your service name&gt; (optional)</pre>
+</div>
+<p>If <code class="literal">ELASTIC_APM_SERVICE_NAME</code> is not configured, the agent will use a fallback value.</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<span class="strong strong"><strong>Local development</strong></span> - The discovered service name (the entry Assembly name) will be used.
+</li>
+<li class="listitem">
+<span class="strong strong"><strong>Azure</strong></span> - The Function App name (retrieved from the <code class="literal">WEBSITE_SITE_NAME</code> environment variable) will be used.
+</li>
+</ul>
+</div>
+<p><span class="strong strong"><strong>Configuring in Local development</strong></span></p>
+<p>While developing your Function locally, you can configure the agent by providing the environment variables
+via the <code class="literal">local.settings.json</code> file.</p>
+<p>For example:</p>
+<div class="pre_wrapper lang-json">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-json">{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+    "ELASTIC_APM_ENVIRONMENT": "Development",
+    "ELASTIC_APM_SERVICE_NAME": "MyServiceName",
+    "ELASTIC_APM_SERVER_URL": "https://my-serverless-project.apm.eu-west-1.aws.elastic.cloud:443",
+    "ELASTIC_APM_API_KEY": "MySecureApiKeyFromApmServer=="
+  }
+}</pre>
+</div>
+<p><span class="strong strong"><strong>Configuring in Azure</strong></span></p>
+<p>Using environment variables allows you to use
+<a href="https://learn.microsoft.com/en-us/azure/azure-functions/functions-how-to-use-azure-function-app-settings?tabs=portal#settings" class="ulink" target="_top">application settings in the Azure Portal</a>,
+enabling you to update settings
+without needing to re-deploy code.</p>
+<p>Open <em>Settings &gt; Environment variables</em> for your Function App in the Azure Portal
+and configure the ELASTIC_APM_* variables as required.</p>
+<p>For example:</p>
+<div class="imageblock">
+<div class="content">
+<img src="./images/azure-functions-configuration.png" alt="Configuring the APM Agent in the Azure Portal">
+</div>
+</div>
+<div class="position-relative"><h4><a id="azure-functions-limitations"></a>Limitations</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-dotnet/edit/do-not-delete_legacy-docs/docs/setup-azure-functions.asciidoc">edit</a></div>
+<p>Azure Functions instrumentation currently does <em>not</em> collect system metrics in
+the background because of a concern with unintentionally increasing Azure
+Functions costs (for Consumption plans).</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="setup-asp-dot-net.html">« ASP.NET</a>
+</span>
+<span class="next">
+<a href="setup-general.html">Other .NET applications »</a>
+</span>
+</div>
+</body>
+</html>

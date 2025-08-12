@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Monitoring your installation | Elastic Cloud Enterprise Reference [3.8] | Elastic</title>
+<meta class="elastic" name="content" content="Monitoring your installation | Elastic Cloud Enterprise Reference [3.8]">
+
+<link rel="home" href="index.html" title="Elastic Cloud Enterprise Reference [3.8]"/>
+<link rel="up" href="index.html" title="Elastic Cloud Enterprise Reference [3.8]"/>
+<link rel="prev" href="ece-allow-x509-sha1.html" title="Allowing x509 Certificates Signed with SHA-1"/>
+<link rel="next" href="ece-monitoring-ece-access.html" title="Access logs and metrics"/>
+<meta class="elastic" name="product_version" content="3.8"/>
+<meta class="elastic" name="product_name" content="ECE"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/CloudEnterprise/Reference/3.8"/>
+<meta name="DC.subject" content="ECE"/>
+<meta name="DC.identifier" content="3.8"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ece-allow-x509-sha1.html">« Allowing x509 Certificates Signed with SHA-1</a>
+</span>
+<span class="next">
+<a href="ece-monitoring-ece-access.html">Access logs and metrics »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Cloud Enterprise Reference [3.8]</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Monitoring your installation</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-monitoring.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/monitor/orchestrators/ece-platform-monitoring">latest documentation</a>.
+</div>
+<div class="part">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ece-monitoring-ece"></a>Monitoring your installation</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-monitoring.asciidoc">edit</a></div>
+</div></div></div>
+<div class="openblock partintro">
+<div class="content">
+<p>Elastic Cloud Enterprise by default collects monitoring data for your installation using Filebeat and Metricbeat. This data gets sent as monitoring indices to a dedicated <code class="literal">logging-and-metrics</code> deployment that is created whenever you install Elastic Cloud Enterprise on your first host. Data is collected on every host that is part of your Elastic Cloud Enterprise installation and includes:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Logs for all core services that are a part of Elastic Cloud Enterprise and monitoring metrics for core Elastic Cloud Enterprise services, system processes on the host, and any third-party software
+</li>
+<li class="listitem">
+Logs and monitoring metrics for Elasticsearch clusters and for Kibana instances
+</li>
+</ul>
+</div>
+<p>These monitoring indices are collected in addition to the <a class="xref" href="ece-enable-logging-and-monitoring.html" title="Enable logging and monitoring">monitoring you might have enabled for specific clusters</a>, which also provides monitoring metrics that you can access in Kibana (note that the <code class="literal">logging-and-metrics</code> deployment is used for monitoring data from system deployments only; for non-system deployments, monitoring data must be sent to a deployment other than <code class="literal">logging-and-metrics</code>).</p>
+<p>In this section:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a class="xref" href="ece-monitoring-ece-access.html" title="Access logs and metrics">Access logs and metrics</a> - Where to find the logs and metrics that are collected.
+</li>
+<li class="listitem">
+<a class="xref" href="ece-capture-heap-dumps.html" title="Deployment heap dumps">Capture heap dumps</a> - Troubleshoot instances that run out of memory.
+</li>
+<li class="listitem">
+<a class="xref" href="ece-capture-thread-dumps.html" title="Deployment thread dumps">Capture thread dumps</a> - Troubleshoot instances that are having thread or CPU issues.
+</li>
+<li class="listitem">
+<a class="xref" href="ece-monitoring-ece-set-retention.html" title="Set the retention period for logging and metrics indices">Set the Retention Period for Logging and Metrics Indices</a> - Set the retention period for the indices that Elastic Cloud Enterprise collects.
+</li>
+</ul>
+</div>
+<div class="important admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>The <code class="literal">logging-and-metrics</code> deployment is for use by your ECE installation only. You must not use this deployment to index monitoring data from your own Elasticsearch clusters or use it to index data from Beats and Logstash. Always create a separate, dedicated monitoring deployment for your own use.</p>
+</div>
+</div>
+</div>
+</div>
+
+
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ece-allow-x509-sha1.html">« Allowing x509 Certificates Signed with SHA-1</a>
+</span>
+<span class="next">
+<a href="ece-monitoring-ece-access.html">Access logs and metrics »</a>
+</span>
+</div>
+</body>
+</html>

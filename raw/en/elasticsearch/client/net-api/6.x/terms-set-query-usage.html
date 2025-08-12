@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Terms Set Query Usage | Elasticsearch.Net and NEST: the .NET clients [6.x] | Elastic</title>
+<meta class="elastic" name="content" content="Terms Set Query Usage | Elasticsearch.Net and NEST: the .NET clients [6.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [6.x]"/>
+<link rel="up" href="term-level-queries.html" title="Term level queries"/>
+<link rel="prev" href="terms-query-usage.html" title="Terms Query Usage"/>
+<link rel="next" href="type-query-usage.html" title="Type Query Usage"/>
+<meta class="elastic" name="product_version" content="6.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/.Net/6.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="6.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>NOTE</strong>: You are looking at documentation for an older release. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="terms-query-usage.html">« Terms Query Usage</a>
+</span>
+<span class="next">
+<a href="type-query-usage.html">Type Query Usage »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch.Net and NEST:  the .NET clients [6.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="query-dsl.html">Query DSL</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="term-level-queries.html">Term level queries</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Terms Set Query Usage</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/6.x/docs/query-dsl/term-level/terms-set/terms-set-query-usage.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="terms-set-query-usage"></a>Terms Set Query Usage</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/6.x/docs/query-dsl/term-level/terms-set/terms-set-query-usage.asciidoc">edit</a></div>
+</div></div></div>
+<p>Returns any documents that match with at least one or more of the provided terms. The terms are not
+analyzed and thus must match exactly. The number of terms that must match varies per document and
+is either controlled by a minimum should match field or computed per document in a minimum should match script.</p>
+<p>Be sure to read the Elasticsearch documentation on <a href="/guide/en/elasticsearch/reference/6.8/query-dsl-terms-set-query.html" class="ulink" target="_top">Terms Set query</a> for more information.</p>
+<div class="position-relative"><h3><a id="_minimum_should_match_with_field"></a>Minimum should match with field</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/6.x/docs/query-dsl/term-level/terms-set/terms-set-query-usage.asciidoc">edit</a></div>
+<p>The field that controls the number of required terms that must match must be a number field</p>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_fluent_dsl_example_49"></a>Fluent DSL example</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/6.x/docs/query-dsl/term-level/terms-set/terms-set-query-usage.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">q
+.TermsSet(c =&gt; c
+    .Name("named_query")
+    .Boost(1.1)
+    .Field(p =&gt; p.Branches)
+    .Terms("master", "dev")
+    .MinimumShouldMatchField(p =&gt; p.RequiredBranches)
+)</pre>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_object_initializer_syntax_example_49"></a>Object Initializer syntax example</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/6.x/docs/query-dsl/term-level/terms-set/terms-set-query-usage.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">new TermsSetQuery
+{
+    Name = "named_query",
+    Boost = 1.1,
+    Field = Infer.Field&lt;Project&gt;(p =&gt; p.Branches),
+    Terms = new[] { "master", "dev" },
+    MinimumShouldMatchField = Infer.Field&lt;Project&gt;(p =&gt; p.RequiredBranches)
+}</pre>
+</div>
+<p><strong>Example json output.</strong></p>
+<div class="pre_wrapper lang-javascript">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-javascript">{
+  "terms_set": {
+    "branches": {
+      "_name": "named_query",
+      "boost": 1.1,
+      "terms": [
+        "master",
+        "dev"
+      ],
+      "minimum_should_match_field": "requiredBranches"
+    }
+  }
+}</pre>
+</div>
+<div class="position-relative"><h3><a id="_minimum_should_match_with_script"></a>Minimum should match with script</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/6.x/docs/query-dsl/term-level/terms-set/terms-set-query-usage.asciidoc">edit</a></div>
+<p>Scripts can also be used to control how many terms are required to match in a more dynamic way.</p>
+<p>The <code class="literal">params.num_terms</code> parameter is available in the script to indicate the number of
+terms that have been specified in the query.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_fluent_dsl_example_50"></a>Fluent DSL example</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/6.x/docs/query-dsl/term-level/terms-set/terms-set-query-usage.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">q
+.TermsSet(c =&gt; c
+    .Name("named_query")
+    .Boost(1.1)
+    .Field(p =&gt; p.Branches)
+    .Terms("master", "dev")
+    .MinimumShouldMatchScript(s =&gt; s
+        .Source("Math.min(params.num_terms, doc['requiredBranches'].value)")
+    )
+)</pre>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_object_initializer_syntax_example_50"></a>Object Initializer syntax example</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/6.x/docs/query-dsl/term-level/terms-set/terms-set-query-usage.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">new TermsSetQuery
+{
+    Name = "named_query",
+    Boost = 1.1,
+    Field = Infer.Field&lt;Project&gt;(p =&gt; p.Branches),
+    Terms = new[] { "master", "dev" },
+    MinimumShouldMatchScript = new InlineScript("Math.min(params.num_terms, doc['requiredBranches'].value)")
+}</pre>
+</div>
+<p><strong>Example json output.</strong></p>
+<div class="pre_wrapper lang-javascript">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-javascript">{
+  "terms_set": {
+    "branches": {
+      "_name": "named_query",
+      "boost": 1.1,
+      "terms": [
+        "master",
+        "dev"
+      ],
+      "minimum_should_match_script": {
+        "source": "Math.min(params.num_terms, doc['requiredBranches'].value)"
+      }
+    }
+  }
+}</pre>
+</div>
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="terms-query-usage.html">« Terms Query Usage</a>
+</span>
+<span class="next">
+<a href="type-query-usage.html">Type Query Usage »</a>
+</span>
+</div>
+</body>
+</html>

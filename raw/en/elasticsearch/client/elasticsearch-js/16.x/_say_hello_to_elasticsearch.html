@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Say hello to Elasticsearch | elasticsearch.js | Elastic</title>
+<meta class="elastic" name="content" content="Say hello to Elasticsearch | elasticsearch.js">
+
+<link rel="home" href="index.html" title="elasticsearch.js"/>
+<link rel="up" href="quick-start.html" title="Quick Start"/>
+<link rel="prev" href="_creating_a_client.html" title="Creating a client"/>
+<link rel="next" href="_searching_for_documents.html" title="Searching for documents"/>
+<meta class="elastic" name="product_version" content="16.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/Clients/Elasticsearch-js"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="16.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>IMPORTANT:</strong> elasticsearch.js has been replaced by the new <a href="https://www.elastic.co/guide/en/elasticsearch/client/javascript-api/current/index.html">Elasticsearch JavaScript client</a>. We strongly advise you to migrate to the new client. To learn more, see the <a href="https://www.elastic.co/guide/en/elasticsearch/client/javascript-api/current/breaking-changes.html">migration guide</a>.
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="_creating_a_client.html">« Creating a client</a>
+</span>
+<span class="next">
+<a href="_searching_for_documents.html">Searching for documents »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">elasticsearch.js</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="quick-start.html">Quick Start</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Say hello to Elasticsearch</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-js-legacy/edit/16.x/docs/quick_start.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="_say_hello_to_elasticsearch"></a>Say hello to Elasticsearch</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-js-legacy/edit/16.x/docs/quick_start.asciidoc">edit</a></div>
+</div></div></div>
+<p>Almost all of the methods on the client accept two arguments:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<code class="literal">params</code> - an optional object/hash of parameters <a class="xref" href="api-conventions.html" title="API Conventions">More info here</a>.
+</li>
+<li class="listitem">
+<code class="literal">callback</code> - an optional function that will be called with the final result of the method. When omitted, a <a href="https://github.com/cujojs/when/blob/master/docs/api.md#promise" class="ulink" target="_top">promise</a> is returned. <a class="xref" href="api-conventions-cb.html" title="Callbacks or Promises">More info here</a>.
+</li>
+</ul>
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_ping_the_cluster"></a>Ping the cluster</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-js-legacy/edit/16.x/docs/quick_start.asciidoc">edit</a></div>
+</div></div></div>
+<p><strong>Send a HEAD request to "/" and allow up to 30 seconds for it to complete.</strong></p>
+<div class="pre_wrapper lang-js">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-js">client.ping({
+  requestTimeout: 30000,
+}, function (error) {
+  if (error) {
+    console.error('elasticsearch cluster is down!');
+  } else {
+    console.log('All is well');
+  }
+});</pre>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_use_promises"></a>Use Promises</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-js-legacy/edit/16.x/docs/quick_start.asciidoc">edit</a></div>
+</div></div></div>
+<p><strong>Skip the callback to get a promise back.</strong></p>
+<div class="pre_wrapper lang-js">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-js">client.search({
+  q: 'pants'
+}).then(function (body) {
+  var hits = body.hits.hits;
+}, function (error) {
+  console.trace(error.message);
+});</pre>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_allow_404_responses"></a>Allow 404 responses</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-js-legacy/edit/16.x/docs/quick_start.asciidoc">edit</a></div>
+</div></div></div>
+<p><strong>Prevent 404 responses from being considered errors by telling the client to ignore them.</strong></p>
+<div class="pre_wrapper lang-js">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-js">client.indices.delete({
+  index: 'test_index',
+  ignore: [404]
+}).then(function (body) {
+  // since we told the client to ignore 404 errors, the
+  // promise is resolved even if the index does not exist
+  console.log('index was deleted or never existed');
+}, function (error) {
+  // oh no!
+});</pre>
+</div>
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="_creating_a_client.html">« Creating a client</a>
+</span>
+<span class="next">
+<a href="_searching_for_documents.html">Searching for documents »</a>
+</span>
+</div>
+</body>
+</html>

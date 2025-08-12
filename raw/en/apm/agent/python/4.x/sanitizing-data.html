@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Sanitizing data | APM Python Agent Reference [4.x] | Elastic</title>
+<meta class="elastic" name="content" content="Sanitizing data | APM Python Agent Reference [4.x]">
+
+<link rel="home" href="index.html" title="APM Python Agent Reference [4.x]"/>
+<link rel="up" href="advanced-topics.html" title="Advanced Topics"/>
+<link rel="prev" href="instrumenting-custom-code.html" title="Instrumenting custom code"/>
+<link rel="next" href="run-tests-locally.html" title="Run Tests Locally"/>
+<meta class="elastic" name="product_version" content="4.x"/>
+<meta class="elastic" name="product_name" content="APM"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/APM Python Agent/Reference/4.x"/>
+<meta name="DC.subject" content="APM"/>
+<meta name="DC.identifier" content="4.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<strong>IMPORTANT</strong>: No additional bug fixes or documentation updates
+will be released for this version. For the latest information, see the
+<a href="../current/index.html">current release documentation</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="instrumenting-custom-code.html">« Instrumenting custom code</a>
+</span>
+<span class="next">
+<a href="run-tests-locally.html">Run Tests Locally »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link">
+  <div id="related-products" class="dropdown">
+  <div class="related-products-title">APM:</div>
+  <div class="dropdown-anchor" tabindex="0">Python Agent Reference<span class="dropdown-icon"></span></div>
+  <div class="dropdown-content">
+  <ul>
+  <li class="dropdown-category">APM</li>
+  <ul>
+  <li><a href="/guide/en/observability/current/apm.html">Observability › APM</a></li>
+  </ul>
+  <li class="dropdown-category">APM agents</li>
+  <ul>
+  <li><a href="/guide/en/apm/agent/android/current/intro.html">Android Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/go/current/introduction.html">Go Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/swift/current/intro.html">iOS Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/java/current/intro.html">Java Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/dotnet/current/intro.html">.NET Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/nodejs/current/intro.html">Node.js Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/php/current/intro.html">PHP Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/python/current/getting-started.html">Python Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/ruby/current/introduction.html">Ruby Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/rum-js/current/intro.html">Real User Monitoring JavaScript Agent Reference</a></li>
+  </ul>
+  <li class="dropdown-category">APM extensions</li>
+  <ul>
+  <li><a href="/guide/en/apm/lambda/current/aws-lambda-arch.html">AWS Lambda extension</a></li>
+  <li><a href="/guide/en/apm/attacher/current/apm-attacher.html">Attacher</a></li>
+  </ul>
+  </ul>
+  </div>
+  </div>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="advanced-topics.html">Advanced Topics</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Sanitizing data</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/apm-agent-python/edit/4.x/docs/sanitizing-data.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/apm/agents/python/sanitizing-data">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="sanitizing-data"></a>Sanitizing data</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/apm-agent-python/edit/4.x/docs/sanitizing-data.asciidoc">edit</a></div>
+</div></div></div>
+<p>Sometimes it is necessary to sanitize the data sent to Elastic APM,
+e.g. remove sensitive data.</p>
+<p>To do this with the Elastic APM module, you create a processor.
+A processor is a function that takes a <code class="literal">client</code> instance as well as an event (an error or a transaction),
+and returns the modified event.</p>
+<p>This is an example of a processor that removes the exception stacktrace from an error:</p>
+<div class="pre_wrapper lang-python">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-python">from elasticapm.conf.constants import ERROR
+from elasticapm.processors import for_events
+
+@for_events(ERROR)
+def my_processor(client, event):
+    if 'exception' in event and 'stacktrace' in event['exception']:
+        event['exception'].pop('stacktrace')
+    return event</pre>
+</div>
+<p>You can use the <code class="literal">@for_events</code> decorator to limit for which event type the processor should be called.
+Possible choices are <code class="literal">ERROR</code>, <code class="literal">TRANSACTION</code>, and <code class="literal">SPAN</code>, all of which are defined in <code class="literal">elasticapm.conf.constants</code>.</p>
+<p>To use this processor, update your <code class="literal">ELASTIC_APM</code> settings like this:</p>
+<div class="pre_wrapper lang-python">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-python">ELASTIC_APM = {
+    'APP_NAME': '&lt;APP-NAME&gt;',
+    'SECRET_TOKEN': '&lt;SECRET-TOKEN&gt;',
+    'PROCESSORS': (
+        'path.to.my_processor',
+        'elasticapm.processors.sanitize_stacktrace_locals',
+        'elasticapm.processors.sanitize_http_request_cookies',
+        'elasticapm.processors.sanitize_http_headers',
+        'elasticapm.processors.sanitize_http_wsgi_env',
+        'elasticapm.processors.sanitize_http_request_querystring',
+        'elasticapm.processors.sanitize_http_request_body',
+    ),
+}</pre>
+</div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>We recommend to use the above list of processors that sanitize passwords and secrets in different places of the event object.</p>
+</div>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="instrumenting-custom-code.html">« Instrumenting custom code</a>
+</span>
+<span class="next">
+<a href="run-tests-locally.html">Run Tests Locally »</a>
+</span>
+</div>
+</body>
+</html>

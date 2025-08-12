@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Inputs | X-Pack for the Elastic Stack [6.2] | Elastic</title>
+<meta class="elastic" name="content" content="Inputs | X-Pack for the Elastic Stack [6.2]">
+
+<link rel="home" href="index.html" title="X-Pack for the Elastic Stack [6.2]"/>
+<link rel="up" href="xpack-alerting.html" title="Alerting on Cluster and Index Events"/>
+<link rel="prev" href="encrypting-data.html" title="Encrypting Sensitive Data in Watcher"/>
+<link rel="next" href="input-simple.html" title="Simple Input"/>
+<meta class="elastic" name="product_version" content="6.2"/>
+<meta class="elastic" name="product_name" content="X-Pack"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/XPack/Reference/6.2"/>
+<meta name="DC.subject" content="X-Pack"/>
+<meta name="DC.identifier" content="6.2"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 6.2 of the Elastic Stack has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+<a href="https://www.elastic.co/guide/index.html">current release documentation</a>.
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="encrypting-data.html">« Encrypting Sensitive Data in Watcher</a>
+</span>
+<span class="next">
+<a href="input-simple.html">Simple Input »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">X-Pack for the Elastic Stack [6.2]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="xpack-alerting.html">Alerting on Cluster and Index Events</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Inputs</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/watcher/input.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="input"></a>Inputs</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/watcher/input.asciidoc">edit</a></div>
+</div></div></div>
+<p>When a watch is triggered, its <em>input</em> loads data into the execution
+context. This payload is accessible during the subsequent watch execution
+phases. For example, you can base a watch&#8217;s condition on the data loaded by its
+input.</p>
+<p>Watcher supports four input types:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a class="xref" href="input-simple.html" title="Simple Input"><code class="literal">simple</code></a>: load static data into the execution context.
+</li>
+<li class="listitem">
+<a class="xref" href="input-search.html" title="Search Input"><code class="literal">search</code></a>: load the results of a search into the execution
+context.
+</li>
+<li class="listitem">
+<a class="xref" href="input-http.html" title="HTTP Input"><code class="literal">http</code></a>: load the results of an HTTP request into the execution
+context.
+</li>
+<li class="listitem">
+<a class="xref" href="input-chain.html" title="Chain Input"><code class="literal">chain</code></a>: use a series of inputs to load data into the
+execution context.
+</li>
+</ul>
+</div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>If you don&#8217;t define an input for a watch, an empty payload is loaded
+      into the execution context.</p>
+</div>
+</div>
+
+
+
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="encrypting-data.html">« Encrypting Sensitive Data in Watcher</a>
+</span>
+<span class="next">
+<a href="input-simple.html">Simple Input »</a>
+</span>
+</div>
+</body>
+</html>

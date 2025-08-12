@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Exceptions | Elasticsearch.Net and NEST: the .NET clients [2.x] | Elastic</title>
+<meta class="elastic" name="content" content="Exceptions | Elasticsearch.Net and NEST: the .NET clients [2.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [2.x]"/>
+<link rel="up" href="api-conventions.html" title="API Conventions"/>
+<link rel="prev" href="lifetimes.html" title="Lifetimes"/>
+<link rel="next" href="unexpected-exceptions.html" title="Unexpected exceptions"/>
+<meta class="elastic" name="product_version" content="2.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/.Net/2.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="2.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 5.x has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="lifetimes.html">« Lifetimes</a>
+</span>
+<span class="next">
+<a href="unexpected-exceptions.html">Unexpected exceptions »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch.Net and NEST:  the .NET clients [2.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="api-conventions.html">API Conventions</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Exceptions</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/conventions.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="thrown-exceptions"></a>Exceptions</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/conventions.asciidoc">edit</a></div>
+</div></div></div>
+<p>There are three categories of exceptions that may be thrown:</p>
+<div class="variablelist">
+<dl class="variablelist">
+<dt>
+<span class="term">
+<code class="literal">ElasticsearchClientException</code>
+</span>
+</dt>
+<dd>
+These are known exceptions, either an exception that occurred in the request pipeline
+(such as max retries or timeout reached, bad authentication, etc.) or Elasticsearch itself returned an error (could
+not parse the request, bad query, missing field, etc.). If it is an Elasticsearch error, the <code class="literal">ServerError</code> property
+on the response will contain the the actual error that was returned.  The inner exception will always contain the
+root causing exception.
+</dd>
+<dt>
+<span class="term">
+<code class="literal">UnexpectedElasticsearchClientException</code>
+</span>
+</dt>
+<dd>
+These are unknown exceptions, for instance a response from Elasticsearch not
+properly deserialized.  These are sometimes bugs and <a href="https://github.com/elastic/elasticsearch-net/issues" class="ulink" target="_top">should be reported</a>. This exception also inherits from <code class="literal">ElasticsearchClientException</code>
+so an additional catch block isn&#8217;t necessary, but can be helpful in distinguishing between the two.
+</dd>
+<dt>
+<span class="term">
+Development time exceptions
+</span>
+</dt>
+<dd>
+These are CLR exceptions like <code class="literal">ArgumentException</code>, <code class="literal">ArgumentOutOfRangeException</code>, etc.
+that are thrown when an API in the client is misused.  The <code class="literal">.ThrowExceptions()</code> setting has no bearing on these as
+they will always be thrown, and also should not be handled by a consumer.
+</dd>
+</dl>
+</div>
+
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="lifetimes.html">« Lifetimes</a>
+</span>
+<span class="next">
+<a href="unexpected-exceptions.html">Unexpected exceptions »</a>
+</span>
+</div>
+</body>
+</html>

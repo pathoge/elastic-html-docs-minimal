@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Scripted Metric Aggregation Usage | Elasticsearch.Net and NEST: the .NET clients [6.x] | Elastic</title>
+<meta class="elastic" name="content" content="Scripted Metric Aggregation Usage | Elasticsearch.Net and NEST: the .NET clients [6.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [6.x]"/>
+<link rel="up" href="metric-aggregations.html" title="Metric Aggregations"/>
+<link rel="prev" href="percentiles-aggregation-usage.html" title="Percentiles Aggregation Usage"/>
+<link rel="next" href="stats-aggregation-usage.html" title="Stats Aggregation Usage"/>
+<meta class="elastic" name="product_version" content="6.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/.Net/6.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="6.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>NOTE</strong>: You are looking at documentation for an older release. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="percentiles-aggregation-usage.html">« Percentiles Aggregation Usage</a>
+</span>
+<span class="next">
+<a href="stats-aggregation-usage.html">Stats Aggregation Usage »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch.Net and NEST:  the .NET clients [6.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="reference-aggregations.html">Aggregations</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="metric-aggregations.html">Metric Aggregations</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Scripted Metric Aggregation Usage</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/6.x/docs/aggregations/metric/scripted-metric/scripted-metric-aggregation-usage.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="scripted-metric-aggregation-usage"></a>Scripted Metric Aggregation Usage</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/6.x/docs/aggregations/metric/scripted-metric/scripted-metric-aggregation-usage.asciidoc">edit</a></div>
+</div></div></div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_fluent_dsl_example_110"></a>Fluent DSL example</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/6.x/docs/aggregations/metric/scripted-metric/scripted-metric-aggregation-usage.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">a =&gt; a
+.ScriptedMetric("sum_the_hard_way", sm =&gt; sm
+    .InitScript(ss =&gt; ss.Source(Script.Init))
+    .MapScript(ss =&gt; ss.Source(Script.Map))
+    .CombineScript(ss =&gt; ss.Source(Script.Combine))
+    .ReduceScript(ss =&gt; ss.Source(Script.Reduce))
+)</pre>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_object_initializer_syntax_example_110"></a>Object Initializer syntax example</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/6.x/docs/aggregations/metric/scripted-metric/scripted-metric-aggregation-usage.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">new ScriptedMetricAggregation("sum_the_hard_way")
+{
+    InitScript = new InlineScript(Script.Init),
+    MapScript = new InlineScript(Script.Map),
+    CombineScript = new InlineScript(Script.Combine),
+    ReduceScript = new InlineScript(Script.Reduce)
+}</pre>
+</div>
+<p><strong>Example json output.</strong></p>
+<div class="pre_wrapper lang-javascript">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-javascript">{
+  "sum_the_hard_way": {
+    "scripted_metric": {
+      "init_script": {
+        "source": "params._agg.commits = []"
+      },
+      "map_script": {
+        "source": "if (doc['state'].value == \"Stable\") { params._agg.commits.add(doc['numberOfCommits'].value) }"
+      },
+      "combine_script": {
+        "source": "def sum = 0.0; for (c in params._agg.commits) { sum += c } return sum"
+      },
+      "reduce_script": {
+        "source": "def sum = 0.0; for (a in params._aggs) { sum += a } return sum"
+      }
+    }
+  }
+}</pre>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_handling_responses_24"></a>Handling Responses</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/6.x/docs/aggregations/metric/scripted-metric/scripted-metric-aggregation-usage.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">response.ShouldBeValid();
+var sumTheHardWay = response.Aggregations.ScriptedMetric("sum_the_hard_way");
+sumTheHardWay.Should().NotBeNull();
+sumTheHardWay.Value&lt;int&gt;().Should().BeGreaterThan(0);</pre>
+</div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">private class Scripted
+{
+    public string Combine { get; set; }
+    public string Init { get; set; }
+    public string Language { get; set; }
+    public string Map { get; set; }
+    public string Reduce { get; set; }
+}</pre>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_fluent_dsl_example_111"></a>Fluent DSL example</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/6.x/docs/aggregations/metric/scripted-metric/scripted-metric-aggregation-usage.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">a =&gt; a
+.ScriptedMetric("by_state_total", sm =&gt; sm
+    .InitScript(ss =&gt; ss.Source(First.Init).Lang(First.Language))
+    .MapScript(ss =&gt; ss.Source(First.Map).Lang(First.Language))
+    .ReduceScript(ss =&gt; ss.Source(First.Reduce).Lang(First.Language))
+)
+.ScriptedMetric("total_commits", sm =&gt; sm
+    .InitScript(ss =&gt; ss.Source(Second.Init).Lang(Second.Language))
+    .MapScript(ss =&gt; ss.Source(Second.Map).Lang(Second.Language))
+    .CombineScript(ss =&gt; ss.Source(Second.Combine).Lang(Second.Language))
+    .ReduceScript(ss =&gt; ss.Source(Second.Reduce).Lang(Second.Language))
+)</pre>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_object_initializer_syntax_example_111"></a>Object Initializer syntax example</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/6.x/docs/aggregations/metric/scripted-metric/scripted-metric-aggregation-usage.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">new ScriptedMetricAggregation("by_state_total")
+{
+    InitScript = new InlineScript(First.Init) { Lang = First.Language },
+    MapScript = new InlineScript(First.Map) { Lang = First.Language },
+    ReduceScript = new InlineScript(First.Reduce) { Lang = First.Language }
+}
+&amp;&amp; new ScriptedMetricAggregation("total_commits")
+{
+    InitScript = new InlineScript(Second.Init) { Lang = Second.Language },
+    MapScript = new InlineScript(Second.Map) { Lang = Second.Language },
+    CombineScript = new InlineScript(Second.Combine) { Lang = Second.Language },
+    ReduceScript = new InlineScript(Second.Reduce) { Lang = Second.Language }
+}</pre>
+</div>
+<p><strong>Example json output.</strong></p>
+<div class="pre_wrapper lang-javascript">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-javascript">{
+  "by_state_total": {
+    "scripted_metric": {
+      "init_script": {
+        "source": "params._agg.map = [:]",
+        "lang": "painless"
+      },
+      "map_script": {
+        "source": "if (params._agg.map.containsKey(doc['state'].value)) params._agg.map[doc['state'].value] += 1 else params._agg.map[doc['state'].value] = 1;",
+        "lang": "painless"
+      },
+      "reduce_script": {
+        "source": "def reduce = [:]; for (agg in params._aggs) { for (entry in agg.map.entrySet()) { if (reduce.containsKey(entry.getKey())) reduce[entry.getKey()] += entry.getValue(); else reduce[entry.getKey()] = entry.getValue(); } } return reduce;",
+        "lang": "painless"
+      }
+    }
+  },
+  "total_commits": {
+    "scripted_metric": {
+      "init_script": {
+        "source": "params._agg.commits = []",
+        "lang": "painless"
+      },
+      "map_script": {
+        "source": "if (doc['state'].value == \"Stable\") { params._agg.commits.add(doc['numberOfCommits'].value) }",
+        "lang": "painless"
+      },
+      "combine_script": {
+        "source": "def sum = 0.0; for (c in params._agg.commits) { sum += c } return sum",
+        "lang": "painless"
+      },
+      "reduce_script": {
+        "source": "def sum = 0.0; for (a in params._aggs) { sum += a } return sum",
+        "lang": "painless"
+      }
+    }
+  }
+}</pre>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_handling_responses_25"></a>Handling Responses</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/6.x/docs/aggregations/metric/scripted-metric/scripted-metric-aggregation-usage.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">response.ShouldBeValid();
+var byStateTotal = response.Aggregations.ScriptedMetric("by_state_total");
+var totalCommits = response.Aggregations.ScriptedMetric("total_commits");
+
+byStateTotal.Should().NotBeNull();
+totalCommits.Should().NotBeNull();
+
+byStateTotal.Value&lt;IDictionary&lt;string, int&gt;&gt;().Should().NotBeNull();
+totalCommits.Value&lt;int&gt;().Should().BeGreaterThan(0);</pre>
+</div>
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="percentiles-aggregation-usage.html">« Percentiles Aggregation Usage</a>
+</span>
+<span class="next">
+<a href="stats-aggregation-usage.html">Stats Aggregation Usage »</a>
+</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Geo Shape Envelope Query Usage | Elasticsearch.Net and NEST: the .NET clients [2.x] | Elastic</title>
+<meta class="elastic" name="content" content="Geo Shape Envelope Query Usage | Elasticsearch.Net and NEST: the .NET clients [2.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [2.x]"/>
+<link rel="up" href="geo-queries.html" title="Geo queries"/>
+<link rel="prev" href="geo-shape-circle-query-usage.html" title="Geo Shape Circle Query Usage"/>
+<link rel="next" href="geo-shape-geometry-collection-query-usage.html" title="Geo Shape Geometry Collection Query Usage"/>
+<meta class="elastic" name="product_version" content="2.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/.Net/2.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="2.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 5.x has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="geo-shape-circle-query-usage.html">« Geo Shape Circle Query Usage</a>
+</span>
+<span class="next">
+<a href="geo-shape-geometry-collection-query-usage.html">Geo Shape Geometry Collection Query Usage »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch.Net and NEST:  the .NET clients [2.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="query-dsl.html">Query DSL</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="geo-queries.html">Geo queries</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Geo Shape Envelope Query Usage</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/query-dsl/geo/shape/envelope/geo-shape-envelope-query-usage.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="geo-shape-envelope-query-usage"></a>Geo Shape Envelope Query Usage</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/query-dsl/geo/shape/envelope/geo-shape-envelope-query-usage.asciidoc">edit</a></div>
+</div></div></div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_fluent_dsl_example_71"></a>Fluent DSL example</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/query-dsl/geo/shape/envelope/geo-shape-envelope-query-usage.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">q
+.GeoShapeEnvelope(c =&gt; c
+    .Name("named_query")
+    .Boost(1.1)
+    .Field(p=&gt;p.Location)
+    .Coordinates(this._coordinates)
+    .Relation(GeoShapeRelation.Intersects)
+)</pre>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_object_initializer_syntax_example_71"></a>Object Initializer syntax example</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/query-dsl/geo/shape/envelope/geo-shape-envelope-query-usage.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">new GeoShapeEnvelopeQuery
+{
+    Name = "named_query",
+    Boost = 1.1,
+    Field = Field&lt;Project&gt;(p=&gt;p.Location),
+    Shape = new EnvelopeGeoShape(this._coordinates),
+    Relation = GeoShapeRelation.Intersects
+}</pre>
+</div>
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="geo-shape-circle-query-usage.html">« Geo Shape Circle Query Usage</a>
+</span>
+<span class="next">
+<a href="geo-shape-geometry-collection-query-usage.html">Geo Shape Geometry Collection Query Usage »</a>
+</span>
+</div>
+</body>
+</html>

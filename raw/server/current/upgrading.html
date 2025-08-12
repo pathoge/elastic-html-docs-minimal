@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Upgrade APM Server | APM Server Reference [7.15] | Elastic</title>
+<meta class="elastic" name="content" content="Upgrade APM Server | APM Server Reference [7.15]">
+
+<link rel="home" href="index.html" title="APM Server Reference [7.15]"/>
+<link rel="up" href="index.html" title="APM Server Reference [7.15]"/>
+<link rel="prev" href="getting-help.html" title="Get help"/>
+<link rel="next" href="breaking-changes.html" title="Breaking Changes"/>
+<link rel="canonical" href="https://www.elastic.co/guide/en/apm/guide/current/upgrade.html"/>
+<meta class="elastic" name="product_version" content="7.15"/>
+<meta class="elastic" name="product_name" content="APM"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/APM Server/Reference/7.15"/>
+<meta name="DC.subject" content="APM"/>
+<meta name="DC.identifier" content="7.15"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+The Elastic APM integration became generally available in 7.16 &mdash; see the <a href="https://www.elastic.co/guide/en/apm/guide/current/index.html">APM Guide</a> for updated documentation. Standalone APM Server users can see the&nbsp;<a href="https://www.elastic.co/guide/en/apm/guide/current/legacy-apm-overview.html" title="Legacy APM Overview">Legacy APM Overview</a>&nbsp;and&nbsp;<a href="https://www.elastic.co/guide/en/apm/guide/current/overview.html" title="Legacy APM Server Reference">Legacy APM Server Reference</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="getting-help.html">« Get help</a>
+</span>
+<span class="next">
+<a href="breaking-changes.html">Breaking Changes »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link">
+  <div id="related-products" class="dropdown">
+  <div class="related-products-title">APM:</div>
+  <div class="dropdown-anchor" tabindex="0">Server Reference<span class="dropdown-icon"></span></div>
+  <div class="dropdown-content">
+  <ul>
+  <li class="dropdown-category">APM</li>
+  <ul>
+  <li><a href="/guide/en/observability/current/apm.html">Observability › APM</a></li>
+  </ul>
+  <li class="dropdown-category">APM agents</li>
+  <ul>
+  <li><a href="/guide/en/apm/agent/android/current/intro.html">Android Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/go/current/introduction.html">Go Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/swift/current/intro.html">iOS Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/java/current/intro.html">Java Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/dotnet/current/intro.html">.NET Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/nodejs/current/intro.html">Node.js Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/php/current/intro.html">PHP Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/python/current/getting-started.html">Python Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/ruby/current/introduction.html">Ruby Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/rum-js/current/intro.html">Real User Monitoring JavaScript Agent Reference</a></li>
+  </ul>
+  <li class="dropdown-category">APM extensions</li>
+  <ul>
+  <li><a href="/guide/en/apm/lambda/current/aws-lambda-arch.html">AWS Lambda extension</a></li>
+  <li><a href="/guide/en/apm/attacher/current/apm-attacher.html">Attacher</a></li>
+  </ul>
+  </ul>
+  </div>
+  </div>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Upgrade APM Server</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-server/edit/7.15/docs/upgrading.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="part">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="upgrading"></a>Upgrade APM Server</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-server/edit/7.15/docs/upgrading.asciidoc">edit</a></div>
+</div></div></div>
+<div class="openblock partintro">
+<div class="content">
+
+<p>We do our best to keep APM Server backward compatible between minor releases.
+Any exceptions will be explained in <a class="xref" href="breaking-changes.html" title="Breaking Changes">breaking changes</a>.</p>
+<div class="position-relative"><h3><a id="before-upgrading"></a>Before upgrading</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-server/edit/7.15/docs/upgrading.asciidoc">edit</a></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Review the APM Server <a class="xref" href="release-notes.html" title="Release notes">release notes</a> and <a class="xref" href="breaking-changes.html" title="Breaking Changes">breaking changes</a>
+for changes between your current APM Server version and the one you are upgrading to.
+</li>
+<li class="listitem">
+Review the APM stack <a href="/guide/en/apm/get-started/7.15/apm-breaking-changes.html" class="ulink" target="_top">breaking changes</a> and Observability
+<a href="/guide/en/observability/7.15/whats-new.html" class="ulink" target="_top">What&#8217;s new in 7.15</a> for important changes to other APM components.
+</li>
+</ul>
+</div>
+<div class="position-relative"><h3><a id="upgrade-order"></a>Upgrade process</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-server/edit/7.15/docs/upgrading.asciidoc">edit</a></div>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+The Elastic Stack (Elasticsearch and Kibana) must be upgraded before APM Server.
+See the <a href="/guide/en/elastic-stack/7.15/upgrading-elastic-stack.html" class="ulink" target="_top">Elastic Stack Installation and Upgrade Guide</a> for guidance.
+</li>
+<li class="listitem">
+If applicable, read and understand the relevant APM Server upgrading guide.
+Guides exist for upgrades to versions
+<a class="xref" href="upgrading-to-77.html" title="Upgrade to APM Server version 7.7"><code class="literal">7.7</code></a>, <a class="xref" href="upgrading-to-70.html" title="Upgrade to APM Server version 7.0"><code class="literal">7.0</code></a>, and <a class="xref" href="upgrading-to-65.html" title="Upgrade to APM Server version 6.5"><code class="literal">6.5</code></a>.
+</li>
+<li class="listitem">
+Install the new APM Server release.
+</li>
+<li class="listitem">
+Review the <code class="literal">apm-server.yml</code> configuration file.
+There may be newly added configuration options, and you&#8217;ll want to be aware of their default settings.
+See <a class="xref" href="configuring-howto-apm-server.html" title="Configure APM Server">configuring</a> for more information on available options.
+</li>
+<li class="listitem">
+If you set up index patterns and dashboards manually by running <code class="literal">./apm-server setup</code>,
+rerun the command to update the index pattern and the dashboards.
+</li>
+<li class="listitem">
+<p>Start the APM server.</p>
+<p>When you start the APM server after upgrading, it creates new indices that use the current version,
+and applies the correct template automatically.</p>
+</li>
+</ol>
+</div>
+</div>
+</div>
+
+
+
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="getting-help.html">« Get help</a>
+</span>
+<span class="next">
+<a href="breaking-changes.html">Breaking Changes »</a>
+</span>
+</div>
+</body>
+</html>

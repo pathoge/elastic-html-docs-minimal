@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Getting started | APM Android Agent Reference [1.x] | Elastic</title>
+<meta class="elastic" name="content" content="Getting started | APM Android Agent Reference [1.x]">
+
+<link rel="home" href="index.html" title="APM Android Agent Reference [1.x]"/>
+<link rel="up" href="index.html" title="APM Android Agent Reference [1.x]"/>
+<link rel="prev" href="intro.html" title="Introduction"/>
+<link rel="next" href="configuration.html" title="Configuration"/>
+<meta class="elastic" name="product_version" content="1.x"/>
+<meta class="elastic" name="product_name" content="APM"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/APM Android Agent/Reference/1.x"/>
+<meta name="DC.subject" content="APM"/>
+<meta name="DC.identifier" content="1.x"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="intro.html">« Introduction</a>
+</span>
+<span class="next">
+<a href="configuration.html">Configuration »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link">
+  <div id="related-products" class="dropdown">
+  <div class="related-products-title">APM:</div>
+  <div class="dropdown-anchor" tabindex="0">Android Agent Reference<span class="dropdown-icon"></span></div>
+  <div class="dropdown-content">
+  <ul>
+  <li class="dropdown-category">APM</li>
+  <ul>
+  <li><a href="/guide/en/observability/current/apm.html">Observability › APM</a></li>
+  </ul>
+  <li class="dropdown-category">APM agents</li>
+  <ul>
+  <li><a href="/guide/en/apm/agent/android/current/intro.html">Android Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/go/current/introduction.html">Go Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/swift/current/intro.html">iOS Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/java/current/intro.html">Java Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/dotnet/current/intro.html">.NET Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/nodejs/current/intro.html">Node.js Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/php/current/intro.html">PHP Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/python/current/getting-started.html">Python Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/ruby/current/introduction.html">Ruby Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/rum-js/current/intro.html">Real User Monitoring JavaScript Agent Reference</a></li>
+  </ul>
+  <li class="dropdown-category">APM extensions</li>
+  <ul>
+  <li><a href="/guide/en/apm/lambda/current/aws-lambda-arch.html">AWS Lambda extension</a></li>
+  <li><a href="/guide/en/apm/attacher/current/apm-attacher.html">Attacher</a></li>
+  </ul>
+  </ul>
+  </div>
+  </div>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Getting started</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-android/edit/do-not-delete_legacy-docs/docs/getting-started.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/apm/agents/android/getting-started">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="setup"></a>Getting started</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-android/edit/do-not-delete_legacy-docs/docs/getting-started.asciidoc">edit</a></div>
+</div></div></div>
+<p>Set up an agent in your app and explore your app&#8217;s data in Kibana.</p>
+<div class="position-relative"><h2><a id="_requirements"></a>Requirements</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-android/edit/do-not-delete_legacy-docs/docs/getting-started.asciidoc">edit</a></div>
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">Requirement</th>
+<th align="left" valign="top">Minimum version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p><a href="/elastic-stack" class="ulink" target="_top">Elastic Stack</a></p></td>
+<td align="left" valign="top"><p>8.18</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Android Gradle plugin</p></td>
+<td align="left" valign="top"><p>7.4.0</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p>Android API level</p></td>
+<td align="left" valign="top"><p>26 (or 21 with
+<a href="https://developer.android.com/studio/write/java8-support#library-desugaring" class="ulink" target="_top">desugaring</a>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="important admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>If your application&#8217;s
+<a href="https://developer.android.com/studio/publish/versioning#minsdk" class="ulink" target="_top">minSdk</a>
+value is lower than 26, you <span class="strong strong"><strong>must</strong></span> add
+<a href="https://developer.android.com/studio/write/java8-support#library-desugaring" class="ulink" target="_top">Java
+8 desugaring support</a>. Refer to the
+<a class="xref" href="faq.html#why-is-enabling-desugaring-support-on-apps-with-minsdk-below-26-necessary" title="Why is enabling desugaring support on apps with minSdk below 26 necessary?">FAQ</a>
+for more information.</p>
+</div>
+</div>
+<div class="position-relative"><h2><a id="gradle-setup"></a>Gradle setup</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-android/edit/do-not-delete_legacy-docs/docs/getting-started.asciidoc">edit</a></div>
+<p>Add the
+<a href="https://plugins.gradle.org/plugin/co.elastic.otel.android.agent" class="ulink" target="_top">Elastic
+OTel Agent plugin</a> to your application’s <code class="literal">build.gradle[.kts]</code>
+file:</p>
+<div class="pre_wrapper lang-kotlin">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-kotlin">plugins {
+    id("com.android.application")
+    id("co.elastic.otel.android.agent") version "[latest_version]" <a id="CO1-1"></a><i class="conum" data-value="1"></i>
+}</pre>
+</div>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+You can find the latest version
+<a href="https://plugins.gradle.org/plugin/co.elastic.otel.android.agent" class="ulink" target="_top">here</a>.
+</li>
+</ol>
+</div>
+<div class="position-relative"><h2><a id="agent-setup"></a>Agent setup</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-android/edit/do-not-delete_legacy-docs/docs/getting-started.asciidoc">edit</a></div>
+<p>After Gradle setup is done, initialize the agent within your app&#8217;s code:</p>
+<div class="pre_wrapper lang-kotlin">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-kotlin">val agent = ElasticApmAgent.builder(application) <a id="CO1-2"></a><i class="conum" data-value="1"></i>
+    .setServiceName("My app name") <a id="CO1-3"></a><i class="conum" data-value="2"></i>
+    .setExportUrl("http://10.0.2.2:4318") <a id="CO1-4"></a><i class="conum" data-value="3"></i>
+    .setExportAuthentication(Authentication.ApiKey("my-api-key")) <a id="CO1-5"></a><i class="conum" data-value="4"></i>
+    .build()</pre>
+</div>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Your
+<a href="https://developer.android.com/reference/android/app/Application" class="ulink" target="_top">Application</a>
+object. <a class="xref" href="how-tos.html#how-to-get-my-android-application-instance" title="How to get my Android application instance">Get your application object</a>.
+</li>
+<li class="listitem">
+In OpenTelemetry, <em>service</em> means <em>an entity that produces telemetry</em>,
+so this is where your application name should go. Refer to the
+<a class="xref" href="faq.html#why-does-my-app-have-to-be-referred-to-as-service" title="Why does my app have to be referred to as "service"?">FAQ</a> for
+more information.
+</li>
+<li class="listitem">
+This is the Elastic endpoint where all your telemetry will be
+exported.
+<a class="xref" href="how-tos.html#how-to-get-my-elastic-stack-export-endpoint" title="How to get my Elastic Stack export endpoint">Get your Elastic endpoint</a>.
+</li>
+<li class="listitem">
+Use an API key to connect the agent to the Elastic Stack.
+<a class="xref" href="how-tos.html#how-to-create-an-api-key" title="How to create an API Key">Create an API key</a>.
+</li>
+</ol>
+</div>
+<div class="tip admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>If you&#8217;d like to provide these values from outside of your code, using
+an environment variable or a properties file for example, refer to
+<a class="xref" href="how-tos.html#how-to-provide-config-values-from-outside-of-my-code" title="How to provide config values from outside of my code?">Provide config values outside of your code</a>.</p>
+</div>
+</div>
+<div class="position-relative"><h2><a id="hello-world"></a>Hello World!</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-android/edit/do-not-delete_legacy-docs/docs/getting-started.asciidoc">edit</a></div>
+<p>The agent is fully initialized, so now you can start sending telemetry
+to your Elastic Stack! Here&#8217;s a quick example of manually creating a
+<a href="https://opentelemetry.io/docs/concepts/signals/traces/#spans" class="ulink" target="_top">span</a> and
+viewing it in Kibana:</p>
+<div class="position-relative"><h3><a id="_generate_telemetry"></a>Generate telemetry</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-android/edit/do-not-delete_legacy-docs/docs/getting-started.asciidoc">edit</a></div>
+<div class="pre_wrapper lang-kotlin">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-kotlin">val agent = ElasticApmAgent.builder(application)
+    .setServiceName("My app name")
+    //...
+    .build()
+
+
+agent.span("My Span") {
+    Thread.sleep(500) <a id="CO1-6"></a><i class="conum" data-value="1"></i>
+    agent.span("My nested Span") { <a id="CO1-7"></a><i class="conum" data-value="2"></i>
+        Thread.sleep(500)
+    }
+}</pre>
+</div>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+This is to simulate some code execution for which we want to measure
+the time it takes to complete.
+</li>
+<li class="listitem">
+This is to demonstrate what span hierarchies look like in Kibana.
+</li>
+</ol>
+</div>
+<div class="position-relative"><h3><a id="_visualize_telemetry"></a>Visualize telemetry</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-android/edit/do-not-delete_legacy-docs/docs/getting-started.asciidoc">edit</a></div>
+<p>Once your app has sent telemetry data, either
+<a class="xref" href="manual-instrumentation.html" title="Manual instrumentation">manually</a> or
+<a class="xref" href="automatic-instrumentation.html" title="Automatic instrumentation">automatically</a>, view it in Kibana by
+navigating to <span class="strong strong"><strong>Applications</strong></span> → <span class="strong strong"><strong>Service Inventory</strong></span> in the main menu, or
+alternatively, searching for "Service Inventory" in the
+<a href="/guide/en/kibana/current/introduction.html#kibana-navigation-search" class="ulink" target="_top">global
+search field</a>.</p>
+<p>You should find your application listed there.</p>
+<p><span class="image"><img src="images/span-visualization/1.png" alt="image"></span></p>
+<p>When you open it, go to the <span class="strong strong"><strong>Transactions</strong></span> tab, where you should see
+your app&#8217;s "outermost" spans listed.</p>
+<p><span class="image"><img src="images/span-visualization/2.png" alt="image"></span></p>
+<p>After clicking on the span, you should see it in detail.</p>
+<p><span class="image"><img src="images/span-visualization/3.png" alt="image"></span></p>
+<div class="position-relative"><h2><a id="_whats_next"></a>What’s next?</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-android/edit/do-not-delete_legacy-docs/docs/getting-started.asciidoc">edit</a></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+This guide uses the minimum configuration options needed to initialize
+the agent. If you&#8217;d like to explore what else you can customize, take a
+look at the <a class="xref" href="configuration.html" title="Configuration">configuration page</a>.
+</li>
+<li class="listitem">
+In the <a class="xref" href="setup.html#hello-world" title="Hello World!">simple example</a>, you&#8217;ve <em>manually</em> sent a
+span, so you&#8217;ve created some <a class="xref" href="manual-instrumentation.html" title="Manual instrumentation">manual instrumentation</a>
+for your app. While helpful and flexible, the agent can
+also create <em>automatic instrumentations</em>. This means that by simply
+initializing the agent, it will start sending telemetry data on your
+behalf without you having to write code. For more details, refer to
+<a class="xref" href="automatic-instrumentation.html" title="Automatic instrumentation">Automatic instrumentation</a>.
+</li>
+<li class="listitem">
+<a href="https://opentelemetry.io/docs/concepts/signals/traces/#spans" class="ulink" target="_top">Spans</a>
+are a great way to measure how long some method, <em>part</em> of a method, or
+even some broader transaction that involves multiple methods takes to
+complete. However, <span class="strong strong"><strong>spans aren&#8217;t the only type</strong></span> of
+<a href="https://opentelemetry.io/docs/concepts/signals/" class="ulink" target="_top">signal</a> that you can
+send using the agent. You can send
+<a href="https://opentelemetry.io/docs/concepts/signals/logs/" class="ulink" target="_top">logs</a> and
+<a href="https://opentelemetry.io/docs/concepts/signals/metrics/" class="ulink" target="_top">metrics</a> too!
+For more details, refer to <a class="xref" href="manual-instrumentation.html" title="Manual instrumentation">Manual instrumentation</a>.
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="intro.html">« Introduction</a>
+</span>
+<span class="next">
+<a href="configuration.html">Configuration »</a>
+</span>
+</div>
+</body>
+</html>

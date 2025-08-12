@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Release notes | Monitoring AWS Lambda Functions | Elastic</title>
+<meta class="elastic" name="content" content="Release notes | Monitoring AWS Lambda Functions">
+
+<link rel="home" href="index.html" title="Monitoring AWS Lambda Functions"/>
+<link rel="up" href="index.html" title="Monitoring AWS Lambda Functions"/>
+<link rel="prev" href="aws-lambda-secrets-manager.html" title="Using AWS Secrets Manager to manage APM authentication keys"/>
+<meta class="elastic" name="product_version" content="master"/>
+<meta class="elastic" name="product_name" content="APM"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/APM AWS Lambda extension/Reference"/>
+<meta name="DC.subject" content="APM"/>
+<meta name="DC.identifier" content="master"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="aws-lambda-secrets-manager.html">« Using AWS Secrets Manager to manage APM authentication keys</a>
+</span>
+<span class="next">
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Monitoring AWS Lambda Functions</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Release notes</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-aws-lambda/edit/do-not-delete_legacy-docs/docs/release-notes.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/release-notes/apm/aws-lambda/release-notes">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="aws-lambda-release-notes"></a>Release notes</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-aws-lambda/edit/do-not-delete_legacy-docs/docs/release-notes.asciidoc">edit</a></div>
+</div></div></div>
+<p>This section summarizes the changes in each release.</p>
+<div class="position-relative"><h3><a id="lambda-unreleased"></a>Unreleased</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-aws-lambda/edit/do-not-delete_legacy-docs/CHANGELOG.asciidoc">edit</a></div>
+<p><a href="https://github.com/elastic/apm-aws-lambda/compare/v1.5.1&#8230;&#8203;main" class="ulink" target="_top">View commits</a></p>
+<div class="position-relative"><h3><a id="lambda-1.5.1"></a>1.5.1 - 2023/10/06</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-aws-lambda/edit/do-not-delete_legacy-docs/CHANGELOG.asciidoc">edit</a></div>
+<p><a href="https://github.com/elastic/apm-aws-lambda/compare/v1.5.0&#8230;&#8203;v1.5.1" class="ulink" target="_top">View commits</a></p>
+<div class="position-relative"><h5><a id="_bug_fixes"></a>Bug fixes</h5><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-aws-lambda/edit/do-not-delete_legacy-docs/CHANGELOG.asciidoc">edit</a></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Fix incorrect proxy transaction handling at shutdown due to not flushing the data before processing shutdown event. <a href="https://github.com/elastic/apm-aws-lambda/pull/412" class="ulink" target="_top">412</a>.
+</li>
+</ul>
+</div>
+<div class="position-relative"><h3><a id="lambda-1.5.0"></a>1.5.0 - 2023/09/13</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-aws-lambda/edit/do-not-delete_legacy-docs/CHANGELOG.asciidoc">edit</a></div>
+<p><a href="https://github.com/elastic/apm-aws-lambda/compare/v1.4.0&#8230;&#8203;v1.5.0" class="ulink" target="_top">View commits</a></p>
+<div class="position-relative"><h5><a id="_bug_fixes_2"></a>Bug fixes</h5><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-aws-lambda/edit/do-not-delete_legacy-docs/CHANGELOG.asciidoc">edit</a></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Log a warning, instead of failing a Lambda function, if auth retrieval from AWS Secrets Manager fails. Reporting APM data will not work, but the Lambda function invocations will proceed. <a href="https://github.com/elastic/apm-aws-lambda/pull/401" class="ulink" target="_top">401</a>
+</li>
+</ul>
+</div>
+<div class="position-relative"><h5><a id="_features"></a>Features</h5><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-aws-lambda/edit/do-not-delete_legacy-docs/CHANGELOG.asciidoc">edit</a></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Use User-Agent header with Lambda extension version and propagate info from apm agents <a href="https://github.com/elastic/apm-aws-lambda/pull/404" class="ulink" target="_top">404</a>
+</li>
+</ul>
+</div>
+<div class="position-relative"><h3><a id="lambda-1.4.0"></a>1.4.0 - 2023/05/03</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-aws-lambda/edit/do-not-delete_legacy-docs/CHANGELOG.asciidoc">edit</a></div>
+<p><a href="https://github.com/elastic/apm-aws-lambda/compare/v1.3.1&#8230;&#8203;v1.4.0" class="ulink" target="_top">View commits</a></p>
+<div class="position-relative"><h5><a id="_features_2"></a>Features</h5><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-aws-lambda/edit/do-not-delete_legacy-docs/CHANGELOG.asciidoc">edit</a></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<span class="Admonishment Admonishment--preview">
+[<span class="Admonishment-title u-mono">preview</span>]
+<span class="Admonishment-detail">
+This functionality is in technical preview and may be changed or removed in a future release. Elastic will work to fix any issues, but features in technical preview are not subject to the support SLA of official GA features.
+</span>
+</span> Allow metadata in register transaction <a href="https://github.com/elastic/apm-aws-lambda/pull/384" class="ulink" target="_top">384</a>
+</li>
+</ul>
+</div>
+<div class="position-relative"><h3><a id="lambda-1.3.1"></a>1.3.1 - 2023/04/04</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-aws-lambda/edit/do-not-delete_legacy-docs/CHANGELOG.asciidoc">edit</a></div>
+<p><a href="https://github.com/elastic/apm-aws-lambda/compare/v1.3.0&#8230;&#8203;v1.3.1" class="ulink" target="_top">View commits</a></p>
+<div class="position-relative"><h5><a id="_bug_fixes_3"></a>Bug fixes</h5><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-aws-lambda/edit/do-not-delete_legacy-docs/CHANGELOG.asciidoc">edit</a></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Print response body on error if decoding fails <a href="https://github.com/elastic/apm-aws-lambda/pull/382" class="ulink" target="_top">382</a>
+</li>
+</ul>
+</div>
+<div class="position-relative"><h3><a id="lambda-1.3.0"></a>1.3.0 - 2023/02/22</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-aws-lambda/edit/do-not-delete_legacy-docs/CHANGELOG.asciidoc">edit</a></div>
+<p><a href="https://github.com/elastic/apm-aws-lambda/compare/v1.2.0&#8230;&#8203;v1.3.0" class="ulink" target="_top">View commits</a></p>
+<div class="position-relative"><h5><a id="_features_3"></a>Features</h5><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-aws-lambda/edit/do-not-delete_legacy-docs/CHANGELOG.asciidoc">edit</a></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<span class="Admonishment Admonishment--preview">
+[<span class="Admonishment-title u-mono">preview</span>]
+<span class="Admonishment-detail">
+This functionality is in technical preview and may be changed or removed in a future release. Elastic will work to fix any issues, but features in technical preview are not subject to the support SLA of official GA features.
+</span>
+</span> Create proxy transaction with error results if not reported by agent <a href="https://github.com/elastic/apm-aws-lambda/pull/315" class="ulink" target="_top">315</a>
+</li>
+<li class="listitem">
+Wait for the final platform report metrics on shutdown <a href="https://github.com/elastic/apm-aws-lambda/pull/347" class="ulink" target="_top">347</a>
+</li>
+<li class="listitem">
+Process platform report metrics when extension is lagging <a href="https://github.com/elastic/apm-aws-lambda/pull/358" class="ulink" target="_top">358</a>
+</li>
+<li class="listitem">
+Add TLS support <a href="https://github.com/elastic/apm-aws-lambda/pull/357" class="ulink" target="_top">357</a>
+</li>
+</ul>
+</div>
+<div class="position-relative"><h3><a id="lambda-1.2.0"></a>1.2.0 - 2022/11/01</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-aws-lambda/edit/do-not-delete_legacy-docs/CHANGELOG.asciidoc">edit</a></div>
+<div class="position-relative"><h5><a id="_features_4"></a>Features</h5><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-aws-lambda/edit/do-not-delete_legacy-docs/CHANGELOG.asciidoc">edit</a></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Parse and log APM Server error responses, and backoff on critical errors <a href="https://github.com/elastic/apm-aws-lambda/pull/281" class="ulink" target="_top">281</a>
+</li>
+<li class="listitem">
+Disable CGO to prevent libc/ABI compatibility issues <a href="https://github.com/elastic/apm-aws-lambda/pull/292" class="ulink" target="_top">292</a>
+</li>
+<li class="listitem">
+Deprecate <code class="literal">ELASTIC_APM_DATA_RECEIVER_TIMEOUT_SECONDS</code> in favour of <code class="literal">ELASTIC_APM_DATA_RECEIVER_TIMEOUT</code> <a href="https://github.com/elastic/apm-aws-lambda/pull/294" class="ulink" target="_top">294</a>
+</li>
+<li class="listitem">
+Log shutdown reason on exit <a href="https://github.com/elastic/apm-aws-lambda/pull/297" class="ulink" target="_top">297</a>
+</li>
+<li class="listitem">
+Add support for collecting and shipping function logs to APM Server <a href="https://github.com/elastic/apm-aws-lambda/pull/303" class="ulink" target="_top">303</a>
+</li>
+<li class="listitem">
+Batch data collected from lambda logs API before sending to APM Server <a href="https://github.com/elastic/apm-aws-lambda/pull/314" class="ulink" target="_top">314</a>
+</li>
+</ul>
+</div>
+<div class="position-relative"><h5><a id="_bug_fixes_4"></a>Bug fixes</h5><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-aws-lambda/edit/do-not-delete_legacy-docs/CHANGELOG.asciidoc">edit</a></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Fix possible data corruption while processing multiple log events <a href="https://github.com/elastic/apm-aws-lambda/pull/309" class="ulink" target="_top">309</a>
+</li>
+</ul>
+</div>
+<div class="position-relative"><h3><a id="lambda-1.1.0"></a>1.1.0 - 2022/08/24</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-aws-lambda/edit/do-not-delete_legacy-docs/CHANGELOG.asciidoc">edit</a></div>
+<p><a href="https://github.com/elastic/apm-aws-lambda/compare/v1.0.2&#8230;&#8203;v1.1.0" class="ulink" target="_top">View commits</a></p>
+<div class="position-relative"><h4><a id="_features_5"></a>Features</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-aws-lambda/edit/do-not-delete_legacy-docs/CHANGELOG.asciidoc">edit</a></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Added support for Secret Manager <a href="https://github.com/elastic/apm-aws-lambda/pull/208" class="ulink" target="_top">208</a>
+</li>
+<li class="listitem">
+Added support for Lambda platform metrics <a href="https://github.com/elastic/apm-aws-lambda/pull/202" class="ulink" target="_top">202</a>
+</li>
+<li class="listitem">
+Migrated to AWS SDK for Go v2 <a href="https://github.com/elastic/apm-aws-lambda/pull/232" class="ulink" target="_top">232</a>
+</li>
+<li class="listitem">
+Make buffer size for agent data configurable <a href="https://github.com/elastic/apm-aws-lambda/pull/262" class="ulink" target="_top">262</a>
+</li>
+<li class="listitem">
+Add support for reproducible builds <a href="https://github.com/elastic/apm-aws-lambda/pull/237" class="ulink" target="_top">237</a>
+</li>
+<li class="listitem">
+Improve extension client error messages <a href="https://github.com/elastic/apm-aws-lambda/pull/259" class="ulink" target="_top">259</a>
+</li>
+</ul>
+</div>
+<div class="position-relative"><h4><a id="_bug_fixes_5"></a>Bug fixes</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-aws-lambda/edit/do-not-delete_legacy-docs/CHANGELOG.asciidoc">edit</a></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Log a warning when authentication with APM Server fails <a href="https://github.com/elastic/apm-aws-lambda/pull/228" class="ulink" target="_top">228</a>
+</li>
+<li class="listitem">
+Handle http.ErrServerClosed correctly <a href="https://github.com/elastic/apm-aws-lambda/pull/234" class="ulink" target="_top">234</a>
+</li>
+<li class="listitem">
+Handle main loop errors correctly <a href="https://github.com/elastic/apm-aws-lambda/pull/252" class="ulink" target="_top">252</a>
+</li>
+<li class="listitem">
+Avoid sending corrupted compressed data to APM Server <a href="https://github.com/elastic/apm-aws-lambda/pull/257" class="ulink" target="_top">257</a>
+</li>
+<li class="listitem">
+Avoid creating http transports on each info request <a href="https://github.com/elastic/apm-aws-lambda/pull/260" class="ulink" target="_top">260</a>
+</li>
+<li class="listitem">
+Randomise the initial grace period to avoid collisions <a href="https://github.com/elastic/apm-aws-lambda/pull/240" class="ulink" target="_top">240</a>
+</li>
+<li class="listitem">
+Handle metadata errors correctly <a href="https://github.com/elastic/apm-aws-lambda/pull/254" class="ulink" target="_top">254</a>
+</li>
+<li class="listitem">
+Always flush data to APM server before shutting down and avoid concurrent access to data channel <a href="https://github.com/elastic/apm-aws-lambda/pull/258" class="ulink" target="_top">258</a>
+</li>
+</ul>
+</div>
+<div class="position-relative"><h3><a id="lambda-1.0.2"></a>1.0.2 - 2022/06/09</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-aws-lambda/edit/do-not-delete_legacy-docs/CHANGELOG.asciidoc">edit</a></div>
+<p><a href="https://github.com/elastic/apm-aws-lambda/compare/v1.0.1&#8230;&#8203;v1.0.2" class="ulink" target="_top">View commits</a></p>
+<div class="position-relative"><h4><a id="_bug_fixes_6"></a>Bug fixes</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-aws-lambda/edit/do-not-delete_legacy-docs/CHANGELOG.asciidoc">edit</a></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Only add executables to extension <a href="https://github.com/elastic/apm-aws-lambda/pull/216" class="ulink" target="_top">216</a>
+</li>
+</ul>
+</div>
+<div class="position-relative"><h3><a id="lambda-1.0.1"></a>1.0.1 - 2022/06/03</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-aws-lambda/edit/do-not-delete_legacy-docs/CHANGELOG.asciidoc">edit</a></div>
+<p><a href="https://github.com/elastic/apm-aws-lambda/compare/v1.0.0&#8230;&#8203;v1.0.1" class="ulink" target="_top">View commits</a></p>
+<div class="position-relative"><h4><a id="_features_6"></a>Features</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-aws-lambda/edit/do-not-delete_legacy-docs/CHANGELOG.asciidoc">edit</a></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Add support for building and pushing docker images <a href="https://github.com/elastic/apm-aws-lambda/pull/199" class="ulink" target="_top">199</a>
+</li>
+</ul>
+</div>
+<div class="position-relative"><h3><a id="lambda-1.0.0"></a>1.0.0 - 2022/04/26</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-aws-lambda/edit/do-not-delete_legacy-docs/CHANGELOG.asciidoc">edit</a></div>
+<p><a href="https://github.com/elastic/apm-aws-lambda/commits/46e65781912ca0448642e1574c1f8162ffa8dec0" class="ulink" target="_top">View commits</a></p>
+<p>First stable release of the Elastic APM AWS Lambda extension.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="aws-lambda-secrets-manager.html">« Using AWS Secrets Manager to manage APM authentication keys</a>
+</span>
+<span class="next">
+</span>
+</div>
+</body>
+</html>

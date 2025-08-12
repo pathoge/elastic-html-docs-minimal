@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Verbatim and Strict Query Usage | Elasticsearch.Net and NEST: the .NET clients [5.x] | Elastic</title>
+<meta class="elastic" name="content" content="Verbatim and Strict Query Usage | Elasticsearch.Net and NEST: the .NET clients [5.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [5.x]"/>
+<link rel="up" href="nest-specific-queries.html" title="NEST specific queries"/>
+<link rel="prev" href="raw-query-usage.html" title="Raw Query Usage"/>
+<link rel="next" href="reference-aggregations.html" title="Aggregations"/>
+<meta class="elastic" name="product_version" content="5.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/.Net/5.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="5.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 5.x has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="raw-query-usage.html">« Raw Query Usage</a>
+</span>
+<span class="next">
+<a href="reference-aggregations.html">Aggregations »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch.Net and NEST:  the .NET clients [5.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="query-dsl.html">Query DSL</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="nest-specific-queries.html">NEST specific queries</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Verbatim and Strict Query Usage</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/query-dsl/verbatim/verbatim-and-strict-query-usage.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="verbatim-and-strict-query-usage"></a>Verbatim and Strict Query Usage</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/query-dsl/verbatim/verbatim-and-strict-query-usage.asciidoc">edit</a></div>
+</div></div></div>
+<div class="position-relative"><h3><a id="_verbatim_query_usage"></a>Verbatim Query Usage</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/query-dsl/verbatim/verbatim-and-strict-query-usage.asciidoc">edit</a></div>
+<p>An individual query can be marked as verbatim in order take effect; a verbatim query will be serialized and
+sent in the request to Elasticsearch, bypassing NEST&#8217;s conditionless checks.</p>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_fluent_dsl_example_95"></a>Fluent DSL example</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/query-dsl/verbatim/verbatim-and-strict-query-usage.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">q
+.Bool(b =&gt; b
+    .Must(qt =&gt; qt
+            .Term(t =&gt; t
+                .Verbatim()
+                .Field(p =&gt; p.Description)
+                .Value("")
+            ), qt =&gt; qt
+            .Term(t =&gt; t
+                .Field(p =&gt; p.Name)
+                .Value("foo")
+            )
+    )
+)</pre>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_object_initializer_syntax_example_94"></a>Object Initializer syntax example</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/query-dsl/verbatim/verbatim-and-strict-query-usage.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">new TermQuery
+{
+    IsVerbatim = true,
+    Field = "description",
+    Value = ""
+}
+&amp;&amp; new TermQuery
+{
+    Field = "name",
+    Value = "foo"
+}</pre>
+</div>
+<p><strong>Example json output.</strong></p>
+<div class="pre_wrapper lang-javascript">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-javascript">{
+  "bool": {
+    "must": [
+      {
+        "term": {
+          "description": {
+            "value": ""
+          }
+        }
+      },
+      {
+        "term": {
+          "name": {
+            "value": "foo"
+          }
+        }
+      }
+    ]
+  }
+}</pre>
+</div>
+<p>A compound query can also be marked as verbatim, demonstrated here with a <code class="literal">bool</code> query.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_fluent_dsl_example_96"></a>Fluent DSL example</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/query-dsl/verbatim/verbatim-and-strict-query-usage.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">q
+.Bool(b =&gt; b
+    .Verbatim()
+)</pre>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_object_initializer_syntax_example_95"></a>Object Initializer syntax example</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/query-dsl/verbatim/verbatim-and-strict-query-usage.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">new BoolQuery
+{
+    IsVerbatim = true,
+}</pre>
+</div>
+<p><strong>Example json output.</strong></p>
+<div class="pre_wrapper lang-javascript">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-javascript">{
+  "bool": {}
+}</pre>
+</div>
+<p>A single verbatim query will be serialized as-is</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_fluent_dsl_example_97"></a>Fluent DSL example</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/query-dsl/verbatim/verbatim-and-strict-query-usage.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">q
+.Term(t =&gt; t
+    .Verbatim()
+    .Field(p =&gt; p.Description)
+    .Value("")
+)</pre>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_object_initializer_syntax_example_96"></a>Object Initializer syntax example</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/query-dsl/verbatim/verbatim-and-strict-query-usage.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">new TermQuery
+{
+    IsVerbatim = true,
+    Field = "description",
+    Value = ""
+}</pre>
+</div>
+<p><strong>Example json output.</strong></p>
+<div class="pre_wrapper lang-javascript">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-javascript">{
+  "term": {
+    "description": {
+      "value": ""
+    }
+  }
+}</pre>
+</div>
+<p>Leaf queries within a compound query marked as verbatim will also be serialized as-is</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_fluent_dsl_example_98"></a>Fluent DSL example</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/query-dsl/verbatim/verbatim-and-strict-query-usage.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">q
+.Bool(b =&gt; b
+    .Filter(f =&gt; !f
+            .Term(t =&gt; t
+                .Verbatim()
+                .Field(p =&gt; p.Name)
+                .Value("")
+            ) &amp;&amp; f
+            .Exists(e =&gt; e
+                .Field(p =&gt; p.NumberOfCommits)
+            )
+    )
+)</pre>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_object_initializer_syntax_example_97"></a>Object Initializer syntax example</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/query-dsl/verbatim/verbatim-and-strict-query-usage.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">new BoolQuery
+{
+    Filter = new QueryContainer[]
+    {
+        !new TermQuery
+        {
+            IsVerbatim = true,
+            Field = "name",
+            Value = ""
+        } &amp;&amp;
+        new ExistsQuery
+        {
+            Field = "numberOfCommits"
+        }
+    }
+}</pre>
+</div>
+<p><strong>Example json output.</strong></p>
+<div class="pre_wrapper lang-javascript">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-javascript">{
+  "bool": {
+    "filter": [
+      {
+        "bool": {
+          "must": [
+            {
+              "exists": {
+                "field": "numberOfCommits"
+              }
+            }
+          ],
+          "must_not": [
+            {
+              "term": {
+                "name": {
+                  "value": ""
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}</pre>
+</div>
+<div class="position-relative"><h3><a id="_strict_query_usage"></a>Strict Query Usage</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/query-dsl/verbatim/verbatim-and-strict-query-usage.asciidoc">edit</a></div>
+<p>A query can be marked as strict meaning that <em>if</em> it is determined to be <em>conditionless</em>, it will throw an
+exception. The following example demonstrates this by trying to send an empty string as the value for
+a <code class="literal">term</code> query marked as strict</p>
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="raw-query-usage.html">« Raw Query Usage</a>
+</span>
+<span class="next">
+<a href="reference-aggregations.html">Aggregations »</a>
+</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Installing | Elastic Cloud Control Documentation [1.14] | Elastic</title>
+<meta class="elastic" name="content" content="Installing | Elastic Cloud Control Documentation [1.14]">
+
+<link rel="home" href="index.html" title="Elastic Cloud Control Documentation [1.14]"/>
+<link rel="up" href="index.html" title="Elastic Cloud Control Documentation [1.14]"/>
+<link rel="prev" href="ecctl-overview.html" title="Overview"/>
+<link rel="next" href="ecctl-configuring.html" title="Configuring"/>
+<meta class="elastic" name="product_version" content="1.14"/>
+<meta class="elastic" name="product_name" content="ECCTL"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/CloudControl/Reference/1.14"/>
+<meta name="DC.subject" content="ECCTL"/>
+<meta name="DC.identifier" content="1.14"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ecctl-overview.html">« Overview</a>
+</span>
+<span class="next">
+<a href="ecctl-configuring.html">Configuring »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Cloud Control Documentation [1.14]</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Installing</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/ecctl/edit/1.14/docs/ecctl-getting-started.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/ecctl/ecctl-installing">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ecctl-installing"></a>Installing</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/ecctl/edit/1.14/docs/ecctl-getting-started.asciidoc">edit</a></div>
+</div></div></div>
+<p>The latest stable binaries can be found on the
+<a href="https://github.com/elastic/ecctl/releases" class="ulink" target="_top">release page</a> or compiled from
+the latest on the master branch to leverage the most recently merged
+features.</p>
+<p>To learn more about building ecctl from the source, see
+the steps from our <a href="https://github.com/elastic/ecctl/blob/master/CONTRIBUTING.md#setting-up-a-dev-environment" class="ulink" target="_top">Setting up a dev environment</a>.</p>
+<div class="position-relative"><h3><a id="ecctl-installing-macos"></a>Install on macOS</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/ecctl/edit/1.14/docs/ecctl-getting-started.asciidoc">edit</a></div>
+<p>The simplest installation for macOS users is to install ecctl with
+<a href="https://brew.sh/" class="ulink" target="_top">Homebrew</a>:</p>
+<pre class="screen">$ brew tap elastic/tap
+$ brew install elastic/tap/ecctl
+
+Updating Homebrew...
+==&gt; Installing ecctl from elastic/tap
+...
+==&gt; Caveats
+To get autocompletions working make sure to run "source &lt;(ecctl generate completions)".
+If you prefer to add to your shell interpreter configuration file run, for bash or zsh respectively:
+* `echo "source &lt;(ecctl generate completions)" &gt;&gt; ~/.bash_profile`
+* `echo "source &lt;(ecctl generate completions)" &gt;&gt; ~/.zshrc`.
+==&gt; Summary
+🍺  /usr/local/Cellar/ecctl/1.5.0: 5 files, 22.6MB, built in 4 seconds</pre>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>To get autocompletions working, follow the instructions in the Homebrew output.</p>
+</div>
+</div>
+<div class="position-relative"><h3><a id="ecctl-upgrading-macos"></a>Upgrade on macOS</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/ecctl/edit/1.14/docs/ecctl-getting-started.asciidoc">edit</a></div>
+<p>To upgrade ecctl via brew:</p>
+<pre class="screen">$ brew upgrade ecctl</pre>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ecctl-overview.html">« Overview</a>
+</span>
+<span class="next">
+<a href="ecctl-configuring.html">Configuring »</a>
+</span>
+</div>
+</body>
+</html>

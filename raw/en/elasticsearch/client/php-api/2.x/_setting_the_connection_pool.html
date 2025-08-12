@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Setting the Connection Pool | Elasticsearch-PHP [2.x] | Elastic</title>
+<meta class="elastic" name="content" content="Setting the Connection Pool | Elasticsearch-PHP [2.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch-PHP [2.x]"/>
+<link rel="up" href="_configuration.html" title="Configuration"/>
+<link rel="prev" href="_configure_the_http_handler.html" title="Configure the HTTP Handler"/>
+<link rel="next" href="_setting_the_connection_selector.html" title="Setting the Connection Selector"/>
+<meta class="elastic" name="product_version" content="2.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/PHP/2.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="2.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<strong>IMPORTANT</strong>: No additional bug fixes or documentation updates
+will be released for this version. For the latest information, see the
+<a href="../current/index.html">current release documentation</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="_configure_the_http_handler.html">« Configure the HTTP Handler</a>
+</span>
+<span class="next">
+<a href="_setting_the_connection_selector.html">Setting the Connection Selector »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch-PHP [2.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="_configuration.html">Configuration</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Setting the Connection Pool</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-php/edit/2.x/docs/configuration.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="_setting_the_connection_pool"></a>Setting the Connection Pool</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-php/edit/2.x/docs/configuration.asciidoc">edit</a></div>
+</div></div></div>
+<p>The client maintains a pool of connections, with each connection representing a node in your cluster.  There are several
+connection pool implementations available, and each has slightly different behavior (pinging vs no pinging, etc).
+Connection pools are configured via the <code class="literal">setConnectionPool()</code> method:</p>
+<div class="pre_wrapper lang-php">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-php">$connectionPool = '\Elasticsearch\ConnectionPool\StaticNoPingConnectionPool';
+$client = ClientBuilder::create()
+            -&gt;setConnectionPool($connectionPool)
+            -&gt;build();</pre>
+</div>
+<p>For more details, please see the dedicated page on <a href="_connection_pool.html" class="ulink" target="_top">configuring connection pools</a>.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="_configure_the_http_handler.html">« Configure the HTTP Handler</a>
+</span>
+<span class="next">
+<a href="_setting_the_connection_selector.html">Setting the Connection Selector »</a>
+</span>
+</div>
+</body>
+</html>

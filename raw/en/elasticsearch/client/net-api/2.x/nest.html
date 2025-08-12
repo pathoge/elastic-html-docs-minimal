@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>NEST - High level client | Elasticsearch.Net and NEST: the .NET clients [2.x] | Elastic</title>
+<meta class="elastic" name="content" content="NEST - High level client | Elasticsearch.Net and NEST: the .NET clients [2.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [2.x]"/>
+<link rel="up" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [2.x]"/>
+<link rel="prev" href="post-data.html" title="Post data"/>
+<link rel="next" href="nest-getting-started.html" title="Getting started"/>
+<meta class="elastic" name="product_version" content="2.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/.Net/2.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="2.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 5.x has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="post-data.html">« Post data</a>
+</span>
+<span class="next">
+<a href="nest-getting-started.html">Getting started »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch.Net and NEST:  the .NET clients [2.x]</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>NEST - High level client</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/high-level.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="part">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="nest"></a>NEST - High level client</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/high-level.asciidoc">edit</a></div>
+</div></div></div>
+<div class="openblock partintro">
+<div class="content">
+<p>The high level client, <code class="literal">ElasticClient</code>, provides a strongly typed query DSL that maps one-to-one with the Elasticsearch query DSL.</p>
+<p>It can be installed from the Package Manager Console inside Visual Studio using</p>
+<div class="pre_wrapper lang-shell">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-shell">Install-Package NEST</pre>
+</div>
+<p>Or by searching for <a href="https://www.nuget.org/packages/NEST" class="ulink" target="_top">NEST</a> in the Package Manager GUI.</p>
+<p>NEST internally uses and still exposes the low level client, <code class="literal">ElasticLowLevelClient</code>, from <a class="xref" href="elasticsearch-net.html" title="Elasticsearch.Net - Low level client">Elasticsearch.Net</a> via
+the <code class="literal">.LowLevel</code> property on <code class="literal">ElasticClient</code>.</p>
+<p>There are a number of conventions that NEST uses for inference of</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a class="xref" href="index-name-inference.html" title="Index name inference">Index Names</a>
+</li>
+<li class="listitem">
+<a class="xref" href="indices-paths.html" title="Indices paths">Building a URI path to one or more indices</a>
+</li>
+<li class="listitem">
+<a class="xref" href="field-inference.html" title="Field inference">Field names</a> and <a class="xref" href="property-inference.html" title="Property name inference">Property names</a>
+</li>
+<li class="listitem">
+<a class="xref" href="ids-inference.html" title="Ids inference">Document IDs</a>
+</li>
+<li class="listitem">
+<a class="xref" href="document-paths.html" title="Document paths">Building a URI path to a document</a>
+</li>
+<li class="listitem">
+<a class="xref" href="features-inference.html" title="Features inference">API features</a>
+</li>
+</ul>
+</div>
+<p>As well as a number of types for working with</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a class="xref" href="time-units.html" title="Time units">Time Units</a>
+</li>
+<li class="listitem">
+<a class="xref" href="distance-units.html" title="Distance units">Distance Units</a>
+</li>
+<li class="listitem">
+<a class="xref" href="date-math-expressions.html" title="Date math expressions">Date Math</a>
+</li>
+</ul>
+</div>
+<p>And features such as</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a class="xref" href="mapping.html" title="Mapping">Mapping CLR POCO types to JSON documents</a>
+</li>
+<li class="listitem">
+<a class="xref" href="covariant-search-results.html" title="Covariant search results">Covariant Search Results</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="post-data.html">« Post data</a>
+</span>
+<span class="next">
+<a href="nest-getting-started.html">Getting started »</a>
+</span>
+</div>
+</body>
+</html>

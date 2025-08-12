@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Installing Elasticsearch | Beats Platform Reference [1.0.1] | Elastic</title>
+<meta class="elastic" name="content" content="Installing Elasticsearch | Beats Platform Reference [1.0.1]">
+
+<link rel="home" href="index.html" title="Beats Platform Reference [1.0.1]"/>
+<link rel="up" href="getting-started.html" title="Getting Started"/>
+<link rel="prev" href="getting-started.html" title="Getting Started"/>
+<link rel="next" href="logstash-installation.html" title="Installing Logstash (Optional)"/>
+<meta class="elastic" name="product_version" content="1.0.1"/>
+<meta class="elastic" name="product_name" content="libbeat"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Libbeat/Reference/1.0.1"/>
+<meta name="DC.subject" content="libbeat"/>
+<meta name="DC.identifier" content="1.0.1"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 1.0.1 of Beats has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="getting-started.html">« Getting Started</a>
+</span>
+<span class="next">
+<a href="logstash-installation.html">Installing Logstash (Optional) »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Beats Platform Reference [1.0.1]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="getting-started.html">Getting Started</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Installing Elasticsearch</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/libbeat/docs/gettingstarted.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="elasticsearch-installation"></a>Installing Elasticsearch</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/libbeat/docs/gettingstarted.asciidoc">edit</a></div>
+</div></div></div>
+<p><a href="/products/elasticsearch" class="ulink" target="_top">Elasticsearch</a> is a real-time,
+distributed storage, search, and analytics engine. It can be used for many
+purposes, but one context where it excels is indexing streams of semi-structured
+data, such as logs or decoded network packets.</p>
+<p>The binary packages of Elasticsearch have only one dependency: Java. The minimum
+supported version is Java 7. To download and install
+Elasticsearch, use the commands that work with your system
+(<a class="xref" href="elasticsearch-installation.html#deb">deb</a> for Debian/Ubuntu, <a class="xref" href="elasticsearch-installation.html#rpm">rpm</a> for Redhat/Centos/Fedora, <a class="xref" href="elasticsearch-installation.html#mac">mac</a> for OS X, and <a class="xref" href="elasticsearch-installation.html#win">win</a> for Windows):</p>
+<p><a id="deb"></a><span class="strong strong"><strong>deb:</strong></span></p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">sudo apt-get install openjdk-7-jre
+curl -L -O https://download.elastic.co/elasticsearch/elasticsearch/elasticsearch-2.1.1.deb
+sudo dpkg -i elasticsearch-2.1.1.deb
+sudo /etc/init.d/elasticsearch start</pre>
+</div>
+<p><a id="rpm"></a><span class="strong strong"><strong>rpm:</strong></span></p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">sudo yum install java-1.7.0-openjdk
+curl -L -O https://download.elastic.co/elasticsearch/elasticsearch/elasticsearch-2.1.1.rpm
+sudo rpm -i elasticsearch-2.1.1.rpm
+sudo service elasticsearch start</pre>
+</div>
+<p><a id="mac"></a><span class="strong strong"><strong>mac:</strong></span></p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh"># install Java, e.g. from: https://www.java.com/en/download/manual.jsp
+curl -L -O https://download.elastic.co/elasticsearch/elasticsearch/elasticsearch-2.1.1.zip
+unzip elasticsearch-2.1.1.zip
+cd elasticsearch-2.1.1
+./bin/elasticsearch</pre>
+</div>
+<p><a id="win"></a><span class="strong strong"><strong>win:</strong></span></p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+If necessary, download and install the latest version of the Java from <a href="https://www.java.com" class="ulink" target="_top">www.java.com</a>.
+</li>
+<li class="listitem">
+Download the Elasticsearch 2.1.1 Windows zip file from the
+<a href="/downloads/elasticsearch" class="ulink" target="_top">downloads page</a>.
+</li>
+<li class="listitem">
+Extract the contents of the zip file to a directory on your computer, for example, <code class="literal">C:\Program Files</code>.
+</li>
+<li class="listitem">
+<p>Open a command prompt as an Administrator and navigate to the directory that contains the extracted files, for example:</p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">cd C:\Program Files\elasticsearch-2.1.1</pre>
+</div>
+</li>
+<li class="listitem">
+<p>Run the following command to start Elasticsearch:</p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">bin\elasticsearch.bat</pre>
+</div>
+</li>
+</ol>
+</div>
+<p>You can learn more about installing, configuring, and running Elasticsearch in the
+<a href="/guide/en/elasticsearch/reference/current/index.html" class="ulink" target="_top">Elasticsearch Reference</a>.</p>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_making_sure_elasticsearch_is_up_and_running"></a>Making Sure Elasticsearch is Up and Running</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/libbeat/docs/gettingstarted.asciidoc">edit</a></div>
+</div></div></div>
+<p>To test that the Elasticsearch daemon is up and running, try sending an HTTP GET
+request on port 9200.</p>
+<div class="pre_wrapper lang-shell">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-shell">curl http://127.0.0.1:9200</pre>
+</div>
+<p>On Windows, if you don&#8217;t have cURL installed, simply point your browser to the URL.</p>
+<p>You should see a response similar to this:</p>
+<div class="pre_wrapper lang-shell">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-shell">{
+  "name" : "Banshee",
+  "cluster_name" : "elasticsearch",
+  "version" : {
+    "number" : "2.1.0",
+    "build_hash" : "72cd1f1a3eee09505e036106146dc1949dc5dc87",
+    "build_timestamp" : "2015-11-18T22:40:03Z",
+    "build_snapshot" : false,
+    "lucene_version" : "5.3.1"
+  },
+  "tagline" : "You Know, for Search"
+}</pre>
+</div>
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="getting-started.html">« Getting Started</a>
+</span>
+<span class="next">
+<a href="logstash-installation.html">Installing Logstash (Optional) »</a>
+</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Diagnose unavailable nodes | Elasticsearch Add-On for Heroku Documentation | Elastic</title>
+<meta class="elastic" name="content" content="Diagnose unavailable nodes | Elasticsearch Add-On for Heroku Documentation">
+
+<link rel="home" href="index.html" title="Elasticsearch Add-On for Heroku Documentation"/>
+<link rel="up" href="ech-monitoring.html" title="Monitoring your deployment"/>
+<link rel="prev" href="ech-activity-page.html" title="Keep track of deployment activity"/>
+<link rel="next" href="ech-single-node-deployment-disk-used.html" title="Full disk on single-node deployment"/>
+<meta class="elastic" name="product_version" content="latest"/>
+<meta class="elastic" name="product_name" content="Elasticsearch Add-On for Heroku"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Cloud-Heroku/Reference"/>
+<meta name="DC.subject" content="Elasticsearch Add-On for Heroku"/>
+<meta name="DC.identifier" content="latest"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ech-activity-page.html">« Keep track of deployment activity</a>
+</span>
+<span class="next">
+<a href="ech-single-node-deployment-disk-used.html">Full disk on single-node deployment »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch Add-On for Heroku Documentation</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ech-monitoring.html">Monitoring your deployment</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Diagnose unavailable nodes</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-monitoring-scenarios.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/troubleshoot/monitoring/unavailable-nodes">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="echscenario_why_is_my_node_unavailable"></a>Diagnose unavailable nodes</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-122/docs/shared/ec-ce-monitoring-scenarios.asciidoc">edit</a></div>
+</div></div></div>
+<p>This section provides a list of common symptoms and possible actions that you can take to resolve issues when one or more nodes become unhealthy or unavailable. This guide is particularly useful if you are not <a class="xref" href="ech-monitoring-setup.html" title="How to set up monitoring">shipping your logs and metrics</a> to a dedicated monitoring cluster.</p>
+<p><span class="strong strong"><strong>What are the symptoms?</strong></span></p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a class="xref" href="ech-single-node-deployment-disk-used.html" title="Full disk on single-node deployment">Full disk on single-node deployment</a>
+</li>
+<li class="listitem">
+<a class="xref" href="ech-multiple-node-deployment-disk-used.html" title="Full disk on multiple-nodes deployment">Full disk on multiple-nodes deployment</a>
+</li>
+<li class="listitem">
+<a class="xref" href="ech-jvm-heap-usage-exceed-allowed-threshold.html" title="JVM heap usage exceeds the allowed threshold on master nodes">JVM heap usage exceeds the allowed threshold on master nodes</a>
+</li>
+<li class="listitem">
+<a class="xref" href="ech-cpu-usage-exceed-allowed-threshold.html" title="CPU usage exceeds the allowed threshold on master nodes">CPU usage exceeds the allowed threshold on master nodes</a>
+</li>
+<li class="listitem">
+<a class="xref" href="ech-nodes-unavailable-missing.html" title="Some nodes are unavailable and are displayed as missing">Some nodes are unavailable and are displayed as missing</a>
+</li>
+</ul>
+</div>
+<p><span class="strong strong"><strong>What is the impact?</strong></span></p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Only some search results are successful
+</li>
+<li class="listitem">
+Ingesting, updating, and deleting data do not work
+</li>
+<li class="listitem">
+Most Elasticsearch API requests fail
+</li>
+</ul>
+</div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>Some actions described here, such as stopping indexing or Machine Learning jobs, are temporary remediations intended to get your cluster into a state where you can make configuration changes to resolve the issue.</p>
+</div>
+</div>
+<p>For production deployments, we recommend setting up a dedicated monitoring cluster to collect metrics and logs, troubleshooting views, and cluster alerts.</p>
+
+
+
+
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ech-activity-page.html">« Keep track of deployment activity</a>
+</span>
+<span class="next">
+<a href="ech-single-node-deployment-disk-used.html">Full disk on single-node deployment »</a>
+</span>
+</div>
+</body>
+</html>

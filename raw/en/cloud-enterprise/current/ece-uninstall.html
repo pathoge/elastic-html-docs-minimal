@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Remove Elastic Cloud Enterprise | Elastic Cloud Enterprise Reference [3.8] | Elastic</title>
+<meta class="elastic" name="content" content="Remove Elastic Cloud Enterprise | Elastic Cloud Enterprise Reference [3.8]">
+
+<link rel="home" href="index.html" title="Elastic Cloud Enterprise Reference [3.8]"/>
+<link rel="up" href="ece-troubleshooting.html" title="Troubleshooting"/>
+<link rel="prev" href="ece-troubleshooting-emergency.html" title="Use the emergency roles token"/>
+<link rel="next" href="ece-zookeeper-sync.html" title="Verify ZooKeeper Sync Status"/>
+<meta class="elastic" name="product_version" content="3.8"/>
+<meta class="elastic" name="product_name" content="ECE"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/CloudEnterprise/Reference/3.8"/>
+<meta name="DC.subject" content="ECE"/>
+<meta name="DC.identifier" content="3.8"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ece-troubleshooting-emergency.html">« Use the emergency roles token</a>
+</span>
+<span class="next">
+<a href="ece-zookeeper-sync.html">Verify ZooKeeper Sync Status »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Cloud Enterprise Reference [3.8]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ece-troubleshooting.html">Troubleshooting</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Remove Elastic Cloud Enterprise</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-uninstall.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/uninstall/uninstall-elastic-cloud-enterprise">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ece-uninstall"></a>Remove Elastic Cloud Enterprise</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-uninstall.asciidoc">edit</a></div>
+</div></div></div>
+<p>You might need to remove Elastic Cloud Enterprise for one of the following reasons:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+If the installation process does not complete successfully and you cannot troubleshoot the issue.
+</li>
+<li class="listitem">
+If you are de-provisioning a host and want to remove the installed Elastic Cloud Enterprise software.
+</li>
+</ul>
+</div>
+<p>You remove Elastic Cloud Enterprise by removing all containers on the host:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+If using Docker
+</li>
+</ul>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">docker rm -f frc-runners-runner frc-allocators-allocator $(docker ps -a -q); sudo rm -rf /mnt/data/elastic/ &amp;&amp; docker ps -a</pre>
+</div>
+</div>
+</div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+If using Podman
+</li>
+</ul>
+</div>
+<div class="exampleblock">
+<div class="content">
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">sudo podman rm -f frc-runners-runner frc-allocators-allocator $(sudo podman ps -a -q); sudo rm -rf /mnt/data/elastic &amp;&amp; sudo podman ps -a</pre>
+</div>
+</div>
+</div>
+<p>If you plan to reinstall Elastic Cloud Enterprise on the host, make sure you <a class="xref" href="ece-delete-runner.html" title="Delete hosts">delete the host</a> from the Cloud UI first. Reinstallation can fail if the host is still associated with your old Elastic Cloud Enterprise installation.</p>
+<div class="warning admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>During installation, the system generates secrets that are placed into the <code class="literal">/mnt/data/elastic/bootstrap-state/bootstrap-secrets.json</code> secrets file, unless you passed in a different path with the --host-storage-path parameter. Keep the information in the <code class="literal">bootstrap-secrets.json</code> file secure by removing it from its default location and placing it into a secure storage location.</p>
+</div>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ece-troubleshooting-emergency.html">« Use the emergency roles token</a>
+</span>
+<span class="next">
+<a href="ece-zookeeper-sync.html">Verify ZooKeeper Sync Status »</a>
+</span>
+</div>
+</body>
+</html>

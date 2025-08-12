@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Match Query | Elasticsearch-PHP [1.x] | Elastic</title>
+<meta class="elastic" name="content" content="Match Query | Elasticsearch-PHP [1.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch-PHP [1.x]"/>
+<link rel="up" href="_search_operations.html" title="Search Operations"/>
+<link rel="prev" href="_search_operations.html" title="Search Operations"/>
+<link rel="next" href="_bool_queries.html" title="Bool Queries"/>
+<meta class="elastic" name="product_version" content="1.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/PHP/1.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="1.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<strong>IMPORTANT</strong>: No additional bug fixes or documentation updates
+will be released for this version. For the latest information, see the
+<a href="../current/index.html">current release documentation</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="_search_operations.html">« Search Operations</a>
+</span>
+<span class="next">
+<a href="_bool_queries.html">Bool Queries »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch-PHP [1.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="_search_operations.html">Search Operations</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Match Query</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-php/edit/1.x/docs/search-operations.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="_match_query"></a>Match Query</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-php/edit/1.x/docs/search-operations.asciidoc">edit</a></div>
+</div></div></div>
+<p>Here is a standard curl for a Match query:</p>
+<div class="pre_wrapper lang-shell">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-shell">curl -XGET 'localhost:9200/my_index/my_type/_search' -d '{
+    "query" : {
+        "match" : {
+            "testField" : "abc"
+        }
+    }
+}'</pre>
+</div>
+<p>&#8203;<br></p>
+<p>And here is the same query constructed in the client:</p>
+<div class="pre_wrapper lang-php">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-php">$params['index'] = 'my_index';
+$params['type']  = 'my_type';
+$params['body']['query']['match']['testField'] = 'abc';
+
+$results = $client-&gt;search($params);</pre>
+</div>
+<p>&#8203;<br></p>
+<div class="sidebar">
+<div class="titlepage"><div><div>
+<p class="title"><strong>Using Raw JSON</strong></p>
+</div></div></div>
+<p>As you can see, the translation between JSON and query is very straightforward.  You could serialize JSON directly into the body, or even provide the raw JSON string.  The client will handle it just fine:</p>
+<div class="pre_wrapper lang-php">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-php">$json = '{
+    "query" : {
+        "match" : {
+            "testField" : "abc"
+        }
+    }
+}';
+
+$params['index'] = 'my_index';
+$params['type']  = 'my_type';
+$params['body']  = $json;
+
+$results = $client-&gt;search($params);</pre>
+</div>
+</div>
+<p>&#8203;<br></p>
+<p>The search results that come back are simply elasticsearch response elements serialized into an array.  Working with the search results is as simple as iterating over the array values:</p>
+<div class="pre_wrapper lang-php">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-php">$milliseconds = $results['took'];
+$maxScore     = $results['hits']['max_score'];
+
+$score = $results['hits']['hits'][0]['_score'];
+$doc   = $results['hits']['hits'][0]['_source'];</pre>
+</div>
+<p>&#8203;<br></p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="_search_operations.html">« Search Operations</a>
+</span>
+<span class="next">
+<a href="_bool_queries.html">Bool Queries »</a>
+</span>
+</div>
+</body>
+</html>

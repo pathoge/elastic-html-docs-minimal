@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Tags endpoint | SIEM Guide [7.8] | Elastic</title>
+<meta class="elastic" name="content" content="Tags endpoint | SIEM Guide [7.8]">
+
+<link rel="home" href="index.html" title="SIEM Guide [7.8]"/>
+<link rel="up" href="rule-api-overview.html" title="Detections API"/>
+<link rel="prev" href="index-api-overview.html" title="Index endpoint"/>
+<link rel="next" href="rules-api-import.html" title="Import rules"/>
+<meta class="elastic" name="product_version" content="7.8"/>
+<meta class="elastic" name="product_name" content="SIEM"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/SIEM/Guide/7.8"/>
+<meta name="DC.subject" content="SIEM"/>
+<meta name="DC.identifier" content="7.8"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+The SIEM app is now a part of the Elastic Security solution.
+<a href="../../../../en/security/current/index.html">Click
+here</a> to view the current documentation.<br>
+<b>IMPORTANT</b>: No additional bug fixes or documentation updates will be
+released for this version.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="index-api-overview.html">« Index endpoint</a>
+</span>
+<span class="next">
+<a href="rules-api-import.html">Import rules »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">SIEM Guide [7.8]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="siem-apis.html">SIEM APIs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="rule-api-overview.html">Detections API</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Tags endpoint</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/stack-docs/edit/7.8/docs/en/siem/detections/api/tags-api-overview.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section xpack">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="tags-api-overview"></a>Tags endpoint<a class="xpack_tag" href="/subscriptions"></a></h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/stack-docs/edit/7.8/docs/en/siem/detections/api/tags-api-overview.asciidoc">edit</a></div>
+</div></div></div>
+<p>Aggregates and returns all rule tags.</p>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_get_tags"></a>Get tags</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/stack-docs/edit/7.8/docs/en/siem/detections/api/tags-api-overview.asciidoc">edit</a></div>
+</div></div></div>
+<p>Aggregates and returns all unique tags from all rules.</p>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h4 class="title"><a id="_request_url_12"></a>Request URL</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/stack-docs/edit/7.8/docs/en/siem/detections/api/tags-api-overview.asciidoc">edit</a></div>
+</div></div></div>
+<p><code class="literal">GET &lt;kibana host&gt;:&lt;port&gt;/api/detection_engine/tags</code></p>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h5 class="title"><a id="_example_request_11"></a>Example request</h5><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/stack-docs/edit/7.8/docs/en/siem/detections/api/tags-api-overview.asciidoc">edit</a></div>
+</div></div></div>
+<p>Gets tags for all rules in the Kibana default space:</p>
+<div class="pre_wrapper lang-kibana">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-kibana">GET api/detection_engine/tags</pre>
+</div>
+<div class="kibana_widget" data-snippet="snippets/14.kibana"></div>
+</div>
+
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h4 class="title"><a id="_response_code_12"></a>Response code</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/stack-docs/edit/7.8/docs/en/siem/detections/api/tags-api-overview.asciidoc">edit</a></div>
+</div></div></div>
+<div class="variablelist">
+<dl class="variablelist">
+<dt>
+<span class="term">
+<code class="literal">200</code>
+</span>
+</dt>
+<dd>
+Indicates a successful call.
+</dd>
+</dl>
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h5 class="title"><a id="_example_response"></a>Example response</h5><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/stack-docs/edit/7.8/docs/en/siem/detections/api/tags-api-overview.asciidoc">edit</a></div>
+</div></div></div>
+<div class="pre_wrapper lang-json">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-json">[
+  "zeek",
+  "suricata",
+  "windows",
+  "linux",
+  "network",
+  "initial access",
+  "remote access",
+  "phishing"
+]</pre>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="index-api-overview.html">« Index endpoint</a>
+</span>
+<span class="next">
+<a href="rules-api-import.html">Import rules »</a>
+</span>
+</div>
+</body>
+</html>

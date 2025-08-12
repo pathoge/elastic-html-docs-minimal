@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Mapping | Elasticsearch.Net and NEST: the .NET clients [5.x] | Elastic</title>
+<meta class="elastic" name="content" content="Mapping | Elasticsearch.Net and NEST: the .NET clients [5.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [5.x]"/>
+<link rel="up" href="nest.html" title="NEST - High level client"/>
+<link rel="prev" href="modifying-default-serializer.html" title="Modifying the default serializer"/>
+<link rel="next" href="auto-map.html" title="Auto mapping"/>
+<meta class="elastic" name="product_version" content="5.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/.Net/5.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="5.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 5.x has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="modifying-default-serializer.html">« Modifying the default serializer</a>
+</span>
+<span class="next">
+<a href="auto-map.html">Auto mapping »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch.Net and NEST:  the .NET clients [5.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="nest.html">NEST - High level client</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Mapping</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/high-level.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="mapping"></a>Mapping</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/5.x/docs/high-level.asciidoc">edit</a></div>
+</div></div></div>
+<p>To interact with Elasticsearch using NEST, we need to be able to contol how POCO types in our solution
+map to JSON documents and fields stored within the inverted index in Elasticsearch. This section
+describes all of the different functionality available within NEST that makes working with POCOs and Elasticsearch
+a breeze.</p>
+<p>Explicitly mapping documents in Elasticsearch is crucial in providing bespoke search solutions for a given problem
+domain. Whilst Elasticsearch is able to <em>infer</em> the mapping for a given type in an index based upon the <em>first</em> document
+of that type that it encounters, the inferred mapping is sometimes not sufficient to building a great search experience.</p>
+<p>To explicitly control mapping, an explicit type mapping can be specified when creating an index, or added to an existing
+index <em>before</em> indexing the first document of that type (because indexing a document without an explicit mapping
+will cause Elasticsearch to infer the mapping).</p>
+<p>There are several ways to control mapping in NEST</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a class="xref" href="auto-map.html" title="Auto mapping">Auto mapping (inferred from POCO property types)</a>
+</li>
+<li class="listitem">
+<a class="xref" href="fluent-mapping.html" title="Fluent mapping">Fluent mapping</a>
+</li>
+<li class="listitem">
+<a class="xref" href="attribute-mapping.html" title="Attribute mapping">Attribute mapping</a>
+</li>
+<li class="listitem">
+<a class="xref" href="visitor-pattern-mapping.html" title="Applying conventions through the Visitor pattern">through the Visitor Pattern</a>
+</li>
+</ul>
+</div>
+<p>and these can be combined to form an overall mapping approach. In addition, there are also ways to control</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a class="xref" href="ignoring-properties.html" title="Ignoring properties">Ignoring properties</a>
+</li>
+<li class="listitem">
+<a class="xref" href="multi-fields.html" title="Multi fields">Multi fields</a>
+</li>
+</ul>
+</div>
+
+
+
+
+
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="modifying-default-serializer.html">« Modifying the default serializer</a>
+</span>
+<span class="next">
+<a href="auto-map.html">Auto mapping »</a>
+</span>
+</div>
+</body>
+</html>

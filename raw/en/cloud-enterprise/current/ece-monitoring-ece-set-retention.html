@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Set the retention period for logging and metrics indices | Elastic Cloud Enterprise Reference [3.8] | Elastic</title>
+<meta class="elastic" name="content" content="Set the retention period for logging and metrics indices | Elastic Cloud Enterprise Reference [3.8]">
+
+<link rel="home" href="index.html" title="Elastic Cloud Enterprise Reference [3.8]"/>
+<link rel="up" href="ece-monitoring-ece.html" title="Monitoring your installation"/>
+<link rel="prev" href="ece-proxy-log-fields.html" title="Proxy Log Fields"/>
+<link rel="next" href="ece-administering-ece.html" title="Administering your installation"/>
+<meta class="elastic" name="product_version" content="3.8"/>
+<meta class="elastic" name="product_name" content="ECE"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/CloudEnterprise/Reference/3.8"/>
+<meta name="DC.subject" content="ECE"/>
+<meta name="DC.identifier" content="3.8"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ece-proxy-log-fields.html">« Proxy Log Fields</a>
+</span>
+<span class="next">
+<a href="ece-administering-ece.html">Administering your installation »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Cloud Enterprise Reference [3.8]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ece-monitoring-ece.html">Monitoring your installation</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Set the retention period for logging and metrics indices</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-monitoring.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/monitor/orchestrators/ece-monitoring-ece-set-retention">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ece-monitoring-ece-set-retention"></a>Set the retention period for logging and metrics indices</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-monitoring.asciidoc">edit</a></div>
+</div></div></div>
+<p>Elastic Cloud Enterprise sets up default index lifecycle management (ILM) policies on the logging and metrics indices it collects. By default, metrics indices are kept for one day and logging indices are kept for seven days. This retention period can be adjusted.</p>
+<p>You might need to adjust the retention period for one of the following reasons:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+If your business requires you to retain logs and metrics for longer than the default period.
+</li>
+<li class="listitem">
+If the volume of logs and metrics collected is high enough to require reducing the amount of storage space consumed.
+</li>
+</ul>
+</div>
+<p>To customize the retention period, set up a custom lifecycle policy for logs and metrics indices:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+<a href="/guide/en/elasticsearch/reference/8.19/set-up-lifecycle-policy.html" class="ulink" target="_top">Create a new index lifecycle management (ILM) policy</a> in the logging and metrics cluster.
+</li>
+<li class="listitem">
+Create a new, legacy-style, index template that matches the data view (formerly <em>index pattern</em>) that you wish to customize lifecycle for.
+</li>
+<li class="listitem">
+Specify a lifecycle policy in the index template settings.
+</li>
+<li class="listitem">
+Choose a higher <code class="literal">order</code> for the template so the specified lifecycle policy will be used instead of the default.
+</li>
+</ol>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ece-proxy-log-fields.html">« Proxy Log Fields</a>
+</span>
+<span class="next">
+<a href="ece-administering-ece.html">Administering your installation »</a>
+</span>
+</div>
+</body>
+</html>

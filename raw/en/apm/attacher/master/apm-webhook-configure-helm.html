@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Configure the webhook with a Helm values file | APM Attacher | Elastic</title>
+<meta class="elastic" name="content" content="Configure the webhook with a Helm values file | APM Attacher">
+
+<link rel="home" href="index.html" title="APM Attacher"/>
+<link rel="up" href="apm-get-started-webhook.html" title="Instrument and configure pods"/>
+<link rel="prev" href="apm-webhook-add-helm-repo.html" title="Add the helm repository to Helm"/>
+<link rel="next" href="apm-webhook-install-helm.html" title="Install the webhook with Helm"/>
+<meta class="elastic" name="product_version" content="master"/>
+<meta class="elastic" name="product_name" content="APM"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/APM Attacher/Reference"/>
+<meta name="DC.subject" content="APM"/>
+<meta name="DC.identifier" content="master"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="apm-webhook-add-helm-repo.html">« Add the helm repository to Helm</a>
+</span>
+<span class="next">
+<a href="apm-webhook-install-helm.html">Install the webhook with Helm »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link">
+  <div id="related-products" class="dropdown">
+  <div class="related-products-title">APM:</div>
+  <div class="dropdown-anchor" tabindex="0">Attacher<span class="dropdown-icon"></span></div>
+  <div class="dropdown-content">
+  <ul>
+  <li class="dropdown-category">APM</li>
+  <ul>
+  <li><a href="/guide/en/observability/current/apm.html">Observability › APM</a></li>
+  </ul>
+  <li class="dropdown-category">APM agents</li>
+  <ul>
+  <li><a href="/guide/en/apm/agent/android/current/intro.html">Android Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/go/current/introduction.html">Go Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/swift/current/intro.html">iOS Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/java/current/intro.html">Java Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/dotnet/current/intro.html">.NET Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/nodejs/current/intro.html">Node.js Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/php/current/intro.html">PHP Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/python/current/getting-started.html">Python Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/ruby/current/introduction.html">Ruby Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/rum-js/current/intro.html">Real User Monitoring JavaScript Agent Reference</a></li>
+  </ul>
+  <li class="dropdown-category">APM extensions</li>
+  <ul>
+  <li><a href="/guide/en/apm/lambda/current/aws-lambda-arch.html">AWS Lambda extension</a></li>
+  <li><a href="/guide/en/apm/attacher/current/apm-attacher.html">Attacher</a></li>
+  </ul>
+  </ul>
+  </div>
+  </div>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="apm-get-started-webhook.html">Instrument and configure pods</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Configure the webhook with a Helm values file</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-k8s-attacher/edit/do-not-delete_legacy-docs/docs/apm-k8s-attacher.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/apm/k8s-attacher/apm-webhook-configure-helm">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="apm-webhook-configure-helm"></a>Configure the webhook with a Helm values file</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-k8s-attacher/edit/do-not-delete_legacy-docs/docs/apm-k8s-attacher.asciidoc">edit</a></div>
+</div></div></div>
+<p>The APM Attacher&#8217;s webhook can be installed from a Helm chart.
+You can provide a custom webhook configuration using a Helm values file.
+Elastic provides a <a href="https://github.com/elastic/apm-k8s-attacher/blob/main/custom.yaml" class="ulink" target="_top"><code class="literal">custom.yaml</code></a> file as a starting point.</p>
+<p>This sample <code class="literal">custom.yaml</code> file instruments a pod with the <span class="strong strong"><strong>Elastic APM Java agent</strong></span>:</p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">apm:
+  secret_token: SuP3RT0K3N <a id="CO1-1"></a><i class="conum" data-value="1"></i>
+  namespaces: <a id="CO1-2"></a><i class="conum" data-value="2"></i>
+    - default
+    - my-name-space-01
+    - my-name-space-02
+webhookConfig:
+  agents:
+    java: <a id="CO1-3"></a><i class="conum" data-value="3"></i>
+      environment:
+        ELASTIC_APM_SERVER_URL: "https://apm-example.com:8200" <a id="CO1-4"></a><i class="conum" data-value="4"></i>
+        ELASTIC_APM_ENVIRONMENT: "prod"
+        ELASTIC_APM_LOG_LEVEL: "info"</pre>
+</div>
+<div class="calloutlist">
+<table border="0" summary="Callout list">
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO1-1"><i class="conum" data-value="1"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>The <code class="literal">secret_token</code> for your deployment. Use <code class="literal">api_key</code> if using an API key instead.</p>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO1-2"><i class="conum" data-value="2"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>If you&#8217;re using a secret token or API key to secure your deployment, you must list
+all of the namespaces where you want to auto-instrument pods. The secret token or API key
+will be stored as Kubernetes Secrets in each namespace.</p>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO1-3"><i class="conum" data-value="3"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>Fields written here are merged with pre-existing fields in <a href="https://github.com/elastic/apm-k8s-attacher/blob/main/charts/apm-attacher/values.yaml" class="ulink" target="_top"><code class="literal">values.yaml</code></a></p>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO1-4"><i class="conum" data-value="4"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>Elastic APM agent environment variables—for example, the APM Server URL, which specifies the URL and port of your APM integration or server.</p>
+</td>
+</tr>
+</table>
+</div>
+<p>This sample <code class="literal">custom.yaml</code> file instruments a pod with the <span class="strong strong"><strong>Elastic APM Node.js agent</strong></span>:</p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">apm:
+  secret_token: SuP3RT0K3N <a id="CO2-1"></a><i class="conum" data-value="1"></i>
+  namespaces: <a id="CO2-2"></a><i class="conum" data-value="2"></i>
+    - default
+    - my-name-space-01
+    - my-name-space-02
+webhookConfig:
+  agents:
+    nodejs: <a id="CO2-3"></a><i class="conum" data-value="3"></i>
+      environment:
+        ELASTIC_APM_SERVER_URL: "https://apm-example.com:8200" <a id="CO2-4"></a><i class="conum" data-value="4"></i>
+        ELASTIC_APM_ENVIRONMENT: "prod"
+        ELASTIC_APM_LOG_LEVEL: "info"</pre>
+</div>
+<div class="calloutlist">
+<table border="0" summary="Callout list">
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO2-1"><i class="conum" data-value="1"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>The <code class="literal">secret_token</code> for your deployment. Use <code class="literal">api_key</code> if using an API key instead.</p>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO2-2"><i class="conum" data-value="2"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>If you&#8217;re using a secret token or API key to secure your deployment, you must list
+all of the namespaces where you want to auto-instrument pods. The secret token or API key
+will be stored as Kubernetes Secrets in each namespace.</p>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO2-3"><i class="conum" data-value="3"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>Fields written here are merged with pre-existing fields in <a href="https://github.com/elastic/apm-k8s-attacher/blob/main/charts/apm-attacher/values.yaml" class="ulink" target="_top"><code class="literal">values.yaml</code></a></p>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top" width="5%">
+<p><a href="#CO2-4"><i class="conum" data-value="4"></i></a></p>
+</td>
+<td align="left" valign="top">
+<p>Elastic APM agent environment variables—for example, the APM Server URL, which specifies the URL and port of your APM integration or server.</p>
+</td>
+</tr>
+</table>
+</div>
+<div class="tip admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>The examples above assume that you want to use the latest version of the Elastic APM agent.
+Advanced users may want to pin a version of the agent or provide a custom build.
+To do this, set your own <code class="literal">image</code>, <code class="literal">artifact</code>, and <code class="literal">environment.*OPTIONS</code> fields.
+Copy the formatting from <a href="https://github.com/elastic/apm-k8s-attacher/blob/main/charts/apm-attacher/values.yaml" class="ulink" target="_top"><code class="literal">values.yaml</code></a>.</p>
+</div>
+</div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>Expiring and rotating API keys will need to update the <code class="literal">custom.yaml</code>, upgrade the helm install with the new <code class="literal">custom.yaml</code>, and cycle running pods in a similar way to other deployment definition changes.</p>
+</div>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="apm-webhook-add-helm-repo.html">« Add the helm repository to Helm</a>
+</span>
+<span class="next">
+<a href="apm-webhook-install-helm.html">Install the webhook with Helm »</a>
+</span>
+</div>
+</body>
+</html>

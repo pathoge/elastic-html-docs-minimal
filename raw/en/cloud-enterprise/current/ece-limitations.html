@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Limitations and known problems | Elastic Cloud Enterprise Reference [3.8] | Elastic</title>
+<meta class="elastic" name="content" content="Limitations and known problems | Elastic Cloud Enterprise Reference [3.8]">
+
+<link rel="home" href="index.html" title="Elastic Cloud Enterprise Reference [3.8]"/>
+<link rel="up" href="ece-about_this_product.html" title="About this product"/>
+<link rel="prev" href="ece-dependencies.html" title="Third-party software dependencies"/>
+<link rel="next" href="redirects.html" title="Appendix A: Deleted pages"/>
+<meta class="elastic" name="product_version" content="3.8"/>
+<meta class="elastic" name="product_name" content="ECE"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/CloudEnterprise/Reference/3.8"/>
+<meta name="DC.subject" content="ECE"/>
+<meta name="DC.identifier" content="3.8"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ece-dependencies.html">« Third-party software dependencies</a>
+</span>
+<span class="next">
+<a href="redirects.html">Appendix A: Deleted pages »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Cloud Enterprise Reference [3.8]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ece-about_this_product.html">About this product</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Limitations and known problems</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-limitations-known-problems.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/release-notes/cloud-enterprise/known-issues">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ece-limitations"></a>Limitations and known problems</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-limitations-known-problems.asciidoc">edit</a></div>
+</div></div></div>
+<p>The following limitations and known problems apply to the 3.8.1 release of ECE, or to earlier releases as noted.</p>
+<p>For troubleshooting help, you can also refer to the list of <a class="xref" href="ece-issues.html" title="Common issues">Common issues</a>.</p>
+<div class="position-relative"><h3><a id="ece_installation_and_configuration"></a>Installation and configuration</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-limitations-known-problems.asciidoc">edit</a></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+When you install Elastic Cloud Enterprise on a new host and assign it the allocator role from the command line with the <code class="literal">--roles "allocator"</code> parameter during installation, new deployments might not get created on the allocator. To resolve this issue, check <a class="xref" href="ece-issues.html#ece-issues-allocator-usage" title="Allocators not being used">Allocators Are Not Being Used</a>.
+</li>
+<li class="listitem">
+Some change management tools that auto-reload firewall rules can cause networking issues. Specifically, Docker networking can fail on new containers after restarting the <code class="literal">iptables</code> service. To avoid networking failures, disable the automatic reloading of firewall rules.
+</li>
+</ul>
+</div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+When you use OverlayFS with Kernel-LT 4.4.156 and later, there is a known
+regression that prevents Elastic Cloud Enterprise from completing the installation. This regression is fixed with Kernel-LT 4.9.
+</li>
+<li class="listitem">
+If you install ECE on AWS, you likely need to <a class="xref" href="ece-issues.html#ece-aws-private-ip" title="Cloud UI, Elasticsearch, and Kibana endpoint URLs inaccessible on AWS">modify the cluster endpoint</a>, as the public hostname resolves to a different IP address externally than it does internally on the cluster.
+</li>
+<li class="listitem">
+ECE is unable to support VMotion functionality in VMWare. To use ECE, you must disable VMotion.
+</li>
+<li class="listitem">
+When you use virtualization resources, make sure that you avoid resource overallocation.
+</li>
+</ul>
+</div>
+<div class="position-relative"><h3><a id="ece_security"></a>Security</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-limitations-known-problems.asciidoc">edit</a></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<p>Changing the generated password for the <code class="literal">admin</code> user on the administration console deployment that backs the Cloud UI is not supported. This is the <code class="literal">admin</code> user on the <code class="literal">admin-console-elasticsearch</code> deployment that gets created during the ECE installation.</p>
+<div class="warning admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>Do not change the generated password for the <code class="literal">admin</code> user on the administration console deployment or you risk losing administrative access to your installation.</p>
+</div>
+</div>
+</li>
+<li class="listitem">
+<p>When configuring Elastic Cloud Enterprise role-based access control:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Trying to use an invalid SAML provider can cause the security deployment to bootloop. The deployment falls back to the previous configuration, but if there are any issues between the UI and the actual configuration, remove or update the SAML provider profile. If the problem persists, review the deployment activity and logs.
+</li>
+<li class="listitem">
+Regarding the <code class="literal">principal</code> user property, although the SAML specification does not have many restrictions on the type of value that is mapped, ECE requires that the mapped value is also a valid Elasticsearch native realm identifier. Specifically, this means the mapped identifier should not contain any commas or slashes, and should be otherwise URL friendly.
+</li>
+<li class="listitem">
+PEM and PKCS11 formatted certificates are not supported.
+</li>
+</ul>
+</div>
+</li>
+<li class="listitem">
+In versions from 2.6 to 2.10 included, some or all platform certificates are generated with a 398-day expiration. Installations that ran on these versions, even temporarily, must have their certificates rotated manually before expiry. For details, check <a href="https://ela.st/ece-certificate-rotation" class="ulink" target="_top">our KB article</a>.
+</li>
+<li class="listitem">
+The administration console may become unavailable when the route server certificate expires. Until the rotation of this certificate gets automated, you need to perform the rotation manually if you encounter this issue. For details, check <a href="https://ela.st/ece-route-server-cert-rotation" class="ulink" target="_top">our KB article</a>.
+</li>
+</ul>
+</div>
+<p>Some additional limitations apply when securing your installation. To learn more, check <a class="xref" href="ece-securing-ece.html" title="Securing your installation">Secure Elastic Cloud Enterprise</a>.</p>
+<div class="position-relative"><h3><a id="ece_deployments"></a>Deployments</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-limitations-known-problems.asciidoc">edit</a></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Pending plan changes for your deployment in the Cloud UI that exceed the available capacity will fail as expected, but might then require you to manually recover from the failure. (To recover, locate the details for the plan attempt and copy the diff; manually edit the diff to revert to the original plan and apply the modified plan into the <span class="strong strong"><strong>Advanced cluster configuration</strong></span> panel.)
+</li>
+<li class="listitem">
+ECE has a maximum limit of 320 seconds, so we recommend optimizing long-running queries in Elasticsearch.
+</li>
+</ul>
+</div>
+<div class="position-relative"><h3><a id="ece_deployment_templates"></a>Deployment templates</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-limitations-known-problems.asciidoc">edit</a></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+In ECE 2.13, a known issue can prevent custom deployment templates from being created through the UI, when selecting instance configurations different from the default ones. This results in an error related to autoscaling displayed in the UI when you try to create the template. If you are affected by this issue, you can contact <a href="mailto:support@elastic.co" class="ulink" target="_top">support@elastic.co</a>.
+</li>
+</ul>
+</div>
+<div class="position-relative"><h3><a id="ece_upgrading"></a>Upgrading</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-limitations-known-problems.asciidoc">edit</a></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Due to a known Elastic Agent bug, Elastic Agent or Integrations Server components running on version 8.11.0 will not boot up within an Elastic Cloud Enterprise deployment. The issue affects Elastic Cloud Enterprise installations that are deployed with a Linux UID other than <code class="literal">1000</code>.
+</li>
+</ul>
+</div>
+<p>We recommend upgrading your deployments and components to version 8.11.1 or above to fix this issue.</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+A known issue can prevent direct rolling upgrades from Elasticsearch version 5.6.10 to version 6.3.0. As a workaround, we have removed version 6.3.0 from the Cloud UI for new cluster deployments and for upgrading existing ones. If you are affected by this issue, check <a href="https://elastic.my.salesforce.com/articles/Support_Article/Rolling-upgrades-to-6-3-0-from-5-x-fails-with-java-lang-IllegalStateException-commit-doesn-t-contain-history-uuid?popup=false&amp;id=kA0610000005JFG" class="ulink" target="_top">Rolling upgrades from 5.6.x to 6.3.0 fails with "java.lang.IllegalStateException: commit doesn&#8217;t contain history uuid"</a> in our Elastic Support Portal. If these steps do not work or you do not have access to the Support Portal, you can contact <a href="mailto:support@elastic.co" class="ulink" target="_top">support@elastic.co</a>.
+</li>
+<li class="listitem">
+When upgrading to 2.4.0, make sure that nothing listens on your proxy node over port 9000. If a Minio repository runs on the same ECE node, you&#8217;ll need to change the default listening port. If there is a port conflict, proxy fails and won&#8217;t boot.
+</li>
+<li class="listitem">
+Starting with ECE version 2.6.0, deployment upgrades initiated from the UI can fail if there is no healthy instance of Kibana available. As a workaround, you can perform an advanced edit on the cluster to upgrade the cluster version. In the cluster configuration, each occurrence of <code class="literal">elasticsearch.version</code> can be updated to the version that you choose. For details, check <a class="xref" href="ece-advanced-configuration.html" title="Advanced cluster configuration">Advanced cluster configuration</a>.
+</li>
+<li class="listitem">
+When upgrading to ECE version 2.7.0 the automatic upgrade of the <code class="literal">admin-console-elasticsearch</code> cluster may fail, particularly on older installations of ECE that started with a 5.x cluster. If this happens, it is safe to leave the cluster at the latest 6.x Elasticsearch version until the automatic upgrade is fixed in the next version of ECE. Note that the <code class="literal">logging-and-metrics</code> cluster should also remain on 6.x, only the <code class="literal">security</code> cluster should be upgraded to the latest 7.x Elasticsearch version using the <a class="xref" href="update-security-deployment.html" title="Update security deployment">dedicated API</a>.
+</li>
+<li class="listitem">
+When upgrading from version 2.9.x (2.9.0, 2.9.1, 2.9.2) to a version between 2.10.0 and 2.11.0, you might get an error that indicates deployment aliases cannot be set <a class="xref" href="ece-configuring-deployment-aliases.html" title="Enable custom endpoint aliases">in the console</a>. As a workaround, you can fix it using the <a class="xref" href="create-config-store-option.html" title="Create Config Store Option">dedicated API</a> by setting the value of <code class="literal">config_option_id</code> to <code class="literal">enable-deployment-alias</code> and the value of request body to <code class="literal">{ "value": "false" }</code>.
+</li>
+</ul>
+</div>
+<div class="position-relative"><h3><a id="ece-restrictions-integrations-server"></a>Integrations Server</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-limitations-known-problems.asciidoc">edit</a></div>
+<p>A bug in Elastic Stack versions 8.1 and later may lead to a full disk for Elastic APM users with tail-based sampling enabled. A fix has been merged and will be released in a future version.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ece-dependencies.html">« Third-party software dependencies</a>
+</span>
+<span class="next">
+<a href="redirects.html">Appendix A: Deleted pages »</a>
+</span>
+</div>
+</body>
+</html>

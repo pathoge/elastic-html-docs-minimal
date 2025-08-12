@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Create index | Elasticsearch.Net and NEST: the .NET clients [1.x] | Elastic</title>
+<meta class="elastic" name="content" content="Create index | Elasticsearch.Net and NEST: the .NET clients [1.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [1.x]"/>
+<link rel="up" href="indices.html" title="Indices"/>
+<link rel="prev" href="analyze.html" title="Analyze"/>
+<link rel="next" href="delete-indices.html" title="Delete Index"/>
+<meta class="elastic" name="product_version" content="1.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/.Net/1.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="1.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 5.x has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="analyze.html">« Analyze</a>
+</span>
+<span class="next">
+<a href="delete-indices.html">Delete Index »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch.Net and NEST:    the .NET clients [1.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="indices.html">Indices</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Create index</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/indices/create-indices.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="create-indices"></a>Create index</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/indices/create-indices.asciidoc">edit</a></div>
+</div></div></div>
+<p>The create index API allows to instantiate an index. Elasticsearch provides support
+for multiple indices, including executing operations across several indices.
+Each index created can have specific settings associated with it.</p>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>When adding settings strip the <code class="literal">index.</code> prefix. This applies to settings found in the
+ <a href="http://www.elasticsearch.org/guide/reference/index-modules/" class="ulink" target="_top">Index Module</a> documentation.</p>
+</div>
+</div>
+<div class="position-relative"><h3><a id="_simple_example"></a>Simple example</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/indices/create-indices.asciidoc">edit</a></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var settings = new IndexSettings();
+settings.NumberOfReplicas = 1;
+settings.NumberOfShards = 5;
+settings.Settings.Add("merge.policy.merge_factor","10");
+settings.Settings.Add("search.slowlog.threshold.fetch.warn", "1s");
+
+client.CreateIndex(c =&gt; c
+    .Index("myindexname")
+    .InitializeUsing(settings)
+);</pre>
+</div>
+<div class="position-relative"><h3><a id="_create_index_with_settings_and_mappings_in_one_go_fluently"></a>Create index with settings and mappings in one go fluently</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/indices/create-indices.asciidoc">edit</a></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">client.CreateIndex("myindexname", c =&gt; c
+    .NumberOfReplicas(0)
+    .NumberOfShards(1)
+    .Settings(s=&gt;s
+        .Add("merge.policy.merge_factor","10")
+        .Add("search.slowlog.threshold.fetch.warn", "1s")
+    )
+    .AddMapping&lt;ElasticSearchProject&gt;(m =&gt; m.MapFromAttributes())
+    .AddMapping&lt;Person&gt;(m =&gt; m.MapFromAttributes())
+);</pre>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="analyze.html">« Analyze</a>
+</span>
+<span class="next">
+<a href="delete-indices.html">Delete Index »</a>
+</span>
+</div>
+</body>
+</html>

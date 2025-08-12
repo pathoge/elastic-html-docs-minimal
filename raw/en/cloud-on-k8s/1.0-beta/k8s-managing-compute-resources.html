@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Managing compute resources | Elastic Cloud on Kubernetes [1.0-beta] | Elastic</title>
+<meta class="elastic" name="content" content="Managing compute resources | Elastic Cloud on Kubernetes [1.0-beta]">
+
+<link rel="home" href="index.html" title="Elastic Cloud on Kubernetes [1.0-beta]"/>
+<link rel="up" href="index.html" title="Elastic Cloud on Kubernetes [1.0-beta]"/>
+<link rel="prev" href="k8s-accessing-elastic-services.html" title="Accessing Elastic Stack services"/>
+<link rel="next" href="k8s-elasticsearch-specification.html" title="Running Elasticsearch on ECK"/>
+<meta class="elastic" name="product_version" content="1.0-beta"/>
+<meta class="elastic" name="product_name" content="ECK"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Kubernetes/Reference/1.0-beta"/>
+<meta name="DC.subject" content="ECK"/>
+<meta name="DC.identifier" content="1.0-beta"/>
+</head>
+<body>
+<div class="page_header">
+You are looking at the documentation for a beta release.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="k8s-accessing-elastic-services.html">« Accessing Elastic Stack services</a>
+</span>
+<span class="next">
+<a href="k8s-elasticsearch-specification.html">Running Elasticsearch on ECK »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Cloud on Kubernetes [1.0-beta]</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Managing compute resources</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/cloud-on-k8s/edit/1.0-beta/docs/managing-compute-resources.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/deploy/cloud-on-k8s/manage-compute-resources">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="k8s-managing-compute-resources"></a>Managing compute resources</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/cloud-on-k8s/edit/1.0-beta/docs/managing-compute-resources.asciidoc">edit</a></div>
+</div></div></div>
+<p>To help the Kubernetes scheduler correctly place Pods in available Kubernetes nodes and ensure quality of service (QoS), it is recommended to specify the CPU and memory requirements for objects managed by the operator (Elasticsearch, Kibana or APM Server). In Kubernetes, <code class="literal">requests</code> defines the minimum amount of resources that must be available for a Pod to be scheduled; <code class="literal">limits</code> defines the maximum amount of resources that a Pod is allowed to consume. For more information about how Kubernetes uses these concepts, see: <a href="https://kubernetes.io/docs/concepts/configuration/manage-compute-resources-container/" class="ulink" target="_top">Managing Compute Resources for Containers</a>.</p>
+<div class="position-relative"><h3><a id="k8s-compute-resources"></a>Set compute resources</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/cloud-on-k8s/edit/1.0-beta/docs/managing-compute-resources.asciidoc">edit</a></div>
+<p>You can set compute resource constraints in the <code class="literal">podTemplate</code> of objects managed by the operator.</p>
+<div class="position-relative"><h4><a id="k8s-compute-resources-elasticsearch"></a>Set compute resources for Elasticsearch</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/cloud-on-k8s/edit/1.0-beta/docs/managing-compute-resources.asciidoc">edit</a></div>
+<p>For Elasticsearch objects, make sure to consider the heap size when you set resource requirements. The heap size should be half the size of RAM allocated to the Pod. To minimize disruption caused by Pod evictions due to resource contention, you should run Elasticsearch pods at the "Guaranteed" QoS level by setting both <code class="literal">requests</code> and <code class="literal">limits</code> to the same value. Consider also that Kubernetes throttles containers exceeding the CPU limit defined in the <code class="literal">limits</code> section. Do not set this value too low or it would affect the performance of Elasticsearch even if you have enough resources available in the Kubernetes cluster.</p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">spec:
+  nodeSets:
+  - podTemplate:
+      spec:
+        containers:
+        - name: elasticsearch
+          env:
+          - name: ES_JAVA_OPTS
+            value: -Xms2g -Xmx2g
+          resources:
+            requests:
+              memory: 4Gi
+              cpu: 0.5
+            limits:
+              memory: 4Gi
+              cpu: 2</pre>
+</div>
+<div class="position-relative"><h4><a id="k8s-compute-resources-kibana-and-apm"></a>Set compute resources for Kibana and APM Server</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/cloud-on-k8s/edit/1.0-beta/docs/managing-compute-resources.asciidoc">edit</a></div>
+<p>For Kibana or APM Server objects, the <code class="literal">podTemplate</code> can be configured as follows:</p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">spec:
+  podTemplate:
+    spec:
+      containers:
+      - name: kibana
+        resources:
+          requests:
+            memory: 1Gi
+            cpu: 0.5
+          limits:
+            memory: 2Gi
+            cpu: 2</pre>
+</div>
+<p>For the container name, you can use <code class="literal">apm-server</code> or <code class="literal">kibana</code> as appropriate.</p>
+<div class="position-relative"><h3><a id="k8s-default-behavior"></a>Default behavior</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/cloud-on-k8s/edit/1.0-beta/docs/managing-compute-resources.asciidoc">edit</a></div>
+<p>If <code class="literal">resources</code> is not defined in the specification of an object, then the operator applies a default memory limit to ensure that pods have enough resources to start correctly. As the operator cannot make assumptions about the available CPU resources in the cluster, no CPU limits will be set&#8201;&#8212;&#8201;resulting in the pods having the "Burstable" QoS class. Check if this is acceptable for your use case and follow the instructions in <a class="xref" href="k8s-managing-compute-resources.html#k8s-compute-resources" title="Set compute resources">Set compute resources</a> to configure appropriate limits.</p>
+<div class="table">
+<p class="title"><strong>Table 1. Default limits applied by the operator</strong></p>
+<div class="table-contents">
+<table border="1" cellpadding="4px" summary="Default limits applied by the operator">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+<col class="col_3"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">Type</th>
+<th align="left" valign="top">Requests</th>
+<th align="left" valign="top">Limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p><span class="strong strong"><strong>APM Server</strong></span></p></td>
+<td align="left" valign="top"><p><code class="literal">512Mi</code></p></td>
+<td align="left" valign="top"><p><code class="literal">512Mi</code></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><span class="strong strong"><strong>Elasticsearch</strong></span></p></td>
+<td align="left" valign="top"><p><code class="literal">2Gi</code></p></td>
+<td align="left" valign="top"><p><code class="literal">2Gi</code></p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><span class="strong strong"><strong>Kibana</strong></span></p></td>
+<td align="left" valign="top"><p><code class="literal">1Gi</code></p></td>
+<td align="left" valign="top"><p><code class="literal">1Gi</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>If the Kubernetes cluster is configured with <a href="https://kubernetes.io/docs/tasks/administer-cluster/manage-resources/memory-default-namespace/" class="ulink" target="_top">LimitRanges</a> that enforce a minimum memory constraint, they could interfere with the operator defaults and cause object creation to fail.</p>
+<p>For example, you might have a <code class="literal">LimitRange</code> that enforces a default and minimum memory limit on containers as follows:</p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">apiVersion: v1
+kind: LimitRange
+metadata:
+  name: default-mem-per-container
+spec:
+  limits:
+  - min:
+      memory: "3Gi"
+    defaultRequest:
+      memory: "3Gi"
+    type: Container</pre>
+</div>
+<p>With the above restriction in place, if you create an Elasticsearch object without defining the <code class="literal">resources</code> section, you will get the following error:</p>
+<pre class="literallayout">Cannot create pod elasticsearch-sample-es-ldbgj48c7r: pods "elasticsearch-sample-es-ldbgj48c7r" is forbidden: minimum memory usage per Container is 3Gi, but request is 2Gi</pre>
+
+<p>To avoid this, define an empty <code class="literal">limits</code> section in the specification so that the operator does not apply the default limits to the object:</p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">spec:
+  nodeSets:
+  - podTemplate:
+      spec:
+        containers:
+        - name: elasticsearch
+          resources:
+            # specify empty limits
+            limits: {}</pre>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="k8s-accessing-elastic-services.html">« Accessing Elastic Stack services</a>
+</span>
+<span class="next">
+<a href="k8s-elasticsearch-specification.html">Running Elasticsearch on ECK »</a>
+</span>
+</div>
+</body>
+</html>

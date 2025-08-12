@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Identify the deployment scenario | Elastic Cloud Enterprise Reference [3.8] | Elastic</title>
+<meta class="elastic" name="content" content="Identify the deployment scenario | Elastic Cloud Enterprise Reference [3.8]">
+
+<link rel="home" href="index.html" title="Elastic Cloud Enterprise Reference [3.8]"/>
+<link rel="up" href="ece-installing.html" title="Installing Elastic Cloud Enterprise"/>
+<link rel="prev" href="ece-installing.html" title="Installing Elastic Cloud Enterprise"/>
+<link rel="next" href="ece-install-public.html" title="Install ECE on a public cloud"/>
+<meta class="elastic" name="product_version" content="3.8"/>
+<meta class="elastic" name="product_name" content="ECE"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/CloudEnterprise/Reference/3.8"/>
+<meta name="DC.subject" content="ECE"/>
+<meta name="DC.identifier" content="3.8"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ece-installing.html">« Installing Elastic Cloud Enterprise</a>
+</span>
+<span class="next">
+<a href="ece-install-public.html">Install ECE on a public cloud »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Cloud Enterprise Reference [3.8]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ece-installing.html">Installing Elastic Cloud Enterprise</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Identify the deployment scenario</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-deploy-scenario.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/deploy/cloud-enterprise/identify-deployment-scenario">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ece-deploy-scenario"></a>Identify the deployment scenario</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-deploy-scenario.asciidoc">edit</a></div>
+</div></div></div>
+<p>Before you start deploying ECE, choose the deployment scenario that best fits your use case. All deployment scenarios have 3 director nodes for <a class="xref" href="ece-ha.html" title="High availability">high availability</a>.</p>
+<div class="position-relative"><h3><a id="ece_small_deployment"></a>Small deployment</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-deploy-scenario.asciidoc">edit</a></div>
+<p>The type of deployment is recommended for development, test, and small-scale use cases.
+You need:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+3 hosts with 128 GB RAM
+</li>
+<li class="listitem">
+3 availability zones
+</li>
+</ul>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/ece-pb-3.png" alt="A small baseline installation with three hosts across three availability zones">
+</div>
+</div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+This type of installation is <span class="strong strong"><strong>not recommended for high-traffic workloads</strong></span>.
+</li>
+<li class="listitem">
+Avoid ECE installations with <span class="strong strong"><strong>spinning disks</strong></span> as these are not supported when you run allocators and control plane on the same server.
+</li>
+<li class="listitem">
+Note that the small-size ECE installation keeps the directors and coordinators roles (ECE management services) on the same hosts as your allocators and proxies.
+</li>
+</ul>
+</div>
+<p>You can proceed with this scenario and install ECE with <a class="xref" href="ece-configure-ansible.html" title="Alternative: Install ECE with Ansible">Ansible</a>, on a <a class="xref" href="ece-install-public.html" title="Install ECE on a public cloud">public cloud</a>, or on <a class="xref" href="ece-install-your-infra.html" title="Install ECE on your own premises">your own premises</a>.</p>
+<div class="position-relative"><h3><a id="ece_medium_deployment"></a>Medium deployment</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-deploy-scenario.asciidoc">edit</a></div>
+<p>This type of deployment is recommended for many production setups.
+You need:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+3 hosts with at least 32 GB RAM each for directors and coordinators (ECE management services)
+</li>
+<li class="listitem">
+<p>3 hosts for allocators, each with one of the following RAM configurations:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+1 x 256 GB RAM
+</li>
+<li class="listitem">
+2 x 128 GB RAM
+</li>
+<li class="listitem">
+4 x 64 GB RAM
+</li>
+</ul>
+</div>
+</li>
+<li class="listitem">
+3 hosts with 16 GB RAM each for proxies
+</li>
+<li class="listitem">
+3 availability zones
+</li>
+</ul>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/ece-pb-6.png" alt="A medium installation with nine to twelve hosts across three availability zones">
+</div>
+</div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Monitor the load on proxies and make sure the volume of user requests routed by the proxies does not affect the resources available to the ECE management services.
+</li>
+<li class="listitem">
+Note that the large-sized Elastic Cloud Enterprise installation separates the allocator and proxy roles from the director and coordinator roles (ECE management services).
+</li>
+</ul>
+</div>
+<p>You can proceed with this scenario and install ECE with <a class="xref" href="ece-configure-ansible.html" title="Alternative: Install ECE with Ansible">Ansible</a>, on a <a class="xref" href="ece-install-public.html" title="Install ECE on a public cloud">public cloud</a>, or on <a class="xref" href="ece-install-your-infra.html" title="Install ECE on your own premises">your own premises</a>.</p>
+<div class="position-relative"><h3><a id="ece_large_deployment"></a>Large deployment</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-deploy-scenario.asciidoc">edit</a></div>
+<p>This type of deployment is recommended for deployments with significant overall search and indexing throughput.
+You need:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+3 hosts with at least 64 GB RAM each for directors and coordinators (ECE management services)
+</li>
+<li class="listitem">
+<p>3 hosts for allocators, each with one of the following RAM configurations:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+1 x 256 GB RAM
+</li>
+<li class="listitem">
+2 x 128 GB RAM
+</li>
+<li class="listitem">
+4 x 64 GB RAM
+</li>
+</ul>
+</div>
+</li>
+<li class="listitem">
+3 hosts with 16 GB RAM each for proxies
+</li>
+<li class="listitem">
+3 availability zones
+</li>
+</ul>
+</div>
+<div class="imageblock">
+<div class="content">
+<img src="images/ece-pb-9.png" alt="A large installation with nine to twelve hosts across three availability zones">
+</div>
+</div>
+<p>Note that the large-sized Elastic Cloud Enterprise installation separates the allocator and proxy roles from the director and coordinator roles (ECE management services).</p>
+<p>You can proceed with this scenario and install ECE with <a class="xref" href="ece-configure-ansible.html" title="Alternative: Install ECE with Ansible">Ansible</a>, on a <a class="xref" href="ece-install-public.html" title="Install ECE on a public cloud">public cloud</a>, or on <a class="xref" href="ece-install-your-infra.html" title="Install ECE on your own premises">your own premises</a>.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ece-installing.html">« Installing Elastic Cloud Enterprise</a>
+</span>
+<span class="next">
+<a href="ece-install-public.html">Install ECE on a public cloud »</a>
+</span>
+</div>
+</body>
+</html>

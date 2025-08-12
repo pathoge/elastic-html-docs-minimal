@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Introduction | Elasticsearch.Net and NEST: the .NET clients [2.x] | Elastic</title>
+<meta class="elastic" name="content" content="Introduction | Elasticsearch.Net and NEST: the .NET clients [2.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [2.x]"/>
+<link rel="up" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [2.x]"/>
+<link rel="prev" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [2.x]"/>
+<link rel="next" href="breaking-changes.html" title="Breaking Changes"/>
+<meta class="elastic" name="product_version" content="2.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/.Net/2.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="2.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 5.x has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+</span>
+<span class="next">
+<a href="breaking-changes.html">Breaking Changes »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch.Net and NEST:  the .NET clients [2.x]</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Introduction</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/intro.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/elasticsearch/clients/dotnet">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="introduction"></a>Introduction</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/intro.asciidoc">edit</a></div>
+</div></div></div>
+<p>You&#8217;ve reached the documentation page for <code class="literal">Elasticsearch.Net</code> and <code class="literal">NEST</code>, The two official .NET clients for Elasticsearch.</p>
+<div class="position-relative"><h3><a id="_why_two_clients"></a>Why two clients?</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/intro.asciidoc">edit</a></div>
+<p><code class="literal">Elasticsearch.Net</code> is a very low level, dependency free, client that has no opinions about how you build and represent your requests and responses. It has abstracted
+enough so that <span class="strong strong"><strong>all</strong></span> the Elasticsearch API endpoints are represented as methods but not too much to get in the way of how you want to build
+your json/request/response objects. It also comes with built in, configurable/overridable, cluster failover retry mechanisms. Elasticsearch is <em>elastic</em> so why not your client?</p>
+<p><code class="literal">NEST</code> is a high level client that has the advantage of having mapped all the request and response objects,
+comes with a strongly typed query DSL that maps 1 to 1 with the Elasticsearch query DSL, and takes advantage of specific .NET features such as
+<a class="xref" href="covariant-search-results.html" title="Covariant search results">covariant results</a> and <a class="xref" href="auto-map.html" title="Auto mapping">auto mapping of POCOs</a>. NEST internally uses and still exposes the low level <code class="literal">Elasticsearch.Net</code> client.</p>
+<p>Please read the getting started guide for both <a class="xref" href="elasticsearch-net.html" title="Elasticsearch.Net - Low level client">Elasticsearch.Net</a> and <a class="xref" href="nest.html" title="NEST - High level client">NEST</a>.</p>
+<div class="position-relative"><h3><a id="_questions_bugs_comments_requests"></a>Questions, bugs, comments, requests</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/intro.asciidoc">edit</a></div>
+<p>All of these are more then welcome on the <a href="https://github.com/elastic/elasticsearch-net/issues" class="ulink" target="_top">github issues pages</a>! We try to at least reply within the same day.</p>
+<p>We also monitor question tagged with <a href="http://stackoverflow.com/questions/tagged/nest" class="ulink" target="_top"><em>nest</em> on stackoverflow</a> or
+<a href="http://stackoverflow.com/questions/tagged/elasticsearch-net" class="ulink" target="_top"><em>elasticsearch-net</em> on stackoverflow</a>, as well as <a href="https://discuss.elastic.co" class="ulink" target="_top">discussions on our discourse site</a></p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+</span>
+<span class="next">
+<a href="breaking-changes.html">Breaking Changes »</a>
+</span>
+</div>
+</body>
+</html>

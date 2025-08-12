@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Aliasing | Elasticsearch.Net and NEST: the .NET clients [1.x] | Elastic</title>
+<meta class="elastic" name="content" content="Aliasing | Elasticsearch.Net and NEST: the .NET clients [1.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [1.x]"/>
+<link rel="up" href="indices.html" title="Indices"/>
+<link rel="prev" href="indices.html" title="Indices"/>
+<link rel="next" href="analyze.html" title="Analyze"/>
+<meta class="elastic" name="product_version" content="1.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/.Net/1.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="1.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 5.x has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="indices.html">« Indices</a>
+</span>
+<span class="next">
+<a href="analyze.html">Analyze »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch.Net and NEST:    the .NET clients [1.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="indices.html">Indices</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Aliasing</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/indices/aliases.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="aliasing"></a>Aliasing</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/indices/aliases.asciidoc">edit</a></div>
+</div></div></div>
+<p>Adding/removing and updating aliases are also easy to do in NEST.
+For more information look at the <a href="http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/indices-aliases.html" class="ulink" target="_top">Alias documentation</a></p>
+<div class="position-relative"><h3><a id="_add"></a>Add</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/indices/aliases.asciidoc">edit</a></div>
+<div class="position-relative"><h4><a id="_fluent_syntax_2"></a>Fluent Syntax</h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/indices/aliases.asciidoc">edit</a></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">client.Alias(a =&gt; a
+    .Add(add =&gt; add
+        .Index("myindex")
+        .Alias("myalias")
+    )
+);</pre>
+</div>
+<div class="position-relative"><h4><a id="_object_initializer_syntax_8"></a>Object Initializer Syntax</h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/indices/aliases.asciidoc">edit</a></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var request = new AliasRequest
+{
+    Actions = new IAliasAction[]
+    {
+        new AliasAddAction
+        {
+            Add = new AliasAddOperation { Index = "myindex", Alias = "myalias" }
+        }
+    }
+};
+
+client.Alias(request);</pre>
+</div>
+<div class="position-relative"><h3><a id="_remove"></a>Remove</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/indices/aliases.asciidoc">edit</a></div>
+<div class="position-relative"><h4><a id="_fluent_syntax_3"></a>Fluent Syntax</h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/indices/aliases.asciidoc">edit</a></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">client.Alias(a =&gt; a
+    .Remove(remove =&gt; remove
+        .Index("myindex")
+        .Alias("myalias")
+    )
+);</pre>
+</div>
+<div class="position-relative"><h4><a id="_object_initializer_syntax_9"></a>Object Initializer Syntax</h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/indices/aliases.asciidoc">edit</a></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var request = new AliasRequest
+{
+    Actions = new IAliasAction[]
+    {
+        new AliasRemoveAction
+        {
+            Remove = new AliasRemoveOperation { Index = "myindex", Alias = "myalias" }
+        }
+    }
+};
+
+client.Alias(request);</pre>
+</div>
+<div class="position-relative"><h3><a id="_rename"></a>Rename</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/indices/aliases.asciidoc">edit</a></div>
+<p>To rename an alias, just do an Add and a Remove in the same operation. Elasticsearch will then atomically rename your alias:</p>
+<div class="position-relative"><h4><a id="_fluent_syntax_4"></a>Fluent Syntax</h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/indices/aliases.asciidoc">edit</a></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">client.Alias(a =&gt; a
+    .Add(add =&gt; add
+        .Index("myindex")
+        .Alias("newalias")
+    )
+    .Remove(remove =&gt; remove
+        .Index("myindex")
+        .Alias("oldalias")
+    )
+);</pre>
+</div>
+<div class="position-relative"><h4><a id="_object_initializer_syntax_10"></a>Object Initializer Syntax</h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/1.x/docs/nest/indices/aliases.asciidoc">edit</a></div>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var request = new AliasRequest
+{
+    Actions = new IAliasAction[]
+    {
+        new AliasAddAction
+        {
+            Add = new AliasAddOperation { Index = "myindex", Alias = "myalias" }
+        },
+        new AliasRemoveAction
+        {
+            Remove = new AliasRemoveOperation { Index = "myindex", Alias = "myalias" }
+        }
+    }
+};
+
+client.Alias(request);</pre>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="indices.html">« Indices</a>
+</span>
+<span class="next">
+<a href="analyze.html">Analyze »</a>
+</span>
+</div>
+</body>
+</html>

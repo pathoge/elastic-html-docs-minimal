@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Viewing the Topology Diagram | Packetbeat Reference [1.0.1] | Elastic</title>
+<meta class="elastic" name="content" content="Viewing the Topology Diagram | Packetbeat Reference [1.0.1]">
+
+<link rel="home" href="index.html" title="Packetbeat Reference [1.0.1]"/>
+<link rel="up" href="index.html" title="Packetbeat Reference [1.0.1]"/>
+<link rel="prev" href="_kibana_queries_and_filters.html" title="Kibana Queries and Filters"/>
+<link rel="next" href="_troubleshooting.html" title="Troubleshooting"/>
+<meta class="elastic" name="product_version" content="1.0.1"/>
+<meta class="elastic" name="product_name" content="Packetbeat"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Packetbeat/Reference/1.0.1"/>
+<meta name="DC.subject" content="Packetbeat"/>
+<meta name="DC.identifier" content="1.0.1"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 1.0.1 of Packetbeat has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="_kibana_queries_and_filters.html">« Kibana Queries and Filters</a>
+</span>
+<span class="next">
+<a href="_troubleshooting.html">Troubleshooting »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Packetbeat Reference [1.0.1]</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Viewing the Topology Diagram</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/packetbeat/docs/kibana3.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="_viewing_the_topology_diagram"></a>Viewing the Topology Diagram</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/packetbeat/docs/kibana3.asciidoc">edit</a></div>
+</div></div></div>
+<p>We currently recommend using Kibana 4 together with Packetbeat. However, the topology panel type is not yet available for Kibana 4. This panel type is implemented in a fork of Kibana 3 that was never merged
+(and never will be). When Kibana 4 adds support for plugins, the topology panel will be
+re-implemented as a plugin.</p>
+<p><span class="image"><img src="./images/topology_map.png" alt="Topology map"></span></p>
+<p>This page walks you through the steps required to install the forked Kibana 3
+and load the Packetbeat dashboards. You can install Kibana 3 on the same system
+as Kibana 4.</p>
+<div class="position-relative"><h3><a id="_downloading_the_kibana_3_fork"></a>Downloading the Kibana 3 Fork</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/packetbeat/docs/kibana3.asciidoc">edit</a></div>
+<p>Download and install the Kibana 3 fork by issuing the following commands:</p>
+<div class="pre_wrapper lang-shell">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-shell">curl -L -O https://github.com/packetbeat/kibana/releases/download/v3.1.2-pb/kibana-3.1.2-packetbeat.tar.gz
+tar -xzvf kibana-3.1.2-packetbeat.tar.gz</pre>
+</div>
+<p>Kibana 3 is a pure JavaScript application running fully in the browser. It
+doesn&#8217;t have or need a sever-side part like most web applications. Instead,
+you only needed a web server to serve the JavaScript files and the static
+resources. For example, you can use Python to create a simple web server:</p>
+<div class="pre_wrapper lang-shell">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-shell">cd kibana-3.1.2-packetbeat
+python -m SimpleHTTPServer</pre>
+</div>
+<p>Now point your browser to port 8000, and you should see the Kibana web
+interface. It will probably complain that it cannot reach Elasticsearch, like
+in the following screenshot:</p>
+<p><span class="image"><img src="./images/kibana_connection_failed.png" alt="Kibana connection failed"></span></p>
+<p>This is because
+<a href="http://en.wikipedia.org/wiki/Cross-origin_resource_sharing" class="ulink" target="_top">cross-origin resource sharing (CORS)</a> is
+disabled by default in recent versions of Elasticsearch to respect the "secure
+by default" philosophy. You can enable CORS by adding the following lines to the
+end of the <code class="literal">/etc/elasticsearch/elasticsearch.yml</code> file:</p>
+<div class="pre_wrapper lang-yaml">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-yaml">http.cors.enabled: true
+http.cors.allow-origin: http://localhost:8000</pre>
+</div>
+<p>Make sure that you replace <code class="literal">http://localhost:8000</code> with the URL under which you
+access Kibana up to the first slash. Restart Elasticsearch:</p>
+<div class="pre_wrapper lang-shell">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-shell">sudo /etc/init.d/elasticsearch restart</pre>
+</div>
+<p>And try again to access Kibana in your browser. You should now see
+Kibana&#8217;s welcome page.</p>
+<div class="position-relative"><h3><a id="_loading_packetbeat_dashboards"></a>Loading Packetbeat Dashboards</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/packetbeat/docs/kibana3.asciidoc">edit</a></div>
+<p>To load our sample Kibana 3 dashboards, use the following commands:</p>
+<div class="pre_wrapper lang-shell">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-shell">curl -L -O https://download.elastic.co/beats/packetbeat/packetbeat-dashboards-k3-1.0.0~Beta1.tar.gz
+tar xzvf packetbeat-dashboards-k3-1.0.0~Beta1.tar.gz
+cd packetbeat-dashboards-k3-1.0.0~Beta1/
+./load.sh localhost</pre>
+</div>
+<p>Make sure you replace <code class="literal">localhost</code> with the host of your Elasticsearch
+server.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="_kibana_queries_and_filters.html">« Kibana Queries and Filters</a>
+</span>
+<span class="next">
+<a href="_troubleshooting.html">Troubleshooting »</a>
+</span>
+</div>
+</body>
+</html>

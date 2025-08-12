@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    
+<meta charset="UTF-8">
+<title>Elasticsearch PHP Client [7.x] | Elastic</title>
+<meta class="elastic" name="content" content="Elasticsearch PHP Client [7.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch PHP Client [7.x]"/>
+<link rel="next" href="overview.html" title="Overview"/>
+<meta class="elastic" name="product_version" content="7.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/PHP/7.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="7.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://cdn.optimizely.com/js/18132920325.js"></script>
+    <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="/android-chrome-192x192.png" sizes="192x192">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="apple-mobile-web-app-title" content="Elastic">
+    <meta name="application-name" content="Elastic">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/mstile-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="naver-site-verification" content="936882c1853b701b3cef3721758d80535413dbfd" />
+    <meta name="yandex-verification" content="d8a47e95d0972434" />
+    <meta name="localized" content="true" />
+    <meta name="st:robots" content="follow,index" />
+    <meta property="og:image" content="https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/blt280217a63b82a734/6202d3378b1f312528798412/elastic-logo.svg" />
+    <meta property="og:image:width" content="500" />
+    <meta property="og:image:height" content="172" />
+    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon-precomposed" sizes="64x64" href="/favicon_64x64_16bit.png">
+    <link rel="apple-touch-icon-precomposed" sizes="32x32" href="/favicon_32x32.png">
+    <link rel="apple-touch-icon-precomposed" sizes="16x16" href="/favicon_16x16.png">
+    <!-- Give IE8 a fighting chance -->
+    <!--[if lt IE 9]>
+    <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+    <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+    <link rel="stylesheet" type="text/css" href="/guide/static/styles-v1.css" />
+  </head>
+
+  <!--© 2015-2025 Elasticsearch B.V. -->
+  <!-- All Elastic documentation is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License. -->
+  <!-- http://creativecommons.org/licenses/by-nc-nd/4.0/ -->
+
+  <body>
+    <!-- Google Tag Manager -->
+    <script>dataLayer = [];</script><noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-58RLH5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src= '//www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f); })(window,document,'script','dataLayer','GTM-58RLH5');</script>
+    <!-- End Google Tag Manager -->
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-12395217-16"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'UA-12395217-16');
+    </script>
+
+    <!-- Google Tag Manager for GA4 -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-KNJMG2M');</script>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KNJMG2M" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager for GA4-->
+
+    <div id='elastic-nav' style="display:none;"></div>
+    <script src='https://www.elastic.co/elastic-nav.js'></script>
+
+    <div class="main-container">
+      <section id="content" >
+        <div class="content-wrapper">
+
+          <section id="guide" lang="en">
+            <div class="container-fluid">
+              <div class="row pb-3">
+                <div class="col-12 order-2 col-md-4 order-md-1 col-lg-3 h-almost-full-md sticky-top-md" id="left_col">
+                  <!-- The TOC is appended here -->
+                </div>
+
+                <div class="col-12 order-1 col-md-8 order-md-2 col-lg-7 order-lg-2 guide-section" id="middle_col">
+                  <!-- start body -->
+                  
+<div class="page_header">
+<strong>IMPORTANT</strong>: No additional bug fixes or documentation updates
+will be released for this version. For the latest information, see the
+<a href="../current/index.html">current release documentation</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+</span>
+<span class="next">
+<a href="overview.html">Overview »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div id="breadcrumbs-go-here"></div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Elasticsearch PHP Client</h1></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<!--START_TOC-->
+<div class="toc">
+<ul class="toc"><li id="book_title"><span>PHP Client: <select id="live_versions"><option value="8.19">8.19</option><option value="7.x" selected>7.x</option><option value="other">other versions</option></select><span id="other_versions">other versions: <select><option value="8.19">8.19</option><option value="8.18">8.18</option><option value="8.17">8.17</option><option value="8.16">8.16</option><option value="8.15">8.15</option><option value="8.14">8.14</option><option value="8.13">8.13</option><option value="8.12">8.12</option><option value="8.11">8.11</option><option value="8.10">8.10</option><option value="8.9">8.9</option><option value="8.8">8.8</option><option value="8.7">8.7</option><option value="8.6">8.6</option><option value="8.5">8.5</option><option value="8.4">8.4</option><option value="8.3">8.3</option><option value="8.2">8.2</option><option value="8.1">8.1</option><option value="8.0">8.0</option><option value="7.17">7.17</option><option value="7.16">7.16</option><option value="7.x" selected>7.x</option><option value="6.x">6.x</option><option value="5.x">5.x</option><option value="2.x">2.x</option><option value="1.x">1.x</option><option value="0.4">0.4</option></select></span></li><li><span class="chapter"><a href="overview.html">Overview</a></span>
+<ul>
+<li><span class="section"><a href="community_dsls.html">Community DSLs</a></span>
+</li>
+<li><span class="section"><a href="community-integrations.html">Community Integrations</a></span>
+</li>
+<li><span class="section"><a href="breaking_changes.html">Breaking changes from 6.x</a></span>
+</li>
+</ul>
+</li>
+<li><span class="chapter"><a href="installation.html">Installation</a></span>
+</li>
+<li><span class="chapter"><a href="connceting.html">Connecting</a></span>
+</li>
+<li><span class="chapter"><a href="configuration.html">Configuration</a></span>
+<ul>
+<li><span class="section"><a href="php_json_objects.html">Dealing with JSON arrays and objects in PHP</a></span>
+</li>
+<li><span class="section"><a href="host-config.html">Host Configuration</a></span>
+</li>
+<li><span class="section"><a href="set-retries.html">Set retries</a></span>
+</li>
+<li><span class="section"><a href="http-meta-data.html">HTTP Meta Data</a></span>
+</li>
+<li><span class="section"><a href="enabling_logger.html">Enabling the Logger</a></span>
+</li>
+<li><span class="section"><a href="http-handler-config.html">Configure the HTTP Handler</a></span>
+</li>
+<li><span class="section"><a href="namespaces.html">Namespaces</a></span>
+</li>
+<li><span class="section"><a href="connection_pool.html">Connection Pool</a></span>
+</li>
+<li><span class="section"><a href="selectors.html">Selectors</a></span>
+</li>
+<li><span class="section"><a href="serializers.html">Serializers</a></span>
+</li>
+<li><span class="section"><a href="connection-factory.html">Setting a custom ConnectionFactory</a></span>
+</li>
+<li><span class="section"><a href="endpoint-closure.html">Set the Endpoint closure</a></span>
+</li>
+<li><span class="section"><a href="per_request_configuration.html">Per-request configuration</a></span>
+</li>
+<li><span class="section"><a href="future_mode.html">Future Mode</a></span>
+</li>
+</ul>
+</li>
+<li><span class="chapter"><a href="operations.html">Operations</a></span>
+<ul>
+<li><span class="section"><a href="index_management.html">Index management operations</a></span>
+</li>
+<li><span class="section"><a href="search_operations.html">Search operations</a></span>
+</li>
+<li><span class="section"><a href="indexing_documents.html">Indexing documents</a></span>
+</li>
+<li><span class="section"><a href="getting_documents.html">Getting documents</a></span>
+</li>
+<li><span class="section"><a href="updating_documents.html">Updating documents</a></span>
+</li>
+<li><span class="section"><a href="deleting_documents.html">Deleting documents</a></span>
+</li>
+</ul>
+</li>
+<li><span class="chapter"><a href="ElasticsearchPHP_Endpoints.html">Reference - Endpoints</a></span>
+<ul>
+<li><span class="section"><a href="Elasticsearch_Client.html">Elasticsearch\Client</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_ClientBuilder.html">Elasticsearch\ClientBuilder</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_AsyncSearchNamespace.html">Elasticsearch\Namespaces\AsyncSearchNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_AutoscalingNamespace.html">Elasticsearch\Namespaces\AutoscalingNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_CatNamespace.html">Elasticsearch\Namespaces\CatNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_CcrNamespace.html">Elasticsearch\Namespaces\CcrNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_ClusterNamespace.html">Elasticsearch\Namespaces\ClusterNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_DanglingIndicesNamespace.html">Elasticsearch\Namespaces\DanglingIndicesNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_DataFrameTransformDeprecatedNamespace.html">Elasticsearch\Namespaces\DataFrameTransformDeprecatedNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_EnrichNamespace.html">Elasticsearch\Namespaces\EnrichNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_EqlNamespace.html">Elasticsearch\Namespaces\EqlNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_FeaturesNamespace.html">Elasticsearch\Namespaces\FeaturesNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_GraphNamespace.html">Elasticsearch\Namespaces\GraphNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_IlmNamespace.html">Elasticsearch\Namespaces\IlmNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_IndicesNamespace.html">Elasticsearch\Namespaces\IndicesNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_IngestNamespace.html">Elasticsearch\Namespaces\IngestNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_LicenseNamespace.html">Elasticsearch\Namespaces\LicenseNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_LogstashNamespace.html">Elasticsearch\Namespaces\LogstashNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_MigrationNamespace.html">Elasticsearch\Namespaces\MigrationNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_MlNamespace.html">Elasticsearch\Namespaces\MlNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_MonitoringNamespace.html">Elasticsearch\Namespaces\MonitoringNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_NodesNamespace.html">Elasticsearch\Namespaces\NodesNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_RollupNamespace.html">Elasticsearch\Namespaces\RollupNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_SearchableSnapshotsNamespace.html">Elasticsearch\Namespaces\SearchableSnapshotsNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_SecurityNamespace.html">Elasticsearch\Namespaces\SecurityNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_SlmNamespace.html">Elasticsearch\Namespaces\SlmNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_SnapshotNamespace.html">Elasticsearch\Namespaces\SnapshotNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_SqlNamespace.html">Elasticsearch\Namespaces\SqlNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_SslNamespace.html">Elasticsearch\Namespaces\SslNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_TasksNamespace.html">Elasticsearch\Namespaces\TasksNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_TextStructureNamespace.html">Elasticsearch\Namespaces\TextStructureNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_TransformNamespace.html">Elasticsearch\Namespaces\TransformNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_WatcherNamespace.html">Elasticsearch\Namespaces\WatcherNamespace</a></span>
+</li>
+<li><span class="section"><a href="Elasticsearch_Namespaces_XpackNamespace.html">Elasticsearch\Namespaces\XpackNamespace</a></span>
+</li>
+</ul>
+</li>
+<li><span class="chapter"><a href="client-helpers.html">Client helpers</a></span>
+</li>
+<li><span class="chapter"><a href="release-notes.html">Release notes</a></span>
+</li>
+</ul>
+</div>
+<!--END_TOC-->
+
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/elasticsearch/clients/php">latest documentation</a>.
+</div>
+
+
+
+
+
+
+
+
+
+
+
+</div>
+</div><div class="navfooter">
+<span class="prev">
+</span>
+<span class="next">
+<a href="overview.html">Overview »</a>
+</span>
+</div>
+
+                  <!-- end body -->
+                </div>
+
+                <div class="col-12 order-3 col-lg-2 order-lg-3 h-almost-full-lg sticky-top-lg" id="right_col">
+                  <div id="sticky_content">
+                    <!-- The OTP is appended here -->
+                    <div class="row">
+                      <div class="col-0 col-md-4 col-lg-0" id="bottom_left_col"></div>
+                      <div class="col-12 col-md-8 col-lg-12">
+                        <div id="rtpcontainer">
+                          <div class="mktg-promo" id="most-popular">
+                            <p class="aside-heading">Most Popular</p>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/getting-started-elasticsearch?page=docs&placement=top-video">
+                                <p class="mb-0">Get Started with Elasticsearch</p>
+                              </a>
+                            </div>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/getting-started-kibana?page=docs&placement=top-video">
+                                <p class="mb-0">Intro to Kibana</p>
+                              </a>
+                            </div>
+                            <div class="pb-2">
+                              <p class="media-type">Video</p>
+                              <a href="https://www.elastic.co/webinars/introduction-elk-stack?page=docs&placement=top-video">
+                                <p class="mb-0">ELK for Logs & Metrics</p>
+                              </a>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Feedback widget -->
+                        <div id="feedbackWidgetContainer"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+
+        <div id='elastic-footer'></div>
+        <script src='https://www.elastic.co/elastic-footer.js'></script>
+        <!-- Footer Section end-->
+
+      </section>
+    </div>
+
+    <!-- Feedback modal -->
+    <div id="feedbackModalContainer"></div>
+
+    <script src="/guide/static/jquery.js"></script>
+    <script type="text/javascript" src="/guide/static/docs-v1.js"></script>
+    <script type="text/javascript">
+  window.initial_state = {}</script>
+  </body>
+</html>

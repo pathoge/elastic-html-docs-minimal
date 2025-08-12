@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Create an API client | Elastic Cloud Enterprise Reference [3.8] | Elastic</title>
+<meta class="elastic" name="content" content="Create an API client | Elastic Cloud Enterprise Reference [3.8]">
+
+<link rel="home" href="index.html" title="Elastic Cloud Enterprise Reference [3.8]"/>
+<link rel="up" href="ece-api-access.html" title="How to access the API"/>
+<link rel="prev" href="ece-api-terraform.html" title="Access the API using the Elastic Cloud Terraform provider"/>
+<link rel="next" href="ece-restful-api-examples.html" title="API examples"/>
+<meta class="elastic" name="product_version" content="3.8"/>
+<meta class="elastic" name="product_name" content="ECE"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/CloudEnterprise/Reference/3.8"/>
+<meta name="DC.subject" content="ECE"/>
+<meta name="DC.identifier" content="3.8"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ece-api-terraform.html">« Access the API using the Elastic Cloud Terraform provider</a>
+</span>
+<span class="next">
+<a href="ece-restful-api-examples.html">API examples »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Cloud Enterprise Reference [3.8]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ece-restful-api.html">RESTful API</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ece-api-access.html">How to access the API</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Create an API client</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-api-client-create.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/cloud/cloud-enterprise/ece-api-generate-client">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ece-api-generate-client"></a>Create an API client</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/cloud-enterprise/ce-api-client-create.asciidoc">edit</a></div>
+</div></div></div>
+<p>You can build an API client in the language of your choice or use your favorite OpenAPI-enabled development tool.</p>
+<p>You can obtain the RESTful API specification directly from Elastic Cloud Enterprise:</p>
+<div class="pre_wrapper lang-sh">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-sh">curl -k -X GET -H "Authorization: Bearer TOKEN" https://$COORDINATOR_HOST:12443/api/v1/api-docs/swagger.json</pre>
+</div>
+<div class="variablelist">
+<dl class="variablelist">
+<dt>
+<span class="term">
+<code class="literal">TOKEN</code>
+</span>
+</dt>
+<dd>
+A token for a user with sufficient privileges, such as the <code class="literal">admin</code> user.
+</dd>
+</dl>
+</div>
+<p>We use the OpenAPI specification to generate our own API Reference, but you can also use it for automation and to develop your own software layer around Elastic Cloud Enterprise. For example, you can use the API specification in the <a href="https://editor.swagger.io" class="ulink" target="_top">Swagger Editor</a> to read through our reference content and to generate a client in many different languages.</p>
+<p>To learn more, check <a href="/blog/generating-an-elastic-cloud-enterprise-client" class="ulink" target="_top">Generating an Elastic Cloud Enterprise Client</a>.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ece-api-terraform.html">« Access the API using the Elastic Cloud Terraform provider</a>
+</span>
+<span class="next">
+<a href="ece-restful-api-examples.html">API examples »</a>
+</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>X-Pack Watcher Troubleshooting | X-Pack for the Elastic Stack [6.2] | Elastic</title>
+<meta class="elastic" name="content" content="X-Pack Watcher Troubleshooting | X-Pack for the Elastic Stack [6.2]">
+
+<link rel="home" href="index.html" title="X-Pack for the Elastic Stack [6.2]"/>
+<link rel="up" href="xpack-troubleshooting.html" title="Troubleshooting"/>
+<link rel="prev" href="trb-security-setup.html" title="Setup-passwords command fails due to connection failure"/>
+<link rel="next" href="monitoring-troubleshooting.html" title="X-Pack monitoring Troubleshooting"/>
+<meta class="elastic" name="product_version" content="6.2"/>
+<meta class="elastic" name="product_name" content="X-Pack"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/XPack/Reference/6.2"/>
+<meta name="DC.subject" content="X-Pack"/>
+<meta name="DC.identifier" content="6.2"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 6.2 of the Elastic Stack has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+<a href="https://www.elastic.co/guide/index.html">current release documentation</a>.
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="trb-security-setup.html">« Setup-passwords command fails due to connection failure</a>
+</span>
+<span class="next">
+<a href="monitoring-troubleshooting.html">X-Pack monitoring Troubleshooting »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">X-Pack for the Elastic Stack [6.2]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="xpack-troubleshooting.html">Troubleshooting</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>X-Pack Watcher Troubleshooting</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/watcher/troubleshooting.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="watcher-troubleshooting"></a>X-Pack Watcher Troubleshooting</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/watcher/troubleshooting.asciidoc">edit</a></div>
+</div></div></div>
+
+<div class="position-relative"><h3><a id="_dynamic_mapping_error_when_trying_to_add_a_watch"></a>Dynamic Mapping Error When Trying to Add a Watch</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/watcher/troubleshooting.asciidoc">edit</a></div>
+<p>If you get the <em>Dynamic Mapping is Disabled</em> error when you try to add a watch,
+verify that the index mappings for the <code class="literal">.watches</code> index are available. You can
+do that by submitting the following request:</p>
+<div class="pre_wrapper lang-console">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-console">GET .watches/_mapping</pre>
+</div>
+<div class="console_widget" data-snippet="snippets/81.console"></div>
+<p>If the index mappings are missing, follow these steps to restore the correct
+mappings:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Stop the Elasticsearch node.
+</li>
+<li class="listitem">
+Add <code class="literal">xpack.watcher.index.rest.direct_access : true</code> to <code class="literal">elasticsearch.yml</code>.
+</li>
+<li class="listitem">
+Restart the Elasticsearch node.
+</li>
+<li class="listitem">
+<p>Delete the <code class="literal">.watches</code> index:</p>
+<div class="pre_wrapper lang-js">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-js">DELETE .watches</pre>
+</div>
+</li>
+<li class="listitem">
+<p>Disable direct access to the <code class="literal">.watches</code> index:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+Stop the Elasticsearch node.
+</li>
+<li class="listitem">
+Remove <code class="literal">xpack.watcher.index.rest.direct_access : true</code> from <code class="literal">elasticsearch.yml</code>.
+</li>
+<li class="listitem">
+Restart the Elasticsearch node.
+</li>
+</ol>
+</div>
+</li>
+</ol>
+</div>
+<div class="position-relative"><h3><a id="_unable_to_send_email"></a>Unable to Send Email</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/watcher/troubleshooting.asciidoc">edit</a></div>
+<p>If you get an authentication error indicating that you need to continue the
+sign-in process from a web browser when Watcher attempts to send email, you need
+to configure Gmail to
+<a href="https://support.google.com/accounts/answer/6010255?hl=en" class="ulink" target="_top">Allow Less Secure Apps to access your account</a>.</p>
+<p>If you have two-step verification enabled for your email account, you must
+generate and use an App Specific password to send email from Watcher. For more
+information, see:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Gmail: <a href="https://support.google.com/accounts/answer/185833?hl=en" class="ulink" target="_top">Sign in using App Passwords</a>
+</li>
+<li class="listitem">
+Outlook.com: <a href="http://windows.microsoft.com/en-us/windows/app-passwords-two-step-verification" class="ulink" target="_top">App passwords and two-step verification</a>
+</li>
+</ul>
+</div>
+<div class="position-relative"><h3><a id="_watcher_not_responsive"></a>Watcher Not Responsive</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/watcher/troubleshooting.asciidoc">edit</a></div>
+<p>Keep in mind that there&#8217;s no built-in validation of scripts that you add to a
+watch. Buggy or deliberately malicious scripts can negatively impact Watcher
+performance. For example, if you add multiple watches with buggy script
+conditions in a short period of time, Watcher might be temporarily unable to
+process watches until the bad watches time out.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="trb-security-setup.html">« Setup-passwords command fails due to connection failure</a>
+</span>
+<span class="next">
+<a href="monitoring-troubleshooting.html">X-Pack monitoring Troubleshooting »</a>
+</span>
+</div>
+</body>
+</html>

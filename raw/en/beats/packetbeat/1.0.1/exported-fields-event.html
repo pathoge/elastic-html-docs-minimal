@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Event Fields | Packetbeat Reference [1.0.1] | Elastic</title>
+<meta class="elastic" name="content" content="Event Fields | Packetbeat Reference [1.0.1]">
+
+<link rel="home" href="index.html" title="Packetbeat Reference [1.0.1]"/>
+<link rel="up" href="exported-fields.html" title="Exported Fields"/>
+<link rel="prev" href="exported-fields.html" title="Exported Fields"/>
+<link rel="next" href="exported-fields-dns.html" title="DNS Fields"/>
+<meta class="elastic" name="product_version" content="1.0.1"/>
+<meta class="elastic" name="product_name" content="Packetbeat"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Packetbeat/Reference/1.0.1"/>
+<meta name="DC.subject" content="Packetbeat"/>
+<meta name="DC.identifier" content="1.0.1"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 1.0.1 of Packetbeat has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="exported-fields.html">« Exported Fields</a>
+</span>
+<span class="next">
+<a href="exported-fields-dns.html">DNS Fields »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Packetbeat Reference [1.0.1]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="exported-fields.html">Exported Fields</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Event Fields</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/packetbeat/docs/fields.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="exported-fields-event"></a>Event Fields</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/packetbeat/docs/fields.asciidoc">edit</a></div>
+</div></div></div>
+<p>These fields contain data about the transaction itself.</p>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_timestamp"></a>@timestamp</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/packetbeat/docs/fields.asciidoc">edit</a></div>
+</div></div></div>
+<p>type: date</p>
+<p>example: 2015-01-24 14:06:05.071000</p>
+<p>format: YYYY-MM-DDTHH:MM:SS.milliZ</p>
+<p>required: True</p>
+<p>The timestamp of the event, as measured either by the Beat or by a common collector point. The precision is in milliseconds. The timezone is UTC.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_type_2"></a>type</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/packetbeat/docs/fields.asciidoc">edit</a></div>
+</div></div></div>
+<p>required: True</p>
+<p>The type of the transaction (for example, HTTP, MySQL, Redis, or RUM).</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_count"></a>count</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/packetbeat/docs/fields.asciidoc">edit</a></div>
+</div></div></div>
+<p>type: int</p>
+<p>required: True</p>
+<p>A count of the number of transactions that this event represents. This is generally the inverse of the sampling rate. For example, for a sample rate of 1/10, the count is 10. The count is used by the UIs to return estimated values.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_direction"></a>direction</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/packetbeat/docs/fields.asciidoc">edit</a></div>
+</div></div></div>
+<p>required: True</p>
+<p>Indicates whether the transaction is inbound (emitted by server) or outbound (emitted by the client). Values can be in or out. No defaults.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_status"></a>status</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/packetbeat/docs/fields.asciidoc">edit</a></div>
+</div></div></div>
+<p>required: True</p>
+<p>The high level status of the transaction. The way to compute this value depends on the protocol, but the result has a meaning independent of the protocol.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_method"></a>method</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/packetbeat/docs/fields.asciidoc">edit</a></div>
+</div></div></div>
+<p>The command/verb/method of the transaction. For HTTP, this is the method name (GET, POST, PUT, and so on), for SQL this is the verb (SELECT, UPDATE, DELETE, and so on).</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_resource"></a>resource</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/packetbeat/docs/fields.asciidoc">edit</a></div>
+</div></div></div>
+<p>The logical resource that this transaction refers to. For HTTP, this is the URL path up to the last slash (/). For example, if the URL is <code class="literal">/users/1</code>, the resource is <code class="literal">/users</code>. For databases, the resource is typically the table name. The field is not filled for all transaction types.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_path"></a>path</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/packetbeat/docs/fields.asciidoc">edit</a></div>
+</div></div></div>
+<p>required: True</p>
+<p>The path the transaction refers to. For HTTP, this is the URL. For SQL databases, this is the table name. For key-value stores, this is the key.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_query"></a>query</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/packetbeat/docs/fields.asciidoc">edit</a></div>
+</div></div></div>
+<p>type: string</p>
+<p>The query in a human readable format. For HTTP, it will typically be something like <code class="literal">GET /users/_search?name=test</code>. For MySQL, it is something like <code class="literal">SELECT id from users where name=test</code>.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_params"></a>params</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/packetbeat/docs/fields.asciidoc">edit</a></div>
+</div></div></div>
+<p>The request parameters. For HTTP, these are the POST or GET parameters. For Thrift-RPC, these are the parameters from the request.</p>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_notes"></a>notes</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/beats/edit/1.0.1/packetbeat/docs/fields.asciidoc">edit</a></div>
+</div></div></div>
+<p>Messages from Packetbeat itself. This field usually contains error messages for interpreting the raw data. This information can be helpful for troubleshooting.</p>
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="exported-fields.html">« Exported Fields</a>
+</span>
+<span class="next">
+<a href="exported-fields-dns.html">DNS Fields »</a>
+</span>
+</div>
+</body>
+</html>

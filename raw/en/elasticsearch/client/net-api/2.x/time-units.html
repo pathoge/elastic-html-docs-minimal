@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Time units | Elasticsearch.Net and NEST: the .NET clients [2.x] | Elastic</title>
+<meta class="elastic" name="content" content="Time units | Elasticsearch.Net and NEST: the .NET clients [2.x]">
+
+<link rel="home" href="index.html" title="Elasticsearch.Net and NEST: the .NET clients [2.x]"/>
+<link rel="up" href="common-types.html" title="Common Types"/>
+<link rel="prev" href="common-types.html" title="Common Types"/>
+<link rel="next" href="distance-units.html" title="Distance units"/>
+<meta class="elastic" name="product_version" content="2.x"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/.Net/2.x"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="2.x"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 5.x has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+  <a href="../current/index.html">current release documentation</a>. 
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="common-types.html">« Common Types</a>
+</span>
+<span class="next">
+<a href="distance-units.html">Distance units »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elasticsearch.Net and NEST:  the .NET clients [2.x]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="nest.html">NEST - High level client</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="common-types.html">Common Types</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Time units</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/common-options/time-unit/time-units.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="time-units"></a>Time units</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/common-options/time-unit/time-units.asciidoc">edit</a></div>
+</div></div></div>
+<p>Whenever durations need to be specified, eg for a timeout parameter, the duration can be specified
+as a whole number representing time in milliseconds, or as a time value like <code class="literal">2d</code> for 2 days.</p>
+<p>NEST uses a <code class="literal">Time</code> type to strongly type this and there are several ways to construct one.</p>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_constructor_3"></a>Constructor</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/common-options/time-unit/time-units.asciidoc">edit</a></div>
+</div></div></div>
+<p>The most straight forward way to construct a <code class="literal">Time</code> is through its constructor</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">var unitString = new Time("2d");
+var unitComposed = new Time(2, Nest.TimeUnit.Day);
+var unitTimeSpan = new Time(TimeSpan.FromDays(2));
+var unitMilliseconds = new Time(1000 * 60 * 60 * 24 * 2);</pre>
+</div>
+<p>When serializing Time constructed from</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+a string
+</li>
+<li class="listitem">
+milliseconds (as a double)
+</li>
+<li class="listitem">
+composition of factor and interval
+</li>
+<li class="listitem">
+a <code class="literal">TimeSpan</code>
+</li>
+</ul>
+</div>
+<p>the expression will be serialized to a time unit string composed of the factor and interval e.g. <code class="literal">2d</code></p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">Expect("2d")
+    .WhenSerializing(unitString)
+    .WhenSerializing(unitComposed)
+    .WhenSerializing(unitTimeSpan)
+    .WhenSerializing(unitMilliseconds);</pre>
+</div>
+<p>The <code class="literal">Milliseconds</code> property on <code class="literal">Time</code> is calculated even when not using the constructor that takes a double</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">unitMilliseconds.Milliseconds.Should().Be(1000*60*60*24*2);
+unitComposed.Milliseconds.Should().Be(1000*60*60*24*2);
+unitTimeSpan.Milliseconds.Should().Be(1000*60*60*24*2);
+unitString.Milliseconds.Should().Be(1000*60*60*24*2);</pre>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_implicit_conversion_6"></a>Implicit conversion</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/common-options/time-unit/time-units.asciidoc">edit</a></div>
+</div></div></div>
+<p>Alternatively to using the constructor, <code class="literal">string</code>, <code class="literal">TimeSpan</code> and <code class="literal">double</code> can be implicitly converted to <code class="literal">Time</code></p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">Time oneAndHalfYear = "1.5y";
+Time twoWeeks = TimeSpan.FromDays(14);
+Time twoDays = 1000*60*60*24*2;
+
+Expect("1.5y").WhenSerializing(oneAndHalfYear);
+Expect("2w").WhenSerializing(twoWeeks);
+Expect("2d").WhenSerializing(twoDays);
+
+Time oneAndHalfYear = "1.5y";
+Time twoWeeks = TimeSpan.FromDays(14);
+Time twoDays = 1000*60*60*24*2;</pre>
+</div>
+<p>Milliseconds are calculated even when values are not passed as long&#8230;&#8203;</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">twoWeeks.Milliseconds.Should().BeGreaterThan(1);</pre>
+</div>
+<p>&#8230;&#8203;<span class="strong strong"><strong>except</strong></span> when dealing with years or months, whose millsecond value cannot
+be calculated <span class="strong strong"><strong>accurately</strong></span>, since they are not fixed durations. For instance,
+30 vs 31 vs 28 days in a month, or 366 vs 365 days in a year.
+In this instance, Milliseconds will be -1.</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">oneAndHalfYear.Milliseconds.Should().Be(-1);</pre>
+</div>
+<p>This allows you to do comparisons on the expressions</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">oneAndHalfYear.Should().BeGreaterThan(twoWeeks);
+(oneAndHalfYear &gt; twoWeeks).Should().BeTrue();
+(oneAndHalfYear &gt;= twoWeeks).Should().BeTrue();
+
+(twoDays != null).Should().BeTrue();
+(twoDays &gt;= new Time("2d")).Should().BeTrue();
+
+twoDays.Should().BeLessThan(twoWeeks);
+(twoDays &lt; twoWeeks).Should().BeTrue();
+(twoDays &lt;= twoWeeks).Should().BeTrue();
+(twoDays &lt;= new Time("2d")).Should().BeTrue();</pre>
+</div>
+<p>And assert equality</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">twoDays.Should().Be(new Time("2d"));
+(twoDays == new Time("2d")).Should().BeTrue();
+(twoDays != new Time("2.1d")).Should().BeTrue();
+
+(new Time("2.1d") == new Time(TimeSpan.FromDays(2.1))).Should().BeTrue();
+(new Time("1") == new Time(1)).Should().BeTrue();
+(new Time("-1") == new Time(-1)).Should().BeTrue();</pre>
+</div>
+</div>
+
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h3 class="title"><a id="_units_of_time"></a>Units of Time</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/elasticsearch-net/edit/2.x/docs/common-options/time-unit/time-units.asciidoc">edit</a></div>
+</div></div></div>
+<p>Units of <code class="literal">Time</code> are specified as a union of either a <code class="literal">DateInterval</code> or <code class="literal">Time</code>,
+both of which implicitly convert to the <code class="literal">Union</code> of these two.</p>
+<div class="pre_wrapper lang-csharp">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-csharp">Expect("month").WhenSerializing&lt;Union&lt;DateInterval, Time&gt;&gt;(DateInterval.Month);
+Expect("day").WhenSerializing&lt;Union&lt;DateInterval, Time&gt;&gt;(DateInterval.Day);
+Expect("hour").WhenSerializing&lt;Union&lt;DateInterval, Time&gt;&gt;(DateInterval.Hour);
+Expect("minute").WhenSerializing&lt;Union&lt;DateInterval, Time&gt;&gt;(DateInterval.Minute);
+Expect("quarter").WhenSerializing&lt;Union&lt;DateInterval, Time&gt;&gt;(DateInterval.Quarter);
+Expect("second").WhenSerializing&lt;Union&lt;DateInterval, Time&gt;&gt;(DateInterval.Second);
+Expect("week").WhenSerializing&lt;Union&lt;DateInterval, Time&gt;&gt;(DateInterval.Week);
+Expect("year").WhenSerializing&lt;Union&lt;DateInterval, Time&gt;&gt;(DateInterval.Year);
+
+Expect("2d").WhenSerializing&lt;Union&lt;DateInterval, Time&gt;&gt;((Time)"2d");
+Expect("1.15714285714286w").WhenSerializing&lt;Union&lt;DateInterval, Time&gt;&gt;((Time)TimeSpan.FromDays(8.1));</pre>
+</div>
+</div>
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="common-types.html">« Common Types</a>
+</span>
+<span class="next">
+<a href="distance-units.html">Distance units »</a>
+</span>
+</div>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Running Topbeat | Topbeat Reference [1.0.1] | Elastic</title>
+<meta class="elastic" name="content" content="Running Topbeat | Topbeat Reference [1.0.1]">
+
+<link rel="home" href="index.html" title="Topbeat Reference [1.0.1]"/>
+<link rel="up" href="topbeat-getting-started.html" title="Getting Started"/>
+<link rel="prev" href="topbeat-template.html" title="Loading the Index Template in Elasticsearch"/>
+<link rel="next" href="_testing_the_topbeat_installation.html" title="Testing the Topbeat Installation"/>
+<meta class="elastic" name="product_version" content="1.0.1"/>
+<meta class="elastic" name="product_name" content="Topbeat"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/Topbeat/Reference/1.0.1"/>
+<meta name="DC.subject" content="Topbeat"/>
+<meta name="DC.identifier" content="1.0.1"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+Topbeat was replaced by <a href="https://www.elastic.co/products/beats/metricbeat">
+Metricbeat</a> in 5.0. To learn more about Metricbeat, see the
+<a href="https://www.elastic.co/guide/en/beats/metricbeat/current/index.html">
+Metricbeat documentation</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="topbeat-template.html">« Loading the Index Template in Elasticsearch</a>
+</span>
+<span class="next">
+<a href="_testing_the_topbeat_installation.html">Testing the Topbeat Installation »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Topbeat Reference [1.0.1]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="topbeat-getting-started.html">Getting Started</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Running Topbeat</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/beats/edit/1.0.1/topbeat/docs/gettingstarted.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="_running_topbeat"></a>Running Topbeat</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/beats/edit/1.0.1/topbeat/docs/gettingstarted.asciidoc">edit</a></div>
+</div></div></div>
+<p>Run Topbeat by issuing the following command:</p>
+<p><span class="strong strong"><strong>deb:</strong></span></p>
+<div class="pre_wrapper lang-shell">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-shell">sudo /etc/init.d/topbeat start</pre>
+</div>
+<p><span class="strong strong"><strong>rpm:</strong></span></p>
+<div class="pre_wrapper lang-shell">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-shell">sudo /etc/init.d/topbeat start</pre>
+</div>
+<p><span class="strong strong"><strong>mac:</strong></span></p>
+<div class="pre_wrapper lang-shell">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-shell">sudo ./topbeat -e -c topbeat.yml -d "publish"</pre>
+</div>
+<p><span class="strong strong"><strong>win:</strong></span></p>
+<div class="pre_wrapper lang-shell">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-shell">PS C:\Program Files\Topbeat&gt; Start-Service topbeat</pre>
+</div>
+<p>By default the log files are stored in <code class="literal">C:\ProgramData\topbeat\Logs</code>.</p>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>On Windows, statistics about system load and swap usage are currently
+not captured.</p>
+</div>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="topbeat-template.html">« Loading the Index Template in Elasticsearch</a>
+</span>
+<span class="next">
+<a href="_testing_the_topbeat_installation.html">Testing the Topbeat Installation »</a>
+</span>
+</div>
+</body>
+</html>

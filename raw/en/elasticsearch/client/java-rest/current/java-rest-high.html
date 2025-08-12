@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Java High Level REST Client | Java REST Client [7.17] | Elastic</title>
+<meta class="elastic" name="content" content="Java High Level REST Client | Java REST Client [7.17]">
+
+<link rel="home" href="index.html" title="Java REST Client [7.17]"/>
+<link rel="up" href="index.html" title="Java REST Client [7.17]"/>
+<link rel="prev" href="java-rest-overview.html" title="Overview"/>
+<link rel="next" href="java-rest-high-getting-started.html" title="Getting started"/>
+<meta class="elastic" name="product_version" content="7.17"/>
+<meta class="elastic" name="product_name" content="Clients"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Clients/JavaREST/7.17"/>
+<meta name="DC.subject" content="Clients"/>
+<meta name="DC.identifier" content="7.17"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Deprecated in 7.15.0. 
+</p>  
+<p>
+  The Java REST Client is deprecated in favor of the 
+  <a href="https://www.elastic.co/guide/en/elasticsearch/client/java-api-client/current/index.html">Java API Client</a>.
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="java-rest-overview.html">« Overview</a>
+</span>
+<span class="next">
+<a href="java-rest-high-getting-started.html">Getting started »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Java REST Client [7.17]</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Java High Level REST Client</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/elasticsearch/edit/7.17/docs/java-rest/high-level/index.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="part">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="java-rest-high"></a>Java High Level REST Client</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/elasticsearch/edit/7.17/docs/java-rest/high-level/index.asciidoc">edit</a></div>
+</div></div></div>
+<div class="openblock partintro">
+<div class="content">
+<div class="warning admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p class="admon_title">Deprecated in 7.15.0.</p>
+<p>The High Level REST Client is deprecated in favour of the <a href="/guide/en/elasticsearch/client/java-api-client/7.17/index.html" class="ulink" target="_top">Java API Client</a>.</p>
+</div>
+</div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>The High Level Rest Client version 7.17 can work with Elasticsearch <code class="literal">8.x</code> with <a class="xref" href="java-rest-high-compatibility.html" title="Compatibility">compatibility mode enabled</a>.</p>
+</div>
+</div>
+<p>The Java High Level REST Client works on top of the Java Low Level REST client.
+Its main goal is to expose API specific methods, that accept request objects as
+an argument and return response objects, so that request marshalling and
+response un-marshalling is handled by the client itself.</p>
+<p>Each API can be called synchronously or asynchronously. The synchronous
+methods return a response object, while the asynchronous methods, whose names
+end with the <code class="literal">async</code> suffix, require a listener argument that is notified
+(on the thread pool managed by the low level client) once a response or an
+error is received.</p>
+<p>The Java High Level REST Client depends on the Elasticsearch core project.
+It accepts the same request arguments as the <code class="literal">TransportClient</code> and returns
+the same response objects.</p>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="java-rest-overview.html">« Overview</a>
+</span>
+<span class="next">
+<a href="java-rest-high-getting-started.html">Getting started »</a>
+</span>
+</div>
+</body>
+</html>

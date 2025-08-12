@@ -1,0 +1,22 @@
+{
+  "console": {
+    "total": 4738,
+    "alternatives": {
+      "php": {
+        "found": 73
+      },
+      "python": {
+        "found": 3675
+      },
+      "ruby": {
+        "found": 2516
+      },
+      "go": {
+        "found": 196
+      },
+      "js": {
+        "found": 3707
+      }
+    }
+  }
+}

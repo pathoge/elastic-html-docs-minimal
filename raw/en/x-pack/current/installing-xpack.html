@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Installing X-Pack | X-Pack for the Elastic Stack [6.2] | Elastic</title>
+<meta class="elastic" name="content" content="Installing X-Pack | X-Pack for the Elastic Stack [6.2]">
+
+<link rel="home" href="index.html" title="X-Pack for the Elastic Stack [6.2]"/>
+<link rel="up" href="xpack-setup.html" title="Setting Up X-Pack"/>
+<link rel="prev" href="xpack-setup.html" title="Setting Up X-Pack"/>
+<link rel="next" href="xpack-upgrading.html" title="Upgrading X-Pack"/>
+<meta class="elastic" name="product_version" content="6.2"/>
+<meta class="elastic" name="product_name" content="X-Pack"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/XPack/Reference/6.2"/>
+<meta name="DC.subject" content="X-Pack"/>
+<meta name="DC.identifier" content="6.2"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 6.2 of the Elastic Stack has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+<a href="https://www.elastic.co/guide/index.html">current release documentation</a>.
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="xpack-setup.html">« Setting Up X-Pack</a>
+</span>
+<span class="next">
+<a href="xpack-upgrading.html">Upgrading X-Pack »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">X-Pack for the Elastic Stack [6.2]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="xpack-setup.html">Setting Up X-Pack</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Installing X-Pack</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/6.2/docs/en/xpack-installing.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="installing-xpack"></a>Installing X-Pack</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/6.2/docs/en/xpack-installing.asciidoc">edit</a></div>
+</div></div></div>
+<p>You must install Elasticsearch and Kibana before you install X-Pack. If you plan to use
+the X-Pack features in Logstash, you must also install Logstash before you
+install X-Pack. For more information, see:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a href="/guide/en/elasticsearch/reference/6.2/install-elasticsearch.html" class="ulink" target="_top">Installing Elasticsearch</a>
+</li>
+<li class="listitem">
+<a href="/guide/en/kibana/6.2/install.html" class="ulink" target="_top">Installing Kibana</a>
+</li>
+<li class="listitem">
+<a href="/guide/en/logstash/6.2/installing-logstash.html" class="ulink" target="_top">Installing Logstash</a>
+</li>
+</ul>
+</div>
+<p>You must install the version of X-Pack that matches the version of each product.
+For more information about product compatibility, see the
+<a href="/support/matrix#matrix_compatibility" class="ulink" target="_top">Elastic Support Matrix</a>.</p>
+<p>To install X-Pack on the Elastic stack:</p>
+<div class="olist orderedlist">
+<ol class="orderedlist">
+<li class="listitem">
+<a href="/guide/en/elasticsearch/reference/6.2/installing-xpack-es.html" class="ulink" target="_top">Install X-Pack on Elasticsearch</a>
+</li>
+<li class="listitem">
+<a href="/guide/en/kibana/6.2/installing-xpack-kb.html" class="ulink" target="_top">Install X-Pack on Kibana</a>
+</li>
+<li class="listitem">
+<a href="/guide/en/logstash/6.2/installing-xpack-log.html" class="ulink" target="_top">Install X-Pack on Logstash</a>
+</li>
+</ol>
+</div>
+<p>The following diagram provides an overview of the steps that are required to
+set up X-Pack on each product:</p>
+<div class="imageblock">
+<div class="content">
+<img src="images/InstallationFlow.jpg" alt="Installation overview on Elasticsearch" width="Kibana" height="and Logstash">
+</div>
+</div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>The X-Pack installation scripts require direct internet access to
+download and install X-Pack. If your servers don’t have internet access, you
+can manually download the X-Pack zip file and transfer it to a temporary
+directory on the offline machines. The plugins for Elasticsearch, Kibana and Logstash are
+all included in a single zip file. For more information about installing X-Pack
+on offline machines, see the product-specific X-Pack installation instructions.</p>
+</div>
+</div>
+<div class="position-relative"><h4><a id="xpack-enabling"></a>Enabling and Disabling X-Pack Features</h4><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack/edit/6.2/docs/en/xpack-installing.asciidoc">edit</a></div>
+<p>By default, all X-Pack features are enabled. You can enable or disable specific
+X-Pack features in the <code class="literal">elasticsearch.yml</code>, <code class="literal">kibana.yml</code>, and <code class="literal">logstash.yml</code>
+configuration files.</p>
+<div class="informaltable">
+<table border="1" cellpadding="4px">
+<colgroup>
+<col class="col_1"/>
+<col class="col_2"/>
+</colgroup>
+<thead>
+<tr>
+<th align="left" valign="top">Setting</th>
+<th align="left" valign="top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p><code class="literal">xpack.graph.enabled</code></p></td>
+<td align="left" valign="top"><p>Set to <code class="literal">false</code> to disable X-Pack graph features.</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><code class="literal">xpack.ml.enabled</code></p></td>
+<td align="left" valign="top"><p>Set to <code class="literal">false</code> to disable X-Pack machine learning features.</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><code class="literal">xpack.monitoring.enabled</code></p></td>
+<td align="left" valign="top"><p>Set to <code class="literal">false</code> to disable X-Pack monitoring features.</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><code class="literal">xpack.reporting.enabled</code></p></td>
+<td align="left" valign="top"><p>Set to <code class="literal">false</code> to disable X-Pack reporting features.</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><code class="literal">xpack.security.enabled</code></p></td>
+<td align="left" valign="top"><p>Set to <code class="literal">false</code> to disable X-Pack security features.</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p><code class="literal">xpack.watcher.enabled</code></p></td>
+<td align="left" valign="top"><p>Set to <code class="literal">false</code> to disable Watcher.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>For more information about which settings exist in each configuration file, see
+<a href="/guide/en/x-pack/6.2/xpack-settings.html" class="ulink" target="_top">X-Pack Settings</a>.</p>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="xpack-setup.html">« Setting Up X-Pack</a>
+</span>
+<span class="next">
+<a href="xpack-upgrading.html">Upgrading X-Pack »</a>
+</span>
+</div>
+</body>
+</html>

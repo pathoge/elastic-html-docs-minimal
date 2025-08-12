@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Managing Watches | X-Pack for the Elastic Stack [6.2] | Elastic</title>
+<meta class="elastic" name="content" content="Managing Watches | X-Pack for the Elastic Stack [6.2]">
+
+<link rel="home" href="index.html" title="X-Pack for the Elastic Stack [6.2]"/>
+<link rel="up" href="xpack-alerting.html" title="Alerting on Cluster and Index Events"/>
+<link rel="prev" href="api-java.html" title="Java API"/>
+<link rel="next" href="example-watches.html" title="Example Watches"/>
+<meta class="elastic" name="product_version" content="6.2"/>
+<meta class="elastic" name="product_name" content="X-Pack"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Legacy/XPack/Reference/6.2"/>
+<meta name="DC.subject" content="X-Pack"/>
+<meta name="DC.identifier" content="6.2"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+<p>
+  <strong>WARNING</strong>: Version 6.2 of the Elastic Stack has passed its 
+  <a href="https://www.elastic.co/support/eol">EOL date</a>. 
+</p>  
+<p>
+  This documentation is no longer being maintained and may be removed. 
+  If you are running this version, we strongly advise you to upgrade. 
+  For the latest information, see the 
+<a href="https://www.elastic.co/guide/index.html">current release documentation</a>.
+</p>
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="api-java.html">« Java API</a>
+</span>
+<span class="next">
+<a href="example-watches.html">Example Watches »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">X-Pack for the Elastic Stack [6.2]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="xpack-alerting.html">Alerting on Cluster and Index Events</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Managing Watches</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/watcher/managing-watches.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="managing-watches"></a>Managing Watches</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/watcher/managing-watches.asciidoc">edit</a></div>
+</div></div></div>
+<p>Watcher provides as set of APIs you can use to manage your watches:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Use the <a href="/guide/en/elasticsearch/reference/6.2/watcher-api-put-watch.html" class="ulink" target="_top">Put Watch API</a> to add or update watches
+</li>
+<li class="listitem">
+Use the <a href="/guide/en/elasticsearch/reference/6.2/watcher-api-get-watch.html" class="ulink" target="_top">Get Watch API</a> to retrieve watches
+</li>
+<li class="listitem">
+Use the <a href="/guide/en/elasticsearch/reference/6.2/watcher-api-delete-watch.html" class="ulink" target="_top">Delete Watch API</a> to delete watches
+</li>
+<li class="listitem">
+Use the <a href="/guide/en/elasticsearch/reference/6.2/watcher-api-activate-watch.html" class="ulink" target="_top">Activate Watch API</a> to activate watches
+</li>
+<li class="listitem">
+Use the <a href="/guide/en/elasticsearch/reference/6.2/watcher-api-deactivate-watch.html" class="ulink" target="_top">Deactivate Watch API</a> to deactivate watches
+</li>
+<li class="listitem">
+Use the <a href="/guide/en/elasticsearch/reference/6.2/watcher-api-ack-watch.html" class="ulink" target="_top">Ack Watch API</a> to acknowledge watches
+</li>
+</ul>
+</div>
+<div class="position-relative"><h3><a id="listing-watches"></a>Listing Watches</h3><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/x-pack-elasticsearch/edit/6.2/docs/en/watcher/managing-watches.asciidoc">edit</a></div>
+<p>Currently there is not dedicated API for listing the stored watches. However,
+since Watcher stores its watches in the <code class="literal">.watches</code> index, you can list them
+by executing a search on this index.</p>
+<div class="important admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>You can only perform read actions on the <code class="literal">.watches</code> index. You must
+            use the Watcher APIs to create, update, and delete watches. If
+            X-Pack security is enabled, we recommend you only grant users <code class="literal">read</code>
+            privileges on the <code class="literal">.watches</code> index.</p>
+</div>
+</div>
+<p>For example, the following returns the first 100 watches:</p>
+<div class="pre_wrapper lang-console">
+<div class="console_code_copy" title="Copy to clipboard"></div>
+<pre class="programlisting prettyprint lang-console">GET .watches/_search
+{
+  "size" : 100
+}</pre>
+</div>
+<div class="console_widget" data-snippet="snippets/44.console"></div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="api-java.html">« Java API</a>
+</span>
+<span class="next">
+<a href="example-watches.html">Example Watches »</a>
+</span>
+</div>
+</body>
+</html>

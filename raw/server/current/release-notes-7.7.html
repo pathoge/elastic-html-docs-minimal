@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>APM Server version 7.7 | APM Server Reference [7.15] | Elastic</title>
+<meta class="elastic" name="content" content="APM Server version 7.7 | APM Server Reference [7.15]">
+
+<link rel="home" href="index.html" title="APM Server Reference [7.15]"/>
+<link rel="up" href="release-notes.html" title="Release notes"/>
+<link rel="prev" href="release-notes-7.8.html" title="APM Server version 7.8"/>
+<link rel="next" href="release-notes-7.6.html" title="APM Server version 7.6"/>
+<meta class="elastic" name="product_version" content="7.15"/>
+<meta class="elastic" name="product_name" content="APM"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/APM Server/Reference/7.15"/>
+<meta name="DC.subject" content="APM"/>
+<meta name="DC.identifier" content="7.15"/>
+<meta name="robots" content="noindex,nofollow"/>
+</head>
+<body>
+<div class="page_header">
+The Elastic APM integration became generally available in 7.16 &mdash; see the <a href="https://www.elastic.co/guide/en/apm/guide/current/index.html">APM Guide</a> for updated documentation. Standalone APM Server users can see the&nbsp;<a href="https://www.elastic.co/guide/en/apm/guide/current/legacy-apm-overview.html" title="Legacy APM Overview">Legacy APM Overview</a>&nbsp;and&nbsp;<a href="https://www.elastic.co/guide/en/apm/guide/current/overview.html" title="Legacy APM Server Reference">Legacy APM Server Reference</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="release-notes-7.8.html">« APM Server version 7.8</a>
+</span>
+<span class="next">
+<a href="release-notes-7.6.html">APM Server version 7.6 »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link">
+  <div id="related-products" class="dropdown">
+  <div class="related-products-title">APM:</div>
+  <div class="dropdown-anchor" tabindex="0">Server Reference<span class="dropdown-icon"></span></div>
+  <div class="dropdown-content">
+  <ul>
+  <li class="dropdown-category">APM</li>
+  <ul>
+  <li><a href="/guide/en/observability/current/apm.html">Observability › APM</a></li>
+  </ul>
+  <li class="dropdown-category">APM agents</li>
+  <ul>
+  <li><a href="/guide/en/apm/agent/android/current/intro.html">Android Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/go/current/introduction.html">Go Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/swift/current/intro.html">iOS Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/java/current/intro.html">Java Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/dotnet/current/intro.html">.NET Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/nodejs/current/intro.html">Node.js Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/php/current/intro.html">PHP Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/python/current/getting-started.html">Python Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/ruby/current/introduction.html">Ruby Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/rum-js/current/intro.html">Real User Monitoring JavaScript Agent Reference</a></li>
+  </ul>
+  <li class="dropdown-category">APM extensions</li>
+  <ul>
+  <li><a href="/guide/en/apm/lambda/current/aws-lambda-arch.html">AWS Lambda extension</a></li>
+  <li><a href="/guide/en/apm/attacher/current/apm-attacher.html">Attacher</a></li>
+  </ul>
+  </ul>
+  </div>
+  </div>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="release-notes.html">Release notes</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>APM Server version 7.7</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-server/edit/7.15/changelogs/7.7.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="release-notes-7.7"></a>APM Server version 7.7</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-server/edit/7.15/changelogs/7.7.asciidoc">edit</a></div>
+</div></div></div>
+<p><a href="https://github.com/elastic/apm-server/compare/7.6...7.7" class="ulink" target="_top">View commits</a></p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a class="xref" href="release-notes-7.7.html#release-notes-7.7.1" title="APM Server version 7.7.1">APM Server version 7.7.1</a>
+</li>
+<li class="listitem">
+<a class="xref" href="release-notes-7.7.html#release-notes-7.7.0" title="APM Server version 7.7.0">APM Server version 7.7.0</a>
+</li>
+</ul>
+</div>
+<div class="position-relative"><h3><a id="release-notes-7.7.1"></a>APM Server version 7.7.1</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-server/edit/7.15/changelogs/7.7.asciidoc">edit</a></div>
+<p><a href="https://github.com/elastic/apm-server/compare/v7.7.0...v7.7.1" class="ulink" target="_top">View commits</a></p>
+<p>No significant changes.</p>
+<div class="position-relative"><h3><a id="release-notes-7.7.0"></a>APM Server version 7.7.0</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-server/edit/7.15/changelogs/7.7.asciidoc">edit</a></div>
+<p><a href="https://github.com/elastic/apm-server/compare/v7.6.2...v7.7.0" class="ulink" target="_top">View commits</a></p>
+<div class="position-relative"><h4><a id="_breaking_changes_5"></a>Breaking Changes</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-server/edit/7.15/changelogs/7.7.asciidoc">edit</a></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Remove enroll subcommand <a href="https://github.com/elastic/apm-server/pull/3270" class="ulink" target="_top">3270</a>.
+</li>
+</ul>
+</div>
+<div class="position-relative"><h4><a id="_bug_fixes_15"></a>Bug fixes</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-server/edit/7.15/changelogs/7.7.asciidoc">edit</a></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Merge default values with custom Elasticsearch config for API Keys and add <code class="literal">required</code> tag for <code class="literal">host</code> <a href="https://github.com/elastic/apm-server/pull/3342" class="ulink" target="_top">3342</a>
+</li>
+<li class="listitem">
+Merge default values with custom Sourcemap Elasticsearch config <a href="https://github.com/elastic/apm-server/pull/3355" class="ulink" target="_top">3355</a>
+</li>
+</ul>
+</div>
+<div class="position-relative"><h4><a id="_intake_api_changes_6"></a>Intake API Changes</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-server/edit/7.15/changelogs/7.7.asciidoc">edit</a></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Add <code class="literal">transfer_size</code>, <code class="literal">encoded_body_size</code>  and <code class="literal">decoded_body_size</code> to <code class="literal">transaction.context.http.response</code> <a href="https://github.com/elastic/apm-server/pull/3327" class="ulink" target="_top">3327</a>
+</li>
+<li class="listitem">
+Add <code class="literal">transfer_size</code>, <code class="literal">encoded_body_size</code>, <code class="literal">decoded_body_size</code> and <code class="literal">headers</code> to <code class="literal">span.context.http.response</code> <a href="https://github.com/elastic/apm-server/pull/3327" class="ulink" target="_top">3327</a>
+</li>
+<li class="listitem">
+Deprecate <code class="literal">span.context.http.status_code</code> in favor of newly introduced <code class="literal">span.context.http.response.status_code</code> <a href="https://github.com/elastic/apm-server/pull/3327" class="ulink" target="_top">3327</a>
+</li>
+</ul>
+</div>
+<div class="position-relative"><h4><a id="_added_11"></a>Added</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-server/edit/7.15/changelogs/7.7.asciidoc">edit</a></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Instrumentation for go-elasticsearch <a href="https://github.com/elastic/apm-server/pull/3305" class="ulink" target="_top">3305</a>
+</li>
+<li class="listitem">
+Make the list of Access-Control-Allow-Headers for RUM preflight requests configurable <a href="https://github.com/elastic/apm-server/pull/3299" class="ulink" target="_top">3299</a>
+</li>
+<li class="listitem">
+Instrumentation for kibana client <a href="https://github.com/elastic/apm-server/pull/3359" class="ulink" target="_top">3359</a>
+</li>
+<li class="listitem">
+Added support for Jaeger auth tags <a href="https://github.com/elastic/apm-server/pull/3394" class="ulink" target="_top">3394</a>
+</li>
+<li class="listitem">
+Add pipeline for removing metadata fields from spans <a href="https://github.com/elastic/apm-server/pull/3408" class="ulink" target="_top">3408</a>
+</li>
+<li class="listitem">
+Add gRPC sampling endpoint for Jaeger <a href="https://github.com/elastic/apm-server/pull/3490" class="ulink" target="_top">3490</a>
+</li>
+<li class="listitem">
+Change default value for apm-server.ssl.client_authentication from optional to none <a href="https://github.com/elastic/apm-server/pull/3500" class="ulink" target="_top">3500</a>
+</li>
+<li class="listitem">
+Enabled instrumentation of sourcemaps <a href="https://github.com/elastic/apm-server/pull/3515" class="ulink" target="_top">3515</a>
+</li>
+<li class="listitem">
+Upgrade Go to 1.13.9 <a href="https://github.com/elastic/apm-server/pull/3539" class="ulink" target="_top">3539</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="release-notes-7.8.html">« APM Server version 7.8</a>
+</span>
+<span class="next">
+<a href="release-notes-7.6.html">APM Server version 7.6 »</a>
+</span>
+</div>
+</body>
+</html>

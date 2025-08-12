@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Elasticsearch billing dimensions | Serverless | Elastic</title>
+<meta class="elastic" name="content" content="Elasticsearch billing dimensions | Serverless">
+
+<link rel="home" href="index.html" title="Serverless"/>
+<link rel="up" href="what-is-elasticsearch-serverless.html" title="Elasticsearch Serverless"/>
+<link rel="prev" href="elasticsearch-differences.html" title="Differences from other Elasticsearch offerings"/>
+<link rel="next" href="what-is-observability-serverless.html" title="Elastic Observability Serverless"/>
+<meta class="elastic" name="product_version" content="main"/>
+<meta class="elastic" name="product_name" content="Serverless"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/Serverless/Guide"/>
+<meta name="DC.subject" content="Serverless"/>
+<meta name="DC.identifier" content="main"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="elasticsearch-differences.html">« Differences from other Elasticsearch offerings</a>
+</span>
+<span class="next">
+<a href="what-is-observability-serverless.html">Elastic Observability Serverless »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Serverless</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="what-is-elasticsearch-serverless.html">Elasticsearch Serverless</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Elasticsearch billing dimensions</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/docs-content/edit/do-not-delete_legacy-docs/serverless/pages/pricing.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/cloud-organization/billing/elasticsearch-billing-dimensions">latest documentation</a>.
+</div>
+<div class="section">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="elasticsearch-billing"></a>Elasticsearch billing dimensions</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/docs-content/edit/do-not-delete_legacy-docs/serverless/pages/pricing.asciidoc">edit</a></div>
+</div></div></div>
+<p>Elasticsearch is priced based on consumption of the underlying
+infrastructure that supports your use case, with the performance
+characteristics you need. Measurements are in Virtual Compute Units (VCUs).
+Each VCU represents a fraction of RAM, CPU, and local disk for caching.</p>
+<p>The number of VCUs you need is determined by:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+Volume and ingestion rate of your data
+</li>
+<li class="listitem">
+Data retention requirements
+</li>
+<li class="listitem">
+Search query volume
+</li>
+<li class="listitem">
+Search Power setting
+</li>
+<li class="listitem">
+Machine learning usage
+</li>
+</ul>
+</div>
+<p>For detailed Elasticsearch Serverless project rates, see the <a href="/pricing/serverless-search" class="ulink" target="_top">Elasticsearch Serverless pricing page</a>.</p>
+<div class="position-relative"><h4><a id="elasticsearch-billing-information-about-the-vcu-types-search-ingest-and-ml"></a>VCU types: Search, Indexing, and ML</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/docs-content/edit/do-not-delete_legacy-docs/serverless/pages/pricing.asciidoc">edit</a></div>
+<p>Elasticsearch uses three VCU types:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<span class="strong strong"><strong>Indexing:</strong></span> The VCUs used to index incoming documents.
+</li>
+<li class="listitem">
+<span class="strong strong"><strong>Search:</strong></span> The VCUs used to return search results, with the latency and
+queries per second (QPS) you require.
+</li>
+<li class="listitem">
+<span class="strong strong"><strong>Machine learning:</strong></span> The VCUs used to perform inference, NLP tasks, and other ML activities.
+</li>
+</ul>
+</div>
+<div class="position-relative"><h4><a id="elasticsearch-billing-information-about-the-search-ai-lake-dimension-gb"></a>Data storage and billing</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/docs-content/edit/do-not-delete_legacy-docs/serverless/pages/pricing.asciidoc">edit</a></div>
+<p>Elasticsearch Serverless projects store data in the <a class="xref" href="elasticsearch-manage-project.html#elasticsearch-manage-project-search-ai-lake-settings" title="Search AI Lake settings">Search AI Lake</a>. You are charged per GB of stored data at rest. Note that if you perform operations at ingest such as vectorization or enrichment, the size of your stored data will differ from the size of the original source data.</p>
+<div class="position-relative"><h4><a id="elasticsearch-billing-managing-elasticsearch-costs"></a>Managing Elasticsearch costs</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/docs-content/edit/do-not-delete_legacy-docs/serverless/pages/pricing.asciidoc">edit</a></div>
+<p>You can control costs using the following strategies:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<span class="strong strong"><strong>Search Power setting:</strong></span> <a class="xref" href="elasticsearch-manage-project.html#elasticsearch-manage-project-search-power-settings">Search Power</a> controls the speed of searches against your data. With Search Power, you can
+improve search performance by adding more resources for querying, or you can reduce provisioned
+resources to cut costs.
+</li>
+<li class="listitem">
+<span class="strong strong"><strong>Time series data retention:</strong></span> By limiting the number of days of <a class="xref" href="elasticsearch-ingest-your-data.html#elasticsearch-ingest-time-series-data" title="Ingest time series data">time series data</a> that are available for caching,
+you can reduce the number of search VCUs required.
+</li>
+<li class="listitem">
+<p><span class="strong strong"><strong>Machine learning trained model autoscaling:</strong></span> Configure your trained model deployment to allow it to scale down to zero allocations when there are no active inference requests:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+When starting or updating a trained model deployment, <a class="xref" href="general-ml-nlp-auto-scale.html#enabling-autoscaling-in-kibana-adaptive-resources" title="Enabling autoscaling in Kibana - adaptive resources">Enable adaptive resources</a> and set the VCU usage level to <span class="strong strong"><strong>Low</strong></span>.
+</li>
+<li class="listitem">
+When using the inference API for Elasticsearch or ELSER, <a class="xref" href="general-ml-nlp-auto-scale.html#enabling-autoscaling-through-apis-adaptive-allocations" title="Enabling autoscaling through APIs - adaptive allocations">enable <code class="literal">adaptive_allocations</code></a>.
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="elasticsearch-differences.html">« Differences from other Elasticsearch offerings</a>
+</span>
+<span class="next">
+<a href="what-is-observability-serverless.html">Elastic Observability Serverless »</a>
+</span>
+</div>
+</body>
+</html>

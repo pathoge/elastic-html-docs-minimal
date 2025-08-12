@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Metrics | APM Python Agent Reference [5.x] | Elastic</title>
+<meta class="elastic" name="content" content="Metrics | APM Python Agent Reference [5.x]">
+
+<link rel="home" href="index.html" title="APM Python Agent Reference [5.x]"/>
+<link rel="up" href="index.html" title="APM Python Agent Reference [5.x]"/>
+<link rel="prev" href="api.html" title="API reference"/>
+<link rel="next" href="opentracing-bridge.html" title="OpenTracing API"/>
+<meta class="elastic" name="product_version" content="5.x"/>
+<meta class="elastic" name="product_name" content="APM"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/APM Python Agent/Reference/5.x"/>
+<meta name="DC.subject" content="APM"/>
+<meta name="DC.identifier" content="5.x"/>
+</head>
+<body>
+<div class="page_header">
+A newer version is available. For the latest information, see the
+<a href="../current/index.html">current release documentation</a>.
+</div>
+<div class="navheader">
+<span class="prev">
+<a href="api.html">« API reference</a>
+</span>
+<span class="next">
+<a href="opentracing-bridge.html">OpenTracing API »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link">
+  <div id="related-products" class="dropdown">
+  <div class="related-products-title">APM:</div>
+  <div class="dropdown-anchor" tabindex="0">Python Agent Reference<span class="dropdown-icon"></span></div>
+  <div class="dropdown-content">
+  <ul>
+  <li class="dropdown-category">APM</li>
+  <ul>
+  <li><a href="/guide/en/observability/current/apm.html">Observability › APM</a></li>
+  </ul>
+  <li class="dropdown-category">APM agents</li>
+  <ul>
+  <li><a href="/guide/en/apm/agent/android/current/intro.html">Android Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/go/current/introduction.html">Go Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/swift/current/intro.html">iOS Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/java/current/intro.html">Java Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/dotnet/current/intro.html">.NET Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/nodejs/current/intro.html">Node.js Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/php/current/intro.html">PHP Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/python/current/getting-started.html">Python Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/ruby/current/introduction.html">Ruby Agent Reference</a></li>
+  <li><a href="/guide/en/apm/agent/rum-js/current/intro.html">Real User Monitoring JavaScript Agent Reference</a></li>
+  </ul>
+  <li class="dropdown-category">APM extensions</li>
+  <ul>
+  <li><a href="/guide/en/apm/lambda/current/aws-lambda-arch.html">AWS Lambda extension</a></li>
+  <li><a href="/guide/en/apm/attacher/current/apm-attacher.html">Attacher</a></li>
+  </ul>
+  </ul>
+  </div>
+  </div>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Metrics</h1><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-python/edit/5.x/docs/metrics.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/reference/apm/agents/python/metrics">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="metrics"></a>Metrics</h2><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-python/edit/5.x/docs/metrics.asciidoc">edit</a></div>
+</div></div></div>
+<p>With Elastic APM, you can capture system and process metrics.
+These metrics will be sent regularly to the APM Server and from there to Elasticsearch</p>
+<div class="position-relative"><h3><a id="metric-sets"></a>Metric sets</h3><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-python/edit/5.x/docs/metrics.asciidoc">edit</a></div>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a class="xref" href="metrics.html#cpu-memory-metricset" title="CPU/Memory metric set">CPU/Memory metric set</a>
+</li>
+<li class="listitem">
+<a class="xref" href="metrics.html#transactions-metricset" title="Transactions metric set">Transactions metric set</a>
+</li>
+<li class="listitem">
+<a class="xref" href="metrics.html#breakdown-metricset" title="Breakdown metric set">Breakdown metric set</a>
+</li>
+</ul>
+</div>
+<div class="position-relative"><h4><a id="cpu-memory-metricset"></a>CPU/Memory metric set</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-python/edit/5.x/docs/metrics.asciidoc">edit</a></div>
+<p><code class="literal">elasticapm.metrics.sets.cpu.CPUMetricSet</code></p>
+<p>This metric set collects various system metrics and metrics of the current process.</p>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>if you do <span class="strong strong"><strong>not</strong></span> use Linux, you need to install <a href="https://pypi.org/project/psutil/" class="ulink" target="_top"><code class="literal">psutil</code></a> for this metric set.</p>
+</div>
+</div>
+<div class="variablelist">
+<dl class="variablelist">
+<dt>
+<span class="term">
+<span class="strong strong"><strong><code class="literal">system.cpu.total.norm.pct</code></strong></span>
+</span>
+</dt>
+<dd>
+<p>type: scaled_float</p>
+<p>format: percent</p>
+<p>The percentage of CPU time in states other than Idle and IOWait, normalized by the number of cores.</p>
+</dd>
+<dt>
+<span class="term">
+<span class="strong strong"><strong><code class="literal">system.process.cpu.total.norm.pct</code></strong></span>
+</span>
+</dt>
+<dd>
+<p>type: scaled_float</p>
+<p>format: percent</p>
+<p>The percentage of CPU time spent by the process since the last event.
+This value is normalized by the number of CPU cores and it ranges from 0 to 100%.</p>
+</dd>
+<dt>
+<span class="term">
+<span class="strong strong"><strong><code class="literal">system.memory.total</code></strong></span>
+</span>
+</dt>
+<dd>
+<p>type: long</p>
+<p>format: bytes</p>
+<p>Total memory.</p>
+</dd>
+<dt>
+<span class="term">
+<span class="strong strong"><strong><code class="literal">system.memory.actual.free</code></strong></span>
+</span>
+</dt>
+<dd>
+<p>type: long</p>
+<p>format: bytes</p>
+<p>Actual free memory in bytes.</p>
+</dd>
+<dt>
+<span class="term">
+<span class="strong strong"><strong><code class="literal">system.process.memory.size</code></strong></span>
+</span>
+</dt>
+<dd>
+<p>type: long</p>
+<p>format: bytes</p>
+<p>The total virtual memory the process has.</p>
+</dd>
+<dt>
+<span class="term">
+<span class="strong strong"><strong><code class="literal">system.process.memory.rss.bytes</code></strong></span>
+</span>
+</dt>
+<dd>
+<p>type: long</p>
+<p>format: bytes</p>
+<p>The Resident Set Size. The amount of memory the process occupied in main memory (RAM).</p>
+</dd>
+</dl>
+</div>
+<div class="position-relative"><h5><a id="cpu-memory-cgroup-metricset"></a>Linux’s cgroup metrics</h5><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-python/edit/5.x/docs/metrics.asciidoc">edit</a></div>
+<div class="variablelist">
+<dl class="variablelist">
+<dt>
+<span class="term">
+<span class="strong strong"><strong><code class="literal">system.process.cgroup.memory.mem.limit.bytes</code></strong></span>
+</span>
+</dt>
+<dd>
+<p>type: long</p>
+<p>format: bytes</p>
+<p>Memory limit for current cgroup slice.</p>
+</dd>
+<dt>
+<span class="term">
+<span class="strong strong"><strong><code class="literal">system.process.cgroup.memory.mem.usage.bytes</code></strong></span>
+</span>
+</dt>
+<dd>
+<p>type: long</p>
+<p>format: bytes</p>
+<p>Memory usage in current cgroup slice.</p>
+</dd>
+</dl>
+</div>
+<div class="position-relative"><h4><a id="transactions-metricset"></a>Transactions metric set</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-python/edit/5.x/docs/metrics.asciidoc">edit</a></div>
+<p>This metric set collects metrics in relation with transactions.</p>
+<div class="variablelist">
+<dl class="variablelist">
+<dt>
+<span class="term">
+<span class="strong strong"><strong><code class="literal">transaction.duration</code></strong></span>
+</span>
+</dt>
+<dd>
+<p>type: simple timer</p>
+<p>This timer tracks the duration of transactions and allows for the creation of graphs displaying a weighted average.</p>
+<p>Fields:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<code class="literal">sum</code>: The sum of all transaction durations in ms since the last report (the delta)
+</li>
+<li class="listitem">
+<code class="literal">count</code>: The count of all transactions since the last report (the delta)
+</li>
+</ul>
+</div>
+<p>You can filter and group by these dimensions:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<code class="literal">transaction.name</code>: The name of the transaction
+</li>
+<li class="listitem">
+<code class="literal">transaction.type</code>: The type of the transaction, for example <code class="literal">request</code>
+</li>
+</ul>
+</div>
+</dd>
+</dl>
+</div>
+<div class="position-relative"><h4><a id="breakdown-metricset"></a>Breakdown metric set</h4><a class="edit_me" rel="nofollow" title="Edit this page on GitHub" href="https://github.com/elastic/apm-agent-python/edit/5.x/docs/metrics.asciidoc">edit</a></div>
+<div class="note admon">
+<div class="icon"></div>
+<div class="admon_content">
+<p>Tracking and collection of this metric set can be disabled using the <a class="xref" href="configuration.html#config-breakdown_metrics" title="breakdown_metrics"><code class="literal">breakdown_metrics</code></a> setting.</p>
+</div>
+</div>
+<div class="variablelist">
+<dl class="variablelist">
+<dt>
+<span class="term">
+<span class="strong strong"><strong><code class="literal">transaction.breakdown.count</code></strong></span>
+</span>
+</dt>
+<dd>
+<p>type: long</p>
+<p>format: count (delta)</p>
+<p>The number of transactions for which breakdown metrics (<code class="literal">span.self_time</code>) have been created.
+As the Java agent tracks the breakdown for both sampled and non-sampled transactions,
+this metric is equivalent to <code class="literal">transaction.duration.count</code></p>
+<p>You can filter and group by these dimensions:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<code class="literal">transaction.name</code>: The name of the transaction
+</li>
+<li class="listitem">
+<code class="literal">transaction.type</code>: The type of the transaction, for example <code class="literal">request</code>
+</li>
+</ul>
+</div>
+</dd>
+<dt>
+<span class="term">
+<span class="strong strong"><strong><code class="literal">span.self_time</code></strong></span>
+</span>
+</dt>
+<dd>
+<p>type: simple timer</p>
+<p>This timer tracks the span self-times and is the basis of the transaction breakdown visualization.</p>
+<p>Fields:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<code class="literal">sum</code>: The sum of all span self-times in ms since the last report (the delta)
+</li>
+<li class="listitem">
+<code class="literal">count</code>: The count of all span self-times since the last report (the delta)
+</li>
+</ul>
+</div>
+<p>You can filter and group by these dimensions:</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<code class="literal">transaction.name</code>: The name of the transaction
+</li>
+<li class="listitem">
+<code class="literal">transaction.type</code>: The type of the transaction, for example <code class="literal">request</code>
+</li>
+<li class="listitem">
+<code class="literal">span.type</code>: The type of the span, for example <code class="literal">app</code>, <code class="literal">template</code> or <code class="literal">db</code>
+</li>
+<li class="listitem">
+<code class="literal">span.subtype</code>: The sub-type of the span, for example <code class="literal">mysql</code> (optional)
+</li>
+</ul>
+</div>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="api.html">« API reference</a>
+</span>
+<span class="next">
+<a href="opentracing-bridge.html">OpenTracing API »</a>
+</span>
+</div>
+</body>
+</html>

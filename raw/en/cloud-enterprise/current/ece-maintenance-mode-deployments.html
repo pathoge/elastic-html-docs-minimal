@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Maintenance mode | Elastic Cloud Enterprise Reference [3.8] | Elastic</title>
+<meta class="elastic" name="content" content="Maintenance mode | Elastic Cloud Enterprise Reference [3.8]">
+
+<link rel="home" href="index.html" title="Elastic Cloud Enterprise Reference [3.8]"/>
+<link rel="up" href="ece-administering-deployments.html" title="Administering deployments"/>
+<link rel="prev" href="ece-deployment-sso.html" title="Configure SSO for deployments"/>
+<link rel="next" href="ece-maintenance-mode-routing.html" title="Request routing"/>
+<meta class="elastic" name="product_version" content="3.8"/>
+<meta class="elastic" name="product_name" content="ECE"/>
+<meta class="elastic" name="website_area" content="documentation"/>
+<meta name="DC.type" content="Learn/Docs/CloudEnterprise/Reference/3.8"/>
+<meta name="DC.subject" content="ECE"/>
+<meta name="DC.identifier" content="3.8"/>
+</head>
+<body>
+<div class="navheader">
+<span class="prev">
+<a href="ece-deployment-sso.html">« Configure SSO for deployments</a>
+</span>
+<span class="next">
+<a href="ece-maintenance-mode-routing.html">Request routing »</a>
+</span>
+</div>
+<div class="book" lang="en">
+<div class="titlepage">
+<div class="breadcrumbs">
+<span class="breadcrumb-link"><a href="/guide/">Elastic Docs</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="index.html">Elastic Cloud Enterprise Reference [3.8]</a></span>
+<span class="chevron-right">›</span><span class="breadcrumb-link"><a href="ece-administering-deployments.html">Administering deployments</a></span>
+</div>
+<div>
+<div><h1 class="title"><a id="id-1"></a>Maintenance mode</h1><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/shared/ec-ce-maintenance-mode.asciidoc">edit</a></div>
+</div>
+<!--EXTRA-->
+</div>
+<div id="content">
+<div id="url-to-v3" class="version-warning">
+    <strong>IMPORTANT</strong>: This documentation is no longer updated. Refer to <a href="https://www.elastic.co/support/eol">Elastic's version policy</a> and the <a href="https://www.elastic.co/docs/deploy-manage/maintenance/ece/deployments-maintenance">latest documentation</a>.
+</div>
+<div class="chapter">
+<div class="titlepage"><div><div>
+<div class="position-relative"><h2 class="title"><a id="ece-maintenance-mode-deployments"></a>Maintenance mode</h2><a class="edit_me edit_me_private" rel="nofollow" title="Editing on GitHub is available to Elastic" href="https://github.com/elastic/cloud/edit/ms-119/docs/shared/ec-ce-maintenance-mode.asciidoc">edit</a></div>
+</div></div></div>
+<p>In some circumstances, you might need to temporarily restrict access to a node so you can perform corrective actions that might otherwise be difficult to complete. For example, if your cluster is being overwhelmed by requests because it is undersized for its workload, its nodes might not respond to efforts to resize.</p>
+<p>These actions act as a maintenance mode for cluster node. Performing these actions can stop the cluster from becoming completely unresponsive so that you can resolve operational issues much more effectively.</p>
+<div class="ulist itemizedlist">
+<ul class="itemizedlist">
+<li class="listitem">
+<a class="xref" href="ece-maintenance-mode-routing.html" title="Request routing"><span class="strong strong"><strong>Stop routing to the instance</strong></span></a>: Block requests from being routed to the cluster node. This is a less invasive action than pausing the cluster.
+</li>
+<li class="listitem">
+<a class="xref" href="ece-maintenance-mode-pausing.html" title="Pause instance"><span class="strong strong"><strong>Pause an instance</strong></span></a>: Suspend the node immediately by stopping the container that the node runs on without completing existing requests. This is a more aggressive action to regain control of an unresponsive node.
+</li>
+</ul>
+</div>
+<p>As an alternative, to quickly add capacity to a deployment if it is unhealthy or at capacity, you can also <a class="xref" href="ece-resource-overrides.html" title="Resource overrides">override the resource limit for a deployment</a>.</p>
+
+
+</div>
+</div>
+</div><div class="navfooter">
+<span class="prev">
+<a href="ece-deployment-sso.html">« Configure SSO for deployments</a>
+</span>
+<span class="next">
+<a href="ece-maintenance-mode-routing.html">Request routing »</a>
+</span>
+</div>
+</body>
+</html>
